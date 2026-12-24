@@ -1,4 +1,5 @@
 // Starts everything, and takes you to the address of the page.
+import { setMovement } from './motion';
 import { motionIsOn, root } from './page';
 import { startSettings } from './settings';
 
@@ -46,5 +47,6 @@ document
   .querySelector('#macbook .macbook')!
   .addEventListener('animationend', () => (root.dataset.came = 'yes'), { once: true });
 
-startSettings(() => {});
+startSettings(setMovement);
+setMovement();
 if (location.hash) followAddress(true);
