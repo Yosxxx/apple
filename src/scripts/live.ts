@@ -35,6 +35,8 @@ const PRODUCTS: Record<string, () => Promise<StartProduct>> = {
   keyboard: async () => (await import('./three/keyboard')).start,
   iphone: async () => (await import('./three/iphone')).start,
   lens: async () => (await import('./three/lenses')).start,
+  'duo-closed': async () => (await import('./three/duo')).startClosed,
+  duo: async () => (await import('./three/duo')).start,
 };
 
 /** load each live model once its part is about a screen away. Any trouble: the pictures simply stay */
