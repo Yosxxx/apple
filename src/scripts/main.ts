@@ -1,6 +1,7 @@
 // Starts everything, and takes you to the address of the page.
 import { setMovement } from './motion';
 import { motionIsOn, root } from './page';
+import { startSmoothScroll } from './scroll';
 import { startSettings } from './settings';
 import { startStory } from './story';
 
@@ -51,4 +52,5 @@ document
 startSettings(setMovement);
 setMovement();
 startStory();
+startSmoothScroll();
 if (location.hash) followAddress(true);
