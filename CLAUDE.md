@@ -1,0 +1,121 @@
+# Apple study
+
+An unofficial study of Apple's website, made to learn frontend, UI and whitespace. One static page, built with Astro, Three.js and GSAP. No React.
+
+**Do not push, publish or deploy until the owner says so.** Commit one feature at a time, with a short message that says what it adds.
+
+## Commands
+
+- `npm install` once, then `npm run dev` to work on it.
+- `npm run build` writes the finished page to `dist`. `npm run preview` shows that build.
+
+## Rules
+
+- One HTML page with two views: the landing page and the history. "History" in the menu switches the view. No second HTML file.
+- Text, buttons and menus are always real HTML, never drawn in 3D.
+- Our own models, pictures and words. No Apple font, video or photo.
+- The only font is Inter, from `@fontsource-variable/inter`: semibold (600) with slightly tight letter spacing for titles, regular (400) for text. No SF Pro or other Apple font, not even as a fallback name.
+- The site is called "Apple study" and has its own icon (`public/icon.svg`). Never use Apple's logo, or call the site just "Apple": both are Apple's trademarks and this repo is public. The footer line that says it is unofficial stays.
+- Code is easy to read before short: one step per line, names that say what a thing is, small functions, and a comment only for why. Lines are about 120 characters at most (Prettier style: `--print-width 120 --single-quote`).
+- Colours and sizes are tokens in `src/styles/global.css`. Do not write a colour straight into a component when a token fits.
+
+## Where things are
+
+- `src/pages/index.astro`: the page itself.
+- `src/components/`: `Landing.astro` is the landing page, with `Story`, `Compare` and `HistoryDoor` as parts of their own. `Turntable.astro` is the box around every live product. `History.astro` is the history, and `Stage.astro` one year of it.
+- `src/data/`: texts, lists of pictures, and `layout.ts` for the screen sizes that scripts and styles share.
+- `src/scripts/`: `main.ts` starts everything and switches between the views. `motion.ts` has every scroll movement, `settings.ts` the three switches, `history.ts` the pinned stage, `autoplay.ts` its Play button, `story.ts` the moving pictures, `scroll.ts` the mouse wheel, `live.ts` loads the live products.
+- `src/scripts/three/`:
+  - Shared: `engine.ts` (the one renderer), `light.ts`, `models.ts` (loading), `materials.ts`, `stand.ts` (the camera), `show.ts` (its place in the page), `hand.ts` (dragging, keys, going back).
+  - One file per product: `macbook`, `keyboard`, `iphone`, `lenses`, `duo`, `airpods`.
+  - The history: `history.ts` (from year to year), `historyPhone.ts` (one phone), `stage.ts` (where phones stand), `fold.ts` (the Duo).
+- `src/assets/`: finished pictures. `src/live/`: the 3D models, their screens and the story frames. Do not edit these by hand: the scripts in `tools` write them.
+- `tools/`: Python and Blender scripts that make the models and pictures. The site itself never uses them.
+
+A new live product is one file in `scripts/three/`, a `<Turntable live="name">` in `Landing.astro`, and a line in `PRODUCTS` in `live.ts`.
+
+## How it behaves (the owner's choices)
+
+- Only the lenses, the three story pictures and the AirPods follow the scroll. Every other product moves by hand only.
+- A product goes back to how it stands in the design 3 seconds after you let go (`REST_AFTER` in `hand.ts`): the turn, the MacBook lid and the Duo's fold. A chosen colour stays.
+- The closed Duo on the left turns freely and does not fold. The open one on the right only folds.
+- Only the iPhone 18 Pro is burgundy. Its colour dots change only the phone you can turn. The MacBook is blue, and the Duo has a desert: by day for Star White, by night for Night Sky.
+- Everything comes in the same way: fade in and rise 40 px (`rise` in `motion.ts`). Never a title without its picture, or the other way round.
+- The switches Motion, Always play and Smooth scroll are all on at first. Motion starts off when the system asks for less motion.
+- Autoplay in the history never starts by itself, and stops as soon as you do anything.
+- The scrollbar is only the bar, without arrow buttons.
+
+### The parts of the landing page
+
+| Part | What you can do | What scrolling does |
+|---|---|---|
+| MacBook Pro | Drag to turn it any way. Click or Enter shuts it and opens it again | Nothing |
+| Keyboard | Press a key on your own keyboard, or tap one: it goes down and lights up. The page only watches the keys, they keep their normal work | Nothing |
+| iPhone 18 Pro | Drag to turn it any way. Four colour dots | Nothing |
+| Three lenses | Move the mouse, or tilt by dragging: light slides over the glass, up to 8° | The view moves closer |
+| Explore the full story | Nothing | Three series of pictures play, and play backwards when you scroll up. No video |
+| iPhone Duo, closed | Drag to turn it any way. Two colour dots for both Duos. Not shown on a phone | Nothing |
+| iPhone Duo, open | Drag sideways to fold it. Click or Enter shuts it and opens it again | Nothing |
+| History window | Choose one of nine years (radio buttons and CSS, no script). The whole window is a link to that year in the history. Pictures only | Nothing |
+| AirPods Pro 3 | Drag to turn them any way | They float apart, turn once around and settle |
+| Compare | Pictures only | Nothing |
+
+### The history
+
+- Two parts: **Every year** (`#history`, or `#history/2012` for one year) has a stage for each iPhone from 2007 to 2026, a quiet moment in 2011, and the lineup. **Spin-offs** (`#spin-offs`) has the Duo on its own stage and the lineup of SE, e, mini, Air, Plus and Duo.
+- Scrolling through a year turns its phones a little. The address follows the year, so back and forward work.
+- Clicking a year, or the left and right arrow keys, jumps to it. The Play button goes from year to year with time to read.
+- The Duo opens while you scroll in, and folds by hand like on the landing page.
+- The quiet moment has no phone. Leave it still.
+
+### For everyone
+
+- Every product you can move is one focus stop with a name. Arrow keys turn it by 15°, tilt it or fold it, Home goes back, and Enter or Space does the same as a click.
+- With a finger, sideways moves the product and up or down scrolls the page. The mouse wheel always scrolls.
+- Motion off: no scroll movement, no morphing, no fades. You can still move products by hand, and colours change at once.
+- Text over pictures keeps a contrast of at least 4.5 to 1.
+- Without JavaScript the page still shows all words and pictures, one part after the other.
+
+## 3D
+
+- **The picture comes first.** Every 3D part starts as a finished picture, and the live model fades in over it in the same position. If 3D fails, or the browser saves data, the picture simply stays. No error on the page.
+- One WebGL renderer for the whole page. Each part has a plain 2D canvas that gets its picture copied in. Never one WebGL canvas per product: browsers limit them.
+- Draw only when something changed.
+- Without a graphics chip the processor draws: less detail while something moves, sharp when it stands still.
+- Between two years of the history the old phone becomes the new one: both are stretched to the same in-between size, and one fades into the other. Do not swap this for a plain crossfade.
+- Models are in metres, +Y up. Phones show their back towards +Z. Find a material by its name and set its colour; the finishes are in the `*.colours.json` files.
+- What moves inside a model: `lid` in `macbook.glb` (0 is open, 1.8326 is shut), `cover` in `duo.glb` (0 is flat, π is shut; `spine` only shows when it is almost shut), and `bud_left` and `bud_right` in `airpods.glb`.
+- `live/history/phones.json` has the size, the poses and the light of every year. `data/stages.json` has the words and where the pictures of the phones stand.
+- Tone mapping is `NeutralToneMapping`. No live shadows and no transmission: both are too slow here. Phones that stand get a soft drawn shadow.
+- The keyboard is a finished picture, projected onto the real shapes. Its picture, `macbook.glb` and `keyboard.json` belong together.
+- After a change of the lamps in `light.ts`, bake the light again (`bake.ts` says how).
+- While developing, `lab.macbook`, `lab.iphone` and so on in the console show the inside of a product.
+
+### Speed
+
+- A model loads when its part is about one screen away. In the history the nearest years load first, two at a time, and years more than four away are thrown away once nine are loaded.
+- At most 2 pixels for one CSS pixel, and 1.5 on a phone. If frames take longer than 20 ms for a whole second, the detail goes one step down.
+- The light for computers without a graphics chip is loaded from two pictures, because working it out there takes seconds.
+
+## Screen sizes
+
+- Phone up to 639 px: one column. Tablet from 640 px: the columns of the desktop, closer together. Desktop menu from 900 px.
+- The history uses tall pictures when the window is less than 1.45 times as wide as it is high, and wide ones otherwise.
+- After a change of the layout, check from 320 to 3440 px wide, and phones held sideways: nothing wider than the window, no words over each other or cut off, and everything you tap at least 44 px high.
+
+## Making models and pictures again
+
+You only need this to change a product, a screen or a background.
+
+- `python tools/make.py` shows the steps: `screens`, `models`, `pictures`, `backgrounds`, `film`, `site`, or `all`. The last one, `site`, writes small copies into `src/assets` and `src/live`.
+- It needs Python with Pillow, Microsoft Edge, and [Blender](https://www.blender.org) 5.2 or newer. Everything was made with 5.2.6. Blender is not installed now. `site` works without it.
+- The originals in full quality are in `apple-originals`, next to this folder. `tools/paths.py` knows where; set `APPLE_ORIGINALS` or `BLENDER` to use another place.
+- One picture is much quicker than all of them. Every script says at its top how to run it by itself. For example, one picture of the iPhone: `blender -b --factory-startup -P tools/models/render.py -- iphone iphone-back`, and then `python tools/make.py site`.
+- What to change: the colours of a product in `tools/colours`, its shape in `tools/models/<name>.py`, the angle of a picture in `tools/models/shots.py`, a stage in `tools/backgrounds/years_*.py`, where phones stand in `tools/history/scenes.html`.
+- `apple-originals` also has Resident Evil 4 art that belongs to Capcom. It must never get into the site: `site_pictures.py` uses our own village for 2023.
+
+## Done means
+
+- It works with mouse, touch and keyboard, in light and dark mode.
+- It is complete with Motion off and with 3D off.
+- `npm run build` works, and the console shows no errors.
