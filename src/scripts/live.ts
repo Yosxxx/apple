@@ -31,6 +31,7 @@ export const redraw: Record<string, () => void> = {};
 
 type StartProduct = (host: HTMLElement) => Promise<void>;
 const PRODUCTS: Record<string, () => Promise<StartProduct>> = {
+  macbook: async () => (await import('./three/macbook')).start,
 };
 
 /** load each live model once its part is about a screen away. Any trouble: the pictures simply stay */
