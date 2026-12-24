@@ -2,6 +2,7 @@
 import '@fontsource-variable/inter';
 import '../styles/global.css';
 import Landing from '../components/Landing.astro';
+import Nav from '../components/Nav.astro';
 
 const description =
   'An unofficial design study of a product page, with our own models, pictures and words. Not affiliated with Apple.';
@@ -34,6 +35,7 @@ const description =
     </script>
   </head>
   <body id="top">
+    <Nav />
     <Landing />
     <footer class="caption">
       <p class="muted">An unofficial design study. Not affiliated with Apple.</p>
@@ -45,6 +47,9 @@ const description =
       <p class="muted">This page is a design study, made to learn from. The buttons are only there to show how the page would look.</p>
       <form method="dialog"><button class="button primary">Close</button></form>
     </dialog>
+    <script>
+      import '../scripts/main';
+    </script>
   </body>
 </html>
 
