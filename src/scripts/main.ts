@@ -2,6 +2,7 @@
 import { setMovement } from './motion';
 import { motionIsOn, root } from './page';
 import { startSettings } from './settings';
+import { startStory } from './story';
 
 /* ---- the phone menu, and the note behind the Buy buttons ---- */
 const menu = document.querySelector<HTMLDialogElement>('[data-menu]')!;
@@ -49,4 +50,5 @@ document
 
 startSettings(setMovement);
 setMovement();
+startStory();
 if (location.hash) followAddress(true);

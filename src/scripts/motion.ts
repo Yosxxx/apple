@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { live, redraw, resetScrolled, scrolled, type ScrolledProduct } from './live';
 import { motionIsOn, replayIsOn, root } from './page';
+import { playTile } from './story';
 gsap.registerPlugin(ScrollTrigger);
 
 /* ---- the one way in which everything comes in: titles, words, buttons and products alike ---- */
@@ -33,6 +34,7 @@ function moveLandingPage() {
   if (replayIsOn()) replayFirstScreen();
   for (const section of document.querySelectorAll<HTMLElement>('#view-home section:not(#macbook)')) {
     bringIn(section);
+    if (section.matches('.story')) moveStory(section);
     if (live.possible) followScroll(section);
     else growPicture(section);
   }
@@ -69,6 +71,25 @@ function bringIn(section: HTMLElement) {
   if (section.matches('.details')) rise(section.children, section, { stagger: 0.12 });
   for (const title of section.querySelectorAll(':scope > .headline, :scope > .big')) rise([title], title);
   for (const text of section.querySelectorAll(':scope > .words > p')) rise([text], text);
+}
+
+/** the three pictures come in big, settle, and play their shot with the scroll */
+function moveStory(section: HTMLElement) {
+  for (const tile of section.querySelectorAll<HTMLElement>('[data-series]')) {
+    gsap.from(tile, {
+      opacity: 0,
+      scale: tile.matches('.film') ? 0.86 : 0.8,
+      ease: 'power1.out',
+      scrollTrigger: { trigger: tile, start: 'top 98%', end: 'top 55%', scrub: 0.6 },
+    });
+    const shot = { progress: 0 };
+    gsap.to(shot, {
+      progress: 1,
+      ease: 'none',
+      onUpdate: () => playTile(tile, shot.progress),
+      scrollTrigger: { trigger: tile, start: 'top 90%', end: 'bottom 12%', scrub: 0.4 },
+    });
+  }
 }
 
 /** the owner's choice: only the lenses, the story and the AirPods follow the scroll. The other products move by hand only.
