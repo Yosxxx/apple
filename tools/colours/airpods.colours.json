@@ -1,0 +1,5 @@
+[
+  {"name":"White","materials":{"shell":"#f4f4f2","ear_tip":"#d9d9d7","case_body":"#f4f4f2","case_lid":"#f4f4f2","case_seam":"#999997","case_hinge":"#ccccc9","contact":"#c7c7c4"}},
+  {"name":"Graphite","materials":{"shell":"#232427","ear_tip":"#34363a","case_body":"#232427","case_lid":"#232427","case_seam":"#0f1011","case_hinge":"#5a5c60","contact":"#8c8e92"}},
+  {"name":"Mist","materials":{"shell":"#b4c2c9","ear_tip":"#d3dade","case_body":"#b4c2c9","case_lid":"#b4c2c9","case_seam":"#6f7b82","case_hinge":"#c3ccd1","contact":"#c3ccd1"}}
+]

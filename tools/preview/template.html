@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__ preview</title>
+<style>
+html,body{margin:0;height:100%;background:#f3f3f2;font:14px/1.4 system-ui,sans-serif;color:#555}
+canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+p{position:fixed;left:0;right:0;bottom:16px;margin:0;text-align:center;pointer-events:none}
+fieldset{position:fixed;left:0;right:0;bottom:44px;margin:0;border:0;padding:0 16px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px}legend{position:absolute;clip-path:inset(50%)}
+label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}input[type=radio]{appearance:none;width:22px;height:22px;margin:0;border-radius:50%;border:1px solid #0003}input[type=radio]:checked{outline:2px solid #333;outline-offset:2px}input:focus-visible{outline:2px solid #06c;outline-offset:3px}
+.lid{position:fixed;left:50%;transform:translateX(-50%);bottom:92px}.lid input{width:180px;accent-color:#333}
+</style>
+<canvas tabindex="0" aria-label="__TITLE__, 3D model. Drag or use the arrow keys to turn it."></canvas>
+<fieldset><legend>Colour</legend></fieldset>
+<p>Drag to turn, scroll to zoom. Unofficial study model.</p>
+<script>
+const bin=Uint8Array.from(atob("__GLB__"),c=>c.charCodeAt(0)),dv=new DataView(bin.buffer),jl=dv.getUint32(12,true);
+const G=JSON.parse(new TextDecoder().decode(bin.subarray(20,20+jl))),B0=28+jl;
+const cv=document.querySelector('canvas'),gl=cv.getContext('webgl2',{antialias:true});
+const T={5121:Uint8Array,5123:Uint16Array,5125:Uint32Array,5126:Float32Array},N={SCALAR:1,VEC2:2,VEC3:3,VEC4:4};
+function acc(i){const a=G.accessors[i],v=G.bufferViews[a.bufferView],o=B0+(v.byteOffset||0)+(a.byteOffset||0),C=T[a.componentType],n=a.count*N[a.type];
+ if(v.byteStride&&v.byteStride!==C.BYTES_PER_ELEMENT*N[a.type])throw Error('interleaved data');
+ return new C(bin.buffer.slice(o,o+n*C.BYTES_PER_ELEMENT))}
+const VS=`#version 300 es
+layout(location=0)in vec3 p;layout(location=1)in vec3 n;layout(location=2)in vec4 k;uniform mat4 VP,M;layout(location=3)in vec2 t;out vec2 Tx;out vec3 P,Nn,K;uniform vec4 fit;void main(){Tx=t;P=((M*vec4(p,1.)).xyz-fit.xyz)*fit.w;Nn=mat3(M)*n;K=k.rgb;gl_Position=VP*vec4(P,1.);}`;
+const FS=`#version 300 es
+precision highp float;in vec3 P,Nn,K;in vec2 Tx;uniform sampler2D pic;uniform float lit,alpha;uniform vec3 eye,base;uniform mat3 view;uniform float metal,rough;out vec4 o;
+// Studio: soft grey room with a large key panel, a strip light and a warm floor. Fixed to the camera.
+float panel(vec3 d,vec3 c,vec2 s,float b){vec3 z=normalize(c),x=normalize(cross(vec3(0,1,0),z)),y=cross(z,x);float t=dot(d,z);if(t<=0.)return 0.;
+ vec2 q=abs(vec2(dot(d,x),dot(d,y))/t)-s;return smoothstep(b,-b,max(q.x,q.y));}
+vec3 env(vec3 d,float r){float b=.04+r*.9;vec3 c=mix(vec3(.30,.29,.28),vec3(.62,.63,.65),smoothstep(-.8,.9,d.y));
+ c+=vec3(2.6)*panel(d,vec3(-.7,.75,.6),vec2(.45,.6),b);c+=vec3(1.7)*panel(d,vec3(1.,.15,.25),vec2(.16,1.1),b);c+=vec3(.8)*panel(d,vec3(0,.1,-1.),vec2(1.2,.5),b);return c;}
+void main(){vec3 col=base*K,V=normalize(eye-P),n=normalize(Nn);float nv=max(dot(n,V),.001);vec3 R=view*reflect(-V,n),L=view*n;
+ vec3 f0=mix(vec3(alpha<1.?.02:.04),col,metal);vec3 F=f0+(max(vec3(1.-rough),f0)-f0)*pow(1.-nv,5.);
+ vec3 c=col*(1.-metal)*(1.-F)*env(L,1.)*1.7*alpha+env(R,rough)*F*(1.-.92*lit);
+ c=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14);c=pow(clamp(c,0.,1.),vec3(1./2.2));if(lit>0.)c+=texture(pic,Tx).rgb;o=vec4(min(c,1.),alpha);}`;
+function sh(t,s){const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(x));return x}
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
+const U=n=>gl.getUniformLocation(pr,n),parts=[],lo=[9,9,9],hi=[-9,-9,-9];
+const mul=(a,b)=>{const o=Array(16).fill(0);for(let c=0;c<4;c++)for(let r=0;r<4;r++)for(let k=0;k<4;k++)o[c*4+r]+=a[k*4+r]*b[c*4+k];return o};
+function local(n){if(n.matrix)return n.matrix;const [x,y,z,w]=n.rotation||[0,0,0,1],s=n.scale||[1,1,1],t=n.translation||[0,0,0];
+ return[(1-2*(y*y+z*z))*s[0],2*(x*y+z*w)*s[0],2*(x*z-y*w)*s[0],0,2*(x*y-z*w)*s[1],(1-2*(x*x+z*z))*s[1],2*(y*z+x*w)*s[1],0,2*(x*z+y*w)*s[2],2*(y*z-x*w)*s[2],(1-2*(x*x+y*y))*s[2],0,...t,1]}
+const buf=(i,a,n)=>{gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,false,0,0)};
+function stored(i){const im=G.images[G.textures[i].source],v=G.bufferViews[im.bufferView],o=B0+(v.byteOffset||0);let b='';for(const c of bin.subarray(o,o+v.byteLength))b+=String.fromCharCode(c);return'data:'+im.mimeType+';base64,'+btoa(b)}
+function picture(src){const t=gl.createTexture(),e=new Image();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([0,0,0,255]));
+ e.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,e);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);draw()};e.src=src;return t}
+function walk(i,up,fn){const nd=G.nodes[i],M=mul(up,local(nd));fn(nd,M);(nd.children||[]).forEach(c=>walk(c,M,fn))}
+const I=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1],each=fn=>G.scenes[G.scene||0].nodes.forEach(i=>walk(i,I,fn));
+each((nd,M)=>{if(nd.mesh===undefined)return;for(const q of G.meshes[nd.mesh].primitives){const va=gl.createVertexArray(),A=q.attributes,pos=acc(A.POSITION);gl.bindVertexArray(va);
+ buf(0,pos,3);buf(1,acc(A.NORMAL),3);gl.vertexAttrib4f(2,1,1,1,1);
+ if(A.COLOR_0!==undefined){const a=G.accessors[A.COLOR_0],d={5121:255,5123:65535,5126:1}[a.componentType];buf(2,Float32Array.from(acc(A.COLOR_0),v=>v/d),N[a.type])}
+ for(let i=0;i<pos.length;i+=3)for(let k=0;k<3;k++){const v=M[k]*pos[i]+M[4+k]*pos[i+1]+M[8+k]*pos[i+2]+M[12+k];lo[k]=Math.min(lo[k],v);hi[k]=Math.max(hi[k],v)}
+ const ix=Uint32Array.from(acc(q.indices));gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,ix,gl.STATIC_DRAW);
+ const mt=G.materials[q.material],m=mt.pbrMetallicRoughness;let tx=null;if(mt.emissiveTexture){buf(3,acc(A.TEXCOORD_0),2);tx=picture(stored(mt.emissiveTexture.index))}
+ parts.push({nd,M,va,tx,a:mt.alphaMode==='BLEND'?m.baseColorFactor[3]:1,k:A.COLOR_0!==undefined,name:mt.name,n:ix.length,c:(m.baseColorFactor||[1,1,1]).slice(0,3),m:m.metallicFactor??1,r:m.roughnessFactor??1})}});
+gl.uniform4f(U("fit"),(lo[0]+hi[0])/2,(lo[1]+hi[1])/2,(lo[2]+hi[2])/2,.166/Math.hypot(hi[0]-lo[0],hi[1]-lo[1],hi[2]-lo[2]));
+const wide=.5*Math.hypot(hi[0]-lo[0],hi[2]-lo[2])*.166/Math.hypot(hi[0]-lo[0],hi[1]-lo[1],hi[2]-lo[2])/.21;
+let yaw=-.5,pitch=.18,dist=.46;const H=location.hash.slice(1).split(',').map(Number);if(H.length===3&&H.every(isFinite))[yaw,pitch,dist]=H;
+function draw(){const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(devicePixelRatio||1,2);cv.width=w*d;cv.height=h*d;gl.viewport(0,0,cv.width,cv.height);
+ gl.clearColor(.953,.953,.949,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
+ const D=dist*Math.max(1,wide*2.9*h/w),cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ const z=[sy*cp,sp,cy*cp],x=[cy,0,-sy],y=[-sy*sp,cp,-cy*sp],f=1/Math.tan(.21),n=.02,F=3,a=w/h;
+ const vp=new Float32Array(16);for(let i=0;i<3;i++){vp[i*4]=x[i]*f/a;vp[i*4+1]=y[i]*f;vp[i*4+2]=z[i]*(F+n)/(n-F);vp[i*4+3]=-z[i]}vp[14]=(-D*(F+n)+2*F*n)/(n-F);vp[15]=D;for(let c=0;c<4;c++)vp[c*4+1]+=.14*vp[c*4+3]; // lift the model clear of the controls
+
+ gl.uniformMatrix4fv(U('VP'),false,vp);gl.uniformMatrix3fv(U('view'),false,[x[0],y[0],z[0],x[1],y[1],z[1],x[2],y[2],z[2]]);gl.uniform3f(U('eye'),z[0]*D,z[1]*D,z[2]*D);
+ gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA); // clear parts go last, over everything else
+ for(const p of [...parts].sort((a,b)=>b.a-a.a)){if(p.hide)continue;p.a<1?gl.enable(gl.BLEND):gl.disable(gl.BLEND);gl.uniform1f(U('alpha'),p.a);gl.uniform1f(U('lit'),p.tx?1:0);if(p.tx)gl.bindTexture(gl.TEXTURE_2D,p.tx);gl.uniform3fv(U('base'),p.c);gl.uniform1f(U('metal'),p.m);gl.uniform1f(U('rough'),p.r);gl.uniformMatrix4fv(U('M'),false,p.M);gl.bindVertexArray(p.va);if(!p.k)gl.vertexAttrib4f(2,1,1,1,1);gl.drawElements(gl.TRIANGLES,p.n,gl.UNSIGNED_INT,0)}}
+const lim=()=>{pitch=Math.max(-1.5,Math.min(1.5,pitch));dist=Math.max(.12,Math.min(1.2,dist));draw()};
+cv.onpointerdown=e=>cv.setPointerCapture(e.pointerId);cv.onpointermove=e=>{if(e.buttons){yaw-=e.movementX*.008;pitch+=e.movementY*.008;lim()}};
+cv.addEventListener('wheel',e=>{e.preventDefault();dist*=Math.exp(e.deltaY*.001);lim()},{passive:false});
+cv.onkeydown=e=>{const k={ArrowLeft:[.1,0],ArrowRight:[-.1,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[e.key];if(k){e.preventDefault();yaw+=k[0];pitch+=k[1];lim()}};
+const COLOURS=__COLOURS__,lin=h=>[1,3,5].map(i=>{const v=parseInt(h.slice(i,i+2),16)/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});
+const box=document.querySelector('fieldset');COLOURS.forEach((c,i)=>{const l=document.createElement('label'),b=document.createElement('input');b.type='radio';b.name='colour';b.checked=!i;
+ b.style.background=Object.values(c.materials)[0];b.onchange=()=>setColour(i);l.append(b,c.name);box.append(l)});if(!COLOURS.length)box.remove();
+const LID=__LID__;if(LID){const l=document.createElement('label'),r=document.createElement('input');r.type='range';r.min=0;r.max=LID;r.value=LID;r.oninput=()=>turnNode('lid',(LID-r.value)*Math.PI/180);l.append('Lid',r);document.querySelector('p').before(l);l.className='lid'}
+// a folding phone: the slider turns the node "cover" about its upright axis; the hinge cover only shows when it is nearly shut
+const FOLD=__FOLD__;if(FOLD){const l=document.createElement('label'),r=document.createElement('input'),nd=G.nodes.find(n=>n.name==='cover'),spine=G.nodes.find(n=>n.name==='spine').children.map(i=>G.nodes[i]);
+ const size=.166/Math.hypot(hi[0]-lo[0],hi[1]-lo[1],hi[2]-lo[2]),mid=[0,1,2].map(k=>(lo[k]+hi[k])/2);
+ const fold=v=>{const a=v*Math.PI/180;nd.rotation=[0,Math.sin(a/2),0,Math.cos(a/2)];each((n,M)=>parts.forEach(p=>{if(p.nd===n)p.M=M}));for(const p of parts)if(spine.includes(p.nd))p.hide=v<150;
+  gl.uniform4f(U("fit"),mid[0]-(1-Math.cos(a))*(hi[0]-lo[0])/8,mid[1],mid[2],size);draw()};
+ r.type='range';r.min=0;r.max=180;r.value=FOLD;r.oninput=()=>fold(+r.value);r.setAttribute('aria-label','Fold, from open to closed');l.append('Open',r,'Closed');document.querySelector('p').before(l);l.className='lid';yaw=Math.PI+FOLD*Math.PI/360+.25;window.setFold=fold;queueMicrotask(()=>fold(FOLD))}
+window.setColour=i=>{const c=COLOURS[i]||{materials:{}};if(c.screen)c.tx??=picture(c.screen);for(const p of parts){if(c.materials[p.name])p.c=lin(c.materials[p.name]);if(p.tx&&c.tx)p.tx=c.tx}draw()};
+window.turnNode=(name,rad)=>{const nd=G.nodes.find(n=>n.name===name),q=nd.rest??=nd.rotation||[0,0,0,1],s=Math.sin(rad/2),c=Math.cos(rad/2);
+ nd.rotation=[q[3]*s+q[0]*c,q[1]*c+q[2]*s,q[2]*c-q[1]*s,q[3]*c-q[0]*s];each((n,M)=>parts.forEach(p=>{if(p.nd===n)p.M=M}));draw()};
+window.setView=(a,b,c)=>{yaw=a;pitch=b;dist=c;draw();return gl.getError()};
+onresize=draw;draw();
+</script></html>

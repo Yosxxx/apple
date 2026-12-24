@@ -1,0 +1,5 @@
+[
+  {"name":"Silver","materials":{"base_shell":"#d6d7d8","lid_shell":"#d6d7d8","trackpad":"#cfd0d1","hinge":"#0f0f11"}},
+  {"name":"Graphite","materials":{"base_shell":"#37373a","lid_shell":"#37373a","trackpad":"#343437","hinge":"#0c0c0d"}},
+  {"name":"Ink blue","materials":{"base_shell":"#2a3242","lid_shell":"#2a3242","trackpad":"#272f3e","hinge":"#0c0e13"}}
+]
