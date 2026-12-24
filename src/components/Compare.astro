@@ -1,0 +1,125 @@
+---
+import { Image } from 'astro:assets';
+import { picture } from '../data/pictures';
+
+// width: of the picture, in pixels
+const products = [
+  {
+    name: 'MacBook Pro',
+    text: 'For work that needs a big screen.',
+    screen: 'Large',
+    carry: 'A bag',
+    image: 'macbook-front',
+    width: 292,
+  },
+  {
+    name: 'iPhone 18 Pro',
+    text: 'For everything between desks.',
+    screen: 'Small',
+    carry: 'A pocket',
+    image: 'iphone-front',
+    width: 100,
+  },
+  {
+    name: 'AirPods Pro 3',
+    text: 'For music, calls and quiet.',
+    screen: 'None',
+    carry: 'A pocket',
+    image: 'airpods-pair',
+    width: 187,
+  },
+];
+---
+<section class="compare" id="compare">
+  <h2 class="headline">Compare all three</h2>
+  <div class="columns">
+    {products.map((product) => (
+      <article>
+        <div class="shelf">
+          <Image
+            src={picture(`product/${product.image}`)}
+            alt=""
+            widths={[product.width, product.width * 2]}
+            sizes={`${product.width}px`}
+            style={`width:${product.width}px`}
+          />
+        </div>
+        <div class="words">
+          <h3 class="title">{product.name}</h3>
+          <p class="muted">{product.text}</p>
+        </div>
+        <dl class="caption">
+          <div><dt>Screen</dt><dd>{product.screen}</dd></div>
+          <div><dt>Carry it in</dt><dd>{product.carry}</dd></div>
+        </dl>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .compare {
+    display: grid;
+    gap: var(--s96);
+    padding: var(--s120) var(--margin) var(--s160);
+    background: var(--page-alt);
+  }
+  /* three columns with shared rows: the tables start on one line, however long the words above them are */
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0 40px;
+  }
+  article {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: calc(24px + 16 * var(--t));
+  }
+  .shelf {
+    display: flex;
+    justify-content: center;
+    align-items: end;
+    height: 204px;
+  }
+  .words {
+    display: grid;
+    align-content: start;
+    gap: 8px;
+  }
+
+  dl div {
+    display: flex;
+    justify-content: space-between;
+    padding: 16px 0;
+    border-top: 1px solid var(--hairline);
+    line-height: 27px;
+  }
+  dt {
+    font-weight: 600;
+  }
+  dd {
+    color: var(--muted);
+    font-size: var(--body-size);
+    letter-spacing: -0.008em;
+  }
+
+  @media (max-width: 899px) {
+    .columns {
+      column-gap: 28px;
+    }
+  }
+  @media (max-width: 639px) {
+    .columns {
+      grid-template-columns: 1fr;
+      gap: 64px;
+    }
+    article {
+      grid-row: auto;
+      grid-template-rows: none;
+    }
+    .shelf {
+      height: auto;
+    }
+  }
+</style>

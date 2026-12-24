@@ -1,0 +1,62 @@
+---
+// The box around a product. Its pictures are always there; once the live 3D model is ready, its canvas lies exactly over them (scripts/three/show.ts).
+// The script sets these classes: on (the model is shown), held (you are dragging it), rest (the picture is shown again), steady (no more soft changes)
+import type { HTMLAttributes } from 'astro/types';
+interface Props extends HTMLAttributes<'div'> {
+  /** which live model, see scripts/live.ts */
+  live: string;
+}
+const { live, class: className, ...attributes } = Astro.props;
+---
+<div class:list={['turntable', className]} data-live={live} {...attributes}><slot /></div>
+
+<style>
+  .turntable {
+    position: relative;
+    justify-self: center;
+  }
+  .turntable:focus-visible {
+    outline-offset: 16px;
+    border-radius: 24px;
+  }
+  /* --room-x and --room-y: the space around the picture, so a turned product is not cut off */
+  .turntable :global(.live) {
+    position: absolute;
+    inset: calc(-1 * var(--room-y, 24px)) calc(-1 * var(--room-x, 24px));
+    width: calc(100% + 2 * var(--room-x, 24px));
+    height: calc(100% + 2 * var(--room-y, 24px));
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+
+  .turntable:global(.on) {
+    touch-action: pan-y;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .turntable:global(.held) {
+    cursor: grabbing;
+  }
+  .turntable:global(.on) :global(.live) {
+    opacity: 1;
+  }
+  .turntable:global(.on) :global(img) {
+    opacity: 0;
+    transition: opacity 0s 0.3s;
+    -webkit-user-drag: none;
+  }
+
+  /* standing exactly as in the picture, the picture itself takes over again */
+  .turntable:global(.rest) :global(.live) {
+    opacity: 0;
+  }
+  .turntable:global(.rest) :global(img) {
+    opacity: 1;
+    transition: none;
+  }
+  .turntable:global(.steady) :global(:is(img, .live)) {
+    transition: none;
+  }
+</style>

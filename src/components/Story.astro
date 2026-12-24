@@ -1,0 +1,114 @@
+---
+// "Explore the full story": three pictures that play a short film while you scroll (scripts/story.ts)
+import { Image } from 'astro:assets';
+import { picture } from '../data/pictures';
+
+const HALF_WIDTH = '(min-width: 1210px) 528px, (min-width: 640px) 43vw, 88vw';
+---
+<section class="story dark" id="story" aria-labelledby="story-title">
+  <h2 class="headline" id="story-title">Explore the full story</h2>
+  <p class="display big">iPhone 18 Pro.<br />Metal, all the way round.</p>
+
+  <div class="tile film" data-series="phone">
+    <Image
+      src={picture('product/story-phone')}
+      alt="The phone, turned a little, with glowing ribbons on its screen"
+      widths={[700, 1600]}
+      sizes="(min-width: 1210px) 1080px, 89vw"
+    />
+  </div>
+  <div class="two">
+    <div class="tile" data-series="lenses">
+      <Image
+        src={picture('product/story-lenses')}
+        alt="Close view of the lenses in warm light from behind"
+        widths={[700, 1200]}
+        sizes={HALF_WIDTH}
+      />
+    </div>
+    <div class="tile" data-series="side">
+      <Image
+        src={picture('product/story-side')}
+        alt="Close view of the metal side with its buttons"
+        widths={[700, 1200]}
+        sizes={HALF_WIDTH}
+      />
+    </div>
+  </div>
+
+  <div class="two words">
+    <p class="muted">The cameras sit in <strong>one wide bar that runs from edge to edge</strong>, and the metal flows around it in a single soft curve.</p>
+    <p class="muted">The buttons are <strong>where your thumb already is</strong>: volume on one side, power and camera on the other.</p>
+  </div>
+</section>
+
+<style>
+  .story {
+    display: grid;
+    padding: var(--s160) var(--margin);
+    background: var(--page);
+    color: var(--text);
+  }
+  .big {
+    margin: var(--s160) 0 var(--s96);
+  }
+  .two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 24px;
+  }
+
+  .tile {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--round);
+    background: #0b0a0c;
+  }
+  .tile :global(:is(img, canvas)) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  .film :global(:is(img, canvas)) {
+    aspect-ratio: 16 / 9;
+  }
+  .tile :global(canvas) {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+  }
+  /* or its light edge shines through at the round corners */
+  .tile:has(canvas) :global(img) {
+    opacity: 0;
+  }
+  :global([data-motion='off']) .tile :global(canvas) {
+    display: none;
+  }
+  :global([data-motion='off']) .tile :global(img) {
+    opacity: 1;
+  }
+
+  .words {
+    gap: 24px 64px;
+    margin-top: var(--s64);
+  }
+  .words p {
+    max-width: 440px;
+  }
+  strong {
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  @media (max-width: 639px) {
+    .two {
+      grid-template-columns: 1fr;
+    }
+    .film :global(:is(img, canvas)) {
+      aspect-ratio: 4 / 5;
+    }
+  }
+</style>

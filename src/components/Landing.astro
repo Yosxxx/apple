@@ -1,0 +1,433 @@
+---
+import { Image } from 'astro:assets';
+import { picture } from '../data/pictures';
+import BuyButtons from './BuyButtons.astro';
+import Compare from './Compare.astro';
+import Finishes from './Finishes.astro';
+import Story from './Story.astro';
+import Turntable from './Turntable.astro';
+
+// file: the end of the name of its pictures
+const iphone = [
+  { id: 'burgundy', name: 'Burgundy', hex: '#66303b', file: '' },
+  { id: 'black', name: 'Black', hex: '#2c2c2e', file: '-black' },
+  { id: 'silver', name: 'Silver', hex: '#e3e4e5', file: '-silver' },
+  { id: 'glacier', name: 'Glacier', hex: '#a9c1d1', file: '-glacier' },
+];
+const duo = [
+  { id: 'white', name: 'Star White', hex: '#eeece7', file: '', screen: 'sunny sand dunes' },
+  { id: 'night', name: 'Night Sky', hex: '#28323f', file: '-night', screen: 'a desert under the stars' },
+];
+const airpodsDetails = [
+  { name: 'Quiet when you want it', text: 'Press the stem to turn the room down, then press again to let it back in.' },
+  { name: 'Charged by the case', text: 'Drop them in between calls and they are ready for the next one.' },
+  { name: 'Tips in five sizes', text: 'Swap the soft tips until both sides sit snugly and stay put.' },
+];
+---
+<main id="view-home">
+  <section class="hero" id="macbook">
+    <div class="text">
+      <h1 class="display">MacBook Pro</h1>
+      <p class="muted">The new 14-inch for 2026, with the M6 chip. Made for long days away from your desk.</p>
+      <BuyButtons more="#keyboard" />
+    </div>
+    <Turntable class="macbook" live="macbook">
+      <Image
+        src={picture('product/macbook-front')}
+        alt="Silver laptop, open, with glowing blue ribbons on its screen"
+        widths={[700, 960, 1760]}
+        sizes="(min-width: 1020px) 880px, 86vw"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </Turntable>
+  </section>
+
+  <section class="keyboard" id="keyboard">
+    <div class="split">
+      <h2 class="headline">Keys where your hands expect them</h2>
+      <p class="muted">Every key is full size and in its usual place, so there is nothing to relearn.</p>
+    </div>
+    <Turntable class="board" live="keyboard">
+      <Image
+        src={picture('product/macbook-keyboard')}
+        alt="The keyboard from above, with the trackpad below it and speakers on both sides"
+        widths={[700, 1300, 2528]}
+        sizes="(min-width: 1210px) 1080px, 89vw"
+      />
+    </Turntable>
+  </section>
+
+  <section class="hero finishes alt" id="iphone">
+    <div class="text">
+      <h2 class="display">iPhone 18 Pro</h2>
+      <p class="muted">It comes in two sizes and four colours. Pick a colour and turn it around.</p>
+    </div>
+    <Turntable class="iphone" live="iphone">
+      {iphone.map((finish) => (
+        <div data-finish={finish.id}>
+          <Image
+            src={picture(`product/iphone-back${finish.file}`)}
+            alt={`${finish.name} iPhone, back, with three lenses in a wide camera bar`}
+            widths={[300, 610]}
+            sizes="(min-width: 900px) 252px, 190px"
+          />
+        </div>
+      ))}
+    </Turntable>
+    <div class="picker">
+      <Finishes name="iphone" colours={iphone} />
+      <BuyButtons more="#camera" />
+    </div>
+  </section>
+
+  <section class="camera alt" id="camera">
+    <div class="text">
+      <h2 class="headline">Three lenses for near, normal and far</h2>
+      <p class="muted">Step back for the whole room, or stay where you are and fill the frame with one face.</p>
+    </div>
+    <Turntable class="close" live="lens">
+      <Image
+        src={picture('product/iphone-back')}
+        alt="Close view of the three lenses"
+        widths={[870, 1582]}
+        sizes="(min-width: 640px) 672px, 111vw"
+        data-grow="0.72"
+        data-origin="33% 14%"
+      />
+    </Turntable>
+  </section>
+
+  <Story />
+
+  <section class="hero finishes alt" id="duo">
+    <div class="text">
+      <h2 class="display">iPhone Duo</h2>
+      <p class="muted">The first iPhone that folds. Closed it fits a pocket, open it is a small tablet.</p>
+    </div>
+    <div class="folding">
+      <Turntable class="closed" live="duo-closed">
+        {duo.map((finish) => (
+          <div data-finish={finish.id}>
+            <Image
+              src={picture(`product/duo-back${finish.file}`)}
+              alt={`${finish.name} folding phone, closed, with two cameras side by side`}
+              widths={[324, 648]}
+              sizes="275px"
+            />
+          </div>
+        ))}
+      </Turntable>
+      <Turntable class="open" live="duo">
+        {duo.map((finish) => (
+          <div data-finish={finish.id}>
+            <Image
+              src={picture(`product/duo-open${finish.file}`)}
+              alt={`${finish.name} folding phone, half open like a book, with ${finish.screen} on its big inner screen`}
+              widths={[684, 1248]}
+              sizes="(min-width: 900px) 530px, 88vw"
+            />
+          </div>
+        ))}
+      </Turntable>
+    </div>
+    <div class="picker">
+      <Finishes name="duo" colours={duo} />
+      <BuyButtons more="#spin-offs" />
+    </div>
+  </section>
+
+  <section class="airpods" id="airpods">
+    <div class="text">
+      <h2 class="display">AirPods Pro 3</h2>
+      <p class="muted">Small enough to forget you are wearing them. Put them in and the music carries on.</p>
+      <BuyButtons more="#airpods-details" />
+    </div>
+    <Turntable class="pods" live="airpods">
+      <Image
+        src={picture('product/airpods-pair')}
+        alt="A pair of white wireless earbuds with soft tips"
+        widths={[572, 1144]}
+        sizes="(min-width: 900px) 486px, 400px"
+        data-grow="0.8"
+      />
+    </Turntable>
+  </section>
+
+  <section class="details" id="airpods-details">
+    {airpodsDetails.map((detail) => (
+      <div>
+        <h3 class="title">{detail.name}</h3>
+        <p class="muted">{detail.text}</p>
+      </div>
+    ))}
+  </section>
+
+  <Compare />
+</main>
+
+<style>
+  section {
+    padding-inline: var(--margin);
+  }
+  .alt {
+    background: var(--page-alt);
+  }
+  .text {
+    display: grid;
+    gap: var(--s24);
+  }
+
+  /* ---- a big title with its product below it ---- */
+  .hero {
+    display: grid;
+    justify-items: center;
+    gap: var(--s64);
+    padding-top: var(--s120);
+    text-align: center;
+  }
+  .hero .text {
+    justify-items: center;
+  }
+  .hero .text p {
+    max-width: calc(300px + 180 * var(--t));
+  }
+  .hero :global(.actions) {
+    justify-content: center;
+    margin-top: max(0px, 8px - 8 * var(--t));
+  }
+  .picker {
+    display: grid;
+    justify-items: center;
+    gap: 40px;
+  }
+
+  /* only the picture and the name of the chosen colour are shown (Finishes.astro) */
+  .finishes :global([data-finish]) {
+    display: none;
+  }
+  .finishes:has([value='burgundy']:checked) :global([data-finish='burgundy']),
+  .finishes:has([value='black']:checked) :global([data-finish='black']),
+  .finishes:has([value='silver']:checked) :global([data-finish='silver']),
+  .finishes:has([value='glacier']:checked) :global([data-finish='glacier']),
+  .finishes:has([value='white']:checked) :global([data-finish='white']),
+  .finishes:has([value='night']:checked) :global([data-finish='night']) {
+    display: block;
+  }
+
+  /* ---- MacBook ---- */
+  #macbook {
+    padding-top: calc(128px + 32 * var(--t));
+  }
+  .macbook {
+    width: min(880px, 100%);
+  }
+
+  /* the first screen comes in the same way as everything below it (rise in motion.ts), but in CSS: it has to start with the very first picture */
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 40px;
+    }
+  }
+  :global(.js[data-motion='on']:not([data-came]) #macbook :is(.text > *, .macbook)) {
+    animation: rise 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) backwards;
+  }
+  :global(.js[data-motion='on']:not([data-came]) #macbook .text > :nth-child(2)) {
+    animation-delay: 0.1s;
+  }
+  :global(.js[data-motion='on']:not([data-came]) #macbook .text > :nth-child(3)) {
+    animation-delay: 0.2s;
+  }
+  :global(.js[data-motion='on']:not([data-came]) #macbook .macbook) {
+    animation-delay: 0.3s;
+  }
+  /* on a phone the next part is already on the first screen: it waits for its movement (at most two seconds, if the script never comes) */
+  @keyframes wait {
+    from,
+    to {
+      opacity: 0;
+    }
+  }
+  :global(.js[data-motion='on']:not([data-live]) #keyboard > *) {
+    animation: wait 2s;
+  }
+
+  /* ---- keyboard ---- */
+  .keyboard {
+    display: grid;
+    gap: var(--s64);
+    padding-block: var(--s160) var(--s120);
+  }
+  .split {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 16px 40px;
+  }
+  .split .headline {
+    max-width: 12em;
+  }
+  .split p {
+    max-width: 394px;
+  }
+  .board {
+    width: 100%;
+  }
+  .board :global(:is(img, .live)) {
+    border-radius: var(--round);
+  }
+  .board :global(img) {
+    width: 100%;
+  }
+  /* the keys are pressed, not dragged */
+  .keyboard .board:global(.on) {
+    cursor: auto;
+    touch-action: auto;
+  }
+
+  /* ---- iPhone ---- */
+  .iphone :global(img) {
+    width: calc(190px + 100 * var(--t));
+  }
+
+  .camera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    padding-block: var(--s160);
+  }
+  .camera .text {
+    max-width: 500px;
+  }
+  .camera p {
+    max-width: 440px;
+  }
+  .close {
+    flex: none;
+    width: min(530px, 46vw);
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: var(--round);
+    background: var(--shape-1);
+  }
+  .close :global(img) {
+    position: absolute;
+    left: 14.5%;
+    top: 15.4%;
+    width: 126.7%;
+    max-width: none;
+  }
+
+  /* ---- iPhone Duo ---- */
+  .folding {
+    display: flex;
+    justify-content: center;
+    align-items: start;
+    gap: calc(16px + 48 * var(--t));
+    width: 100%;
+  }
+  .folding :global(img) {
+    width: 100%;
+  }
+  .closed {
+    flex: 0 1 275px;
+    min-width: 0;
+  }
+  .open {
+    flex: 0 1 530px;
+    min-width: 0;
+  }
+
+  /* ---- AirPods ---- */
+  .airpods {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    padding-top: var(--s120);
+  }
+  .airpods .text {
+    flex: 0 1 440px;
+  }
+  .airpods p {
+    max-width: 440px;
+  }
+  .pods {
+    flex: 0 1 486px;
+    width: min(486px, 42vw);
+    min-width: 0;
+    margin-left: 26px;
+  }
+  .pods :global(img) {
+    width: 100%;
+  }
+
+  .details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    padding-block: var(--s160) var(--s120);
+  }
+  .details div {
+    display: grid;
+    align-content: start;
+    gap: var(--s16);
+  }
+  .details p {
+    max-width: 340px;
+  }
+
+  /* ---- tablets: the columns of the desktop, closer together. Only the menu bar and the AirPods are as on a phone ---- */
+  @media (max-width: 899px) {
+    .airpods {
+      flex-direction: column;
+      text-align: center;
+    }
+    .airpods .text {
+      flex: none;
+      justify-items: center;
+    }
+    .airpods :global(.actions) {
+      justify-content: center;
+      margin-top: 8px;
+    }
+    .pods {
+      flex: none;
+      align-self: center;
+      width: clamp(286px, 48vw, 400px);
+      margin-left: 0;
+    }
+    .details {
+      gap: 28px;
+    }
+  }
+
+  /* ---- phones: one column ---- */
+  @media (max-width: 639px) {
+    .split,
+    .camera {
+      flex-direction: column;
+      align-items: start;
+    }
+    .split p {
+      max-width: none;
+    }
+    .camera .text {
+      gap: 16px;
+      max-width: none;
+    }
+    .close {
+      width: 100%;
+    }
+    .closed {
+      display: none;
+    }
+    .details {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+  }
+</style>
