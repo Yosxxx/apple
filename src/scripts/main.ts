@@ -1,4 +1,5 @@
-// Starts everything, and takes you to the address of the page.
+// Starts everything, and switches between the two views of the page.
+import { startHistory, type History } from './history';
 import { startLiveProducts } from './live';
 import { setMovement } from './motion';
 import { motionIsOn, root } from './page';
@@ -18,20 +19,46 @@ matchMedia('(min-width: 900px)').addEventListener('change', () => menu.close());
 const note = document.querySelector<HTMLDialogElement>('[data-buy-note]')!;
 for (const button of document.querySelectorAll('[data-buy]')) button.addEventListener('click', () => note.showModal());
 
-/* ---- addresses: the sections of the landing page ---- */
+/* ---- two views in one page. Addresses: #history, #history/2012, #spin-offs, and the sections of the landing page ---- */
+let history: History | undefined;
+/** where you were on the landing page, for the way back */
+let landingScroll = 0;
+
 const scrollBehavior = (soft: boolean): ScrollBehavior => (soft && motionIsOn() ? 'smooth' : 'instant');
+
+function showHistory(part: 'years' | 'spin', year: string | undefined, isFirst: boolean) {
+  const cameFrom = root.dataset.view;
+  const isSamePart = !isFirst && cameFrom === 'history' && root.dataset.part === part;
+  if (cameFrom === 'home') landingScroll = scrollY;
+
+  root.dataset.view = 'history';
+  root.dataset.part = part;
+  document.title = part === 'years' ? 'iPhone history | Apple study' : 'The spin-offs | Apple study';
+  if (!isSamePart) setMovement();
+
+  history ??= startHistory();
+  if (year) history.goTo(year, scrollBehavior(isSamePart));
+  else scrollTo({ top: 0, behavior: scrollBehavior(isSamePart) });
+  history.draw();
+}
 
 function showLandingPage(sectionId: string, isFirst: boolean) {
   const cameFrom = root.dataset.view;
   root.dataset.view = 'home';
   document.title = 'Apple study';
+  if (cameFrom === 'history') setMovement();
 
   const section = sectionId && document.getElementById(sectionId);
   if (section) section.scrollIntoView({ behavior: scrollBehavior(cameFrom === 'home' && !isFirst) });
+  else if (cameFrom === 'history') scrollTo({ top: landingScroll, behavior: 'instant' });
 }
 
 function followAddress(isFirst = false) {
-  showLandingPage(decodeURIComponent(location.hash.slice(1)), isFirst);
+  const address = decodeURIComponent(location.hash.slice(1));
+  const [name, year] = address.split('/');
+  if (name === 'history') showHistory('years', year, isFirst);
+  else if (name === 'spin-offs') showHistory('spin', undefined, isFirst);
+  else showLandingPage(address, isFirst);
 }
 
 addEventListener('hashchange', () => followAddress());
@@ -44,6 +71,7 @@ document.addEventListener('click', (event) => {
 });
 
 /* ---- start ---- */
+root.dataset.part = 'years';
 if (location.hash) window.history.scrollRestoration = 'manual';
 // the first screen comes in with CSS, also only once
 document

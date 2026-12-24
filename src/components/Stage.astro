@@ -1,0 +1,275 @@
+---
+// One year of the history: a wide or a tall picture, the phones in front of it, and the words
+import { TALL_STAGE } from '../data/layout';
+import { picture, pictureFile, pictureSet } from '../data/pictures';
+import type stages from '../data/stages.json';
+
+interface Props {
+  stage: (typeof stages)[number];
+  title: string;
+}
+const { stage, title } = Astro.props;
+
+const back = picture(`stage/${stage.id}-wide`);
+const wideBack = await pictureSet(`stage/${stage.id}-wide`, [1440, 2160]);
+const tallBack = await pictureSet(`stage/${stage.id}-tall`, [1224, 2448]);
+
+// where the phones stand on both stages, in percent. The quiet moment has none
+const { wide, tall } = stage;
+const phones = wide &&
+  tall && {
+    size: picture(`pose/${stage.id}`),
+    wide: await pictureFile(`pose/${stage.id}`),
+    tall: await pictureFile(`pose/${stage.id}-phone`),
+    place: [
+      `--wide-x:${wide.x}%; --wide-y:${wide.y}%; --wide-width:${wide.w}%;`,
+      `--tall-x:${tall.x}%; --tall-y:${tall.y}%; --tall-width:${tall.w}%`,
+    ].join(' '),
+  };
+---
+<article class="stage" data-year={stage.id} aria-label={`${stage.year}, ${stage.model}`}>
+  <picture class="back">
+    <source media={TALL_STAGE} srcset={tallBack} sizes="145vh" />
+    <img
+      src={back.src}
+      srcset={wideBack}
+      sizes="max(100vw, 160vh)"
+      width={back.width}
+      height={back.height}
+      alt=""
+      loading="lazy"
+      decoding="async"
+    />
+  </picture>
+  {phones && (
+    <div class="floor" style={phones.place}>
+      <picture>
+        <source media={TALL_STAGE} srcset={phones.tall} />
+        <img
+          src={phones.wide}
+          width={phones.size.width}
+          height={phones.size.height}
+          alt={`${stage.model}, front and back`}
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
+    </div>
+  )}
+  <div class="shade"></div>
+  <p class="name title">{title}</p>
+  <div class="info">
+    <p class="event caption muted">{stage.event}</p>
+    <h2 class="display">{stage.year}</h2>
+    <h3 class="title">{stage.model}</h3>
+    <p class="line muted">{stage.line}</p>
+    <p class="surprise">{stage.note}</p>
+    {stage.size && <p class="size caption muted">{stage.size}</p>}
+  </div>
+  <slot />
+</article>
+
+<style>
+  /* the floor line of every picture sits at 82.4% (wide) or 83.6% (tall) of the height, whatever the shape of the window */
+  .stage {
+    --height: var(--stage-height);
+    position: relative;
+    isolation: isolate;
+    height: var(--height);
+    overflow: hidden;
+    background: #0a0a0c;
+  }
+  .back img {
+    --back-width: max(100vw, var(--height) * 1.6);
+    position: absolute;
+    right: 0;
+    top: calc(0.824 * (var(--height) - var(--back-width) / 1.6));
+    width: var(--back-width);
+    max-width: none;
+    height: auto;
+  }
+  /* the phones are a little smaller than drawn, standing on the same floor */
+  .floor {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    right: calc(0.266 * max(0px, 100vw - var(--height) * 1.6));
+    height: 100%;
+    aspect-ratio: 1.6;
+    scale: 0.9;
+    transform-origin: 73.4% 82.4%;
+  }
+  .floor img {
+    position: absolute;
+    left: var(--wide-x);
+    top: var(--wide-y);
+    width: var(--wide-width);
+    max-width: none;
+  }
+  /* dark behind the words, the menu bar and the years */
+  .shade {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(
+        90deg,
+        rgb(8 8 10 / 0.86),
+        rgb(8 8 10 / 0.74) max(37%, var(--margin) + 350px),
+        transparent max(46%, var(--margin) + 480px)
+      ),
+      linear-gradient(rgb(8 8 10 / 0.9), rgb(8 8 10 / 0.84) 50px, transparent 170px),
+      linear-gradient(transparent 82.4%, rgb(8 8 10 / 0.72) 88.5%, rgb(8 8 10 / 0.88));
+  }
+
+  .name,
+  .info {
+    position: absolute;
+    z-index: 2;
+    left: var(--margin);
+  }
+  .name {
+    top: 12.45%;
+  }
+  .info {
+    top: 33.3%;
+    max-width: 460px;
+  }
+  h2,
+  h3,
+  .event {
+    margin-bottom: 16px;
+  }
+  h2 {
+    white-space: nowrap;
+  }
+  .event,
+  .line,
+  .surprise {
+    text-wrap: balance;
+  }
+  .surprise {
+    margin-top: 16px;
+    font-size: var(--label-size);
+    line-height: 24px;
+    font-weight: 600;
+  }
+  .size {
+    margin-top: 16px;
+  }
+
+  /* the tall stage: words above, phones below (TALL_STAGE in data/layout.ts) */
+  @media (max-aspect-ratio: 145/100), (max-width: 999px) and (min-height: 560px) {
+    .back img {
+      left: 50%;
+      right: auto;
+      top: 0;
+      translate: -50%;
+      width: auto;
+      min-width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .floor {
+      left: 50%;
+      right: auto;
+      translate: -50%;
+      aspect-ratio: 390 / 844;
+      scale: none;
+    }
+    .floor img {
+      left: var(--tall-x);
+      top: var(--tall-y);
+      width: var(--tall-width);
+    }
+    .shade {
+      background:
+        linear-gradient(rgb(8 8 10 / 0.84), rgb(8 8 10 / 0.74) 43%, transparent 50%),
+        linear-gradient(transparent 83.6%, rgb(8 8 10 / 0.72) 89%, rgb(8 8 10 / 0.88));
+    }
+    .name {
+      top: 10.4%;
+      font-size: 17px;
+      line-height: 24px;
+    }
+    .info {
+      top: 14.7%;
+      right: var(--margin);
+      max-width: 480px;
+    }
+    h2,
+    h3,
+    .event {
+      margin-bottom: 8px;
+    }
+    h2 {
+      font-size: 48px;
+    }
+    h3 {
+      font-size: 21px;
+    }
+    .line {
+      font-size: 17px;
+      line-height: 25px;
+    }
+    .surprise {
+      margin-top: 8px;
+      font-size: 14px;
+      line-height: 20px;
+    }
+    .size {
+      display: none;
+    }
+  }
+  /* very small phones: fewer words, clear of the phones and of Play */
+  @media (max-width: 359px) and (max-aspect-ratio: 145/100) {
+    .name {
+      font-size: 15px;
+    }
+  }
+  @media (max-height: 600px) and (max-aspect-ratio: 145/100) {
+    .surprise {
+      display: none;
+    }
+  }
+  @media (max-height: 740px) and (max-width: 999px) and (min-height: 560px) {
+    .event {
+      display: none;
+    }
+    h2 {
+      font-size: 40px;
+    }
+  }
+  /* a phone held sideways: the wide picture, and only the words that fit */
+  @media (max-height: 559px) and (min-aspect-ratio: 145/100) {
+    .name,
+    .event,
+    .size {
+      display: none;
+    }
+    .info {
+      top: 19%;
+      max-width: 42vw;
+    }
+    h2,
+    h3 {
+      margin-bottom: 6px;
+    }
+    h2 {
+      font-size: 40px;
+    }
+    .line,
+    .surprise {
+      font-size: 14px;
+      line-height: 20px;
+    }
+    .surprise {
+      margin-top: 6px;
+    }
+  }
+  @media (max-height: 345px) and (min-aspect-ratio: 145/100) {
+    .surprise {
+      display: none;
+    }
+  }
+</style>

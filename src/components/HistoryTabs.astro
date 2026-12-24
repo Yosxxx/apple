@@ -1,0 +1,16 @@
+---
+// The two parts of the history
+interface Props {
+  current: 'years' | 'spin-offs';
+}
+const { current } = Astro.props;
+const tabs = [
+  { id: 'years', name: 'Every year', to: '#history' },
+  { id: 'spin-offs', name: 'Spin-offs', to: '#spin-offs' },
+];
+---
+<div class="actions">
+  {tabs.map((tab) => (
+    <a class:list={['button', { primary: tab.id === current }]} href={tab.to} aria-current={tab.id === current ? 'true' : undefined}>{tab.name}</a>
+  ))}
+</div>
