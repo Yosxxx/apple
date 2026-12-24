@@ -1,0 +1,264 @@
+/* ---- tokens ---- */
+:root {
+  /* colours */
+  --page: #fff;
+  --page-alt: #f3f3f2;
+  --text: #181818;
+  --muted: #5c5c59;
+  --on-text: #fff;
+  --hairline: #dbdbd8;
+  --shape-1: #dededb;
+  --shape-2: #c6c6c3;
+  --shape-3: #9d9d9a;
+  --switch-on: #34c759;
+  --switch-knob: #fff;
+  color-scheme: light dark;
+
+  /* every size runs from the phone (390 px wide) to the desktop (1440 px wide). --t is 0 on the phone and 0.62px on the desktop, so 24px + 64 * var(--t) runs from 24 to 64 */
+  --t: clamp(0px, (100vw - 390px) / 1693, 0.62px);
+
+  /* the content gets at most 1080 px wide */
+  --margin: max(24px + 64 * var(--t), (100vw - 1080px) / 2);
+
+  /* spacing, named after its size in the first design */
+  --s160: calc(96px + 64 * var(--t));
+  --s120: calc(96px + 24 * var(--t));
+  --s96: calc(64px + 32 * var(--t));
+  --s64: calc(40px + 24 * var(--t));
+  --s24: calc(16px + 8 * var(--t));
+  --s16: calc(8px + 8 * var(--t));
+
+  --body-size: calc(17px - 0.8 * var(--t));
+  --label-size: calc(17px - 1.6 * var(--t));
+  /* the corners of big pictures */
+  --round: calc(24px + 16 * var(--t));
+  /* one stage of the history fills the window */
+  --stage-height: max(100svh, 300px);
+}
+
+/* the dark colours stand here twice: once for dark mode, and once for the parts that are always dark, like the history */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0c0c0d;
+    --page-alt: #171718;
+    --text: #f4f4f3;
+    --muted: #a8a8a5;
+    --on-text: #181818;
+    --hairline: #333335;
+    --shape-1: #38383a;
+    --shape-2: #505053;
+    --shape-3: #727276;
+    --switch-on: #30d158;
+  }
+}
+.dark,
+:root[data-view='history'] {
+  --page: #0c0c0d;
+  --page-alt: #171718;
+  --text: #f4f4f3;
+  --muted: #a8a8a5;
+  --on-text: #181818;
+  --hairline: #333335;
+  --shape-1: #38383a;
+  --shape-2: #505053;
+  --shape-3: #727276;
+  --switch-on: #30d158;
+  color-scheme: dark;
+}
+
+/* ---- a clean start ---- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p,
+figure,
+fieldset,
+dl,
+dd,
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  background: var(--page);
+  color: var(--text);
+  font:
+    400 var(--body-size) / 1.43 'Inter Variable',
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.008em;
+  -webkit-font-smoothing: antialiased;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+ul,
+ol {
+  list-style: none;
+}
+button,
+input {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+fieldset {
+  min-width: 0;
+  border: 0;
+}
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* the scrollbar: only the bar, without the arrow buttons */
+::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+::-webkit-scrollbar-button {
+  display: none;
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: var(--page);
+}
+::-webkit-scrollbar-thumb {
+  min-height: 48px;
+  border: 4px solid var(--page);
+  border-radius: 7px;
+  background: var(--shape-3);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--shape-3) var(--page);
+  }
+}
+
+/* ---- text ---- */
+.display,
+.headline,
+.title {
+  font-weight: 600;
+  text-wrap: balance;
+}
+.display {
+  font-size: calc(48px + 32 * var(--t));
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+.headline {
+  font-size: calc(32px + 24 * var(--t));
+  line-height: 1.09;
+  letter-spacing: -0.02em;
+}
+.title {
+  font-size: calc(21px + 7 * var(--t));
+  line-height: 1.16;
+  letter-spacing: -0.012em;
+}
+.label {
+  font-size: var(--label-size);
+  line-height: 24px;
+  font-weight: 600;
+}
+.caption {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0;
+}
+.muted {
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+/* ---- buttons ---- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 9px 23px;
+  border: 1px solid var(--shape-3);
+  border-radius: 22px;
+  background: none;
+  font-size: var(--label-size);
+  line-height: 24px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+}
+.button:hover {
+  border-color: var(--text);
+}
+.button:focus-visible {
+  border-radius: 22px;
+}
+.button.primary {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--on-text);
+}
+.button.primary:hover {
+  background: var(--muted);
+  border-color: var(--muted);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* ---- the whole page ---- */
+/* only one of the two views is shown; without JavaScript they follow each other */
+.js[data-view='home'] #view-history,
+.js[data-view='history'] #view-home {
+  display: none;
+}
+
+/* only for screen readers */
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
+[data-motion='off'] *,
+[data-motion='off'] *::before,
+[data-motion='off'] *::after {
+  transition: none !important;
+}

@@ -1,0 +1,86 @@
+---
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+
+const description =
+  'An unofficial design study of a product page, with our own models, pictures and words. Not affiliated with Apple.';
+---
+<!doctype html>
+<html lang="en" data-view="home">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Apple study</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c0c0d" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <script is:inline>
+      // before the first paint, so the wrong view or a movement never flashes
+      (function () {
+        const root = document.documentElement;
+        root.classList.add('js');
+        if (/^#(history(\/|$)|spin-offs$)/.test(location.hash)) root.dataset.view = 'history';
+
+        let motion = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on';
+        try {
+          motion = localStorage.getItem('motion') || motion;
+        } catch {
+          // a private window may refuse to remember anything
+        }
+        root.dataset.motion = motion;
+      })();
+    </script>
+  </head>
+  <body id="top">
+    <footer class="caption">
+      <p class="muted">An unofficial design study. Not affiliated with Apple.</p>
+      <a href="#top">Back to top</a>
+    </footer>
+
+    <dialog class="note" data-buy-note aria-labelledby="note-title">
+      <h2 class="title" id="note-title">Nothing is for sale here</h2>
+      <p class="muted">This page is a design study, made to learn from. The buttons are only there to show how the page would look.</p>
+      <form method="dialog"><button class="button primary">Close</button></form>
+    </dialog>
+  </body>
+</html>
+
+<style>
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 40px var(--margin);
+  }
+  footer a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    margin-block: -12px;
+  }
+  footer a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .note {
+    width: min(480px, calc(100vw - 48px));
+    padding: 40px;
+    border: 0;
+    border-radius: 24px;
+    background: var(--page);
+    color: var(--text);
+  }
+  .note[open] {
+    display: grid;
+    gap: 16px;
+  }
+  .note::backdrop {
+    background: rgb(0 0 0 / 0.53);
+  }
+  .note form {
+    margin-top: 8px;
+  }
+</style>
