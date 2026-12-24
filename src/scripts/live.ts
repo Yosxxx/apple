@@ -33,6 +33,7 @@ type StartProduct = (host: HTMLElement) => Promise<void>;
 const PRODUCTS: Record<string, () => Promise<StartProduct>> = {
   macbook: async () => (await import('./three/macbook')).start,
   keyboard: async () => (await import('./three/keyboard')).start,
+  iphone: async () => (await import('./three/iphone')).start,
 };
 
 /** load each live model once its part is about a screen away. Any trouble: the pictures simply stay */
