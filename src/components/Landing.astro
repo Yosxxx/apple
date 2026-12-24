@@ -4,6 +4,7 @@ import { picture } from '../data/pictures';
 import BuyButtons from './BuyButtons.astro';
 import Compare from './Compare.astro';
 import Finishes from './Finishes.astro';
+import HistoryDoor from './HistoryDoor.astro';
 import Story from './Story.astro';
 import Turntable from './Turntable.astro';
 
@@ -135,6 +136,14 @@ const airpodsDetails = [
       <Finishes name="duo" colours={duo} />
       <BuyButtons more="#spin-offs" />
     </div>
+  </section>
+
+  <section class="years alt" id="years">
+    <div class="text">
+      <h2 class="headline">From the first iPhone to today</h2>
+      <p class="muted">Twenty years, each on its own stage. Pick a phone for a first look.</p>
+    </div>
+    <HistoryDoor />
   </section>
 
   <section class="airpods" id="airpods">
@@ -338,6 +347,16 @@ const airpodsDetails = [
   .open {
     flex: 0 1 530px;
     min-width: 0;
+  }
+
+  /* ---- history ---- */
+  .years {
+    display: grid;
+    gap: var(--s64);
+    padding-block: var(--s160) var(--s120);
+  }
+  .years .text {
+    gap: 16px;
   }
 
   /* ---- AirPods ---- */
