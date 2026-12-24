@@ -33,7 +33,7 @@ function showHistory(part: 'years' | 'spin', year: string | undefined, isFirst: 
 
   root.dataset.view = 'history';
   root.dataset.part = part;
-  document.title = part === 'years' ? 'iPhone history | Apple study' : 'The spin-offs | Apple study';
+  document.title = part === 'years' ? 'iPhone history | Apple' : 'The spin-offs | Apple';
   if (!isSamePart) setMovement();
 
   history ??= startHistory();
@@ -45,7 +45,7 @@ function showHistory(part: 'years' | 'spin', year: string | undefined, isFirst: 
 function showLandingPage(sectionId: string, isFirst: boolean) {
   const cameFrom = root.dataset.view;
   root.dataset.view = 'home';
-  document.title = 'Apple study';
+  document.title = 'Apple';
   if (cameFrom === 'history') setMovement();
 
   const section = sectionId && document.getElementById(sectionId);

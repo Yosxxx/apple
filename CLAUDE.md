@@ -15,7 +15,7 @@ An unofficial study of Apple's website, made to learn frontend, UI and whitespac
 - Text, buttons and menus are always real HTML, never drawn in 3D.
 - Our own models, pictures and words. No Apple font, video or photo.
 - The only font is Inter, from `@fontsource-variable/inter`: semibold (600) with slightly tight letter spacing for titles, regular (400) for text. No SF Pro or other Apple font, not even as a fallback name.
-- The site is called "Apple study" and has its own icon (`public/icon.svg`). Never use Apple's logo, or call the site just "Apple": both are Apple's trademarks and this repo is public. The footer line that says it is unofficial stays.
+- The menu bar and the tab titles say "Apple" (the owner's choice). That is Apple's trademark, so the footer line that says the site is unofficial always stays. The icon (`public/icon.svg`) is our own: never use Apple's logo in this public repo.
 - Code is easy to read before short: one step per line, names that say what a thing is, small functions, and a comment only for why. Lines are about 120 characters at most (Prettier style: `--print-width 120 --single-quote`).
 - Colours and sizes are tokens in `src/styles/global.css`. Do not write a colour straight into a component when a token fits.
 
