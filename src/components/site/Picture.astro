@@ -1,0 +1,24 @@
+---
+// A picture of a product. `src` is its key in assets/products
+import { pictureOf } from '../../data/site';
+
+interface Props {
+  src: string;
+  alt?: string;
+  /** the first big picture of a page loads right away */
+  first?: boolean;
+  class?: string;
+}
+const { src, alt = '', first = false, class: className } = Astro.props;
+const image = pictureOf(src);
+---
+<img
+  class={className}
+  src={image.src}
+  width={image.width}
+  height={image.height}
+  alt={alt}
+  loading={first ? 'eager' : 'lazy'}
+  fetchpriority={first ? 'high' : undefined}
+  decoding="async"
+/>

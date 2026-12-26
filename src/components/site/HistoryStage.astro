@@ -1,0 +1,240 @@
+---
+// The history: a stage for one year at a time, and below it the list of all years.
+// Without JavaScript all years stand below each other
+import type { ImageMetadata } from 'astro';
+import { families, modelPage, type FamilyId } from '../../data/site';
+import Picture from './Picture.astro';
+
+interface Props {
+  family: FamilyId;
+}
+const { family } = Astro.props;
+const { history, stage, filters, name } = families[family];
+const isPhone = family === 'iphone';
+
+// the scenes behind the iPhones. The other products get theirs from Blender later; until then their stage is plain
+const scenes = import.meta.glob<{ default: ImageMetadata }>('../../assets/stage/*.webp', { eager: true });
+const sceneOf = (year: string, shape: 'wide' | 'tall') =>
+  isPhone ? scenes[`../../assets/stage/${year}-${shape}.webp`]?.default : undefined;
+
+const yearPage = (year: string) => {
+  if (isPhone) return `/iphone/${year}/`;
+  const known = families[family].years.find((y) => y.year === year);
+  return known ? `/${family}/models/#y${year}` : `/${family}/models/`;
+};
+const modelOf = (year: string, image: string) => {
+  const known = families[family].years.find((y) => y.year === year);
+  const model = known?.models.find((m) => m.image === image);
+  return model && modelPage(family, model, year);
+};
+---
+<section class="stage" data-years={stage.start} aria-label={stage.title}>
+  <h1 class="title">{stage.title}</h1>
+  {history.map((item) => {
+    const wide = sceneOf(item.year, 'wide');
+    const tall = sceneOf(item.year, 'tall');
+    return (
+      <article class="year" id={item.year} data-year={item.year} hidden={item.year !== stage.start}>
+        {wide && tall && (
+          <picture class="scene">
+            <source media="(max-width: 899px)" srcset={tall.src} />
+            <img src={wide.src} alt="" loading="lazy" decoding="async" />
+          </picture>
+        )}
+        <div class="words">
+          <h2 class="display">{item.year}</h2>
+          <p class="title">{item.name}</p>
+          <p class="label change"><span class="muted">{item.old} <span aria-hidden="true">→</span><span class="hidden">becomes</span></span> {item.new}</p>
+          <p>{item.note}</p>
+          <div class="actions">
+            <a class="button primary" href={yearPage(item.year)}>All of {item.year}</a>
+            {isPhone && <a class="button" href={`/study/#history/${item.year}`}>See it in 3D</a>}
+            {!isPhone && modelOf(item.year, item.image) && <a class="button" href={modelOf(item.year, item.image)}>Details</a>}
+          </div>
+        </div>
+        <div class="product" class:list={{ phone: isPhone }}><Picture src={item.image} alt={item.name} first={item.year === stage.start} /></div>
+      </article>
+    );
+  })}
+  <div class="timeline needs-script" role="group" aria-label="Years">
+    {history.map((item) => (
+      <button class="caption" type="button" data-go={item.year} aria-pressed={item.year === stage.start ? 'true' : 'false'}>{item.year}</button>
+    ))}
+  </div>
+</section>
+
+<section class="part">
+  <div class="intro">
+    <h2 class="headline">What changed, year by year</h2>
+    <p class="muted">One big change at a time.</p>
+  </div>
+  <div class="chips needs-script" role="group" aria-label="Show" data-filter="[data-tag]">
+    {filters.map((filter, i) => (
+      <button class="chip" type="button" value={i === 0 ? '' : filter} aria-pressed={i === 0 ? 'true' : 'false'}>{filter}</button>
+    ))}
+  </div>
+  <ol class="list">
+    {history.map((item) => (
+      <li data-tag={item.tags.join(' ') || 'none'}>
+        <p class="title">{item.year}</p>
+        <p class="label model">{item.name}</p>
+        <div>
+          <p class="label">{item.old} <span aria-hidden="true">→</span><span class="hidden">becomes</span> {item.new}</p>
+          <p class="muted">{item.note}</p>
+        </div>
+        <a class="muted" href={yearPage(item.year)}>See the year<span class="hidden"> {item.year}</span></a>
+      </li>
+    ))}
+  </ol>
+  <p class="caption muted source">Source: {family === 'ipod' ? 'Apple Support, Wikipedia' : 'Wikipedia, Apple Newsroom'}. {name} pictures are our own.</p>
+</section>
+
+<style>
+  .stage {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 32px;
+    min-height: min(860px, calc(100svh - 118px));
+    padding: 40px var(--margin) 40px;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .year {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: 40px;
+  }
+  .scene {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+  }
+  .scene img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  /* dark enough behind the words and the years */
+  .scene::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgb(12 12 13 / 0.86), rgb(12 12 13 / 0.6) 40%, transparent 72%),
+      linear-gradient(0deg, rgb(12 12 13 / 0.9), transparent 30%), linear-gradient(rgb(12 12 13 / 0.7), transparent 24%);
+  }
+  .words {
+    display: grid;
+    gap: 14px;
+    justify-items: start;
+  }
+  .words > p {
+    max-width: 26em;
+  }
+  .words .actions {
+    margin-top: 10px;
+  }
+  .product {
+    display: grid;
+    justify-items: center;
+  }
+  .product :global(img) {
+    width: min(100%, 520px);
+    max-height: 52svh;
+    object-fit: contain;
+  }
+  .product.phone :global(img) {
+    width: auto;
+    height: min(66svh, 580px);
+    max-height: none;
+  }
+  .js .year {
+    animation: arrive 0.5s ease-out;
+  }
+  :global([data-motion='off']) .year {
+    animation: none;
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0;
+    }
+  }
+
+  .timeline {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-inline: calc(-1 * var(--margin));
+    padding: 6px var(--margin);
+  }
+  .timeline button {
+    flex: 1 0 40px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    border-top: 3px solid var(--shape-2);
+    background: none;
+    text-align: left;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .timeline button.past,
+  .timeline button[aria-pressed='true'] {
+    border-color: var(--text);
+  }
+  .timeline button[aria-pressed='true'],
+  .timeline button:hover {
+    color: var(--text);
+  }
+
+  .list li {
+    display: grid;
+    grid-template-columns: 1fr 2fr 2.4fr auto;
+    gap: 24px;
+    align-items: start;
+    padding: 24px 0;
+    border-top: 1px solid var(--hairline);
+  }
+  .list a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    margin-block: -10px;
+  }
+  .list a:hover {
+    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  @media (max-width: 899px) {
+    .stage {
+      min-height: 0;
+    }
+    .year {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .product.phone :global(img) {
+      height: 420px;
+    }
+    .scene::after {
+      background: linear-gradient(rgb(12 12 13 / 0.88), rgb(12 12 13 / 0.62) 46%, transparent 62%, rgb(12 12 13 / 0.9));
+    }
+  }
+  @media (max-width: 639px) {
+    .list li {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+    .model {
+      font-weight: 400;
+      color: var(--muted);
+    }
+    .list a {
+      margin-block: 0 -10px;
+    }
+  }
+</style>

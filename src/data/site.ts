@@ -1,0 +1,103 @@
+// Everything the pages say and show about the products. The data and the pictures come from apple-drafts/site_data.py:
+// change them there, not here.
+import type { ImageMetadata } from 'astro';
+import data from './ecosystem.json';
+
+export interface Words {
+  name: string;
+  text: string;
+}
+export interface Shown extends Words {
+  image: string;
+}
+export interface Model {
+  id: string;
+  name: string;
+  info: string;
+  image: string;
+  /** only the iPhones have a picture of the back */
+  back?: string;
+  tag: string;
+  facts: Record<string, string>;
+  colours?: { name: string; hex: string }[];
+  under?: string;
+  line?: string;
+  versus?: string;
+  changed?: string[][];
+  source?: string;
+}
+export interface Year {
+  year: string;
+  models: Model[];
+  /** the four below: only for iPhone, where every year has a page of its own */
+  title?: string;
+  line?: string;
+  news?: Words[];
+  source?: string;
+}
+export interface Change {
+  year: string;
+  name: string;
+  old: string;
+  new: string;
+  note: string;
+  tags: string[];
+  image: string;
+}
+export interface Family {
+  name: string;
+  plural: string;
+  first: string;
+  menu: string[];
+  chips: string[];
+  filters: string[];
+  hero: Shown | null;
+  cards: Shown[];
+  news: Words[];
+  story: string[] | null;
+  years: Year[];
+  history: Change[];
+  stage: { title: string; start: string };
+  compare: { models: { name: string; image: string; values: string[] }[]; rows: string[] } | null;
+}
+export type FamilyId = 'iphone' | 'macbook' | 'airpods' | 'ipod';
+
+export const families = Object.fromEntries(
+  (['iphone', 'macbook', 'airpods', 'ipod'] as const).map((id) => [id, data[id] as unknown as Family]),
+) as Record<FamilyId, Family>;
+export const { airtag, ios, eras, designs } = data;
+
+/** the menu at the top of every page */
+export const PRODUCTS = [
+  { name: 'iPhone', to: '/iphone/' },
+  { name: 'MacBook', to: '/macbook/' },
+  { name: 'AirPods', to: '/airpods/' },
+  { name: 'AirTag', to: '/airtag/' },
+  { name: 'iPod', to: '/ipod/' },
+];
+
+/** the address of a page of one product. The history is the first page of the iPod */
+export function pageOf(id: FamilyId, page: string) {
+  if (page === 'Overview' || (id === 'ipod' && page === 'History')) return `/${id}/`;
+  if (page === 'All models') return `/${id}/models/`;
+  return `/${id}/${page.toLowerCase()}/`;
+}
+
+/** an iPhone is on the page of its year, every other product has a page of its own */
+export const modelPage = (id: FamilyId, model: Model, year: string) =>
+  id === 'iphone' ? `/iphone/${year}/` : `/${id}/${model.id}/`;
+
+export function findModel(id: FamilyId, name: string) {
+  for (const year of families[id].years) {
+    const model = year.models.find((m) => m.name === name);
+    if (model) return { model, to: modelPage(id, model, year.year) };
+  }
+  throw new Error(`There is no ${id} with the name ${name}`);
+}
+
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/products/**/*.webp', { eager: true });
+export function pictureOf(key: string) {
+  const file = files[`../assets/products/${key}.webp`];
+  if (!file) throw new Error(`The picture ${key} is missing. Run apple-drafts/site_data.py`);
+  return file.default;
+}

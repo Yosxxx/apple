@@ -1,0 +1,149 @@
+---
+// Two or three models beside each other. Each can be changed. The page already shows the first choice without JavaScript
+import { families, pictureOf, type FamilyId } from '../../data/site';
+import Picture from './Picture.astro';
+
+interface Props {
+  family: FamilyId;
+  /** the models that stand there at first */
+  first: string[];
+}
+const { family, first } = Astro.props;
+const { compare, plural } = families[family];
+const { models, rows } = compare!;
+const chosen = first.map((name) => models.find((m) => m.name === name)!);
+const data = models.map((m) => ({ ...m, image: pictureOf(m.image).src }));
+---
+<section class="part top">
+  <div class="intro">
+    <h1 class="headline">Compare {plural}</h1>
+    <p class="muted">Choose two or three. The one you came from is already filled in.</p>
+  </div>
+  <div class="chips needs-script" role="group" aria-label="Rows" data-differences>
+    <button class="chip" type="button" value="all" aria-pressed="true">Everything</button>
+    <button class="chip" type="button" value="different" aria-pressed="false">Only differences</button>
+  </div>
+</section>
+
+<section class="part table">
+  <table data-compare class:list={{ phones: family === 'iphone' }}>
+    <thead>
+      <tr>
+        <td class="corner"></td>
+        {chosen.map((model, column) => (
+          <th scope="col" data-column={column}>
+            <Picture src={model.image} first />
+            <span class="name label">{model.name}</span>
+            <select class="label needs-script" aria-label={`Model ${column + 1}`}>
+              {models.map((m) => <option selected={m === model}>{m.name}</option>)}
+            </select>
+          </th>
+        ))}
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((row, r) => (
+        <tr>
+          <th class="muted" scope="row">{row}</th>
+          {chosen.map((model) => <td class="label">{model.values[r]}</td>)}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <script type="application/json" data-models set:html={JSON.stringify(data).replaceAll('<', '\\u003c')} />
+</section>
+
+<style>
+  .table {
+    padding-top: var(--s64);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    text-align: left;
+  }
+  .corner {
+    width: 16.5%;
+  }
+  thead th {
+    padding: 0 24px 32px 0;
+    text-align: center;
+    vertical-align: bottom;
+  }
+  thead :global(img) {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    margin-bottom: 20px;
+  }
+  .phones thead :global(img) {
+    height: 320px;
+  }
+  :global(.js) .name {
+    display: none;
+  }
+  select {
+    max-width: 100%;
+    min-height: 44px;
+    padding: 0 8px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: var(--page);
+    color: var(--text);
+    letter-spacing: inherit;
+    text-align: center;
+    text-overflow: ellipsis;
+    cursor: pointer;
+  }
+  select:hover {
+    border-color: var(--hairline);
+  }
+  tbody tr {
+    border-top: 1px solid var(--hairline);
+  }
+  tbody th {
+    font-weight: 400;
+  }
+  tbody th,
+  tbody td {
+    padding: 20px 24px 20px 0;
+    vertical-align: top;
+    overflow-wrap: break-word;
+  }
+  @media (max-width: 639px) {
+    .corner,
+    [data-column='2'],
+    tbody td:nth-of-type(3) {
+      display: none;
+    }
+    table,
+    thead,
+    tbody {
+      display: block;
+    }
+    tr {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 16px;
+      padding: 16px 0;
+    }
+    thead th,
+    tbody th,
+    tbody td {
+      min-width: 0;
+      padding: 0;
+    }
+    tbody th {
+      grid-column: 1 / -1;
+      font-size: 14px;
+      line-height: 20px;
+    }
+    .phones thead :global(img) {
+      height: 230px;
+    }
+    thead :global(img) {
+      height: 110px;
+    }
+  }
+</style>

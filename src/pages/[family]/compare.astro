@@ -1,0 +1,14 @@
+---
+import CompareTable from '../../components/site/CompareTable.astro';
+import { families, type FamilyId } from '../../data/site';
+import Page from '../../layouts/Page.astro';
+
+export const getStaticPaths = () =>
+  Object.entries(families)
+    .filter(([, family]) => family.compare)
+    .map(([family]) => ({ params: { family } }));
+const family = Astro.params.family as FamilyId;
+const { name, plural, compare } = families[family];
+const first = family === 'iphone' ? ['iPhone 18 Pro', 'iPhone 17', 'iPhone Duo'] : compare!.models.map((m) => m.name);
+---
+<Page title={`Compare ${plural}`} product={name} family={family} page="Compare"><CompareTable family={family} first={first} /></Page>

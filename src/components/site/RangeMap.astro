@@ -1,0 +1,115 @@
+---
+// An example map: how far an iPhone can point the way to an AirTag. Not a real place.
+// 15 m is what a shop gives for the first one. Apple says the new one works up to 50 percent farther, so 22 m is our estimate
+const METRE = 9;
+const x = 540;
+const y = 280;
+const across = [[-22, 184], [216, 238], [508, 226], [788, 324]];
+const down = [[-16, 150], [168, 202], [404, 180]];
+const blocks = across.flatMap(([left, width], column) =>
+  down.map(([top, height], row) => ({ left, top, width, height, isPark: (column === 1 && row === 1) || (column === 0 && row === 2) })),
+);
+---
+<figure>
+  <svg viewBox="0 0 1080 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A street map with two circles around an AirTag: about 15 metres for the first AirTag and about 22 metres for the new one">
+    <rect class="street" width="1080" height="560"></rect>
+    {blocks.map((b) => (
+      <g>
+        <rect class={b.isPark ? 'park' : 'block'} x={b.left} y={b.top} width={b.width} height={b.height} rx="10"></rect>
+        {!b.isPark && [0, 0.5].map((half) => (
+          <rect class="house" x={b.left + 12 + half * b.width} y={b.top + 12} width={b.width * 0.4} height={b.height - 24} rx="4"></rect>
+        ))}
+      </g>
+    ))}
+    <circle class="new" cx={x} cy={y} r={22 * METRE}></circle>
+    <circle class="first" cx={x} cy={y} r={15 * METRE}></circle>
+    <circle class="tag" cx={x} cy={y} r="15"></circle>
+    <g class="scale"><path d={`M${x - 45} 540H${x + 45}`}></path><text x={x} y="530">10 m</text></g>
+    <g class="words">
+      <rect x={x - 66} y={y - 22 * METRE - 17} width="132" height="34" rx="17"></rect>
+      <text x={x} y={y - 22 * METRE + 5}>New, about 22 m</text>
+      <rect x={x - 66} y={y - 15 * METRE + 8} width="132" height="34" rx="17"></rect>
+      <text x={x} y={y - 15 * METRE + 30}>First, about 15 m</text>
+    </g>
+  </svg>
+</figure>
+<ul class="legend">
+  <li style="--dot:#5c5c59"><h3 class="label">The first AirTag, about 15 m</h3><p class="muted">Your iPhone points the way with an arrow.</p></li>
+  <li style="--dot:#34c759"><h3 class="label">The new AirTag, about 22 m</h3><p class="muted">Apple says up to 50 percent farther. Our estimate from the first one.</p></li>
+  <li style="--dot:#c6c6c3"><h3 class="label">Farther away</h3><p class="muted">Other Apple devices nearby can still tell you where it is, with Find My.</p></li>
+</ul>
+<p class="caption muted source">
+  Source: <a href="https://www.apple.com/newsroom/2026/01/apple-introduces-new-airtag-with-expanded-range-and-improved-findability/">Apple Newsroom</a>,{' '}
+  <a href="https://www.currys.co.uk/techtalk/smart-tech/new-apple-airtag.html">Currys</a>. The map is not a real place.
+</p>
+
+<style>
+  svg {
+    display: block;
+    width: 100%;
+    height: clamp(420px, 40vw, 560px);
+    border-radius: 24px;
+    font: 400 14px 'Inter Variable', system-ui, sans-serif;
+  }
+  .street {
+    fill: #ecebe6;
+  }
+  .block {
+    fill: #dedcd4;
+  }
+  .park {
+    fill: #cfe3c2;
+  }
+  .house {
+    fill: #cbc8be;
+  }
+  .new {
+    fill: rgb(52 199 89 / 0.22);
+    stroke: #248a3d;
+    stroke-width: 2;
+  }
+  .first {
+    fill: rgb(24 24 24 / 0.08);
+    stroke: #5c5c59;
+    stroke-width: 2;
+  }
+  .tag {
+    fill: #fff;
+    stroke: #9d9d9a;
+  }
+  .words rect {
+    fill: #fff;
+  }
+  text {
+    fill: #181818;
+    text-anchor: middle;
+  }
+  .scale path {
+    stroke: #181818;
+    stroke-width: 3;
+  }
+  .legend {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px 40px;
+  }
+  .legend li {
+    position: relative;
+    padding-left: 30px;
+  }
+  .legend li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 5px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--dot);
+  }
+  @media (max-width: 767px) {
+    .legend {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

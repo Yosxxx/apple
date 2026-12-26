@@ -1,0 +1,144 @@
+---
+// One release: every iPhone of that year beside each other
+import Picture from '../../components/site/Picture.astro';
+import { families, type Year } from '../../data/site';
+import Page from '../../layouts/Page.astro';
+
+const { years } = families.iphone;
+export function getStaticPaths() {
+  const { years } = families.iphone;
+  return years.map((year, i) => ({ params: { year: year.year }, props: { release: year, newer: years[i - 1], older: years[i + 1] } }));
+}
+interface Props {
+  release: Year;
+  newer?: Year;
+  older?: Year;
+}
+const { release, newer, older } = Astro.props;
+const { models } = release;
+const facts = Object.keys(models[0].facts);
+---
+<Page title={release.title!} product="iPhone" family="iphone" page="All models">
+  <section class="part top centre">
+    <h1 class="display">{release.title}</h1>
+    <p class="title">Released in {release.year}</p>
+    <p class="muted">{release.line}</p>
+    <div class="actions">
+      <a class="button primary" href={`/iphone/compare/?with=${encodeURIComponent(models[0].name)}`}>Compare</a>
+      <a class="button" href={`/iphone/history/#${release.year}`}>{release.year} in the history</a>
+    </div>
+  </section>
+
+  <section class="part" aria-label="Models">
+    <ul class="lineup" style={`--count:${models.length}`}>
+      {models.map((model) => (
+        <li>
+          <Picture src={model.image} alt="" first />
+          <h2 class="title">{model.name}</h2>
+          {!!model.colours?.length && (
+            <div class="colours">
+              <div class="dots" aria-hidden="true">{model.colours.map((c) => <span class="dot" style={`--dot:${c.hex}`}></span>)}</div>
+              <p class="caption muted">{model.colours.map((c) => c.name).join(', ')}</p>
+            </div>
+          )}
+          <dl>
+            {facts.map((fact) => <div><dt class="caption muted">{fact}</dt><dd class="label">{model.facts[fact]}</dd></div>)}
+          </dl>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="part">
+    <div class="intro"><h2 class="headline">What is new</h2><p class="muted">The big change of {release.year}.</p></div>
+    <div class="news">
+      {release.news!.map((item) => <div><h3 class="label">{item.name}</h3><p class="muted">{item.text}</p></div>)}
+    </div>
+    <p class="caption muted">Source: {release.source}</p>
+  </section>
+
+  <nav class="part" aria-label="Other years">
+    <div class="line label">
+      {older ? <a href={`/iphone/${older.year}/`}><span aria-hidden="true">←</span> {older.title}</a> : <span></span>}
+      {newer && <a href={`/iphone/${newer.year}/`}>{newer.title} <span aria-hidden="true">→</span></a>}
+    </div>
+  </nav>
+</Page>
+
+<style>
+  .lineup {
+    display: grid;
+    grid-template-columns: repeat(var(--count), minmax(0, 252px));
+    justify-content: center;
+    gap: 24px;
+  }
+  /* the names, colours and facts of all phones stay on the same lines */
+  li {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 4;
+    gap: 14px;
+  }
+  li :global(img) {
+    justify-self: center;
+    width: auto;
+    max-width: 112%;
+    height: calc(440px + 60 * var(--t));
+    margin-bottom: 20px;
+    object-fit: contain;
+  }
+  .title {
+    grid-row: 2;
+  }
+  .colours {
+    display: grid;
+    grid-row: 3;
+    align-content: start;
+    gap: 10px;
+  }
+  .dots {
+    display: flex;
+    gap: 10px;
+  }
+  dl {
+    grid-row: 4;
+    margin-top: 20px;
+  }
+  dl > div {
+    min-height: 82px;
+    padding: 16px 0;
+    border-top: 1px solid var(--hairline);
+  }
+  .line {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--hairline);
+  }
+  .line a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+  }
+  .line a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  @media (max-width: 899px) {
+    .lineup {
+      grid-template-columns: repeat(min(var(--count), 2), minmax(0, 300px));
+      row-gap: 64px;
+    }
+  }
+  @media (max-width: 639px) {
+    .lineup {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    dl > div {
+      min-height: 0;
+    }
+  }
+</style>

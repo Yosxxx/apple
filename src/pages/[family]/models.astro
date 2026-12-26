@@ -1,0 +1,10 @@
+---
+import ModelGrid from '../../components/site/ModelGrid.astro';
+import { families, type FamilyId } from '../../data/site';
+import Page from '../../layouts/Page.astro';
+
+export const getStaticPaths = () => Object.keys(families).map((family) => ({ params: { family } }));
+const family = Astro.params.family as FamilyId;
+const { name, plural } = families[family];
+---
+<Page title={`All ${plural}`} product={name} family={family} page="All models"><ModelGrid family={family} /></Page>

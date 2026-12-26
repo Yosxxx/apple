@@ -1,0 +1,101 @@
+---
+// The page of one MacBook, AirPods or iPod
+import Changes from '../../components/site/Changes.astro';
+import Picture from '../../components/site/Picture.astro';
+import { families, type FamilyId, type Model } from '../../data/site';
+import Page from '../../layouts/Page.astro';
+
+export function getStaticPaths() {
+  return (['macbook', 'airpods', 'ipod'] as const).flatMap((family) => {
+    const models = families[family].years.flatMap(({ year, models }) => models.map((model) => ({ model, year })));
+    return models.map(({ model, year }, i) => ({
+      params: { family, model: model.id },
+      props: { model, year, newer: models[i - 1]?.model, older: models[i + 1]?.model },
+    }));
+  });
+}
+interface Props {
+  model: Model;
+  year: string;
+  newer?: Model;
+  older?: Model;
+}
+const family = Astro.params.family as FamilyId;
+const { model, year, newer, older } = Astro.props;
+const { name, compare } = families[family];
+const canCompare = compare?.models.some((m) => m.name === model.name);
+---
+<Page title={`${model.name}, ${year}`} product={name} family={family} page="All models">
+  <section class="part top centre">
+    <h1 class="display">{model.name}</h1>
+    <p class="title">{model.under ?? `${family === 'ipod' ? 'Introduced' : 'Released'} in ${year}`}</p>
+    <p class="muted">{model.line ?? model.info}</p>
+    <div class="actions">
+      {canCompare && <a class="button primary" href={`/${family}/compare/`}>Compare</a>}
+      <a class="button" href={`/${family}/models/#y${year}`}>All of {year}</a>
+    </div>
+    <div class="product"><Picture src={model.image} alt={model.name} first /></div>
+    {!!model.colours?.length && (
+      <ul class="colours">
+        {model.colours.map((c) => <li><span class="dot" style={`--dot:${c.hex}`}></span><span class="caption">{c.name}</span></li>)}
+      </ul>
+    )}
+  </section>
+
+  {model.changed && (
+    <section class="part">
+      <div class="intro"><h2 class="headline">What changed</h2><p class="muted">{model.versus}</p></div>
+      <Changes changed={model.changed} />
+    </section>
+  )}
+
+  <section class="part">
+    <div class="intro"><h2 class="headline">The facts</h2><p class="muted">When it came out, and what is inside.</p></div>
+    <dl class="facts">
+      {Object.entries(model.facts).map(([fact, value]) => <div><dt class="caption">{fact}</dt><dd class="label">{value}</dd></div>)}
+    </dl>
+    <p class="caption muted">Source: {model.source ?? 'Apple Support, Wikipedia'}</p>
+  </section>
+
+  <nav class="part near" aria-label="Other models">
+    <div class="line label">
+      {older ? <a href={`/${family}/${older.id}/`}><span aria-hidden="true">←</span> {older.name}</a> : <span></span>}
+      {newer && <a href={`/${family}/${newer.id}/`}>{newer.name} <span aria-hidden="true">→</span></a>}
+    </div>
+  </nav>
+</Page>
+
+<style>
+  .product :global(img) {
+    width: min(100%, 560px);
+    max-height: 420px;
+    object-fit: contain;
+  }
+  .colours {
+    display: flex;
+    gap: 32px;
+  }
+  .colours li {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+  }
+  .line {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--hairline);
+  }
+  .line a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+  }
+  .line a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+</style>

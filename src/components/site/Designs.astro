@@ -1,0 +1,81 @@
+---
+// One iPhone with its screen in the design of three times. It changes by itself, or when you choose one
+import { designs } from '../../data/site';
+import Picture from './Picture.astro';
+---
+<section class="part">
+  <div class="designs" data-designs>
+    <div class="intro">
+      <h2 class="headline">From gloss to glass</h2>
+      <p class="muted">One iPhone, with its screen in the design of three times. Watch it change.</p>
+      <div class="choices">
+        {designs.map((design, i) => (
+          <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>
+            <span class="caption muted">{design.when}</span>
+            <span class="label">{design.name}</span>
+            <span class="muted">{design.text}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+    <div class="phones">
+      {designs.map((design, i) => (
+        <div data-design class:list={{ shown: i === 0 }}><Picture src={design.image} alt={`iPhone 18 Pro, ${design.name}`} /></div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .designs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+  }
+  .choices {
+    display: grid;
+    gap: 4px;
+    margin: 12px 0 0 -20px;
+  }
+  button {
+    display: grid;
+    gap: 2px;
+    padding: 14px 20px;
+    border: 0;
+    border-radius: 20px;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+  }
+  .js button[aria-pressed='true'] {
+    background: var(--page-alt);
+  }
+  button:focus-visible {
+    border-radius: 20px;
+  }
+  .phones {
+    display: grid;
+    justify-items: center;
+  }
+  .phones > div {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transition: opacity 0.9s;
+  }
+  .phones > .shown {
+    opacity: 1;
+  }
+  .phones :global(img) {
+    width: auto;
+    height: calc(480px + 200 * var(--t));
+  }
+  @media (max-width: 767px) {
+    .designs {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .choices {
+      margin-inline: -20px;
+    }
+  }
+</style>

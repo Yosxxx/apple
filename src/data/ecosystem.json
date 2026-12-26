@@ -1,0 +1,4837 @@
+{
+ "iphone": {
+  "name": "iPhone",
+  "plural": "iPhones",
+  "first": "2007",
+  "menu": [
+   "Overview",
+   "All models",
+   "Compare",
+   "History",
+   "iOS"
+  ],
+  "chips": [
+   "All",
+   "Pro",
+   "Plus",
+   "mini",
+   "SE and e"
+  ],
+  "filters": [
+   "Every change",
+   "Charging",
+   "Screen",
+   "Unlocking",
+   "Camera"
+  ],
+  "hero": {
+   "name": "iPhone 18 Pro",
+   "text": "Smaller island, bigger battery, and a camera that opens and closes like a real one.",
+   "image": "iphone/2026"
+  },
+  "cards": [
+   {
+    "name": "iPhone Duo",
+    "text": "The first iPhone that folds.",
+    "image": "iphone/duo-2026-open"
+   },
+   {
+    "name": "iPhone 17",
+    "text": "A bigger screen with ProMotion.",
+    "image": "iphone/2025"
+   }
+  ],
+  "news": [
+   {
+    "name": "A lens that opens and closes",
+    "text": "The main camera of the 18 Pro has a variable aperture, for the first time on iPhone."
+   },
+   {
+    "name": "An iPhone that folds",
+    "text": "iPhone Duo opens to a 7.6-inch screen and is the thinnest iPhone when open."
+   },
+   {
+    "name": "Siri AI",
+    "text": "The new Siri comes with iOS 27."
+   }
+  ],
+  "story": [
+   "Every iPhone since 2007",
+   "One big change for every year."
+  ],
+  "years": [
+   {
+    "year": "2026",
+    "models": [
+     {
+      "id": "2026",
+      "name": "iPhone 18 Pro",
+      "info": "6.3 inch · A20 Pro",
+      "image": "iphone/2026",
+      "back": "iphone/2026-back",
+      "tag": "Pro",
+      "colours": [
+       {
+        "name": "Black",
+        "hex": "#2C2C2E"
+       },
+       {
+        "name": "Silver",
+        "hex": "#D9DADC"
+       },
+       {
+        "name": "Glacier",
+        "hex": "#A9C1D1"
+       },
+       {
+        "name": "Burgundy",
+        "hex": "#66303B"
+       }
+      ],
+      "facts": {
+       "Announced": "9 September 2026",
+       "Screen": "6.3 inch",
+       "Chip": "A20 Pro",
+       "Cameras on the back": "Three",
+       "Unlocking": "Face ID",
+       "Charging": "USB-C",
+       "Came with": "iOS 27"
+      }
+     },
+     {
+      "id": "promax-2026",
+      "name": "iPhone 18 Pro Max",
+      "info": "6.9 inch · A20 Pro",
+      "image": "iphone/promax-2026",
+      "back": "iphone/promax-2026-back",
+      "tag": "Pro",
+      "colours": [
+       {
+        "name": "Black",
+        "hex": "#2C2C2E"
+       },
+       {
+        "name": "Silver",
+        "hex": "#D9DADC"
+       },
+       {
+        "name": "Glacier",
+        "hex": "#A9C1D1"
+       },
+       {
+        "name": "Burgundy",
+        "hex": "#66303B"
+       }
+      ],
+      "facts": {
+       "Announced": "9 September 2026",
+       "Screen": "6.9 inch",
+       "Chip": "A20 Pro",
+       "Cameras on the back": "Three",
+       "Unlocking": "Face ID",
+       "Charging": "USB-C",
+       "Came with": "iOS 27"
+      }
+     },
+     {
+      "id": "duo-2026",
+      "name": "iPhone Duo",
+      "info": "5.4 and 7.6 inch · A20 Pro",
+      "image": "iphone/duo-2026",
+      "back": "iphone/duo-2026-back",
+      "tag": "",
+      "colours": [
+       {
+        "name": "Star White",
+        "hex": "#F1EFEA"
+       },
+       {
+        "name": "Night Sky",
+        "hex": "#2B3346"
+       }
+      ],
+      "facts": {
+       "Announced": "9 September 2026",
+       "Screen": "5.4 and 7.6 inch",
+       "Chip": "A20 Pro",
+       "Cameras on the back": "Two",
+       "Unlocking": "Touch ID",
+       "Charging": "USB-C",
+       "Came with": "iOS 27"
+      }
+     },
+     {
+      "id": "e-2026",
+      "name": "iPhone 17e",
+      "info": "6.1 inch · A19",
+      "image": "iphone/e-2026",
+      "back": "iphone/e-2026-back",
+      "tag": "SE and e",
+      "colours": [],
+      "facts": {
+       "Announced": "2 March 2026",
+       "Screen": "6.1 inch",
+       "Chip": "A19",
+       "Cameras on the back": "One",
+       "Unlocking": "Face ID",
+       "Charging": "USB-C",
+       "Came with": "iOS 26"
+      }
+     }
+    ],
+    "title": "iPhone 18 Pro and Duo",
+    "line": "A camera that opens and closes, and the first iPhone that folds.",
+    "news": [
+     {
+      "name": "A lens that opens and closes",
+      "text": "The main camera of the 18 Pro has a variable aperture, for the first time on iPhone."
+     },
+     {
+      "name": "An iPhone that folds",
+      "text": "iPhone Duo opens to a 7.6-inch screen."
+     },
+     {
+      "name": "Siri AI",
+      "text": "The new Siri comes with iOS 27."
+     }
+    ],
+    "source": "Apple Newsroom, Apple Support"
+   },
+   {
+    "year": "2025",
+    "models": [
+     {
+      "id": "2025",
+      "name": "iPhone 17",
+      "info": "6.3 inch · A19",
+      "image": "iphone/2025",
+      "back": "iphone/2025-back",
+      "tag": "",
+      "colours": [],
+      "facts": {
+       "Announced": "9 September 2025",
+       "Screen": "6.3 inch",
+       "Chip": "A19",
+       "Cameras on the back": "Two",
+       "Unlocking": "Face ID",
+       "Charging": "USB-C",
+       "Came with": "iOS 26"
+      }
+     },
+     {
+      "id": "air-2025",
+      "name": "iPhone Air",
+      "info": "6.5 inch · A19 Pro",
+      "image": "iphone/air-2025",
+      "back": "iphone/air-2025-back",
+      "tag": "",
+      "colours": [],
+      "facts": {
+       "Announced": "9 September 2025",
+       "Screen": "6.5 inch",
+       "Chip": "A19 Pro",
+       "Cameras on the back": "One",
+       "Unlocking": "Face ID",
+       "Charging": "USB-C",
+       "Came with": "iOS 26"
+      }
+     },
+     {
+      "id": "pro-2025",
+      "name": "iPhone 17 Pro",
+      "info": "6.3 inch · A19 Pro",
+      "image": "iphone/pro-2025",
+      "back": "iphone/pro-2025-back",
+      "tag": "Pro",
+      "colours": [],
+      "facts": {
+       "Announced": "9 September 2025",
+       "Screen": "6.3 inch",
+       "Chip": "A19 Pro",
+       "Cameras on the back": "Three",
+       "Unlocking": "Face ID",
+       "Charging": "USB-C",
+       "Came with": "iOS 26"
+      }
+     },
+     {
+      "id": "promax-2025",
+      "name": "iPhone 17 Pro Max",
+      "info": "6.9 inch · A19 Pro",
+      "image": "iphone/promax-2025",
+      "back": "iphone/promax-2025-back",
+      "tag": "Pro",
+      "colours": [],
+      "facts": {
+       "Announced": "9 September 2025",
+       "Screen": "6.9 inch",
+       "Chip": "A19 Pro",
+       "Cameras on the back": "Three",
+       "Unlocking": "Face ID",
+       "Charging": "USB-C",
+       "Came with": "iOS 26"
+      }
+     },
+     {
+      "id": "e-2025",
+      "name": "iPhone 16e",
+      "info": "6.1 inch · A18",
+      "image": "iphone/e-2025",
+      "back": "iphone/e-2025-back",
+      "tag": "SE and e",
+      "colours": [],
+      "facts": {
+       "Announced": "19 February 2025",
+       "Screen": "6.1 inch",
+       "Chip": "A18",
+       "Cameras on the back": "One",
+       "Unlocking": "Face ID",
+       "Charging": "USB-C",
+       "Came with": "iOS 18"
+      }
+     }
+    ],
+    "title": "iPhone 17 and Air",
+    "line": "Bigger and smoother.",
+    "news": [
+     {
+      "name": "Normal screen → ProMotion",
+      "text": "Bigger and smoother."
+     }
+    ],
+    "source": "Apple Support, Wikipedia"
+   },
+   {
+    "year": "2024",
+    "models": [
+     {
+      "id": "2024",
+      "name": "iPhone 16",
+      "info": "6.1 inch · A18",
+      "image": "iphone/2024",
+      "back": "iphone/2024-back",
+      "tag": "",
+      "colours": [
+       {
+        "name": "Black",
+        "hex": "#3C4042"
+       },
+       {
+        "name": "White",
+        "hex": "#FAFAFA"
+       },
+       {
+        "name": "Pink",
+        "hex": "#F2ADDA"
+       },
+       {
+        "name": "Teal",
+        "hex": "#B0D4D2"
+       },
+       {
+        "name": "Ultramarine",
+        "hex": "#9AADF6"
+       }
+      ],
+      "facts": {
+       "Announced": "9 September 2024",
+       "Screen": "6.1 inch",
+       "Chip": "A18",
+       "Cameras on the back": "Two",
+       "Unlocking": "Face ID",
+       "Charging": "USB-C",
+       "Came with": "iOS 18"
+      }
+     },
+     {
+      "id": "plus-2024",
+      "name": "iPhone 16 Plus",
+      "info": "6.7 inch · A18",
+      "image": "iphone/plus-2024",
+      "back": "iphone/plus-2024-back",
+      "tag": "Plus",
+      "colours": [
+       {
+        "name": "Black",
+        "hex": "#3C4042"
+       },
+       {
+        "name": "White",
+        "hex": "#FAFAFA"
+       },
+       {
+        "name": "Pink",
+        "hex": "#F2ADDA"
+       },
+       {
+        "name": "Teal",
+        "hex": "#B0D4D2"
+       },
+       {
+        "name": "Ultramarine",
+        "hex": "#9AADF6"
+       }
+      ],
+      "facts": {
+       "Announced": "9 September 2024",
+       "Screen": "6.7 inch",
+       "Chip": "A18",
+       "Cameras on the back": "Two",
+       "Unlocking": "Face ID",
+       "Charging": "USB-C",
+       "Came with": "iOS 18"
+      }
+     },
+     {
+      "id": "pro-2024",
+      "name": "iPhone 16 Pro",
+      "info": "6.3 inch · A18 Pro",
+      "image": "iphone/pro-2024",
+      "back": "iphone/pro-2024-back",
+      "tag": "Pro",
+      "colours": [
+       {
+        "name": "Black Titanium",
+        "hex": "#3C3C3D"
+       },
+       {
+        "name": "White Titanium",
+        "hex": "#F2F1ED"
+       },
+       {
+        "name": "Natural Titanium",
+        "hex": "#C2BCB2"
+       },
+       {
+        "name": "Desert Titanium",
+        "hex": "#BFA48F"
+       }
+      ],
+      "facts": {
+       "Announced": "9 September 2024",
+       "Screen": "6.3 inch",
+       "Chip": "A18 Pro",
+       "Cameras on the back": "Three",
+       "Unlocking": "Face ID",
+       "Charging": "USB-C",
+       "Came with": "iOS 18"
+      }
+     },
+     {
+      "id": "promax-2024",
+      "name": "iPhone 16 Pro Max",
+      "info": "6.9 inch · A18 Pro",
+      "image": "iphone/promax-2024",
+      "back": "iphone/promax-2024-back",
+      "tag": "Pro",
+      "colours": [
+       {
+        "name": "Black Titanium",
+        "hex": "#3C3C3D"
+       },
+       {
+        "name": "White Titanium",
+        "hex": "#F2F1ED"
+       },
+       {
+        "name": "Natural Titanium",
+        "hex": "#C2BCB2"
+       },
+       {
+        "name": "Desert Titanium",
+        "hex": "#BFA48F"
+       }
+      ],
+      "facts": {
+       "Announced": "9 September 2024",
+       "Screen": "6.9 inch",
+       "Chip": "A18 Pro",
+       "Cameras on the back": "Three",
+       "Unlocking": "Face ID",
+       "Charging": "USB-C",
+       "Came with": "iOS 18"
+      }
+     }
+    ],
+    "title": "iPhone 16",
+    "line": "Four phones with a new button, just for the camera.",
+    "news": [
+     {
+      "name": "Camera Control",
+      "text": "A button on the side opens the camera. Slide on it to zoom."
+     },
+     {
+      "name": "Action button for all",
+      "text": "The 16 and 16 Plus get it too. Before, only the Pro had one."
+     },
+     {
+      "name": "Bigger Pro screens",
+      "text": "6.3 and 6.9 inch, with thinner borders than the year before."
+     }
+    ],
+    "source": "Apple Newsroom"
+   },
+   {
+    "year": "2023",
+    "models": [
+     {
+      "id": "base-2023",
+      "name": "iPhone 15",
+      "info": "6.1 inch · A16",
+      "image": "iphone/base-2023",
+      "back": "iphone/base-2023-back",
+      "tag": "",
+      "colours": [],
+      "facts": {
+       "Announced": "12 September 2023",
+       "Screen": "6.1 inch",
+       "Chip": "A16",
+       "Cameras on the back": "Two",
+       "Unlocking": "Face ID",
+       "Charging": "USB-C",
+       "Came with": "iOS 17"
+      }
+     },
+     {
+      "id": "plus-2023",
+      "name": "iPhone 15 Plus",
+      "info": "6.7 inch · A16",
+      "image": "iphone/plus-2023",
+      "back": "iphone/plus-2023-back",
+      "tag": "Plus",
+      "colours": [],
+      "facts": {
+       "Announced": "12 September 2023",
+       "Screen": "6.7 inch",
+       "Chip": "A16",
+       "Cameras on the back": "Two",
+       "Unlocking": "Face ID",
+       "Charging": "USB-C",
+       "Came with": "iOS 17"
+      }
+     },
+     {
+      "id": "2023",
+      "name": "iPhone 15 Pro",
+      "info": "6.1 inch · A17 Pro",
+      "image": "iphone/2023",
+      "back": "iphone/2023-back",
+      "tag": "Pro",
+      "colours": [],
+      "facts": {
+       "Announced": "12 September 2023",
+       "Screen": "6.1 inch",
+       "Chip": "A17 Pro",
+       "Cameras on the back": "Three",
+       "Unlocking": "Face ID",
+       "Charging": "USB-C",
+       "Came with": "iOS 17"
+      }
+     },
+     {
+      "id": "promax-2023",
+      "name": "iPhone 15 Pro Max",
+      "info": "6.7 inch · A17 Pro",
+      "image": "iphone/promax-2023",
+      "back": "iphone/promax-2023-back",
+      "tag": "Pro",
+      "colours": [],
+      "facts": {
+       "Announced": "12 September 2023",
+       "Screen": "6.7 inch",
+       "Chip": "A17 Pro",
+       "Cameras on the back": "Three",
+       "Unlocking": "Face ID",
+       "Charging": "USB-C",
+       "Came with": "iOS 17"
+      }
+     }
+    ],
+    "title": "iPhone 15",
+    "line": "Softer titanium edges.",
+    "news": [
+     {
+      "name": "Lightning → USB-C",
+      "text": "Softer titanium edges."
+     }
+    ],
+    "source": "Apple Support, Wikipedia"
+   },
+   {
+    "year": "2022",
+    "models": [
+     {
+      "id": "base-2022",
+      "name": "iPhone 14",
+      "info": "6.1 inch · A15",
+      "image": "iphone/base-2022",
+      "back": "iphone/base-2022-back",
+      "tag": "",
+      "colours": [],
+      "facts": {
+       "Announced": "7 September 2022",
+       "Screen": "6.1 inch",
+       "Chip": "A15",
+       "Cameras on the back": "Two",
+       "Unlocking": "Face ID",
+       "Charging": "Lightning",
+       "Came with": "iOS 16"
+      }
+     },
+     {
+      "id": "plus-2022",
+      "name": "iPhone 14 Plus",
+      "info": "6.7 inch · A15",
+      "image": "iphone/plus-2022",
+      "back": "iphone/plus-2022-back",
+      "tag": "Plus",
+      "colours": [],
+      "facts": {
+       "Announced": "7 September 2022",
+       "Screen": "6.7 inch",
+       "Chip": "A15",
+       "Cameras on the back": "Two",
+       "Unlocking": "Face ID",
+       "Charging": "Lightning",
+       "Came with": "iOS 16"
+      }
+     },
+     {
+      "id": "2022",
+      "name": "iPhone 14 Pro",
+      "info": "6.1 inch · A16",
+      "image": "iphone/2022",
+      "back": "iphone/2022-back",
+      "tag": "Pro",
+      "colours": [],
+      "facts": {
+       "Announced": "7 September 2022",
+       "Screen": "6.1 inch",
+       "Chip": "A16",
+       "Cameras on the back": "Three",
+       "Unlocking": "Face ID",
+       "Charging": "Lightning",
+       "Came with": "iOS 16"
+      }
+     },
+     {
+      "id": "promax-2022",
+      "name": "iPhone 14 Pro Max",
+      "info": "6.7 inch · A16",
+      "image": "iphone/promax-2022",
+      "back": "iphone/promax-2022-back",
+      "tag": "Pro",
+      "colours": [],
+      "facts": {
+       "Announced": "7 September 2022",
+       "Screen": "6.7 inch",
+       "Chip": "A16",
+       "Cameras on the back": "Three",
+       "Unlocking": "Face ID",
+       "Charging": "Lightning",
+       "Came with": "iOS 16"
+      }
+     },
+     {
+      "id": "se-2022",
+      "name": "iPhone SE, 2022",
+      "info": "4.7 inch · A15",
+      "image": "iphone/se-2022",
+      "back": "iphone/se-2022-back",
+      "tag": "SE and e",
+      "colours": [],
+      "facts": {
+       "Announced": "8 March 2022",
+       "Screen": "4.7 inch",
+       "Chip": "A15",
+       "Cameras on the back": "One",
+       "Unlocking": "Touch ID",
+       "Charging": "Lightning",
+       "Came with": "iOS 15"
+      }
+     }
+    ],
+    "title": "iPhone 14 and SE",
+    "line": "It can also call for help by satellite.",
+    "news": [
+     {
+      "name": "Notch → Dynamic Island",
+      "text": "It can also call for help by satellite."
+     }
+    ],
+    "source": "Apple Support, Wikipedia"
+   },
+   {
+    "year": "2021",
+    "models": [
+     {
+      "id": "2021",
+      "name": "iPhone 13",
+      "info": "6.1 inch · A15",
+      "image": "iphone/2021",
+      "back": "iphone/2021-back",
+      "tag": "",
+      "colours": [],
+      "facts": {
+       "Announced": "14 September 2021",
+       "Screen": "6.1 inch",
+       "Chip": "A15",
+       "Cameras on the back": "Two",
+       "Unlocking": "Face ID",
+       "Charging": "Lightning",
+       "Came with": "iOS 15"
+      }
+     },
+     {
+      "id": "mini-2021",
+      "name": "iPhone 13 mini",
+      "info": "5.4 inch · A15",
+      "image": "iphone/mini-2021",
+      "back": "iphone/mini-2021-back",
+      "tag": "mini",
+      "colours": [],
+      "facts": {
+       "Announced": "14 September 2021",
+       "Screen": "5.4 inch",
+       "Chip": "A15",
+       "Cameras on the back": "Two",
+       "Unlocking": "Face ID",
+       "Charging": "Lightning",
+       "Came with": "iOS 15"
+      }
+     },
+     {
+      "id": "pro-2021",
+      "name": "iPhone 13 Pro",
+      "info": "6.1 inch · A15",
+      "image": "iphone/pro-2021",
+      "back": "iphone/pro-2021-back",
+      "tag": "Pro",
+      "colours": [],
+      "facts": {
+       "Announced": "14 September 2021",
+       "Screen": "6.1 inch",
+       "Chip": "A15",
+       "Cameras on the back": "Three",
+       "Unlocking": "Face ID",
+       "Charging": "Lightning",
+       "Came with": "iOS 15"
+      }
+     },
+     {
+      "id": "promax-2021",
+      "name": "iPhone 13 Pro Max",
+      "info": "6.7 inch · A15",
+      "image": "iphone/promax-2021",
+      "back": "iphone/promax-2021-back",
+      "tag": "Pro",
+      "colours": [],
+      "facts": {
+       "Announced": "14 September 2021",
+       "Screen": "6.7 inch",
+       "Chip": "A15",
+       "Cameras on the back": "Three",
+       "Unlocking": "Face ID",
+       "Charging": "Lightning",
+       "Came with": "iOS 15"
+      }
+     }
+    ],
+    "title": "iPhone 13",
+    "line": "Video that shifts its focus by itself.",
+    "news": [
+     {
+      "name": "Normal video → Cinematic mode",
+      "text": "Video that shifts its focus by itself."
+     }
+    ],
+    "source": "Apple Support, Wikipedia"
+   },
+   {
+    "year": "2020",
+    "models": [
+     {
+      "id": "2020",
+      "name": "iPhone 12",
+      "info": "6.1 inch · A14",
+      "image": "iphone/2020",
+      "back": "iphone/2020-back",
+      "tag": "",
+      "colours": [],
+      "facts": {
+       "Announced": "13 October 2020",
+       "Screen": "6.1 inch",
+       "Chip": "A14",
+       "Cameras on the back": "Two",
+       "Unlocking": "Face ID",
+       "Charging": "Lightning",
+       "Came with": "iOS 14"
+      }
+     },
+     {
+      "id": "mini-2020",
+      "name": "iPhone 12 mini",
+      "info": "5.4 inch · A14",
+      "image": "iphone/mini-2020",
+      "back": "iphone/mini-2020-back",
+      "tag": "mini",
+      "colours": [],
+      "facts": {
+       "Announced": "13 October 2020",
+       "Screen": "5.4 inch",
+       "Chip": "A14",
+       "Cameras on the back": "Two",
+       "Unlocking": "Face ID",
+       "Charging": "Lightning",
+       "Came with": "iOS 14"
+      }
+     },
+     {
+      "id": "pro-2020",
+      "name": "iPhone 12 Pro",
+      "info": "6.1 inch · A14",
+      "image": "iphone/pro-2020",
+      "back": "iphone/pro-2020-back",
+      "tag": "Pro",
+      "colours": [],
+      "facts": {
+       "Announced": "13 October 2020",
+       "Screen": "6.1 inch",
+       "Chip": "A14",
+       "Cameras on the back": "Three",
+       "Unlocking": "Face ID",
+       "Charging": "Lightning",
+       "Came with": "iOS 14"
+      }
+     },
+     {
+      "id": "promax-2020",
+      "name": "iPhone 12 Pro Max",
+      "info": "6.7 inch · A14",
+      "image": "iphone/promax-2020",
+      "back": "iphone/promax-2020-back",
+      "tag": "Pro",
+      "colours": [],
+      "facts": {
+       "Announced": "13 October 2020",
+       "Screen": "6.7 inch",
+       "Chip": "A14",
+       "Cameras on the back": "Three",
+       "Unlocking": "Face ID",
+       "Charging": "Lightning",
+       "Came with": "iOS 14"
+      }
+     },
+     {
+      "id": "se-2020",
+      "name": "iPhone SE, 2020",
+      "info": "4.7 inch · A13",
+      "image": "iphone/se-2020",
+      "back": "iphone/se-2020-back",
+      "tag": "SE and e",
+      "colours": [],
+      "facts": {
+       "Announced": "15 April 2020",
+       "Screen": "4.7 inch",
+       "Chip": "A13",
+       "Cameras on the back": "One",
+       "Unlocking": "Touch ID",
+       "Charging": "Lightning",
+       "Came with": "iOS 13"
+      }
+     }
+    ],
+    "title": "iPhone 12 and SE",
+    "line": "And no charger in the box.",
+    "news": [
+     {
+      "name": "4G → 5G",
+      "text": "And no charger in the box."
+     }
+    ],
+    "source": "Apple Support, Wikipedia"
+   },
+   {
+    "year": "2019",
+    "models": [
+     {
+      "id": "2019",
+      "name": "iPhone 11",
+      "info": "6.1 inch · A13",
+      "image": "iphone/2019",
+      "back": "iphone/2019-back",
+      "tag": "",
+      "colours": [],
+      "facts": {
+       "Announced": "10 September 2019",
+       "Screen": "6.1 inch",
+       "Chip": "A13",
+       "Cameras on the back": "Two",
+       "Unlocking": "Face ID",
+       "Charging": "Lightning",
+       "Came with": "iOS 13"
+      }
+     },
+     {
+      "id": "pro-2019",
+      "name": "iPhone 11 Pro",
+      "info": "5.8 inch · A13",
+      "image": "iphone/pro-2019",
+      "back": "iphone/pro-2019-back",
+      "tag": "Pro",
+      "colours": [],
+      "facts": {
+       "Announced": "10 September 2019",
+       "Screen": "5.8 inch",
+       "Chip": "A13",
+       "Cameras on the back": "Three",
+       "Unlocking": "Face ID",
+       "Charging": "Lightning",
+       "Came with": "iOS 13"
+      }
+     },
+     {
+      "id": "promax-2019",
+      "name": "iPhone 11 Pro Max",
+      "info": "6.5 inch · A13",
+      "image": "iphone/promax-2019",
+      "back": "iphone/promax-2019-back",
+      "tag": "Pro",
+      "colours": [],
+      "facts": {
+       "Announced": "10 September 2019",
+       "Screen": "6.5 inch",
+       "Chip": "A13",
+       "Cameras on the back": "Three",
+       "Unlocking": "Face ID",
+       "Charging": "Lightning",
+       "Came with": "iOS 13"
+      }
+     }
+    ],
+    "title": "iPhone 11",
+    "line": "Two cameras in a square.",
+    "news": [
+     {
+      "name": "Dark photos → Night mode",
+      "text": "Two cameras in a square."
+     }
+    ],
+    "source": "Apple Support, Wikipedia"
+   },
+   {
+    "year": "2018",
+    "models": [
+     {
+      "id": "2018",
+      "name": "iPhone XS",
+      "info": "5.8 inch · A12",
+      "image": "iphone/2018",
+      "back": "iphone/2018-back",
+      "tag": "",
+      "colours": [],
+      "facts": {
+       "Announced": "12 September 2018",
+       "Screen": "5.8 inch",
+       "Chip": "A12",
+       "Cameras on the back": "Two",
+       "Unlocking": "Face ID",
+       "Charging": "Lightning",
+       "Came with": "iOS 12"
+      }
+     },
+     {
+      "id": "xsmax-2018",
+      "name": "iPhone XS Max",
+      "info": "6.5 inch · A12",
+      "image": "iphone/xsmax-2018",
+      "back": "iphone/xsmax-2018-back",
+      "tag": "",
+      "colours": [],
+      "facts": {
+       "Announced": "12 September 2018",
+       "Screen": "6.5 inch",
+       "Chip": "A12",
+       "Cameras on the back": "Two",
+       "Unlocking": "Face ID",
+       "Charging": "Lightning",
+       "Came with": "iOS 12"
+      }
+     },
+     {
+      "id": "xr-2018",
+      "name": "iPhone XR",
+      "info": "6.1 inch · A12",
+      "image": "iphone/xr-2018",
+      "back": "iphone/xr-2018-back",
+      "tag": "",
+      "colours": [],
+      "facts": {
+       "Announced": "12 September 2018",
+       "Screen": "6.1 inch",
+       "Chip": "A12",
+       "Cameras on the back": "One",
+       "Unlocking": "Face ID",
+       "Charging": "Lightning",
+       "Came with": "iOS 12"
+      }
+     }
+    ],
+    "title": "iPhone XS and XR",
+    "line": "The second without a plastic card.",
+    "news": [
+     {
+      "name": "One number → Two numbers",
+      "text": "The second without a plastic card."
+     }
+    ],
+    "source": "Apple Support, Wikipedia"
+   },
+   {
+    "year": "2017",
+    "models": [
+     {
+      "id": "2017",
+      "name": "iPhone X",
+      "info": "5.8 inch · A11",
+      "image": "iphone/2017",
+      "back": "iphone/2017-back",
+      "tag": "",
+      "colours": [],
+      "facts": {
+       "Announced": "12 September 2017",
+       "Screen": "5.8 inch",
+       "Chip": "A11",
+       "Cameras on the back": "Two",
+       "Unlocking": "Face ID",
+       "Charging": "Lightning",
+       "Came with": "iOS 11"
+      }
+     },
+     {
+      "id": "eight-2017",
+      "name": "iPhone 8",
+      "info": "4.7 inch · A11",
+      "image": "iphone/eight-2017",
+      "back": "iphone/eight-2017-back",
+      "tag": "",
+      "colours": [],
+      "facts": {
+       "Announced": "12 September 2017",
+       "Screen": "4.7 inch",
+       "Chip": "A11",
+       "Cameras on the back": "One",
+       "Unlocking": "Touch ID",
+       "Charging": "Lightning",
+       "Came with": "iOS 11"
+      }
+     },
+     {
+      "id": "plus-2017",
+      "name": "iPhone 8 Plus",
+      "info": "5.5 inch · A11",
+      "image": "iphone/plus-2017",
+      "back": "iphone/plus-2017-back",
+      "tag": "Plus",
+      "colours": [],
+      "facts": {
+       "Announced": "12 September 2017",
+       "Screen": "5.5 inch",
+       "Chip": "A11",
+       "Cameras on the back": "Two",
+       "Unlocking": "Touch ID",
+       "Charging": "Lightning",
+       "Came with": "iOS 11"
+      }
+     }
+    ],
+    "title": "iPhone X and 8",
+    "line": "The screen fills the front, up to a notch.",
+    "news": [
+     {
+      "name": "Home button → Face ID",
+      "text": "The screen fills the front, up to a notch."
+     }
+    ],
+    "source": "Apple Support, Wikipedia"
+   },
+   {
+    "year": "2016",
+    "models": [
+     {
+      "id": "2016",
+      "name": "iPhone 7",
+      "info": "4.7 inch · A10",
+      "image": "iphone/2016",
+      "back": "iphone/2016-back",
+      "tag": "",
+      "colours": [],
+      "facts": {
+       "Announced": "7 September 2016",
+       "Screen": "4.7 inch",
+       "Chip": "A10",
+       "Cameras on the back": "One",
+       "Unlocking": "Touch ID",
+       "Charging": "Lightning",
+       "Came with": "iOS 10"
+      }
+     },
+     {
+      "id": "plus-2016",
+      "name": "iPhone 7 Plus",
+      "info": "5.5 inch · A10",
+      "image": "iphone/plus-2016",
+      "back": "iphone/plus-2016-back",
+      "tag": "Plus",
+      "colours": [],
+      "facts": {
+       "Announced": "7 September 2016",
+       "Screen": "5.5 inch",
+       "Chip": "A10",
+       "Cameras on the back": "Two",
+       "Unlocking": "Touch ID",
+       "Charging": "Lightning",
+       "Came with": "iOS 10"
+      }
+     },
+     {
+      "id": "se-2016",
+      "name": "iPhone SE, 2016",
+      "info": "4 inch · A9",
+      "image": "iphone/se-2016",
+      "back": "iphone/se-2016-back",
+      "tag": "SE and e",
+      "colours": [],
+      "facts": {
+       "Announced": "21 March 2016",
+       "Screen": "4 inch",
+       "Chip": "A9",
+       "Cameras on the back": "One",
+       "Unlocking": "Touch ID",
+       "Charging": "Lightning",
+       "Came with": "iOS 9"
+      }
+     }
+    ],
+    "title": "iPhone 7 and SE",
+    "line": "A splash of water does no harm.",
+    "news": [
+     {
+      "name": "Headphone jack → No jack",
+      "text": "A splash of water does no harm."
+     }
+    ],
+    "source": "Apple Support, Wikipedia"
+   },
+   {
+    "year": "2015",
+    "models": [
+     {
+      "id": "2015",
+      "name": "iPhone 6s",
+      "info": "4.7 inch · A9",
+      "image": "iphone/2015",
+      "back": "iphone/2015-back",
+      "tag": "",
+      "colours": [],
+      "facts": {
+       "Announced": "9 September 2015",
+       "Screen": "4.7 inch",
+       "Chip": "A9",
+       "Cameras on the back": "One",
+       "Unlocking": "Touch ID",
+       "Charging": "Lightning",
+       "Came with": "iOS 9"
+      }
+     },
+     {
+      "id": "plus-2015",
+      "name": "iPhone 6s Plus",
+      "info": "5.5 inch · A9",
+      "image": "iphone/plus-2015",
+      "back": "iphone/plus-2015-back",
+      "tag": "Plus",
+      "colours": [],
+      "facts": {
+       "Announced": "9 September 2015",
+       "Screen": "5.5 inch",
+       "Chip": "A9",
+       "Cameras on the back": "One",
+       "Unlocking": "Touch ID",
+       "Charging": "Lightning",
+       "Came with": "iOS 9"
+      }
+     }
+    ],
+    "title": "iPhone 6s",
+    "line": "The screen feels how hard you press.",
+    "news": [
+     {
+      "name": "Tap → Press",
+      "text": "The screen feels how hard you press."
+     }
+    ],
+    "source": "Apple Support, Wikipedia"
+   },
+   {
+    "year": "2014",
+    "models": [
+     {
+      "id": "2014",
+      "name": "iPhone 6",
+      "info": "4.7 inch · A8",
+      "image": "iphone/2014",
+      "back": "iphone/2014-back",
+      "tag": "",
+      "colours": [],
+      "facts": {
+       "Announced": "9 September 2014",
+       "Screen": "4.7 inch",
+       "Chip": "A8",
+       "Cameras on the back": "One",
+       "Unlocking": "Touch ID",
+       "Charging": "Lightning",
+       "Came with": "iOS 8"
+      }
+     },
+     {
+      "id": "plus-2014",
+      "name": "iPhone 6 Plus",
+      "info": "5.5 inch · A8",
+      "image": "iphone/plus-2014",
+      "back": "iphone/plus-2014-back",
+      "tag": "Plus",
+      "colours": [],
+      "facts": {
+       "Announced": "9 September 2014",
+       "Screen": "5.5 inch",
+       "Chip": "A8",
+       "Cameras on the back": "One",
+       "Unlocking": "Touch ID",
+       "Charging": "Lightning",
+       "Came with": "iOS 8"
+      }
+     }
+    ],
+    "title": "iPhone 6",
+    "line": "Apple Pay arrives too.",
+    "news": [
+     {
+      "name": "4 inch → 4.7 inch",
+      "text": "Apple Pay arrives too."
+     }
+    ],
+    "source": "Apple Support, Wikipedia"
+   },
+   {
+    "year": "2013",
+    "models": [
+     {
+      "id": "2013",
+      "name": "iPhone 5s",
+      "info": "4 inch · A7",
+      "image": "iphone/2013",
+      "back": "iphone/2013-back",
+      "tag": "",
+      "colours": [],
+      "facts": {
+       "Announced": "10 September 2013",
+       "Screen": "4 inch",
+       "Chip": "A7",
+       "Cameras on the back": "One",
+       "Unlocking": "Touch ID",
+       "Charging": "Lightning",
+       "Came with": "iOS 7"
+      }
+     },
+     {
+      "id": "c-2013",
+      "name": "iPhone 5c",
+      "info": "4 inch · A6",
+      "image": "iphone/c-2013",
+      "back": "iphone/c-2013-back",
+      "tag": "",
+      "colours": [],
+      "facts": {
+       "Announced": "10 September 2013",
+       "Screen": "4 inch",
+       "Chip": "A6",
+       "Cameras on the back": "One",
+       "Unlocking": "Passcode",
+       "Charging": "Lightning",
+       "Came with": "iOS 7"
+      }
+     }
+    ],
+    "title": "iPhone 5s and 5c",
+    "line": "A fingerprint reader in the button.",
+    "news": [
+     {
+      "name": "Passcode → Touch ID",
+      "text": "A fingerprint reader in the button."
+     }
+    ],
+    "source": "Apple Support, Wikipedia"
+   },
+   {
+    "year": "2012",
+    "models": [
+     {
+      "id": "2012",
+      "name": "iPhone 5",
+      "info": "4 inch · A6",
+      "image": "iphone/2012",
+      "back": "iphone/2012-back",
+      "tag": "",
+      "colours": [],
+      "facts": {
+       "Announced": "12 September 2012",
+       "Screen": "4 inch",
+       "Chip": "A6",
+       "Cameras on the back": "One",
+       "Unlocking": "Passcode",
+       "Charging": "Lightning",
+       "Came with": "iOS 6"
+      }
+     }
+    ],
+    "title": "iPhone 5",
+    "line": "A small plug that fits both ways.",
+    "news": [
+     {
+      "name": "30-pin plug → Lightning",
+      "text": "A small plug that fits both ways."
+     }
+    ],
+    "source": "Apple Support, Wikipedia"
+   },
+   {
+    "year": "2011",
+    "models": [
+     {
+      "id": "2011",
+      "name": "iPhone 4S",
+      "info": "3.5 inch · A5",
+      "image": "iphone/2011",
+      "back": "iphone/2011-back",
+      "tag": "",
+      "colours": [],
+      "facts": {
+       "Announced": "4 October 2011",
+       "Screen": "3.5 inch",
+       "Chip": "A5",
+       "Cameras on the back": "One",
+       "Unlocking": "Passcode",
+       "Charging": "30-pin dock connector",
+       "Came with": "iOS 5"
+      }
+     }
+    ],
+    "title": "iPhone 4S",
+    "line": "You could ask your phone a question.",
+    "news": [
+     {
+      "name": "Typing → Siri",
+      "text": "You could ask your phone a question."
+     }
+    ],
+    "source": "Apple Support, Wikipedia"
+   },
+   {
+    "year": "2010",
+    "models": [
+     {
+      "id": "2010",
+      "name": "iPhone 4",
+      "info": "3.5 inch · A4",
+      "image": "iphone/2010",
+      "back": "iphone/2010-back",
+      "tag": "",
+      "colours": [],
+      "facts": {
+       "Announced": "7 June 2010",
+       "Screen": "3.5 inch",
+       "Chip": "A4",
+       "Cameras on the back": "One",
+       "Unlocking": "Passcode",
+       "Charging": "30-pin dock connector",
+       "Came with": "iOS 4"
+      }
+     }
+    ],
+    "title": "iPhone 4",
+    "line": "Glass on both sides.",
+    "news": [
+     {
+      "name": "Plastic → Glass and steel",
+      "text": "Glass on both sides."
+     }
+    ],
+    "source": "Apple Support, Wikipedia"
+   },
+   {
+    "year": "2009",
+    "models": [
+     {
+      "id": "2009",
+      "name": "iPhone 3GS",
+      "info": "3.5 inch",
+      "image": "iphone/2009",
+      "back": "iphone/2009-back",
+      "tag": "",
+      "colours": [],
+      "facts": {
+       "Announced": "8 June 2009",
+       "Screen": "3.5 inch",
+       "Chip": "Made by Samsung",
+       "Cameras on the back": "One",
+       "Unlocking": "Passcode",
+       "Charging": "30-pin dock connector",
+       "Came with": "iPhone OS 3"
+      }
+     }
+    ],
+    "title": "iPhone 3GS",
+    "line": "The first iPhone that could film.",
+    "news": [
+     {
+      "name": "Photos → Video too",
+      "text": "The first iPhone that could film."
+     }
+    ],
+    "source": "Apple Support, Wikipedia"
+   },
+   {
+    "year": "2008",
+    "models": [
+     {
+      "id": "2008",
+      "name": "iPhone 3G",
+      "info": "3.5 inch",
+      "image": "iphone/2008",
+      "back": "iphone/2008-back",
+      "tag": "",
+      "colours": [],
+      "facts": {
+       "Announced": "9 June 2008",
+       "Screen": "3.5 inch",
+       "Chip": "Made by Samsung",
+       "Cameras on the back": "One",
+       "Unlocking": "Passcode",
+       "Charging": "30-pin dock connector",
+       "Came with": "iPhone OS 2"
+      }
+     }
+    ],
+    "title": "iPhone 3G",
+    "line": "It opens with 500 apps.",
+    "news": [
+     {
+      "name": "Built-in apps → App Store",
+      "text": "It opens with 500 apps."
+     }
+    ],
+    "source": "Apple Support, Wikipedia"
+   },
+   {
+    "year": "2007",
+    "models": [
+     {
+      "id": "2007",
+      "name": "iPhone",
+      "info": "3.5 inch",
+      "image": "iphone/2007",
+      "back": "iphone/2007-back",
+      "tag": "",
+      "colours": [],
+      "facts": {
+       "Announced": "9 January 2007",
+       "Screen": "3.5 inch",
+       "Chip": "Made by Samsung",
+       "Cameras on the back": "One",
+       "Unlocking": "Passcode",
+       "Charging": "30-pin dock connector",
+       "Came with": "iPhone OS 1"
+      }
+     }
+    ],
+    "title": "iPhone",
+    "line": "A screen you touch, and a single button below it.",
+    "news": [
+     {
+      "name": "Keys → Touch screen",
+      "text": "A screen you touch, and a single button below it."
+     }
+    ],
+    "source": "Apple Support, Wikipedia"
+   }
+  ],
+  "history": [
+   {
+    "year": "2007",
+    "name": "iPhone",
+    "old": "Keys",
+    "new": "Touch screen",
+    "note": "A screen you touch, and a single button below it.",
+    "tags": [
+     "Screen"
+    ],
+    "image": "iphone/2007"
+   },
+   {
+    "year": "2008",
+    "name": "iPhone 3G",
+    "old": "Built-in apps",
+    "new": "App Store",
+    "note": "It opens with 500 apps.",
+    "tags": [],
+    "image": "iphone/2008"
+   },
+   {
+    "year": "2009",
+    "name": "iPhone 3GS",
+    "old": "Photos",
+    "new": "Video too",
+    "note": "The first iPhone that could film.",
+    "tags": [
+     "Camera"
+    ],
+    "image": "iphone/2009"
+   },
+   {
+    "year": "2010",
+    "name": "iPhone 4",
+    "old": "Plastic",
+    "new": "Glass and steel",
+    "note": "Glass on both sides.",
+    "tags": [],
+    "image": "iphone/2010"
+   },
+   {
+    "year": "2011",
+    "name": "iPhone 4S",
+    "old": "Typing",
+    "new": "Siri",
+    "note": "You could ask your phone a question.",
+    "tags": [],
+    "image": "iphone/2011"
+   },
+   {
+    "year": "2012",
+    "name": "iPhone 5",
+    "old": "30-pin plug",
+    "new": "Lightning",
+    "note": "A small plug that fits both ways.",
+    "tags": [
+     "Charging"
+    ],
+    "image": "iphone/2012"
+   },
+   {
+    "year": "2013",
+    "name": "iPhone 5s",
+    "old": "Passcode",
+    "new": "Touch ID",
+    "note": "A fingerprint reader in the button.",
+    "tags": [
+     "Unlocking"
+    ],
+    "image": "iphone/2013"
+   },
+   {
+    "year": "2014",
+    "name": "iPhone 6",
+    "old": "4 inch",
+    "new": "4.7 inch",
+    "note": "Apple Pay arrives too.",
+    "tags": [
+     "Screen"
+    ],
+    "image": "iphone/2014"
+   },
+   {
+    "year": "2015",
+    "name": "iPhone 6s",
+    "old": "Tap",
+    "new": "Press",
+    "note": "The screen feels how hard you press.",
+    "tags": [
+     "Screen"
+    ],
+    "image": "iphone/2015"
+   },
+   {
+    "year": "2016",
+    "name": "iPhone 7",
+    "old": "Headphone jack",
+    "new": "No jack",
+    "note": "A splash of water does no harm.",
+    "tags": [],
+    "image": "iphone/2016"
+   },
+   {
+    "year": "2017",
+    "name": "iPhone X",
+    "old": "Home button",
+    "new": "Face ID",
+    "note": "The screen fills the front, up to a notch.",
+    "tags": [
+     "Unlocking",
+     "Screen"
+    ],
+    "image": "iphone/2017"
+   },
+   {
+    "year": "2018",
+    "name": "iPhone XS",
+    "old": "One number",
+    "new": "Two numbers",
+    "note": "The second without a plastic card.",
+    "tags": [],
+    "image": "iphone/2018"
+   },
+   {
+    "year": "2019",
+    "name": "iPhone 11",
+    "old": "Dark photos",
+    "new": "Night mode",
+    "note": "Two cameras in a square.",
+    "tags": [
+     "Camera"
+    ],
+    "image": "iphone/2019"
+   },
+   {
+    "year": "2020",
+    "name": "iPhone 12",
+    "old": "4G",
+    "new": "5G",
+    "note": "And no charger in the box.",
+    "tags": [],
+    "image": "iphone/2020"
+   },
+   {
+    "year": "2021",
+    "name": "iPhone 13",
+    "old": "Normal video",
+    "new": "Cinematic mode",
+    "note": "Video that shifts its focus by itself.",
+    "tags": [
+     "Camera"
+    ],
+    "image": "iphone/2021"
+   },
+   {
+    "year": "2022",
+    "name": "iPhone 14 Pro",
+    "old": "Notch",
+    "new": "Dynamic Island",
+    "note": "It can also call for help by satellite.",
+    "tags": [
+     "Screen"
+    ],
+    "image": "iphone/2022"
+   },
+   {
+    "year": "2023",
+    "name": "iPhone 15 Pro",
+    "old": "Lightning",
+    "new": "USB-C",
+    "note": "Softer titanium edges.",
+    "tags": [
+     "Charging"
+    ],
+    "image": "iphone/2023"
+   },
+   {
+    "year": "2024",
+    "name": "iPhone 16",
+    "old": "Tap the screen",
+    "new": "Camera button",
+    "note": "A button just for the camera.",
+    "tags": [
+     "Camera"
+    ],
+    "image": "iphone/2024"
+   },
+   {
+    "year": "2025",
+    "name": "iPhone 17",
+    "old": "Normal screen",
+    "new": "ProMotion",
+    "note": "Bigger and smoother.",
+    "tags": [
+     "Screen"
+    ],
+    "image": "iphone/2025"
+   },
+   {
+    "year": "2026",
+    "name": "iPhone Duo",
+    "old": "One screen",
+    "new": "It folds",
+    "note": "And the 18 Pro gets a variable aperture.",
+    "tags": [
+     "Screen",
+     "Camera"
+    ],
+    "image": "iphone/duo-2026"
+   }
+  ],
+  "stage": {
+   "title": "From the first iPhone to today",
+   "start": "2023"
+  },
+  "compare": {
+   "models": [
+    {
+     "name": "iPhone 18 Pro",
+     "image": "iphone/2026",
+     "values": [
+      "9 September 2026",
+      "6.3 inch",
+      "A20 Pro",
+      "Three",
+      "Face ID",
+      "USB-C",
+      "iOS 27"
+     ]
+    },
+    {
+     "name": "iPhone 18 Pro Max",
+     "image": "iphone/promax-2026",
+     "values": [
+      "9 September 2026",
+      "6.9 inch",
+      "A20 Pro",
+      "Three",
+      "Face ID",
+      "USB-C",
+      "iOS 27"
+     ]
+    },
+    {
+     "name": "iPhone Duo",
+     "image": "iphone/duo-2026",
+     "values": [
+      "9 September 2026",
+      "5.4 and 7.6 inch",
+      "A20 Pro",
+      "Two",
+      "Touch ID",
+      "USB-C",
+      "iOS 27"
+     ]
+    },
+    {
+     "name": "iPhone 17e",
+     "image": "iphone/e-2026",
+     "values": [
+      "2 March 2026",
+      "6.1 inch",
+      "A19",
+      "One",
+      "Face ID",
+      "USB-C",
+      "iOS 26"
+     ]
+    },
+    {
+     "name": "iPhone 17",
+     "image": "iphone/2025",
+     "values": [
+      "9 September 2025",
+      "6.3 inch",
+      "A19",
+      "Two",
+      "Face ID",
+      "USB-C",
+      "iOS 26"
+     ]
+    },
+    {
+     "name": "iPhone Air",
+     "image": "iphone/air-2025",
+     "values": [
+      "9 September 2025",
+      "6.5 inch",
+      "A19 Pro",
+      "One",
+      "Face ID",
+      "USB-C",
+      "iOS 26"
+     ]
+    },
+    {
+     "name": "iPhone 17 Pro",
+     "image": "iphone/pro-2025",
+     "values": [
+      "9 September 2025",
+      "6.3 inch",
+      "A19 Pro",
+      "Three",
+      "Face ID",
+      "USB-C",
+      "iOS 26"
+     ]
+    },
+    {
+     "name": "iPhone 17 Pro Max",
+     "image": "iphone/promax-2025",
+     "values": [
+      "9 September 2025",
+      "6.9 inch",
+      "A19 Pro",
+      "Three",
+      "Face ID",
+      "USB-C",
+      "iOS 26"
+     ]
+    },
+    {
+     "name": "iPhone 16e",
+     "image": "iphone/e-2025",
+     "values": [
+      "19 February 2025",
+      "6.1 inch",
+      "A18",
+      "One",
+      "Face ID",
+      "USB-C",
+      "iOS 18"
+     ]
+    },
+    {
+     "name": "iPhone 16",
+     "image": "iphone/2024",
+     "values": [
+      "9 September 2024",
+      "6.1 inch",
+      "A18",
+      "Two",
+      "Face ID",
+      "USB-C",
+      "iOS 18"
+     ]
+    },
+    {
+     "name": "iPhone 16 Plus",
+     "image": "iphone/plus-2024",
+     "values": [
+      "9 September 2024",
+      "6.7 inch",
+      "A18",
+      "Two",
+      "Face ID",
+      "USB-C",
+      "iOS 18"
+     ]
+    },
+    {
+     "name": "iPhone 16 Pro",
+     "image": "iphone/pro-2024",
+     "values": [
+      "9 September 2024",
+      "6.3 inch",
+      "A18 Pro",
+      "Three",
+      "Face ID",
+      "USB-C",
+      "iOS 18"
+     ]
+    },
+    {
+     "name": "iPhone 16 Pro Max",
+     "image": "iphone/promax-2024",
+     "values": [
+      "9 September 2024",
+      "6.9 inch",
+      "A18 Pro",
+      "Three",
+      "Face ID",
+      "USB-C",
+      "iOS 18"
+     ]
+    },
+    {
+     "name": "iPhone 15",
+     "image": "iphone/base-2023",
+     "values": [
+      "12 September 2023",
+      "6.1 inch",
+      "A16",
+      "Two",
+      "Face ID",
+      "USB-C",
+      "iOS 17"
+     ]
+    },
+    {
+     "name": "iPhone 15 Plus",
+     "image": "iphone/plus-2023",
+     "values": [
+      "12 September 2023",
+      "6.7 inch",
+      "A16",
+      "Two",
+      "Face ID",
+      "USB-C",
+      "iOS 17"
+     ]
+    },
+    {
+     "name": "iPhone 15 Pro",
+     "image": "iphone/2023",
+     "values": [
+      "12 September 2023",
+      "6.1 inch",
+      "A17 Pro",
+      "Three",
+      "Face ID",
+      "USB-C",
+      "iOS 17"
+     ]
+    },
+    {
+     "name": "iPhone 15 Pro Max",
+     "image": "iphone/promax-2023",
+     "values": [
+      "12 September 2023",
+      "6.7 inch",
+      "A17 Pro",
+      "Three",
+      "Face ID",
+      "USB-C",
+      "iOS 17"
+     ]
+    },
+    {
+     "name": "iPhone 14",
+     "image": "iphone/base-2022",
+     "values": [
+      "7 September 2022",
+      "6.1 inch",
+      "A15",
+      "Two",
+      "Face ID",
+      "Lightning",
+      "iOS 16"
+     ]
+    },
+    {
+     "name": "iPhone 14 Plus",
+     "image": "iphone/plus-2022",
+     "values": [
+      "7 September 2022",
+      "6.7 inch",
+      "A15",
+      "Two",
+      "Face ID",
+      "Lightning",
+      "iOS 16"
+     ]
+    },
+    {
+     "name": "iPhone 14 Pro",
+     "image": "iphone/2022",
+     "values": [
+      "7 September 2022",
+      "6.1 inch",
+      "A16",
+      "Three",
+      "Face ID",
+      "Lightning",
+      "iOS 16"
+     ]
+    },
+    {
+     "name": "iPhone 14 Pro Max",
+     "image": "iphone/promax-2022",
+     "values": [
+      "7 September 2022",
+      "6.7 inch",
+      "A16",
+      "Three",
+      "Face ID",
+      "Lightning",
+      "iOS 16"
+     ]
+    },
+    {
+     "name": "iPhone SE, 2022",
+     "image": "iphone/se-2022",
+     "values": [
+      "8 March 2022",
+      "4.7 inch",
+      "A15",
+      "One",
+      "Touch ID",
+      "Lightning",
+      "iOS 15"
+     ]
+    },
+    {
+     "name": "iPhone 13",
+     "image": "iphone/2021",
+     "values": [
+      "14 September 2021",
+      "6.1 inch",
+      "A15",
+      "Two",
+      "Face ID",
+      "Lightning",
+      "iOS 15"
+     ]
+    },
+    {
+     "name": "iPhone 13 mini",
+     "image": "iphone/mini-2021",
+     "values": [
+      "14 September 2021",
+      "5.4 inch",
+      "A15",
+      "Two",
+      "Face ID",
+      "Lightning",
+      "iOS 15"
+     ]
+    },
+    {
+     "name": "iPhone 13 Pro",
+     "image": "iphone/pro-2021",
+     "values": [
+      "14 September 2021",
+      "6.1 inch",
+      "A15",
+      "Three",
+      "Face ID",
+      "Lightning",
+      "iOS 15"
+     ]
+    },
+    {
+     "name": "iPhone 13 Pro Max",
+     "image": "iphone/promax-2021",
+     "values": [
+      "14 September 2021",
+      "6.7 inch",
+      "A15",
+      "Three",
+      "Face ID",
+      "Lightning",
+      "iOS 15"
+     ]
+    },
+    {
+     "name": "iPhone 12",
+     "image": "iphone/2020",
+     "values": [
+      "13 October 2020",
+      "6.1 inch",
+      "A14",
+      "Two",
+      "Face ID",
+      "Lightning",
+      "iOS 14"
+     ]
+    },
+    {
+     "name": "iPhone 12 mini",
+     "image": "iphone/mini-2020",
+     "values": [
+      "13 October 2020",
+      "5.4 inch",
+      "A14",
+      "Two",
+      "Face ID",
+      "Lightning",
+      "iOS 14"
+     ]
+    },
+    {
+     "name": "iPhone 12 Pro",
+     "image": "iphone/pro-2020",
+     "values": [
+      "13 October 2020",
+      "6.1 inch",
+      "A14",
+      "Three",
+      "Face ID",
+      "Lightning",
+      "iOS 14"
+     ]
+    },
+    {
+     "name": "iPhone 12 Pro Max",
+     "image": "iphone/promax-2020",
+     "values": [
+      "13 October 2020",
+      "6.7 inch",
+      "A14",
+      "Three",
+      "Face ID",
+      "Lightning",
+      "iOS 14"
+     ]
+    },
+    {
+     "name": "iPhone SE, 2020",
+     "image": "iphone/se-2020",
+     "values": [
+      "15 April 2020",
+      "4.7 inch",
+      "A13",
+      "One",
+      "Touch ID",
+      "Lightning",
+      "iOS 13"
+     ]
+    },
+    {
+     "name": "iPhone 11",
+     "image": "iphone/2019",
+     "values": [
+      "10 September 2019",
+      "6.1 inch",
+      "A13",
+      "Two",
+      "Face ID",
+      "Lightning",
+      "iOS 13"
+     ]
+    },
+    {
+     "name": "iPhone 11 Pro",
+     "image": "iphone/pro-2019",
+     "values": [
+      "10 September 2019",
+      "5.8 inch",
+      "A13",
+      "Three",
+      "Face ID",
+      "Lightning",
+      "iOS 13"
+     ]
+    },
+    {
+     "name": "iPhone 11 Pro Max",
+     "image": "iphone/promax-2019",
+     "values": [
+      "10 September 2019",
+      "6.5 inch",
+      "A13",
+      "Three",
+      "Face ID",
+      "Lightning",
+      "iOS 13"
+     ]
+    },
+    {
+     "name": "iPhone XS",
+     "image": "iphone/2018",
+     "values": [
+      "12 September 2018",
+      "5.8 inch",
+      "A12",
+      "Two",
+      "Face ID",
+      "Lightning",
+      "iOS 12"
+     ]
+    },
+    {
+     "name": "iPhone XS Max",
+     "image": "iphone/xsmax-2018",
+     "values": [
+      "12 September 2018",
+      "6.5 inch",
+      "A12",
+      "Two",
+      "Face ID",
+      "Lightning",
+      "iOS 12"
+     ]
+    },
+    {
+     "name": "iPhone XR",
+     "image": "iphone/xr-2018",
+     "values": [
+      "12 September 2018",
+      "6.1 inch",
+      "A12",
+      "One",
+      "Face ID",
+      "Lightning",
+      "iOS 12"
+     ]
+    },
+    {
+     "name": "iPhone X",
+     "image": "iphone/2017",
+     "values": [
+      "12 September 2017",
+      "5.8 inch",
+      "A11",
+      "Two",
+      "Face ID",
+      "Lightning",
+      "iOS 11"
+     ]
+    },
+    {
+     "name": "iPhone 8",
+     "image": "iphone/eight-2017",
+     "values": [
+      "12 September 2017",
+      "4.7 inch",
+      "A11",
+      "One",
+      "Touch ID",
+      "Lightning",
+      "iOS 11"
+     ]
+    },
+    {
+     "name": "iPhone 8 Plus",
+     "image": "iphone/plus-2017",
+     "values": [
+      "12 September 2017",
+      "5.5 inch",
+      "A11",
+      "Two",
+      "Touch ID",
+      "Lightning",
+      "iOS 11"
+     ]
+    },
+    {
+     "name": "iPhone 7",
+     "image": "iphone/2016",
+     "values": [
+      "7 September 2016",
+      "4.7 inch",
+      "A10",
+      "One",
+      "Touch ID",
+      "Lightning",
+      "iOS 10"
+     ]
+    },
+    {
+     "name": "iPhone 7 Plus",
+     "image": "iphone/plus-2016",
+     "values": [
+      "7 September 2016",
+      "5.5 inch",
+      "A10",
+      "Two",
+      "Touch ID",
+      "Lightning",
+      "iOS 10"
+     ]
+    },
+    {
+     "name": "iPhone SE, 2016",
+     "image": "iphone/se-2016",
+     "values": [
+      "21 March 2016",
+      "4 inch",
+      "A9",
+      "One",
+      "Touch ID",
+      "Lightning",
+      "iOS 9"
+     ]
+    },
+    {
+     "name": "iPhone 6s",
+     "image": "iphone/2015",
+     "values": [
+      "9 September 2015",
+      "4.7 inch",
+      "A9",
+      "One",
+      "Touch ID",
+      "Lightning",
+      "iOS 9"
+     ]
+    },
+    {
+     "name": "iPhone 6s Plus",
+     "image": "iphone/plus-2015",
+     "values": [
+      "9 September 2015",
+      "5.5 inch",
+      "A9",
+      "One",
+      "Touch ID",
+      "Lightning",
+      "iOS 9"
+     ]
+    },
+    {
+     "name": "iPhone 6",
+     "image": "iphone/2014",
+     "values": [
+      "9 September 2014",
+      "4.7 inch",
+      "A8",
+      "One",
+      "Touch ID",
+      "Lightning",
+      "iOS 8"
+     ]
+    },
+    {
+     "name": "iPhone 6 Plus",
+     "image": "iphone/plus-2014",
+     "values": [
+      "9 September 2014",
+      "5.5 inch",
+      "A8",
+      "One",
+      "Touch ID",
+      "Lightning",
+      "iOS 8"
+     ]
+    },
+    {
+     "name": "iPhone 5s",
+     "image": "iphone/2013",
+     "values": [
+      "10 September 2013",
+      "4 inch",
+      "A7",
+      "One",
+      "Touch ID",
+      "Lightning",
+      "iOS 7"
+     ]
+    },
+    {
+     "name": "iPhone 5c",
+     "image": "iphone/c-2013",
+     "values": [
+      "10 September 2013",
+      "4 inch",
+      "A6",
+      "One",
+      "Passcode",
+      "Lightning",
+      "iOS 7"
+     ]
+    },
+    {
+     "name": "iPhone 5",
+     "image": "iphone/2012",
+     "values": [
+      "12 September 2012",
+      "4 inch",
+      "A6",
+      "One",
+      "Passcode",
+      "Lightning",
+      "iOS 6"
+     ]
+    },
+    {
+     "name": "iPhone 4S",
+     "image": "iphone/2011",
+     "values": [
+      "4 October 2011",
+      "3.5 inch",
+      "A5",
+      "One",
+      "Passcode",
+      "30-pin dock connector",
+      "iOS 5"
+     ]
+    },
+    {
+     "name": "iPhone 4",
+     "image": "iphone/2010",
+     "values": [
+      "7 June 2010",
+      "3.5 inch",
+      "A4",
+      "One",
+      "Passcode",
+      "30-pin dock connector",
+      "iOS 4"
+     ]
+    },
+    {
+     "name": "iPhone 3GS",
+     "image": "iphone/2009",
+     "values": [
+      "8 June 2009",
+      "3.5 inch",
+      "Made by Samsung",
+      "One",
+      "Passcode",
+      "30-pin dock connector",
+      "iPhone OS 3"
+     ]
+    },
+    {
+     "name": "iPhone 3G",
+     "image": "iphone/2008",
+     "values": [
+      "9 June 2008",
+      "3.5 inch",
+      "Made by Samsung",
+      "One",
+      "Passcode",
+      "30-pin dock connector",
+      "iPhone OS 2"
+     ]
+    },
+    {
+     "name": "iPhone",
+     "image": "iphone/2007",
+     "values": [
+      "9 January 2007",
+      "3.5 inch",
+      "Made by Samsung",
+      "One",
+      "Passcode",
+      "30-pin dock connector",
+      "iPhone OS 1"
+     ]
+    }
+   ],
+   "rows": [
+    "Announced",
+    "Screen",
+    "Chip",
+    "Cameras on the back",
+    "Unlocking",
+    "Charging",
+    "Came with"
+   ]
+  }
+ },
+ "macbook": {
+  "name": "MacBook",
+  "plural": "MacBooks",
+  "first": "2006",
+  "menu": [
+   "Overview",
+   "All models",
+   "Compare",
+   "History"
+  ],
+  "chips": [
+   "All",
+   "Pro",
+   "Air",
+   "MacBook"
+  ],
+  "filters": [
+   "Every change",
+   "Charging",
+   "Screen",
+   "Keys",
+   "Chip",
+   "Shape"
+  ],
+  "hero": {
+   "name": "MacBook Pro",
+   "text": "Now with a PROLED XDR display that you can touch.",
+   "image": "macbook/macbook-pro-proled-xdr-14"
+  },
+  "cards": [
+   {
+    "name": "MacBook Air",
+    "text": "Thin, silent, and up to 18 hours on a charge.",
+    "image": "macbook/macbook-air-13"
+   },
+   {
+    "name": "MacBook Neo",
+    "text": "The new one, in four colours.",
+    "image": "macbook/macbook-neo"
+   }
+  ],
+  "news": [
+   {
+    "name": "Touch comes to the Mac",
+    "text": "The MacBook Pro with PROLED XDR display reacts to your fingers."
+   },
+   {
+    "name": "The Dynamic Island too",
+    "text": "It moves from the iPhone to the top of the screen."
+   },
+   {
+    "name": "A new, cheaper MacBook",
+    "text": "MacBook Neo comes in four colours, with the chip of an iPhone."
+   }
+  ],
+  "story": [
+   "Twenty years of MacBook",
+   "From 2006 to today, and what changed each time."
+  ],
+  "years": [
+   {
+    "year": "2026",
+    "models": [
+     {
+      "name": "MacBook Pro",
+      "info": "PROLED XDR · 14 and 16 inch",
+      "tag": "Pro",
+      "id": "macbook-pro-proled-xdr-14-2026",
+      "image": "macbook/macbook-pro-proled-xdr-14",
+      "facts": {
+       "Announced": "28 October 2026",
+       "In stores": "6 November 2026",
+       "Sizes": "14 and 16 inch",
+       "Chip": "M5 Pro or M5 Max",
+       "Memory": "Up to 128 GB",
+       "Battery": "Up to 24 hours",
+       "Ports": "Three Thunderbolt 5, HDMI, SD card, MagSafe and headphones",
+       "Colours": "Silver and Space Black"
+      },
+      "under": "With PROLED XDR display, 2026",
+      "line": "The first Mac with a touch screen, now thinner and lighter.",
+      "versus": "Next to the MacBook Pro from earlier in 2026.",
+      "colours": [
+       {
+        "name": "Silver",
+        "hex": "#DADBDD"
+       },
+       {
+        "name": "Space Black",
+        "hex": "#2E2E30"
+       }
+      ],
+      "changed": [
+       [
+        "Display",
+        "Liquid Retina XDR",
+        "PROLED XDR"
+       ],
+       [
+        "Touch",
+        "Trackpad only",
+        "Trackpad and screen"
+       ],
+       [
+        "Camera",
+        "In a notch",
+        "In the Dynamic Island"
+       ],
+       [
+        "Apple logo",
+        "Dark",
+        "Lights up again"
+       ],
+       [
+        "Storage",
+        "Up to 8 TB",
+        "Up to 16 TB"
+       ],
+       [
+        "Weight, 14 inch",
+        "3.5 pounds",
+        "3 pounds"
+       ]
+      ],
+      "source": "Apple Newsroom, MacRumors"
+     },
+     {
+      "name": "MacBook Pro",
+      "info": "14 inch · M6",
+      "tag": "Pro",
+      "id": "macbook-pro-14-m6-2026",
+      "image": "macbook/macbook-pro-14-m6",
+      "facts": {
+       "Released": "2026",
+       "What it is": "14 inch · M6",
+       "New that year": "Look → Touch"
+      }
+     },
+     {
+      "name": "MacBook Pro",
+      "info": "14 and 16 inch · M5 Pro or M5 Max",
+      "tag": "Pro",
+      "id": "macbook-pro-14-2026",
+      "image": "macbook/macbook-pro-14",
+      "facts": {
+       "Released": "2026",
+       "What it is": "14 and 16 inch · M5 Pro or M5 Max",
+       "New that year": "Look → Touch"
+      }
+     },
+     {
+      "name": "MacBook Air",
+      "info": "13 and 15 inch · M5",
+      "tag": "Air",
+      "id": "macbook-air-13-2026",
+      "image": "macbook/macbook-air-13",
+      "facts": {
+       "Released": "2026",
+       "What it is": "13 and 15 inch · M5",
+       "New that year": "Look → Touch"
+      }
+     },
+     {
+      "name": "MacBook Neo",
+      "info": "13 inch · A18 Pro",
+      "tag": "MacBook",
+      "id": "macbook-neo-2026",
+      "image": "macbook/macbook-neo",
+      "facts": {
+       "Released": "2026",
+       "What it is": "13 inch · A18 Pro",
+       "New that year": "Look → Touch"
+      }
+     }
+    ]
+   },
+   {
+    "year": "2025",
+    "models": [
+     {
+      "name": "MacBook Pro",
+      "info": "14 inch · M5",
+      "tag": "Pro",
+      "id": "macbook-pro-14-2025",
+      "image": "macbook/macbook-pro-14",
+      "facts": {
+       "Released": "2025",
+       "What it is": "14 inch · M5"
+      }
+     },
+     {
+      "name": "MacBook Air",
+      "info": "13 and 15 inch · M4",
+      "tag": "Air",
+      "id": "macbook-air-15-2025",
+      "image": "macbook/macbook-air-15",
+      "facts": {
+       "Released": "2025",
+       "What it is": "13 and 15 inch · M4"
+      }
+     }
+    ]
+   },
+   {
+    "year": "2024",
+    "models": [
+     {
+      "name": "MacBook Pro",
+      "info": "14 and 16 inch · 2024",
+      "tag": "Pro",
+      "id": "macbook-pro-16-2024",
+      "image": "macbook/macbook-pro-16",
+      "facts": {
+       "Released": "2024",
+       "What it is": "14 and 16 inch · 2024"
+      }
+     },
+     {
+      "name": "MacBook Air",
+      "info": "13 and 15 inch · M3",
+      "tag": "Air",
+      "id": "macbook-air-13-midnight-2024",
+      "image": "macbook/macbook-air-13-midnight",
+      "facts": {
+       "Released": "2024",
+       "What it is": "13 and 15 inch · M3"
+      }
+     }
+    ]
+   },
+   {
+    "year": "2023",
+    "models": [
+     {
+      "name": "MacBook Air 15",
+      "info": "New shape in 2023",
+      "tag": "Air",
+      "id": "macbook-air-15",
+      "image": "macbook/macbook-air-15",
+      "facts": {
+       "Released": "2023",
+       "What it is": "New shape in 2023"
+      }
+     }
+    ]
+   },
+   {
+    "year": "2022",
+    "models": [
+     {
+      "name": "MacBook Air 13",
+      "info": "New shape in 2022",
+      "tag": "Air",
+      "id": "macbook-air-13",
+      "image": "macbook/macbook-air-13",
+      "facts": {
+       "Released": "2022",
+       "What it is": "New shape in 2022",
+       "New that year": "Wedge → Flat"
+      }
+     }
+    ]
+   },
+   {
+    "year": "2021",
+    "models": [
+     {
+      "name": "MacBook Pro 14",
+      "info": "New shape in 2021",
+      "tag": "Pro",
+      "id": "macbook-pro-14",
+      "image": "macbook/macbook-pro-14",
+      "facts": {
+       "Released": "2021",
+       "What it is": "New shape in 2021",
+       "New that year": "USB-C → MagSafe again"
+      }
+     },
+     {
+      "name": "MacBook Pro 16",
+      "info": "New shape in 2021",
+      "tag": "Pro",
+      "id": "macbook-pro-16",
+      "image": "macbook/macbook-pro-16",
+      "facts": {
+       "Released": "2021",
+       "What it is": "New shape in 2021",
+       "New that year": "USB-C → MagSafe again"
+      }
+     }
+    ]
+   },
+   {
+    "year": "2019",
+    "models": [
+     {
+      "name": "MacBook Pro 16 with Touch Bar",
+      "info": "New shape in 2019",
+      "tag": "Pro",
+      "id": "macbook-pro-16-with-touch-bar",
+      "image": "macbook/macbook-pro-16-with-touch-bar",
+      "facts": {
+       "Released": "2019",
+       "What it is": "New shape in 2019"
+      }
+     }
+    ]
+   },
+   {
+    "year": "2018",
+    "models": [
+     {
+      "name": "MacBook Air Retina",
+      "info": "New shape in 2018",
+      "tag": "Air",
+      "id": "macbook-air-retina",
+      "image": "macbook/macbook-air-retina",
+      "facts": {
+       "Released": "2018",
+       "What it is": "New shape in 2018",
+       "New that year": "Password → Touch ID"
+      }
+     }
+    ]
+   },
+   {
+    "year": "2016",
+    "models": [
+     {
+      "name": "MacBook Pro 15 with Touch Bar",
+      "info": "New shape in 2016",
+      "tag": "Pro",
+      "id": "macbook-pro-15-with-touch-bar",
+      "image": "macbook/macbook-pro-15-with-touch-bar",
+      "facts": {
+       "Released": "2016",
+       "What it is": "New shape in 2016",
+       "New that year": "MagSafe → USB-C"
+      }
+     },
+     {
+      "name": "MacBook Pro 13 with Touch Bar",
+      "info": "New shape in 2016",
+      "tag": "Pro",
+      "id": "macbook-pro-13-with-touch-bar",
+      "image": "macbook/macbook-pro-13-with-touch-bar",
+      "facts": {
+       "Released": "2016",
+       "What it is": "New shape in 2016",
+       "New that year": "MagSafe → USB-C"
+      }
+     },
+     {
+      "name": "MacBook Pro 13",
+      "info": "New shape in 2016",
+      "tag": "Pro",
+      "id": "macbook-pro-13-2016",
+      "image": "macbook/macbook-pro-13-2016",
+      "facts": {
+       "Released": "2016",
+       "What it is": "New shape in 2016",
+       "New that year": "MagSafe → USB-C"
+      }
+     }
+    ]
+   },
+   {
+    "year": "2015",
+    "models": [
+     {
+      "name": "MacBook 12",
+      "info": "New shape in 2015",
+      "tag": "MacBook",
+      "id": "macbook-12",
+      "image": "macbook/macbook-12",
+      "facts": {
+       "Released": "2015",
+       "What it is": "New shape in 2015",
+       "New that year": "Many ports → One USB-C port"
+      }
+     }
+    ]
+   },
+   {
+    "year": "2012",
+    "models": [
+     {
+      "name": "MacBook Pro 15 Retina",
+      "info": "New shape in 2012",
+      "tag": "Pro",
+      "id": "macbook-pro-15-retina",
+      "image": "macbook/macbook-pro-15-retina",
+      "facts": {
+       "Released": "2012",
+       "What it is": "New shape in 2012",
+       "New that year": "Normal screen → Retina"
+      }
+     },
+     {
+      "name": "MacBook Pro 13 Retina",
+      "info": "New shape in 2012",
+      "tag": "Pro",
+      "id": "macbook-pro-13-retina",
+      "image": "macbook/macbook-pro-13-retina",
+      "facts": {
+       "Released": "2012",
+       "What it is": "New shape in 2012",
+       "New that year": "Normal screen → Retina"
+      }
+     }
+    ]
+   },
+   {
+    "year": "2010",
+    "models": [
+     {
+      "name": "MacBook Air 13",
+      "info": "New shape in 2010",
+      "tag": "Air",
+      "id": "macbook-air-13-2010",
+      "image": "macbook/macbook-air-13-2010",
+      "facts": {
+       "Released": "2010",
+       "What it is": "New shape in 2010",
+       "New that year": "Hard disk → Flash storage"
+      }
+     },
+     {
+      "name": "MacBook Air 11",
+      "info": "New shape in 2010",
+      "tag": "Air",
+      "id": "macbook-air-11-2010",
+      "image": "macbook/macbook-air-11-2010",
+      "facts": {
+       "Released": "2010",
+       "What it is": "New shape in 2010",
+       "New that year": "Hard disk → Flash storage"
+      }
+     }
+    ]
+   },
+   {
+    "year": "2009",
+    "models": [
+     {
+      "name": "MacBook Pro 17 unibody",
+      "info": "New shape in 2009",
+      "tag": "Pro",
+      "id": "macbook-pro-17-unibody",
+      "image": "macbook/macbook-pro-17-unibody",
+      "facts": {
+       "Released": "2009",
+       "What it is": "New shape in 2009"
+      }
+     },
+     {
+      "name": "MacBook Pro 13 unibody",
+      "info": "New shape in 2009",
+      "tag": "Pro",
+      "id": "macbook-pro-13-unibody",
+      "image": "macbook/macbook-pro-13-unibody",
+      "facts": {
+       "Released": "2009",
+       "What it is": "New shape in 2009"
+      }
+     },
+     {
+      "name": "MacBook white unibody",
+      "info": "New shape in 2009",
+      "tag": "MacBook",
+      "id": "macbook-white-unibody",
+      "image": "macbook/macbook-white-unibody",
+      "facts": {
+       "Released": "2009",
+       "What it is": "New shape in 2009"
+      }
+     }
+    ]
+   },
+   {
+    "year": "2008",
+    "models": [
+     {
+      "name": "MacBook Pro 15 unibody",
+      "info": "New shape in 2008",
+      "tag": "Pro",
+      "id": "macbook-pro-15-unibody",
+      "image": "macbook/macbook-pro-15-unibody",
+      "facts": {
+       "Released": "2008",
+       "What it is": "New shape in 2008",
+       "New that year": "Many parts → One piece of aluminium"
+      }
+     },
+     {
+      "name": "MacBook aluminium",
+      "info": "New shape in 2008",
+      "tag": "MacBook",
+      "id": "macbook-aluminium",
+      "image": "macbook/macbook-aluminium",
+      "facts": {
+       "Released": "2008",
+       "What it is": "New shape in 2008",
+       "New that year": "Many parts → One piece of aluminium"
+      }
+     },
+     {
+      "name": "MacBook Air",
+      "info": "New shape in 2008",
+      "tag": "Air",
+      "id": "macbook-air-2008",
+      "image": "macbook/macbook-air-2008",
+      "facts": {
+       "Released": "2008",
+       "What it is": "New shape in 2008",
+       "New that year": "Many parts → One piece of aluminium"
+      }
+     }
+    ]
+   },
+   {
+    "year": "2006",
+    "models": [
+     {
+      "name": "MacBook Pro 17",
+      "info": "New shape in 2006",
+      "tag": "Pro",
+      "id": "macbook-pro-17-2006",
+      "image": "macbook/macbook-pro-17-2006",
+      "facts": {
+       "Released": "2006",
+       "What it is": "New shape in 2006",
+       "New that year": "PowerPC → Intel"
+      }
+     },
+     {
+      "name": "MacBook Pro 15",
+      "info": "New shape in 2006",
+      "tag": "Pro",
+      "id": "macbook-pro-15-2006",
+      "image": "macbook/macbook-pro-15-2006",
+      "facts": {
+       "Released": "2006",
+       "What it is": "New shape in 2006",
+       "New that year": "PowerPC → Intel"
+      }
+     },
+     {
+      "name": "MacBook white",
+      "info": "New shape in 2006",
+      "tag": "MacBook",
+      "id": "macbook-white-2006",
+      "image": "macbook/macbook-white-2006",
+      "facts": {
+       "Released": "2006",
+       "What it is": "New shape in 2006",
+       "New that year": "PowerPC → Intel"
+      }
+     },
+     {
+      "name": "MacBook black",
+      "info": "New shape in 2006",
+      "tag": "MacBook",
+      "id": "macbook-black",
+      "image": "macbook/macbook-black",
+      "facts": {
+       "Released": "2006",
+       "What it is": "New shape in 2006",
+       "New that year": "PowerPC → Intel"
+      }
+     }
+    ]
+   }
+  ],
+  "history": [
+   {
+    "year": "2006",
+    "name": "MacBook Pro and MacBook",
+    "old": "PowerPC",
+    "new": "Intel",
+    "note": "Also new: MagSafe and a camera in the lid.",
+    "tags": [
+     "Chip",
+     "Charging"
+    ],
+    "image": "macbook/macbook-white-2006"
+   },
+   {
+    "year": "2008",
+    "name": "MacBook Air and a new MacBook Pro",
+    "old": "Many parts",
+    "new": "One piece of aluminium",
+    "note": "The case is cut from a single block.",
+    "tags": [
+     "Shape"
+    ],
+    "image": "macbook/macbook-air-2008"
+   },
+   {
+    "year": "2010",
+    "name": "MacBook Air",
+    "old": "Hard disk",
+    "new": "Flash storage",
+    "note": "Now in every MacBook Air.",
+    "tags": [],
+    "image": "macbook/macbook-air-13-2010"
+   },
+   {
+    "year": "2012",
+    "name": "MacBook Pro with Retina display",
+    "old": "Normal screen",
+    "new": "Retina",
+    "note": "Thinner, and with HDMI.",
+    "tags": [
+     "Screen"
+    ],
+    "image": "macbook/macbook-pro-15-retina"
+   },
+   {
+    "year": "2015",
+    "name": "MacBook, 12 inch",
+    "old": "Many ports",
+    "new": "One USB-C port",
+    "note": "The first Mac with USB-C, and it has no fan.",
+    "tags": [
+     "Charging",
+     "Shape"
+    ],
+    "image": "macbook/macbook-12"
+   },
+   {
+    "year": "2016",
+    "name": "MacBook Pro with Touch Bar",
+    "old": "MagSafe",
+    "new": "USB-C",
+    "note": "A Touch Bar in place of the function keys, and Touch ID.",
+    "tags": [
+     "Charging",
+     "Keys"
+    ],
+    "image": "macbook/macbook-pro-15-with-touch-bar"
+   },
+   {
+    "year": "2018",
+    "name": "MacBook Air",
+    "old": "Password",
+    "new": "Touch ID",
+    "note": "The Air gets a Retina display too.",
+    "tags": [
+     "Screen",
+     "Keys"
+    ],
+    "image": "macbook/macbook-air-retina"
+   },
+   {
+    "year": "2020",
+    "name": "MacBook Air and MacBook Pro 13",
+    "old": "Intel",
+    "new": "Apple M1",
+    "note": "The first Macs with Apple’s own chip.",
+    "tags": [
+     "Chip"
+    ],
+    "image": "macbook/macbook-air-retina"
+   },
+   {
+    "year": "2021",
+    "name": "MacBook Pro, 14 and 16 inch",
+    "old": "USB-C",
+    "new": "MagSafe again",
+    "note": "HDMI, the SD card and the function keys come back too.",
+    "tags": [
+     "Charging",
+     "Keys"
+    ],
+    "image": "macbook/macbook-pro-14"
+   },
+   {
+    "year": "2022",
+    "name": "MacBook Air",
+    "old": "Wedge",
+    "new": "Flat",
+    "note": "A new shape for the first time since 2010.",
+    "tags": [
+     "Shape",
+     "Charging"
+    ],
+    "image": "macbook/macbook-air-13"
+   },
+   {
+    "year": "2026",
+    "name": "MacBook Pro with PROLED XDR",
+    "old": "Look",
+    "new": "Touch",
+    "note": "The first Mac with a touch screen.",
+    "tags": [
+     "Screen"
+    ],
+    "image": "macbook/macbook-pro-proled-xdr-14"
+   }
+  ],
+  "stage": {
+   "title": "From the first MacBook to today",
+   "start": "2015"
+  },
+  "compare": {
+   "models": [
+    {
+     "name": "MacBook Neo",
+     "image": "macbook/macbook-neo",
+     "values": [
+      "A18 Pro",
+      "13 inch, 500 nits",
+      "Up to 16 hours",
+      "USB-C",
+      "Two USB-C",
+      "Silver, Blush, Citrus, Indigo",
+      "11 March 2026"
+     ]
+    },
+    {
+     "name": "MacBook Air 13",
+     "image": "macbook/macbook-air-13",
+     "values": [
+      "M5",
+      "13.6 inch, 500 nits",
+      "Up to 18 hours",
+      "MagSafe",
+      "Two Thunderbolt 4",
+      "Sky Blue, Midnight, Starlight, Silver",
+      "11 March 2026"
+     ]
+    },
+    {
+     "name": "MacBook Pro 14",
+     "image": "macbook/macbook-pro-14-m6",
+     "values": [
+      "M6",
+      "14 inch, up to 1600 nits HDR",
+      "Up to 24 hours",
+      "MagSafe",
+      "Three Thunderbolt 4, HDMI, SD card",
+      "Silver, Space Black",
+      "6 November 2026"
+     ]
+    }
+   ],
+   "rows": [
+    "Chip",
+    "Screen",
+    "Battery",
+    "Charging",
+    "Ports",
+    "Colours",
+    "Released"
+   ]
+  }
+ },
+ "airpods": {
+  "name": "AirPods",
+  "plural": "AirPods",
+  "first": "2016",
+  "menu": [
+   "Overview",
+   "All models",
+   "Compare",
+   "History"
+  ],
+  "chips": [
+   "All",
+   "AirPods",
+   "Pro",
+   "Max"
+  ],
+  "filters": [
+   "Every change",
+   "Sound",
+   "Charging",
+   "Shape",
+   "Health"
+  ],
+  "hero": {
+   "name": "AirPods 5",
+   "text": "Now both versions keep the noise out.",
+   "image": "airpods/airpods-5"
+  },
+  "cards": [
+   {
+    "name": "AirPods Pro 3",
+    "text": "They measure your heart rate while you train.",
+    "image": "airpods/airpods-pro-3"
+   },
+   {
+    "name": "AirPods Max 2",
+    "text": "Over your ears, with noise cancelling up to 1.5 times better.",
+    "image": "airpods/airpods-max-2"
+   }
+  ],
+  "news": [
+   {
+    "name": "Quiet for everyone",
+    "text": "Every pair of AirPods now has noise cancelling."
+   },
+   {
+    "name": "An hour longer",
+    "text": "AirPods 5 play up to five hours with noise cancelling on."
+   },
+   {
+    "name": "A new AirPods Max",
+    "text": "The second version has the H2 chip."
+   }
+  ],
+  "story": [
+   "Ten years of AirPods",
+   "From the first pair in 2016 to today."
+  ],
+  "years": [
+   {
+    "year": "2026",
+    "models": [
+     {
+      "name": "AirPods 5",
+      "info": "With or without wireless charging case",
+      "tag": "AirPods",
+      "id": "airpods-5",
+      "image": "airpods/airpods-5",
+      "facts": {
+       "Released": "2026",
+       "What it is": "With or without wireless charging case",
+       "New that year": "In one version → In both versions"
+      }
+     },
+     {
+      "name": "AirPods Max 2",
+      "info": "H2 chip",
+      "tag": "Max",
+      "id": "airpods-max-2",
+      "image": "airpods/airpods-max-2",
+      "facts": {
+       "Released": "2026",
+       "What it is": "H2 chip",
+       "New that year": "In one version → In both versions"
+      }
+     }
+    ]
+   },
+   {
+    "year": "2025",
+    "models": [
+     {
+      "name": "AirPods Pro 3",
+      "info": "Heart rate sensor",
+      "tag": "Pro",
+      "id": "airpods-pro-3",
+      "image": "airpods/airpods-pro-3",
+      "facts": {
+       "Announced": "9 September 2025",
+       "In stores": "19 September 2025",
+       "Battery": "Up to 8 hours with noise cancelling",
+       "Translation": "Live, with your iPhone"
+      },
+      "under": "Released in 2025",
+      "line": "The first AirPods that measure your heart rate.",
+      "versus": "Next to AirPods Pro 2.",
+      "colours": [
+       {
+        "name": "White",
+        "hex": "#F4F4F3"
+       }
+      ],
+      "changed": [
+       [
+        "Noise cancelling",
+        "Good",
+        "Up to twice as much noise removed"
+       ],
+       [
+        "Battery, noise cancelling on",
+        "6 hours",
+        "8 hours"
+       ],
+       [
+        "Heart rate",
+        "No",
+        "Yes, for over 50 kinds of workout"
+       ],
+       [
+        "Protection",
+        "IP54",
+        "IP57"
+       ]
+      ],
+      "source": "Apple Newsroom, Wikipedia"
+     }
+    ]
+   },
+   {
+    "year": "2024",
+    "models": [
+     {
+      "name": "AirPods 4",
+      "info": "With or without noise cancelling",
+      "tag": "AirPods",
+      "id": "airpods-4",
+      "image": "airpods/airpods-4",
+      "facts": {
+       "Released": "2024",
+       "What it is": "With or without noise cancelling",
+       "New that year": "Only in the Pro → Noise cancelling"
+      }
+     },
+     {
+      "name": "AirPods Max",
+      "info": "Now with USB-C",
+      "tag": "Max",
+      "id": "airpods-max-1-usb-c",
+      "image": "airpods/airpods-max-1-usb-c",
+      "facts": {
+       "Released": "2024",
+       "What it is": "Now with USB-C",
+       "New that year": "Only in the Pro → Noise cancelling"
+      }
+     }
+    ]
+   },
+   {
+    "year": "2023",
+    "models": [
+     {
+      "name": "AirPods Pro 2",
+      "info": "Now with USB-C",
+      "tag": "Pro",
+      "id": "airpods-pro-2-2023",
+      "image": "airpods/airpods-pro-2",
+      "facts": {
+       "Released": "2023",
+       "What it is": "Now with USB-C",
+       "New that year": "Lightning → USB-C"
+      }
+     }
+    ]
+   },
+   {
+    "year": "2022",
+    "models": [
+     {
+      "name": "AirPods Pro 2",
+      "info": "Lightning",
+      "tag": "Pro",
+      "id": "airpods-pro-2-2022",
+      "image": "airpods/airpods-pro-2",
+      "facts": {
+       "Released": "2022",
+       "What it is": "Lightning"
+      }
+     }
+    ]
+   },
+   {
+    "year": "2021",
+    "models": [
+     {
+      "name": "AirPods 3",
+      "info": "Shorter stems",
+      "tag": "AirPods",
+      "id": "airpods-3",
+      "image": "airpods/airpods-3",
+      "facts": {
+       "Released": "2021",
+       "What it is": "Shorter stems",
+       "New that year": "Long stems → Short stems"
+      }
+     }
+    ]
+   },
+   {
+    "year": "2020",
+    "models": [
+     {
+      "name": "AirPods Max",
+      "info": "Lightning",
+      "tag": "Max",
+      "id": "airpods-max-1",
+      "image": "airpods/airpods-max-1",
+      "facts": {
+       "Released": "2020",
+       "What it is": "Lightning",
+       "New that year": "In your ear → Over your ears"
+      }
+     }
+    ]
+   },
+   {
+    "year": "2019",
+    "models": [
+     {
+      "name": "AirPods Pro",
+      "info": "The first with noise cancelling",
+      "tag": "Pro",
+      "id": "airpods-pro-1",
+      "image": "airpods/airpods-pro-1",
+      "facts": {
+       "Released": "2019",
+       "What it is": "The first with noise cancelling",
+       "New that year": "All sounds → Noise cancelling"
+      }
+     },
+     {
+      "name": "AirPods 2",
+      "info": "Same look as the first",
+      "tag": "AirPods",
+      "id": "airpods-2",
+      "image": "airpods/airpods-2",
+      "facts": {
+       "Released": "2019",
+       "What it is": "Same look as the first",
+       "New that year": "All sounds → Noise cancelling"
+      }
+     }
+    ]
+   },
+   {
+    "year": "2016",
+    "models": [
+     {
+      "name": "AirPods",
+      "info": "The first pair",
+      "tag": "AirPods",
+      "id": "airpods-1",
+      "image": "airpods/airpods-1",
+      "facts": {
+       "Released": "2016",
+       "What it is": "The first pair",
+       "New that year": "Cable → No cable"
+      }
+     }
+    ]
+   }
+  ],
+  "history": [
+   {
+    "year": "2016",
+    "name": "AirPods",
+    "old": "Cable",
+    "new": "No cable",
+    "note": "Shown together with the iPhone 7.",
+    "tags": [
+     "Shape"
+    ],
+    "image": "airpods/airpods-1"
+   },
+   {
+    "year": "2019",
+    "name": "AirPods Pro",
+    "old": "All sounds",
+    "new": "Noise cancelling",
+    "note": "With soft tips.",
+    "tags": [
+     "Sound",
+     "Shape"
+    ],
+    "image": "airpods/airpods-pro-1"
+   },
+   {
+    "year": "2020",
+    "name": "AirPods Max",
+    "old": "In your ear",
+    "new": "Over your ears",
+    "note": "The first big AirPods.",
+    "tags": [
+     "Shape"
+    ],
+    "image": "airpods/airpods-max-1"
+   },
+   {
+    "year": "2021",
+    "name": "AirPods 3",
+    "old": "Long stems",
+    "new": "Short stems",
+    "note": "Sound from all around, and safe in the rain.",
+    "tags": [
+     "Shape",
+     "Sound"
+    ],
+    "image": "airpods/airpods-3"
+   },
+   {
+    "year": "2023",
+    "name": "AirPods Pro 2",
+    "old": "Lightning",
+    "new": "USB-C",
+    "note": "The case gets the same plug as the iPhone 15.",
+    "tags": [
+     "Charging"
+    ],
+    "image": "airpods/airpods-pro-2"
+   },
+   {
+    "year": "2024",
+    "name": "AirPods 4",
+    "old": "Only in the Pro",
+    "new": "Noise cancelling",
+    "note": "Now also without soft tips.",
+    "tags": [
+     "Sound"
+    ],
+    "image": "airpods/airpods-4"
+   },
+   {
+    "year": "2025",
+    "name": "AirPods Pro 3",
+    "old": "Listen",
+    "new": "Heart rate",
+    "note": "And live translation.",
+    "tags": [
+     "Health",
+     "Sound"
+    ],
+    "image": "airpods/airpods-pro-3"
+   },
+   {
+    "year": "2026",
+    "name": "AirPods 5",
+    "old": "In one version",
+    "new": "In both versions",
+    "note": "Noise cancelling for everyone.",
+    "tags": [
+     "Sound"
+    ],
+    "image": "airpods/airpods-5"
+   }
+  ],
+  "stage": {
+   "title": "From the first AirPods to today",
+   "start": "2025"
+  },
+  "compare": {
+   "models": [
+    {
+     "name": "AirPods 5",
+     "image": "airpods/airpods-5",
+     "values": [
+      "In your ear, open",
+      "Yes",
+      "Yes",
+      "9 September 2026"
+     ]
+    },
+    {
+     "name": "AirPods Pro 3",
+     "image": "airpods/airpods-pro-3",
+     "values": [
+      "In your ear, with soft tips",
+      "Yes, the strongest in the ear",
+      "Yes",
+      "9 September 2025"
+     ]
+    },
+    {
+     "name": "AirPods Max 2",
+     "image": "airpods/airpods-max-2",
+     "values": [
+      "Over your ears",
+      "Yes",
+      "Yes",
+      "16 March 2026"
+     ]
+    }
+   ],
+   "rows": [
+    "How you wear them",
+    "Noise cancelling",
+    "Live Translation",
+    "Announced"
+   ]
+  }
+ },
+ "ipod": {
+  "name": "iPod",
+  "plural": "iPods",
+  "first": "2001",
+  "menu": [
+   "History",
+   "All models"
+  ],
+  "chips": [
+   "All",
+   "Classic",
+   "mini",
+   "nano",
+   "shuffle",
+   "touch"
+  ],
+  "filters": [
+   "Every change",
+   "Controls",
+   "Screen",
+   "Charging",
+   "Shape"
+  ],
+  "hero": null,
+  "cards": [],
+  "news": [],
+  "story": null,
+  "years": [
+   {
+    "year": "2019",
+    "models": [
+     {
+      "name": "iPod touch 7",
+      "info": "Introduced in 2019",
+      "tag": "touch",
+      "id": "ipod-touch-7",
+      "image": "ipod/ipod-touch-7",
+      "facts": {
+       "Introduced": "2019",
+       "What it is": "Introduced in 2019"
+      }
+     }
+    ]
+   },
+   {
+    "year": "2015",
+    "models": [
+     {
+      "name": "iPod touch 6",
+      "info": "Introduced in 2015",
+      "tag": "touch",
+      "id": "ipod-touch-6",
+      "image": "ipod/ipod-touch-6",
+      "facts": {
+       "Introduced": "2015",
+       "What it is": "Introduced in 2015"
+      }
+     }
+    ]
+   },
+   {
+    "year": "2012",
+    "models": [
+     {
+      "name": "iPod touch 5",
+      "info": "Introduced in 2012",
+      "tag": "touch",
+      "id": "ipod-touch-5",
+      "image": "ipod/ipod-touch-5",
+      "facts": {
+       "Introduced": "2012",
+       "What it is": "Introduced in 2012",
+       "New that year": "30-pin plug → Lightning"
+      }
+     },
+     {
+      "name": "iPod nano 7",
+      "info": "Introduced in 2012",
+      "tag": "nano",
+      "id": "ipod-nano-7",
+      "image": "ipod/ipod-nano-7",
+      "facts": {
+       "Introduced": "2012",
+       "What it is": "Introduced in 2012",
+       "New that year": "30-pin plug → Lightning"
+      }
+     }
+    ]
+   },
+   {
+    "year": "2010",
+    "models": [
+     {
+      "name": "iPod touch 4",
+      "info": "Introduced in 2010",
+      "tag": "touch",
+      "id": "ipod-touch-4",
+      "image": "ipod/ipod-touch-4",
+      "facts": {
+       "Introduced": "2010",
+       "What it is": "Introduced in 2010",
+       "New that year": "Music → A camera too"
+      }
+     },
+     {
+      "name": "iPod nano 6",
+      "info": "Introduced in 2010",
+      "tag": "nano",
+      "id": "ipod-nano-6",
+      "image": "ipod/ipod-nano-6",
+      "facts": {
+       "Introduced": "2010",
+       "What it is": "Introduced in 2010",
+       "New that year": "Music → A camera too"
+      }
+     },
+     {
+      "name": "iPod shuffle 4",
+      "info": "Introduced in 2010",
+      "tag": "shuffle",
+      "id": "ipod-shuffle-4",
+      "image": "ipod/ipod-shuffle-4",
+      "facts": {
+       "Introduced": "2010",
+       "What it is": "Introduced in 2010",
+       "New that year": "Music → A camera too"
+      }
+     }
+    ]
+   },
+   {
+    "year": "2009",
+    "models": [
+     {
+      "name": "iPod shuffle 3",
+      "info": "Introduced in 2009",
+      "tag": "shuffle",
+      "id": "ipod-shuffle-3",
+      "image": "ipod/ipod-shuffle-3",
+      "facts": {
+       "Introduced": "2009",
+       "What it is": "Introduced in 2009"
+      }
+     },
+     {
+      "name": "iPod nano 5",
+      "info": "Introduced in 2009",
+      "tag": "nano",
+      "id": "ipod-nano-5",
+      "image": "ipod/ipod-nano-5",
+      "facts": {
+       "Introduced": "2009",
+       "What it is": "Introduced in 2009"
+      }
+     },
+     {
+      "name": "iPod touch 3",
+      "info": "Introduced in 2009",
+      "tag": "touch",
+      "id": "ipod-touch-3",
+      "image": "ipod/ipod-touch-3",
+      "facts": {
+       "Introduced": "2009",
+       "What it is": "Introduced in 2009"
+      }
+     }
+    ]
+   },
+   {
+    "year": "2008",
+    "models": [
+     {
+      "name": "iPod touch 2",
+      "info": "Introduced in 2008",
+      "tag": "touch",
+      "id": "ipod-touch-2",
+      "image": "ipod/ipod-touch-2",
+      "facts": {
+       "Introduced": "2008",
+       "What it is": "Introduced in 2008"
+      }
+     },
+     {
+      "name": "iPod nano 4",
+      "info": "Introduced in 2008",
+      "tag": "nano",
+      "id": "ipod-nano-4",
+      "image": "ipod/ipod-nano-4",
+      "facts": {
+       "Introduced": "2008",
+       "What it is": "Introduced in 2008"
+      }
+     }
+    ]
+   },
+   {
+    "year": "2007",
+    "models": [
+     {
+      "name": "iPod touch",
+      "info": "Introduced in 2007",
+      "tag": "touch",
+      "id": "ipod-touch",
+      "image": "ipod/ipod-touch",
+      "facts": {
+       "Introduced": "2007",
+       "What it is": "Introduced in 2007",
+       "New that year": "Click wheel → Touch screen"
+      }
+     },
+     {
+      "name": "iPod nano 3",
+      "info": "Introduced in 2007",
+      "tag": "nano",
+      "id": "ipod-nano-3",
+      "image": "ipod/ipod-nano-3",
+      "facts": {
+       "Introduced": "2007",
+       "What it is": "Introduced in 2007",
+       "New that year": "Click wheel → Touch screen"
+      }
+     },
+     {
+      "name": "iPod classic",
+      "info": "Introduced in 2007",
+      "tag": "Classic",
+      "id": "ipod-classic",
+      "image": "ipod/ipod-classic",
+      "facts": {
+       "Introduced": "2007",
+       "What it is": "Introduced in 2007",
+       "New that year": "Click wheel → Touch screen"
+      }
+     }
+    ]
+   },
+   {
+    "year": "2006",
+    "models": [
+     {
+      "name": "iPod nano 2",
+      "info": "Introduced in 2006",
+      "tag": "nano",
+      "id": "ipod-nano-2",
+      "image": "ipod/ipod-nano-2",
+      "facts": {
+       "Introduced": "2006",
+       "What it is": "Introduced in 2006"
+      }
+     },
+     {
+      "name": "iPod shuffle 2",
+      "info": "Introduced in 2006",
+      "tag": "shuffle",
+      "id": "ipod-shuffle-2",
+      "image": "ipod/ipod-shuffle-2",
+      "facts": {
+       "Introduced": "2006",
+       "What it is": "Introduced in 2006"
+      }
+     }
+    ]
+   },
+   {
+    "year": "2005",
+    "models": [
+     {
+      "name": "iPod mini 2",
+      "info": "Introduced in 2005",
+      "tag": "mini",
+      "id": "ipod-mini-2",
+      "image": "ipod/ipod-mini-2",
+      "facts": {
+       "Introduced": "2005",
+       "What it is": "Introduced in 2005",
+       "New that year": "iPod mini → Even smaller"
+      }
+     },
+     {
+      "name": "iPod shuffle",
+      "info": "Introduced in 2005",
+      "tag": "shuffle",
+      "id": "ipod-shuffle",
+      "image": "ipod/ipod-shuffle",
+      "facts": {
+       "Introduced": "2005",
+       "What it is": "Introduced in 2005",
+       "New that year": "iPod mini → Even smaller"
+      }
+     },
+     {
+      "name": "iPod nano",
+      "info": "Introduced in 2005",
+      "tag": "nano",
+      "id": "ipod-nano",
+      "image": "ipod/ipod-nano",
+      "facts": {
+       "Introduced": "September 2005",
+       "Colours": "White and black",
+       "Controls": "Click wheel",
+       "iPod ended": "10 May 2022"
+      },
+      "under": "Introduced in 2005",
+      "line": "Smaller than the iPod mini, and with a colour screen.",
+      "versus": "Next to the iPod mini.",
+      "colours": [
+       {
+        "name": "White",
+        "hex": "#F4F4F2"
+       },
+       {
+        "name": "Black",
+        "hex": "#1D1D1F"
+       }
+      ],
+      "changed": [
+       [
+        "Size",
+        "iPod mini",
+        "Smaller"
+       ],
+       [
+        "Screen",
+        "Grey",
+        "Colour"
+       ]
+      ],
+      "source": "Apple Support, Wikipedia"
+     },
+     {
+      "name": "iPod 5",
+      "info": "Introduced in 2005",
+      "tag": "Classic",
+      "id": "ipod-5",
+      "image": "ipod/ipod-5",
+      "facts": {
+       "Introduced": "2005",
+       "What it is": "Introduced in 2005",
+       "New that year": "iPod mini → Even smaller"
+      }
+     }
+    ]
+   },
+   {
+    "year": "2004",
+    "models": [
+     {
+      "name": "iPod, Click Wheel",
+      "info": "Introduced in 2004",
+      "tag": "Classic",
+      "id": "ipod-click-wheel",
+      "image": "ipod/ipod-click-wheel",
+      "facts": {
+       "Introduced": "2004",
+       "What it is": "Introduced in 2004",
+       "New that year": "Separate buttons → Click wheel"
+      }
+     },
+     {
+      "name": "iPod photo",
+      "info": "Introduced in 2004",
+      "tag": "Classic",
+      "id": "ipod-photo",
+      "image": "ipod/ipod-photo",
+      "facts": {
+       "Introduced": "2004",
+       "What it is": "Introduced in 2004",
+       "New that year": "Separate buttons → Click wheel"
+      }
+     },
+     {
+      "name": "iPod mini",
+      "info": "Introduced in 2004",
+      "tag": "mini",
+      "id": "ipod-mini",
+      "image": "ipod/ipod-mini",
+      "facts": {
+       "Introduced": "2004",
+       "What it is": "Introduced in 2004",
+       "New that year": "Separate buttons → Click wheel"
+      }
+     }
+    ]
+   },
+   {
+    "year": "2003",
+    "models": [
+     {
+      "name": "iPod, Dock Connector",
+      "info": "Introduced in 2003",
+      "tag": "Classic",
+      "id": "ipod-dock-connector",
+      "image": "ipod/ipod-dock-connector",
+      "facts": {
+       "Introduced": "2003",
+       "What it is": "Introduced in 2003",
+       "New that year": "No dock → Dock connector"
+      }
+     }
+    ]
+   },
+   {
+    "year": "2002",
+    "models": [
+     {
+      "name": "iPod, Touch Wheel",
+      "info": "Introduced in 2002",
+      "tag": "Classic",
+      "id": "ipod-touch-wheel",
+      "image": "ipod/ipod-touch-wheel",
+      "facts": {
+       "Introduced": "2002",
+       "What it is": "Introduced in 2002",
+       "New that year": "Turning wheel → Touch wheel"
+      }
+     }
+    ]
+   },
+   {
+    "year": "2001",
+    "models": [
+     {
+      "name": "iPod",
+      "info": "Introduced in 2001",
+      "tag": "Classic",
+      "id": "ipod",
+      "image": "ipod/ipod",
+      "facts": {
+       "Introduced": "2001",
+       "What it is": "Introduced in 2001",
+       "New that year": "Buttons → Scroll wheel"
+      }
+     }
+    ]
+   }
+  ],
+  "history": [
+   {
+    "year": "2001",
+    "name": "iPod",
+    "old": "Buttons",
+    "new": "Scroll wheel",
+    "note": "The wheel really turns. Shown on 23 October.",
+    "tags": [
+     "Controls"
+    ],
+    "image": "ipod/ipod"
+   },
+   {
+    "year": "2002",
+    "name": "iPod",
+    "old": "Turning wheel",
+    "new": "Touch wheel",
+    "note": "Nothing moves anymore.",
+    "tags": [
+     "Controls"
+    ],
+    "image": "ipod/ipod-touch-wheel"
+   },
+   {
+    "year": "2003",
+    "name": "iPod",
+    "old": "No dock",
+    "new": "Dock connector",
+    "note": "A new plug at the bottom.",
+    "tags": [
+     "Charging"
+    ],
+    "image": "ipod/ipod-dock-connector"
+   },
+   {
+    "year": "2004",
+    "name": "iPod mini",
+    "old": "Separate buttons",
+    "new": "Click wheel",
+    "note": "The iPod photo gets a colour screen in the same year.",
+    "tags": [
+     "Controls",
+     "Screen"
+    ],
+    "image": "ipod/ipod-mini"
+   },
+   {
+    "year": "2005",
+    "name": "iPod nano",
+    "old": "iPod mini",
+    "new": "Even smaller",
+    "note": "Now with a colour screen.",
+    "tags": [
+     "Shape",
+     "Screen"
+    ],
+    "image": "ipod/ipod-nano"
+   },
+   {
+    "year": "2007",
+    "name": "iPod touch",
+    "old": "Click wheel",
+    "new": "Touch screen",
+    "note": "The big screen of the iPhone.",
+    "tags": [
+     "Controls",
+     "Screen"
+    ],
+    "image": "ipod/ipod-touch"
+   },
+   {
+    "year": "2010",
+    "name": "iPod touch 4",
+    "old": "Music",
+    "new": "A camera too",
+    "note": "And FaceTime.",
+    "tags": [],
+    "image": "ipod/ipod-touch-4"
+   },
+   {
+    "year": "2012",
+    "name": "iPod touch 5 and nano 7",
+    "old": "30-pin plug",
+    "new": "Lightning",
+    "note": "The same plug as the iPhone 5.",
+    "tags": [
+     "Charging"
+    ],
+    "image": "ipod/ipod-touch-5"
+   },
+   {
+    "year": "2022",
+    "name": "iPod touch",
+    "old": "On sale",
+    "new": "The end",
+    "note": "Apple stops with the iPod on 10 May.",
+    "tags": [],
+    "image": "ipod/ipod-touch-7"
+   }
+  ],
+  "stage": {
+   "title": "From the first iPod to the last",
+   "start": "2007"
+  },
+  "compare": null
+ },
+ "airtag": {
+  "name": "AirTag",
+  "text": "Find your keys, your bag or your suitcase. The new one is easier to find.",
+  "image": "airtag/airtag-2",
+  "versus": "Next to the first AirTag from 2021.",
+  "changed": [
+   [
+    "Precision Finding",
+    "First version",
+    "Works up to 50 percent farther away"
+   ],
+   [
+    "Bluetooth",
+    "First version",
+    "Longer range"
+   ],
+   [
+    "Speaker",
+    "First version",
+    "Louder"
+   ],
+   [
+    "Ultra Wideband chip",
+    "First generation",
+    "Second generation"
+   ]
+  ],
+  "facts": {
+   "Announced": "26 January 2026",
+   "First AirTag": "2021",
+   "Battery": "A coin cell you can change, about a year",
+   "Price in the US": "$29, the same as before"
+  },
+  "source": "Apple Newsroom, Wikipedia"
+ },
+ "ios": [
+  {
+   "name": "iPhone OS 1",
+   "number": 1,
+   "phone": "iPhone",
+   "announced": "9 January 2007",
+   "released": "29 June 2007",
+   "line": "A phone, an iPod and the internet in one device, and you control it with just your fingers.",
+   "news": [
+    {
+     "name": "Multi-touch",
+     "text": "No keys and no pen. The whole screen reacts to your fingers."
+    },
+    {
+     "name": "The real web",
+     "text": "Browsing and email like on a computer."
+    },
+    {
+     "name": "Maps",
+     "text": "Search for a place and see it on the map."
+    },
+    {
+     "name": "No App Store yet",
+     "text": "It came a year later, with the next version."
+    }
+   ],
+   "source": "https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/",
+   "sourceName": "Apple Newsroom",
+   "screen": "ios/screen-1",
+   "icon": "ios/icon-1"
+  },
+  {
+   "name": "iPhone OS 2",
+   "number": 2,
+   "phone": "iPhone 3G",
+   "announced": null,
+   "released": "11 July 2008",
+   "line": "The App Store opens, and other people can make apps for the iPhone.",
+   "news": [
+    {
+     "name": "App Store",
+     "text": "Find an app and download it straight to the phone."
+    },
+    {
+     "name": "500 apps",
+     "text": "More than 500 were ready on the first day."
+    },
+    {
+     "name": "Free ones too",
+     "text": "Over 125 of them cost nothing."
+    },
+    {
+     "name": "For the first iPhone too",
+     "text": "Owners of the first model could update."
+    }
+   ],
+   "source": "https://www.apple.com/newsroom/2008/07/10iPhone-3G-on-Sale-Tomorrow/",
+   "sourceName": "Apple Newsroom",
+   "screen": "ios/screen-2",
+   "icon": "ios/icon-2"
+  },
+  {
+   "name": "iPhone OS 3",
+   "number": 3,
+   "phone": "iPhone 3GS",
+   "announced": "17 March 2009",
+   "released": "17 June 2009",
+   "line": "Small things that people had waited for, like copy and paste.",
+   "news": [
+    {
+     "name": "Cut, copy and paste",
+     "text": "It works in the whole system."
+    },
+    {
+     "name": "Spotlight",
+     "text": "Search contacts, mail and apps in one place."
+    },
+    {
+     "name": "Picture messages",
+     "text": "Messages can send MMS."
+    },
+    {
+     "name": "Voice Memos",
+     "text": "A new app that records your voice."
+    }
+   ],
+   "source": "https://en.wikipedia.org/wiki/IPhone_OS_3",
+   "sourceName": "Wikipedia",
+   "screen": "ios/screen-3",
+   "icon": "ios/icon-3"
+  },
+  {
+   "name": "iOS 4",
+   "number": 4,
+   "phone": "iPhone 4",
+   "announced": "8 April 2010",
+   "released": "21 June 2010",
+   "line": "A new name, and the first time you can put a picture behind your apps.",
+   "news": [
+    {
+     "name": "Home Screen wallpaper",
+     "text": "Only on the newer phones of that time."
+    },
+    {
+     "name": "Folders",
+     "text": "Put apps together, so more of them fit."
+    },
+    {
+     "name": "Multitasking",
+     "text": "Calls, music and location go on in the background."
+    },
+    {
+     "name": "FaceTime",
+     "text": "Video calls between iPhones."
+    }
+   ],
+   "source": "https://en.wikipedia.org/wiki/IOS_4",
+   "sourceName": "Wikipedia",
+   "screen": "ios/screen-4",
+   "icon": "ios/icon-4"
+  },
+  {
+   "name": "iOS 5",
+   "number": 5,
+   "phone": "iPhone 4S",
+   "announced": "6 June 2011",
+   "released": "12 October 2011",
+   "line": "The iPhone no longer needs a computer to update itself.",
+   "news": [
+    {
+     "name": "Notification Center",
+     "text": "All recent notifications in one place."
+    },
+    {
+     "name": "iMessage",
+     "text": "Apple’s own messages between its devices."
+    },
+    {
+     "name": "iCloud",
+     "text": "Keeps your things the same on every device."
+    },
+    {
+     "name": "Updates over the air",
+     "text": "New versions install without a cable."
+    }
+   ],
+   "source": "https://en.wikipedia.org/wiki/IOS_5",
+   "sourceName": "Wikipedia",
+   "screen": "ios/screen-5",
+   "icon": "ios/icon-5"
+  },
+  {
+   "name": "iOS 6",
+   "number": 6,
+   "phone": "iPhone 5",
+   "announced": "11 June 2012",
+   "released": "19 September 2012",
+   "line": "The last version that looks like leather, paper and glass.",
+   "news": [
+    {
+     "name": "Apple Maps",
+     "text": "It takes the place of Google Maps."
+    },
+    {
+     "name": "Passbook",
+     "text": "Tickets, boarding passes and coupons."
+    },
+    {
+     "name": "Podcasts",
+     "text": "They get an app of their own."
+    },
+    {
+     "name": "Privacy",
+     "text": "You decide more precisely what an app may see."
+    }
+   ],
+   "source": "https://en.wikipedia.org/wiki/IOS_6",
+   "sourceName": "Wikipedia",
+   "screen": "ios/screen-6",
+   "icon": "ios/icon-6"
+  },
+  {
+   "name": "iOS 7",
+   "number": 7,
+   "phone": "iPhone 5s",
+   "announced": "10 June 2013",
+   "released": "18 September 2013",
+   "line": "Everything is drawn again: flat, light and with thin letters.",
+   "news": [
+    {
+     "name": "A new look",
+     "text": "Flatter icons and new animations, led by Jony Ive."
+    },
+    {
+     "name": "Control Center",
+     "text": "The switches you use most, one swipe away."
+    },
+    {
+     "name": "AirDrop",
+     "text": "Send files to someone near you."
+    },
+    {
+     "name": "CarPlay",
+     "text": "The iPhone on the screen of your car."
+    }
+   ],
+   "source": "https://en.wikipedia.org/wiki/IOS_7",
+   "sourceName": "Wikipedia",
+   "screen": "ios/screen-7",
+   "icon": "ios/icon-7"
+  },
+  {
+   "name": "iOS 8",
+   "number": 8,
+   "phone": "iPhone 6",
+   "announced": "2 June 2014",
+   "released": "17 September 2014",
+   "line": "iPhone, iPad and Mac start to work together.",
+   "news": [
+    {
+     "name": "Handoff",
+     "text": "Start something on one device and finish it on another."
+    },
+    {
+     "name": "Calls on the Mac",
+     "text": "Answer the phone on your computer or iPad."
+    },
+    {
+     "name": "Family Sharing",
+     "text": "One family shares what it has bought."
+    },
+    {
+     "name": "QuickType",
+     "text": "The keyboard suggests your next word."
+    }
+   ],
+   "source": "https://en.wikipedia.org/wiki/IOS_8",
+   "sourceName": "Wikipedia",
+   "screen": "ios/screen-8",
+   "icon": "ios/icon-8"
+  },
+  {
+   "name": "iOS 9",
+   "number": 9,
+   "phone": "iPhone 6s",
+   "announced": "8 June 2015",
+   "released": "16 September 2015",
+   "line": "The phone tries to help before you ask.",
+   "news": [
+    {
+     "name": "Suggestions",
+     "text": "Search looks at the time and place to help you."
+    },
+    {
+     "name": "Better Notes",
+     "text": "Draw, add pictures and make lists."
+    },
+    {
+     "name": "News",
+     "text": "Articles from many sources in one app."
+    },
+    {
+     "name": "Night Shift",
+     "text": "Warmer colours in the evening, from version 9.3."
+    }
+   ],
+   "source": "https://en.wikipedia.org/wiki/IOS_9",
+   "sourceName": "Wikipedia",
+   "screen": "ios/screen-9",
+   "icon": "ios/icon-9"
+  },
+  {
+   "name": "iOS 10",
+   "number": 10,
+   "phone": "iPhone 7",
+   "announced": "13 June 2016",
+   "released": "13 September 2016",
+   "line": "Apple’s own apps open up to other makers.",
+   "news": [
+    {
+     "name": "Apps in Messages",
+     "text": "Other apps can add to your chats."
+    },
+    {
+     "name": "Home",
+     "text": "One app for lamps, locks and other devices."
+    },
+    {
+     "name": "Memories",
+     "text": "Photos puts your pictures together by itself."
+    },
+    {
+     "name": "Siri and other apps",
+     "text": "Ask it for a ride or to start a workout."
+    }
+   ],
+   "source": "https://en.wikipedia.org/wiki/IOS_10",
+   "sourceName": "Wikipedia",
+   "screen": "ios/screen-10",
+   "icon": "ios/icon-10"
+  },
+  {
+   "name": "iOS 11",
+   "number": 11,
+   "phone": "iPhone X",
+   "announced": "5 June 2017",
+   "released": "19 September 2017",
+   "line": "Apps can place things in the room around you.",
+   "news": [
+    {
+     "name": "Augmented reality",
+     "text": "See virtual things in the real world through the camera."
+    },
+    {
+     "name": "Files",
+     "text": "All your files in one app, also from the cloud."
+    },
+    {
+     "name": "A new App Store",
+     "text": "Redesigned, so apps are easier to find."
+    },
+    {
+     "name": "Live Photos",
+     "text": "Loop and Bounce make them play on and on."
+    }
+   ],
+   "source": "https://www.apple.com/newsroom/2017/09/ios-11-available-tomorrow/",
+   "sourceName": "Apple Newsroom",
+   "screen": "ios/screen-11",
+   "icon": "ios/icon-11"
+  },
+  {
+   "name": "iOS 12",
+   "number": 12,
+   "phone": "iPhone XS",
+   "announced": "4 June 2018",
+   "released": "17 September 2018",
+   "line": "Not many new things. Everything just gets faster.",
+   "news": [
+    {
+     "name": "Speed",
+     "text": "The camera opens up to 70 percent faster."
+    },
+    {
+     "name": "Memoji",
+     "text": "A cartoon of yourself, for messages and calls."
+    },
+    {
+     "name": "Siri Shortcuts",
+     "text": "Apps can work together with Siri."
+    },
+    {
+     "name": "Screen time",
+     "text": "See and limit how long you use your phone."
+    }
+   ],
+   "source": "https://www.apple.com/newsroom/2018/09/ios-12-is-available-today/",
+   "sourceName": "Apple Newsroom",
+   "screen": "ios/screen-12",
+   "icon": "ios/icon-12"
+  },
+  {
+   "name": "iOS 13",
+   "number": 13,
+   "phone": "iPhone 11 Pro",
+   "announced": "3 June 2019",
+   "released": "19 September 2019",
+   "line": "The whole iPhone can turn dark.",
+   "news": [
+    {
+     "name": "Dark Mode",
+     "text": "By hand, at sunset or at a time you choose."
+    },
+    {
+     "name": "Sign In with Apple",
+     "text": "Log in to apps and keep your data private."
+    },
+    {
+     "name": "Look Around",
+     "text": "See a city in 3D in Maps."
+    },
+    {
+     "name": "Photos",
+     "text": "It shows your best pictures and hides the clutter."
+    }
+   ],
+   "source": "https://www.apple.com/newsroom/2019/06/apple-previews-ios-13/",
+   "sourceName": "Apple Newsroom",
+   "screen": "ios/screen-13",
+   "icon": "ios/icon-13"
+  },
+  {
+   "name": "iOS 14",
+   "number": 14,
+   "phone": "iPhone 12 Pro",
+   "announced": "22 June 2020",
+   "released": "16 September 2020",
+   "line": "The Home Screen gets widgets.",
+   "news": [
+    {
+     "name": "Widgets",
+     "text": "In different sizes, between your apps."
+    },
+    {
+     "name": "App Library",
+     "text": "The last page sorts all your apps for you."
+    },
+    {
+     "name": "App Clips",
+     "text": "Use a small part of an app right away."
+    },
+    {
+     "name": "Picture in Picture",
+     "text": "Keep watching while you use another app."
+    }
+   ],
+   "source": "https://www.apple.com/newsroom/2020/09/ios-14-is-available-today/",
+   "sourceName": "Apple Newsroom",
+   "screen": "ios/screen-14",
+   "icon": "ios/icon-14"
+  },
+  {
+   "name": "iOS 15",
+   "number": 15,
+   "phone": "iPhone 13 Pro",
+   "announced": "7 June 2021",
+   "released": "20 September 2021",
+   "line": "Less noise, and more time with other people.",
+   "news": [
+    {
+     "name": "Focus",
+     "text": "Choose what may disturb you, and when."
+    },
+    {
+     "name": "Live Text",
+     "text": "Use the words inside a photo."
+    },
+    {
+     "name": "FaceTime links",
+     "text": "People on Android and Windows can join too."
+    },
+    {
+     "name": "SharePlay",
+     "text": "Listen or watch together during a call."
+    }
+   ],
+   "source": "https://www.apple.com/newsroom/2021/09/ios-15-is-available-today/",
+   "sourceName": "Apple Newsroom",
+   "screen": "ios/screen-15",
+   "icon": "ios/icon-15"
+  },
+  {
+   "name": "iOS 16",
+   "number": 16,
+   "phone": "iPhone 14 Pro",
+   "announced": "6 June 2022",
+   "released": "12 September 2022",
+   "line": "The Lock Screen becomes your own.",
+   "news": [
+    {
+     "name": "Lock Screen",
+     "text": "Choose the letters and colours, with your photo in front of the time."
+    },
+    {
+     "name": "Widgets there too",
+     "text": "Calendar, battery and alarms at a glance."
+    },
+    {
+     "name": "Edit messages",
+     "text": "Change what you have already sent."
+    },
+    {
+     "name": "Visual Look Up",
+     "text": "Do more with what is in your photos."
+    }
+   ],
+   "source": "https://www.apple.com/newsroom/2022/09/ios-16-is-available-today/",
+   "sourceName": "Apple Newsroom",
+   "screen": "ios/screen-16",
+   "icon": "ios/icon-16"
+  },
+  {
+   "name": "iOS 17",
+   "number": 17,
+   "phone": "iPhone 15 Pro",
+   "announced": "5 June 2023",
+   "released": "18 September 2023",
+   "line": "Calling someone feels personal again.",
+   "news": [
+    {
+     "name": "Contact Posters",
+     "text": "Choose how you look when you call someone."
+    },
+    {
+     "name": "StandBy",
+     "text": "A new screen for when the phone is charging."
+    },
+    {
+     "name": "Live Voicemail",
+     "text": "Read a message while it is being spoken."
+    },
+    {
+     "name": "AirDrop",
+     "text": "Sharing gets easier."
+    }
+   ],
+   "source": "https://www.apple.com/newsroom/2023/09/ios-17-is-available-today/",
+   "sourceName": "Apple Newsroom",
+   "screen": "ios/screen-17",
+   "icon": "ios/icon-17"
+  },
+  {
+   "name": "iOS 18",
+   "number": 18,
+   "phone": "iPhone 16 Pro",
+   "announced": "10 June 2024",
+   "released": "16 September 2024",
+   "line": "Put your apps where you want, in any colour.",
+   "news": [
+    {
+     "name": "Free Home Screen",
+     "text": "Leave space between apps and widgets."
+    },
+    {
+     "name": "Dark and tinted icons",
+     "text": "Give all of them one colour."
+    },
+    {
+     "name": "Photos",
+     "text": "Its biggest redesign, all in one view."
+    },
+    {
+     "name": "Apple Intelligence",
+     "text": "Help with words and pictures. It followed a month later."
+    }
+   ],
+   "source": "https://support.apple.com/en-us/121161",
+   "sourceName": "Apple Support",
+   "screen": "ios/screen-18",
+   "icon": "ios/icon-18"
+  },
+  {
+   "name": "iOS 26",
+   "number": 26,
+   "phone": "iPhone 17 Pro",
+   "announced": "9 June 2025",
+   "released": "15 September 2025",
+   "line": "Menus and buttons turn into glass, and the number now follows the year.",
+   "news": [
+    {
+     "name": "Liquid Glass",
+     "text": "It bends and mirrors what is behind it."
+    },
+    {
+     "name": "Clear icons",
+     "text": "New looks for apps, also see-through."
+    },
+    {
+     "name": "Live Translation",
+     "text": "In messages, calls and AirPods."
+    },
+    {
+     "name": "A new number",
+     "text": "From 18 to 26, the same on all Apple devices."
+    }
+   ],
+   "source": "https://support.apple.com/en-us/123075",
+   "sourceName": "Apple Support",
+   "screen": "ios/screen-26",
+   "icon": "ios/icon-26"
+  },
+  {
+   "name": "iOS 27",
+   "number": 27,
+   "phone": "iPhone 18 Pro",
+   "announced": "8 June 2026",
+   "released": "14 September 2026",
+   "line": "Siri starts again, and you can really talk to it.",
+   "news": [
+    {
+     "name": "Siri AI",
+     "text": "It knows your screen and can act in apps. From the iPhone 15 Pro."
+    },
+    {
+     "name": "A Siri app",
+     "text": "Go back to a talk you had before."
+    },
+    {
+     "name": "Write with Siri",
+     "text": "Get a first draft almost anywhere you type."
+    },
+    {
+     "name": "Spatial Reframing",
+     "text": "Move the camera after you took the photo."
+    }
+   ],
+   "source": "https://support.apple.com/en-us/149076",
+   "sourceName": "Apple Support",
+   "screen": "ios/screen-27",
+   "icon": "ios/icon-27"
+  }
+ ],
+ "eras": [
+  {
+   "name": "Liquid Glass",
+   "versions": [
+    26,
+    27
+   ]
+  },
+  {
+   "name": "Widgets",
+   "versions": [
+    14,
+    15,
+    16,
+    17,
+    18
+   ]
+  },
+  {
+   "name": "Flat",
+   "versions": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ]
+  },
+  {
+   "name": "Textures",
+   "versions": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "name": "iPhone OS",
+   "versions": [
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "designs": [
+  {
+   "name": "Gloss",
+   "when": "iPhone OS 1 to iOS 6",
+   "text": "Shine, paper and leather, like real things.",
+   "image": "ios/design-gloss"
+  },
+  {
+   "name": "Flat",
+   "when": "iOS 7 to iOS 18",
+   "text": "Clear colours and thin letters.",
+   "image": "ios/design-flat"
+  },
+  {
+   "name": "Liquid Glass",
+   "when": "Since iOS 26",
+   "text": "Panels bend and mirror what is behind them.",
+   "image": "ios/design-glass"
+  }
+ ]
+}

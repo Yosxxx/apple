@@ -1,0 +1,121 @@
+---
+// All models, year by year, with the choices above them. Without JavaScript every model stays on the page
+import { families, modelPage, type FamilyId } from '../../data/site';
+import Picture from './Picture.astro';
+
+interface Props {
+  family: FamilyId;
+}
+const { family } = Astro.props;
+const { years, chips, compare, plural, first } = families[family];
+const tall = family === 'iphone';
+---
+<section class="part top">
+  <div class="intro">
+    <h1 class="headline">All {plural}</h1>
+    <p class="muted">Every model since {first}, the newest first.</p>
+  </div>
+  <div class="chips needs-script" role="group" aria-label="Show" data-filter="[data-tag]">
+    {chips.map((chip, i) => (
+      <button class="chip" type="button" value={i === 0 ? '' : chip} aria-pressed={i === 0 ? 'true' : 'false'}>{chip}</button>
+    ))}
+  </div>
+</section>
+
+<div class="part years" class:list={{ tall }}>
+  {years.map((year, y) => (
+    <section data-filter-group id={`y${year.year}`}>
+      <h2 class="headline">{year.year}</h2>
+      <ul class="models">
+        {year.models.map((model) => (
+          <li data-tag={model.tag || 'none'}>
+            <a class="frame" href={modelPage(family, model, year.year)} tabindex="-1" aria-hidden="true">
+              <Picture src={model.image} first={y === 0} />
+            </a>
+            <div>
+              <h3 class="label"><a href={modelPage(family, model, year.year)}>{model.name}</a></h3>
+              <p class="caption muted">{model.info}</p>
+            </div>
+            <div class="actions">
+              <a class="button" href={modelPage(family, model, year.year)}>
+                {tall ? 'See release' : 'Details'}<span class="hidden"> of {model.name}</span>
+              </a>
+              {compare?.models.some((m) => m.name === model.name) && !tall && (
+                <a class="button" href={`/${family}/compare/`}>Compare</a>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</div>
+
+<style>
+  .years {
+    gap: var(--s96);
+    padding-top: var(--s64);
+  }
+  .years > section {
+    display: grid;
+    gap: 32px;
+    scroll-margin-top: 24px;
+  }
+  .models {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 56px 24px;
+  }
+  .tall .models {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 40px 24px;
+  }
+  li {
+    display: grid;
+    align-content: start;
+    gap: 20px;
+  }
+  .frame {
+    display: grid;
+    grid-template: 100% / 100%;
+    place-items: center;
+    aspect-ratio: 5 / 4;
+    overflow: hidden;
+    border-radius: 24px;
+    background: var(--page-alt);
+  }
+  .frame :global(img) {
+    width: 82%;
+    height: 82%;
+    object-fit: contain;
+    transition: scale 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .tall .frame {
+    aspect-ratio: 4 / 5;
+  }
+  .tall .frame :global(img) {
+    max-width: none;
+    width: 104%;
+    height: 104%;
+  }
+  li:hover .frame :global(img) {
+    scale: 1.03;
+  }
+  :global([data-motion='off']) li:hover .frame :global(img) {
+    scale: none;
+  }
+  h3 a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .actions {
+    gap: 8px;
+  }
+  @media (max-width: 899px) {
+    .models,
+    .tall .models {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 40px 16px;
+    }
+  }
+</style>

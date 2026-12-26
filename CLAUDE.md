@@ -1,6 +1,6 @@
 # Apple study
 
-An unofficial study of Apple's website, made to learn frontend, UI and whitespace. One static page, built with Astro, Three.js and GSAP. No React.
+An unofficial study of Apple's products, made to learn frontend, UI and whitespace: every iPhone, MacBook, AirPods, AirTag and iPod until the end of 2026. Static pages, built with Astro, Three.js and GSAP. No React.
 
 **Do not push, publish or deploy until the owner says so.** Commit one feature at a time, with a short message that says what it adds.
 
@@ -11,7 +11,7 @@ An unofficial study of Apple's website, made to learn frontend, UI and whitespac
 
 ## Rules
 
-- One HTML page with two views: the landing page and the history. "History" in the menu switches the view. No second HTML file.
+- Every page is an HTML file of its own (the owner's design in FigCraft, December 2026). Only `/study/` still has two views in one page: the 3D landing page and the 3D history. "The page" in the parts below about 3D means that one.
 - Text, buttons and menus are always real HTML, never drawn in 3D.
 - Our own models, pictures and words. No Apple font, video or photo.
 - The only font is Inter, from `@fontsource-variable/inter`: semibold (600) with slightly tight letter spacing for titles, regular (400) for text. No SF Pro or other Apple font, not even as a fallback name.
@@ -21,8 +21,10 @@ An unofficial study of Apple's website, made to learn frontend, UI and whitespac
 
 ## Where things are
 
-- `src/pages/index.astro`: the page itself.
-- `src/components/`: `Landing.astro` is the landing page, with `Story`, `Compare` and `HistoryDoor` as parts of their own. `Turntable.astro` is the box around every live product. `History.astro` is the history, and `Stage.astro` one year of it.
+- `src/pages/`: `index` (home), `airtag`, `iphone/[year]` (one release with all its phones), `iphone/ios`, and `[family]/` for the pages that iPhone, MacBook, AirPods and iPod share: first page, `models`, `compare`, `history` and one page for each model. `study.astro` is the 3D page.
+- `src/layouts/Page.astro` is the frame of every page, and `src/components/site/` has its parts. `src/scripts/site.ts` does what moves or can be chosen, `src/styles/site.css` is what these pages share.
+- `src/data/ecosystem.json` and `src/assets/products/` come from `apple-drafts/site_data.py`, next to this folder. Never edit them by hand. A finished picture replaces a placeholder there by its name. `src/data/site.ts` is the way to them.
+- The 3D page, in `src/components/`: `Landing.astro` is the landing page, with `Story`, `Compare` and `HistoryDoor` as parts of their own. `Turntable.astro` is the box around every live product. `History.astro` is the history, and `Stage.astro` one year of it.
 - `src/data/`: texts, lists of pictures, and `layout.ts` for the screen sizes that scripts and styles share.
 - `src/scripts/`: `main.ts` starts everything and switches between the views. `motion.ts` has every scroll movement, `settings.ts` the three switches, `history.ts` the pinned stage, `autoplay.ts` its Play button, `story.ts` the moving pictures, `scroll.ts` the mouse wheel, `live.ts` loads the live products.
 - `src/scripts/three/`:

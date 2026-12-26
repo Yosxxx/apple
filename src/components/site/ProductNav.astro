@@ -1,0 +1,54 @@
+---
+// The pages of one product
+import { families, pageOf, type FamilyId } from '../../data/site';
+
+interface Props {
+  family: FamilyId;
+  page?: string;
+}
+const { family, page } = Astro.props;
+const { name, menu } = families[family];
+---
+<div class="product-nav">
+  <p class="label name">{name}</p>
+  <nav aria-label={name}>
+    <ul class="caption">
+      {menu.map((item) => (
+        <li><a href={pageOf(family, item)} aria-current={item === page ? 'page' : undefined}>{item}</a></li>
+      ))}
+    </ul>
+  </nav>
+</div>
+
+<style>
+  .product-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 var(--margin);
+    border-bottom: 1px solid var(--hairline);
+  }
+  ul {
+    display: flex;
+    gap: clamp(14px, 2.2vw, 32px);
+  }
+  a {
+    display: block;
+    padding: 16px 0;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  a[aria-current],
+  a:hover {
+    color: var(--text);
+  }
+  @media (max-width: 639px) {
+    .name {
+      display: none;
+    }
+    nav {
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+  }
+</style>

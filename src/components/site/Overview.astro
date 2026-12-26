@@ -1,0 +1,115 @@
+---
+// The first page of iPhone, MacBook and AirPods: only the newest
+import { families, findModel, modelPage, type FamilyId } from '../../data/site';
+import Designs from './Designs.astro';
+import Picture from './Picture.astro';
+
+interface Props {
+  family: FamilyId;
+}
+const { family } = Astro.props;
+const { hero, cards, news, story, years } = families[family];
+const isPhone = family === 'iphone';
+const more = isPhone ? 'See release' : 'Details';
+// "MacBook Pro" is the name of several models: the picture says which one it is
+const pageFor = (name: string, image: string) => {
+  const year = years.find((y) => y.models.some((m) => m.name === name && m.image === image));
+  if (!year) return findModel(family, name).to;
+  return modelPage(family, year.models.find((m) => m.name === name && m.image === image)!, year.year);
+};
+const compareWith = (name: string) => `/${family}/compare/${isPhone ? `?with=${encodeURIComponent(name)}` : ''}`;
+---
+<section class="part top centre">
+  <h1 class="display">{hero!.name}</h1>
+  <p class="muted">{hero!.text}</p>
+  <div class="actions">
+    <a class="button primary" href={pageFor(hero!.name, hero!.image)}>{more}</a>
+    <a class="button" href={compareWith(hero!.name)}>Compare</a>
+  </div>
+  <div class="hero" class:list={{ phone: isPhone }}><Picture src={hero!.image} alt={hero!.name} first /></div>
+</section>
+
+<section class="part cards" aria-label="Also new">
+  {cards.map((card) => (
+    <article class="card">
+      <h2 class="title">{card.name}</h2>
+      <p class="muted">{card.text}</p>
+      <div class="actions">
+        <a class="button primary" href={pageFor(card.name, card.image)}>{more}<span class="hidden"> of {card.name}</span></a>
+        <a class="button" href={compareWith(card.name)}>Compare<span class="hidden"> {card.name}</span></a>
+      </div>
+      <Picture src={card.image} alt={card.name} class={isPhone ? 'tall' : undefined} />
+    </article>
+  ))}
+</section>
+
+<section class="part">
+  <div class="intro">
+    <h2 class="headline">New in 2026</h2>
+    <p class="muted">Three things that changed this year.</p>
+  </div>
+  <div class="news">
+    {news.map((item) => <div><h3 class="label">{item.name}</h3><p class="muted">{item.text}</p></div>)}
+  </div>
+</section>
+
+{isPhone && <Designs />}
+
+<section class="part">
+  <div class="intro">
+    <h2 class="headline">{story![0]}</h2>
+    <p class="muted">{story![1]}</p>
+    <div class="actions">
+      <a class="button primary" href={`/${family}/history/`}>Open the history</a>
+      <a class="button" href={`/${family}/models/`}>All models</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    display: grid;
+    place-items: center;
+    width: 100%;
+  }
+  .hero :global(img) {
+    width: min(100%, 620px);
+  }
+  .hero.phone :global(img) {
+    width: auto;
+    height: calc(440px + 260 * var(--t));
+  }
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .card {
+    display: grid;
+    grid-template-rows: auto auto auto 1fr;
+    justify-items: center;
+    gap: 16px;
+    padding: 48px 24px 40px;
+    border-radius: var(--round);
+    background: var(--page-alt);
+    text-align: center;
+  }
+  .card .actions {
+    justify-content: center;
+  }
+  .card :global(img) {
+    align-self: center;
+    width: min(100%, 400px);
+    height: 260px;
+    margin-top: 12px;
+    object-fit: contain;
+  }
+  .card :global(img.tall),
+  .cards:has(:global(.tall)) .card :global(img) {
+    height: 400px;
+  }
+  @media (max-width: 767px) {
+    .cards {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

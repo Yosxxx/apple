@@ -1,0 +1,63 @@
+---
+// The frame of every page: the head, the two menus, the footer
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import '../styles/site.css';
+import ProductNav from '../components/site/ProductNav.astro';
+import SiteNav from '../components/site/SiteNav.astro';
+import type { FamilyId } from '../data/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** the product you are in */
+  product?: string;
+  family?: FamilyId;
+  /** the page of the product you are on */
+  page?: string;
+  dark?: boolean;
+}
+const { title, product, family, page, dark = false } = Astro.props;
+const description =
+  Astro.props.description ??
+  'An unofficial design study of Apple’s products, with our own models, pictures and words. Not affiliated with Apple.';
+---
+<!doctype html>
+<html lang="en" class:list={{ dark }}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title === 'Apple' ? title : `${title} | Apple`}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content={dark ? '#0c0c0d' : '#ffffff'} media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c0c0d" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <script is:inline>
+      // before the first paint, so nothing flashes
+      (function () {
+        const root = document.documentElement;
+        root.classList.add('js');
+        let motion = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on';
+        try {
+          motion = localStorage.getItem('motion') || motion;
+        } catch {
+          // a private window may refuse to remember anything
+        }
+        root.dataset.motion = motion;
+      })();
+    </script>
+  </head>
+  <body id="top">
+    <a class="skip label" href="#content">Skip to the content</a>
+    <SiteNav product={product} />
+    {family && <ProductNav family={family} page={page} />}
+    <main id="content"><slot /></main>
+    <footer class="footer caption">
+      <p class="muted">An unofficial design study. Not affiliated with Apple.</p>
+      <a href="#top">Back to top</a>
+    </footer>
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>
