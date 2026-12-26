@@ -139,7 +139,7 @@ function setReflections(materials: Materials, room: Texture) {
   // black glass hardly mirrors them; a white front is lit like everything else
   const isWhite = materials.face?.color.g > 0.2;
   reflect(materials.display, room, 0.2);
-  reflect(materials.face, room, isWhite ? 1 : 0.28);
+  reflect(materials.face, room, isWhite ? 1 : 0.1);
   reflect(materials.pit, room, 0.3);
 }
 

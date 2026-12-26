@@ -9,8 +9,10 @@ import YearWords from './site/YearWords.astro';
 interface Props {
   stage: (typeof stages)[number];
   title: string;
+  /** the history it is part of */
+  view: 'history' | '3d';
 }
-const { stage, title } = Astro.props;
+const { stage, title, view } = Astro.props;
 // the quiet moment and the Duo are not years of the history
 const item = families.iphone.history.find((h) => h.year === stage.id);
 
@@ -63,7 +65,7 @@ const phones = wide &&
   <div class="shade"></div>
   <p class="name title stage-title">{title}</p>
   {item ? (
-    <YearWords family="iphone" item={item} view="3d" />
+    <YearWords family="iphone" item={item} view={view} />
   ) : (
     <div class="info">
       <p class="event caption muted">{stage.event}</p>

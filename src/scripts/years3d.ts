@@ -1,4 +1,5 @@
-// The 3D history of a product: one pinned stage, and the scroll goes from year to year.
+// Both histories of a product: one stage for all years. In the 3D history the scroll goes from year to year, in the history you click them.
+import gsap from 'gsap';
 import { startAutoplay } from './autoplay';
 import { live } from './live';
 import { clamp, smooth } from './math';
@@ -11,6 +12,9 @@ const stages = [...track.querySelectorAll<HTMLElement>('.stage')];
 const links = [...track.querySelectorAll<HTMLAnchorElement>('.timeline a')];
 const timeline = track.querySelector<HTMLElement>('.timeline')!;
 const last = stages.length - 1;
+const isClicked = track.dataset.viewOf === 'history';
+/** the history: where it is now, and the year that you clicked */
+const clicked = { place: 0, goal: 0 };
 
 /** how far a product turns while the next one takes its place */
 const TURN = 2.4;
@@ -20,7 +24,7 @@ const top = () => track.getBoundingClientRect().top + scrollY;
 const stageLength = () => (track.offsetHeight - frame.offsetHeight) / Math.max(1, last);
 const scrollOf = (stage: number) => top() + stage * stageLength();
 const isPastTrack = () => scrollY >= top() + track.offsetHeight;
-const placeOfScroll = () => clamp((scrollY - top()) / stageLength(), 0, last);
+const placeOfScroll = () => isClicked ? clicked.place : clamp((scrollY - top()) / stageLength(), 0, last);
 
 /* ---- the models: each one loads when its year is near ---- */
 const products = new Map<number, LiveProduct>();
@@ -35,7 +39,8 @@ async function load(i: number) {
     products.set(i, await startProduct(host, dataset.model!, track.dataset.years3d!, `${dataset.name}, ${id}`));
     showSoon();
   } catch (error) {
-    console.warn(`The 3D model of ${id} could not start, so its picture stays.`, error);
+    console.warn(`The 3D model of ${id} could not start, so the pictures come back.`, error);
+    document.documentElement.dataset.live = 'no';
   }
 }
 
@@ -93,7 +98,7 @@ let addressTimer = 0;
 function writeAddressSoon() {
   clearTimeout(addressTimer);
   addressTimer = window.setTimeout(() => {
-    if (scrollY > 0 && !isPastTrack()) history.replaceState(null, '', `#${stages[marked].id}`);
+    if (!isClicked && scrollY > 0 && !isPastTrack()) history.replaceState(null, '', `#${stages[marked].id}`);
   }, 400);
 }
 const showSoon = () => {
@@ -103,7 +108,14 @@ const showSoon = () => {
 /* ---- going to a year ---- */
 function goTo(year: string, behavior: ScrollBehavior) {
   const i = stages.findIndex((stage) => stage.id === year);
-  if (i >= 0) scrollTo({ top: scrollOf(i), behavior });
+  if (i < 0) return;
+  if (!isClicked) return scrollTo({ top: scrollOf(i), behavior });
+  const far = Math.abs(i - clicked.place);
+  clicked.goal = i;
+  gsap.killTweensOf(clicked);
+  if (behavior === 'instant') clicked.place = i;
+  else gsap.to(clicked, { place: i, duration: Math.min(1.6, 0.8 + 0.08 * far), ease: 'power2.inOut', onUpdate: showSoon });
+  showSoon();
 }
 for (const link of links)
   link.addEventListener('click', (event) => {
@@ -115,7 +127,7 @@ for (const link of links)
 
 addEventListener('scroll', showSoon, { passive: true });
 addEventListener('resize', () => {
-  if (!isPastTrack()) scrollTo({ top: scrollOf(lastPlace), behavior: 'instant' });
+  if (!isClicked && !isPastTrack()) scrollTo({ top: scrollOf(lastPlace), behavior: 'instant' });
   showSoon();
 });
 addEventListener('keydown', (event) => {
@@ -123,13 +135,17 @@ addEventListener('keydown', (event) => {
   // on a model the arrow keys turn it
   const isOnModel = (event.target as Element).closest?.('[data-live]');
   if (!step || isOnModel || hasModifierKey(event) || dialogIsOpen() || isPastTrack()) return;
+  if (isClicked && scrollY > track.offsetHeight / 2) return; // you read the list below
   event.preventDefault();
-  scrollTo({ top: scrollOf(clamp(marked + step, 0, last)), behavior: motionIsOn() ? 'smooth' : 'instant' });
+  const { id } = stages[clamp((isClicked ? clicked.goal : marked) + step, 0, last)];
+  goTo(id, motionIsOn() ? 'smooth' : 'instant');
+  if (isClicked) history.replaceState(null, '', `#${id}`);
 });
 addEventListener('hashchange', () => goTo(location.hash.slice(1), 'instant'));
 watchPage(['data-motion'], showSoon);
-startAutoplay({
-  button: track.querySelector<HTMLButtonElement>('[data-play]')!,
+const button = track.querySelector<HTMLButtonElement>('[data-play]');
+if (button) startAutoplay({
+  button,
   lastStage: last,
   placeOfScroll,
   scrollOf,

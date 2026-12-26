@@ -86,9 +86,8 @@ export function start(frame: HTMLElement, stages: HTMLElement[], getMoment: () =
   const NONE = -1;
   function phoneOf(stage: number) {
     if (stage === pause || stage >= stages.length) return NONE;
-    return stage < pause ? stage : stage - 1;
+    return pause < 0 || stage < pause ? stage : stage - 1;
   }
-  const stageOf = (phone: number) => stages[phone < pause ? phone : phone + 1];
 
   /* ---- the canvas only covers the part of the stage where phones can be ---- */
   let stage = stageFor(1440, 900);
@@ -225,19 +224,11 @@ export function start(frame: HTMLElement, stages: HTMLElement[], getMoment: () =
     context.globalAlpha = 1;
   }
 
-  /** standing at a year, the still picture takes over again */
-  function settled() {
-    const moment = getMoment();
-    const isAtYear = !!moment && (!moment.motion || moment.way < 0.01 || moment.way > 0.99);
-    frame.classList.toggle('rest', isAtYear);
-  }
-
-  const part: Part = { canvas, layers: layersNow, drawUnder, settled };
+  const part: Part = { canvas, layers: layersNow, drawUnder };
   let loadTimer = 0;
 
   function draw() {
     if (!getMoment()) return;
-    frame.classList.remove('rest');
     engine().draw(part);
     if (!live.simple) return loadNearby();
     // reading a phone takes the processor a moment: only while you stand still
@@ -275,14 +266,14 @@ export function start(frame: HTMLElement, stages: HTMLElement[], getMoment: () =
       ready.set(index, await loadHistoryPhone(PHONES[index]));
     } catch (error) {
       hasFailed = true;
-      console.warn('The live history could not load a phone, so its pictures stay.', error);
+      console.warn('The live history could not load a phone, so its pictures come back.', error);
+      document.documentElement.dataset.live = 'no';
       return;
     } finally {
       loading.delete(index);
     }
     throwAwayFar();
     if (getMoment()) engine().paint(part);
-    stageOf(index).classList.add('live');
     draw();
   }
 
@@ -295,7 +286,6 @@ export function start(frame: HTMLElement, stages: HTMLElement[], getMoment: () =
     }
   }
   function throwAway(index: number) {
-    stageOf(index).classList.remove('live');
     ready.get(index)?.dispose();
     ready.delete(index);
   }

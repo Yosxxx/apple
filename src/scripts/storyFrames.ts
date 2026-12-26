@@ -31,19 +31,13 @@ export async function loadFrames(tile: HTMLElement) {
 
   let shown = -1;
   function showFrame(progress: number) {
-    // a picture and the one after it, mixed: so there are no steps, however slowly you scroll
-    const place = Math.round(clamp(progress) * (frames.length - 1) * 8) / 8;
-    if (place === shown) return;
-    shown = place;
-    const now = Math.floor(place);
-    context.globalAlpha = 1;
+    // one whole picture at a time: mixing two of them looks blurred
+    const now = Math.round(clamp(progress) * (frames.length - 1));
+    if (now === shown) return;
+    shown = now;
     context.drawImage(frames[now], 0, 0);
-    if (place > now) {
-      context.globalAlpha = place - now;
-      context.drawImage(frames[now + 1], 0, 0);
-    }
     // make the neighbours ready before you get there
-    for (const next of [now + 2, now + 3, now + 4, now - 1, now - 2]) frames[next]?.decode().catch(() => {});
+    for (const next of [now + 1, now + 2, now + 3, now - 1, now - 2]) frames[next]?.decode().catch(() => {});
   }
 
   showFrame(0);

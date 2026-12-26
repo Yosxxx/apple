@@ -1,5 +1,6 @@
 ---
-// The 3D history of a MacBook, AirPods, AirTag or iPod: scroll from year to year, and turn each product by hand.
+// The years of a MacBook, AirPods, AirTag or iPod, on one stage for both histories: you turn each product by hand.
+// 3d: you scroll or click from year to year. history: you click a year.
 // Without JavaScript the years stand below each other, with their pictures (scripts/years3d.ts)
 import { Icon } from 'astro-icon/components';
 import { families, type FamilyId } from '../../data/site';
@@ -9,25 +10,27 @@ import YearWords from './YearWords.astro';
 
 interface Props {
   family: FamilyId;
+  view: 'history' | '3d';
 }
-const { family } = Astro.props;
+const { family, view } = Astro.props;
 const { name, history, stage } = families[family];
+const clicked = view === 'history';
 ---
-<h1 class="hidden">{name} history in 3D</h1>
-<div class:list={['track', 'stage-light', family]} style={`--stops:${history.length}`} data-years3d={family}>
+<h1 class="hidden">{name} history{clicked ? '' : ' in 3D'}</h1>
+<div class:list={['track', 'stage-light', family, { clicked }]} style={`--stops:${history.length}`} data-years3d={family} data-view-of={view}>
   <div class="frame">
     <p class="title stage-title">{stage.title}</p>
-    {history.map((item, i) => (
+    {history.map((item) => (
       <article class="stage" id={item.year} data-year data-model={item.image.split('/')[1]} data-name={item.name}>
-        <YearWords family={family} item={item} view="3d" />
-        <Turntable class="product stage-product" live="product"><Picture tight src={item.image} alt={item.name} first={i === 0} /></Turntable>
+        <YearWords family={family} item={item} view={view} />
+        <Turntable class="product stage-product" live="product" data-bare><Picture tight src={item.image} alt={item.name} /></Turntable>
       </article>
     ))}
-    <button class="button play" type="button" data-play aria-label="Play the years by themselves">
+    {!clicked && <button class="button play" type="button" data-play aria-label="Play the years by themselves">
       <Icon name="tabler:player-play-filled" class="to-play" aria-hidden="true" />
       <Icon name="tabler:player-pause-filled" class="to-pause" aria-hidden="true" />
       <b>Play</b>
-    </button>
+    </button>}
     <nav class="timeline stage-years caption" aria-label="Years">
       <ol>
         {history.map((item) => <li><a href={`#${item.year}`}>{item.year}</a></li>)}
@@ -52,6 +55,14 @@ const { name, history, stage } = families[family];
   /* ---- with JavaScript all years share one pinned stage ---- */
   :global(.js) .track {
     height: calc((var(--stops) - 1) * 70svh + var(--stage-height));
+  }
+  /* the history does not scroll through its years: you click them */
+  :global(.js) .track.clicked {
+    height: var(--stage-height);
+  }
+  /* only the live product, without a picture first. The picture is for a browser without 3D */
+  :global([data-live='yes']) .stage :global(.product img) {
+    visibility: hidden;
   }
   :global(.js) .frame {
     position: sticky;
