@@ -41,7 +41,9 @@ const data = models.map((m) => ({ ...m, image: pictureOf(m.image).src }));
             <div class="needs-script">
               <span class="select label">
                 <select aria-label={`Model ${column + 1}`} autocomplete="off">
-                  {models.map((m) => <option selected={m === model}>{m.name}</option>)}
+                  <div class="options">
+                    {models.map((m) => <option selected={m === model}>{m.name}</option>)}
+                  </div>
                 </select>
                 <Icon name="tabler:chevron-down" aria-hidden="true" />
               </span>
