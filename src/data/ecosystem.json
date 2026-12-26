@@ -89,6 +89,9 @@
          "lines": "#484848",
          "camera_button": "#2a2a2a",
          "lens_ring": "#505050"
+        },
+        "screens": {
+         "display": "2026-1.webp"
         }
        },
        {
@@ -100,6 +103,9 @@
          "lines": "#dfdfdf",
          "camera_button": "#a8a8a8",
          "lens_ring": "#f2f2f2"
+        },
+        "screens": {
+         "display": "2026-2.webp"
         }
        },
        {
@@ -111,6 +117,9 @@
          "lines": "#bfcfde",
          "camera_button": "#8d9aa7",
          "lens_ring": "#cee0f0"
+        },
+        "screens": {
+         "display": "2026-3.webp"
         }
        }
       ],
@@ -141,6 +150,9 @@
          "lines": "#562932",
          "camera_button": "#361018",
          "lens_ring": "#5f2e38"
+        },
+        "screens": {
+         "display": "promax-2026-0.webp"
         }
        },
        {
@@ -152,6 +164,9 @@
          "lines": "#484848",
          "camera_button": "#2a2a2a",
          "lens_ring": "#505050"
+        },
+        "screens": {
+         "display": "promax-2026-1.webp"
         }
        },
        {
@@ -163,6 +178,9 @@
          "lines": "#dfdfdf",
          "camera_button": "#a8a8a8",
          "lens_ring": "#f2f2f2"
+        },
+        "screens": {
+         "display": "promax-2026-2.webp"
         }
        },
        {
@@ -197,6 +215,10 @@
          "back": "#394452",
          "bar": "#394452",
          "lens_ring": "#4d5763"
+        },
+        "screens": {
+         "display": "duo-inside-0.webp",
+         "outer_display": "duo-cover-0.webp"
         }
        },
        {
@@ -231,6 +253,9 @@
          "back": "#3c4042",
          "lines": "#484c4d",
          "lens_ring": "#505355"
+        },
+        "screens": {
+         "display": "e-2026-0.webp"
         }
        },
        {
@@ -241,6 +266,9 @@
          "back": "#fafafa",
          "lines": "#e8e8e8",
          "lens_ring": "#fafafa"
+        },
+        "screens": {
+         "display": "e-2026-1.webp"
         }
        },
        {
@@ -299,6 +327,9 @@
          "lines": "#424546",
          "camera_button": "#252728",
          "lens_ring": "#494c4d"
+        },
+        "screens": {
+         "display": "2025-0.webp"
         }
        },
        {
@@ -311,6 +342,9 @@
          "lines": "#e4e4e4",
          "camera_button": "#acacac",
          "lens_ring": "#f6f6f6"
+        },
+        "screens": {
+         "display": "2025-1.webp"
         }
        },
        {
@@ -323,6 +357,9 @@
          "lines": "#94a8c5",
          "camera_button": "#697a92",
          "lens_ring": "#a0b6d6"
+        },
+        "screens": {
+         "display": "2025-2.webp"
         }
        },
        {
@@ -340,6 +377,9 @@
          "lines": "#d1c3da",
          "camera_button": "#9c90a4",
          "lens_ring": "#e2d3ec"
+        },
+        "screens": {
+         "display": "2025-4.webp"
         }
        }
       ],
@@ -371,6 +411,9 @@
          "lines": "#2d2d2f",
          "camera_button": "#141415",
          "lens_ring": "#333334"
+        },
+        "screens": {
+         "display": "air-2025-0.webp"
         }
        },
        {
@@ -383,6 +426,9 @@
          "lines": "#e9e9e9",
          "camera_button": "#b0b0b0",
          "lens_ring": "#fcfcfc"
+        },
+        "screens": {
+         "display": "air-2025-1.webp"
         }
        },
        {
@@ -395,6 +441,9 @@
          "lines": "#ece2cf",
          "camera_button": "#b2aa9a",
          "lens_ring": "#fff4e0"
+        },
+        "screens": {
+         "display": "air-2025-2.webp"
         }
        },
        {
@@ -430,6 +479,9 @@
          "lines": "#e4e4e4",
          "camera_button": "#acacac",
          "lens_ring": "#f6f6f6"
+        },
+        "screens": {
+         "display": "pro-2025-0.webp"
         }
        },
        {
@@ -441,6 +493,9 @@
          "lines": "#e5803c",
          "camera_button": "#ad5820",
          "lens_ring": "#f88b42"
+        },
+        "screens": {
+         "display": "pro-2025-1.webp"
         }
        },
        {
@@ -476,6 +531,9 @@
          "lines": "#e4e4e4",
          "camera_button": "#acacac",
          "lens_ring": "#f6f6f6"
+        },
+        "screens": {
+         "display": "promax-2025-0.webp"
         }
        },
        {
@@ -492,6 +550,9 @@
          "lines": "#404454",
          "camera_button": "#232634",
          "lens_ring": "#464b5c"
+        },
+        "screens": {
+         "display": "promax-2025-2.webp"
         }
        }
       ],
@@ -521,6 +582,9 @@
          "back": "#3c4042",
          "lines": "#484c4d",
          "lens_ring": "#505355"
+        },
+        "screens": {
+         "display": "e-2025-0.webp"
         }
        },
        {
@@ -571,6 +635,9 @@
          "lines": "#484c4d",
          "camera_button": "#2a2d2e",
          "lens_ring": "#505355"
+        },
+        "screens": {
+         "display": "2024-0.webp"
         }
        },
        {
@@ -583,6 +650,9 @@
          "lines": "#e8e8e8",
          "camera_button": "#afafaf",
          "lens_ring": "#fafafa"
+        },
+        "screens": {
+         "display": "2024-1.webp"
         }
        },
        {
@@ -595,6 +665,9 @@
          "lines": "#e1a7cd",
          "camera_button": "#a97999",
          "lens_ring": "#f3b5de"
+        },
+        "screens": {
+         "display": "2024-2.webp"
         }
        },
        {
@@ -607,6 +680,9 @@
          "lines": "#aac8c6",
          "camera_button": "#7b9493",
          "lens_ring": "#b8d8d6"
+        },
+        "screens": {
+         "display": "2024-3.webp"
         }
        },
        {
@@ -643,6 +719,9 @@
          "lines": "#484c4d",
          "camera_button": "#2a2d2e",
          "lens_ring": "#505355"
+        },
+        "screens": {
+         "display": "plus-2024-0.webp"
         }
        },
        {
@@ -655,6 +734,9 @@
          "lines": "#e8e8e8",
          "camera_button": "#afafaf",
          "lens_ring": "#fafafa"
+        },
+        "screens": {
+         "display": "plus-2024-1.webp"
         }
        },
        {
@@ -672,6 +754,9 @@
          "lines": "#aac8c6",
          "camera_button": "#7b9493",
          "lens_ring": "#b8d8d6"
+        },
+        "screens": {
+         "display": "plus-2024-3.webp"
         }
        },
        {
@@ -684,6 +769,9 @@
          "lines": "#97a7e4",
          "camera_button": "#6c79ac",
          "lens_ring": "#a4b5f7"
+        },
+        "screens": {
+         "display": "plus-2024-4.webp"
         }
        }
       ],
@@ -715,6 +803,9 @@
          "lines": "#484849",
          "camera_button": "#2a2a2b",
          "lens_ring": "#505050"
+        },
+        "screens": {
+         "display": "pro-2024-0.webp"
         }
        },
        {
@@ -727,6 +818,9 @@
          "lines": "#e1e0dd",
          "camera_button": "#a9a9a6",
          "lens_ring": "#f3f2ef"
+        },
+        "screens": {
+         "display": "pro-2024-1.webp"
         }
        },
        {
@@ -744,6 +838,9 @@
          "lines": "#b6a08e",
          "camera_button": "#867364",
          "lens_ring": "#c5ad9a"
+        },
+        "screens": {
+         "display": "pro-2024-3.webp"
         }
        }
       ],
@@ -775,6 +872,9 @@
          "lines": "#484849",
          "camera_button": "#2a2a2b",
          "lens_ring": "#505050"
+        },
+        "screens": {
+         "display": "promax-2024-0.webp"
         }
        },
        {
@@ -787,6 +887,9 @@
          "lines": "#e1e0dd",
          "camera_button": "#a9a9a6",
          "lens_ring": "#f3f2ef"
+        },
+        "screens": {
+         "display": "promax-2024-1.webp"
         }
        },
        {
@@ -804,6 +907,9 @@
          "lines": "#b6a08e",
          "camera_button": "#867364",
          "lens_ring": "#c5ad9a"
+        },
+        "screens": {
+         "display": "promax-2024-3.webp"
         }
        }
       ],
@@ -861,6 +967,9 @@
          "bump": "#e6e0c1",
          "lines": "#d7d2b8",
          "lens_ring": "#e8e3c7"
+        },
+        "screens": {
+         "display": "base-2023-1.webp"
         }
        },
        {
@@ -872,6 +981,9 @@
          "bump": "#cad4c5",
          "lines": "#bfc8bb",
          "lens_ring": "#cfd8cb"
+        },
+        "screens": {
+         "display": "base-2023-2.webp"
         }
        },
        {
@@ -883,6 +995,9 @@
          "bump": "#ced5d9",
          "lines": "#c3c9cc",
          "lens_ring": "#d3d9dd"
+        },
+        "screens": {
+         "display": "base-2023-3.webp"
         }
        },
        {
@@ -894,6 +1009,9 @@
          "bump": "#35393b",
          "lines": "#424647",
          "lens_ring": "#494d4f"
+        },
+        "screens": {
+         "display": "base-2023-4.webp"
         }
        }
       ],
@@ -924,6 +1042,9 @@
          "bump": "#e3c8ca",
          "lines": "#d4bebf",
          "lens_ring": "#e6cecf"
+        },
+        "screens": {
+         "display": "plus-2023-0.webp"
         }
        },
        {
@@ -935,6 +1056,9 @@
          "bump": "#e6e0c1",
          "lines": "#d7d2b8",
          "lens_ring": "#e8e3c7"
+        },
+        "screens": {
+         "display": "plus-2023-1.webp"
         }
        },
        {
@@ -946,6 +1070,9 @@
          "bump": "#cad4c5",
          "lines": "#bfc8bb",
          "lens_ring": "#cfd8cb"
+        },
+        "screens": {
+         "display": "plus-2023-2.webp"
         }
        },
        {
@@ -962,6 +1089,9 @@
          "bump": "#35393b",
          "lines": "#424647",
          "lens_ring": "#494d4f"
+        },
+        "screens": {
+         "display": "plus-2023-4.webp"
         }
        }
       ],
@@ -992,6 +1122,9 @@
          "bump": "#1b1b1b",
          "lines": "#2c2c2c",
          "lens_ring": "#323232"
+        },
+        "screens": {
+         "display": "2023-0.webp"
         }
        },
        {
@@ -1003,6 +1136,9 @@
          "bump": "#dddddd",
          "lines": "#cfcfcf",
          "lens_ring": "#e0e0e0"
+        },
+        "screens": {
+         "display": "2023-1.webp"
         }
        },
        {
@@ -1014,6 +1150,9 @@
          "bump": "#2f4452",
          "lines": "#3d4f5b",
          "lens_ring": "#445763"
+        },
+        "screens": {
+         "display": "2023-2.webp"
         }
        },
        {
@@ -1049,6 +1188,9 @@
          "bump": "#1b1b1b",
          "lines": "#2c2c2c",
          "lens_ring": "#323232"
+        },
+        "screens": {
+         "display": "promax-2023-0.webp"
         }
        },
        {
@@ -1060,6 +1202,9 @@
          "bump": "#dddddd",
          "lines": "#cfcfcf",
          "lens_ring": "#e0e0e0"
+        },
+        "screens": {
+         "display": "promax-2023-1.webp"
         }
        },
        {
@@ -1076,6 +1221,9 @@
          "bump": "#837f7d",
          "lines": "#84807f",
          "lens_ring": "#8f8c8a"
+        },
+        "screens": {
+         "display": "promax-2023-3.webp"
         }
        }
       ],
@@ -1120,6 +1268,9 @@
          "bump": "#a0b4c7",
          "lines": "#9cadbd",
          "lens_ring": "#aabccd"
+        },
+        "screens": {
+         "display": "base-2022-0.webp"
         }
        },
        {
@@ -1136,6 +1287,9 @@
          "bump": "#222930",
          "lines": "#32383e",
          "lens_ring": "#383e45"
+        },
+        "screens": {
+         "display": "base-2022-2.webp"
         }
        },
        {
@@ -1147,6 +1301,9 @@
          "bump": "#faf6f2",
          "lines": "#e8e4e1",
          "lens_ring": "#faf7f3"
+        },
+        "screens": {
+         "display": "base-2022-3.webp"
         }
        },
        {
@@ -1158,6 +1315,9 @@
          "bump": "#fc0324",
          "lines": "#e91834",
          "lens_ring": "#fc1c3a"
+        },
+        "screens": {
+         "display": "base-2022-4.webp"
         }
        },
        {
@@ -1169,6 +1329,9 @@
          "bump": "#f9e479",
          "lines": "#e7d57b",
          "lens_ring": "#fae786"
+        },
+        "screens": {
+         "display": "base-2022-5.webp"
         }
        }
       ],
@@ -1199,6 +1362,9 @@
          "bump": "#a0b4c7",
          "lines": "#9cadbd",
          "lens_ring": "#aabccd"
+        },
+        "screens": {
+         "display": "plus-2022-0.webp"
         }
        },
        {
@@ -1210,6 +1376,9 @@
          "bump": "#e6ddeb",
          "lines": "#d7cfdb",
          "lens_ring": "#e8e0ed"
+        },
+        "screens": {
+         "display": "plus-2022-1.webp"
         }
        },
        {
@@ -1221,6 +1390,9 @@
          "bump": "#222930",
          "lines": "#32383e",
          "lens_ring": "#383e45"
+        },
+        "screens": {
+         "display": "plus-2022-2.webp"
         }
        },
        {
@@ -1232,6 +1404,9 @@
          "bump": "#faf6f2",
          "lines": "#e8e4e1",
          "lens_ring": "#faf7f3"
+        },
+        "screens": {
+         "display": "plus-2022-3.webp"
         }
        },
        {
@@ -1243,6 +1418,9 @@
          "bump": "#fc0324",
          "lines": "#e91834",
          "lens_ring": "#fc1c3a"
+        },
+        "screens": {
+         "display": "plus-2022-4.webp"
         }
        },
        {
@@ -1283,6 +1461,9 @@
          "bump": "#f4e8ce",
          "lines": "#e3d9c3",
          "lens_ring": "#f5ead3"
+        },
+        "screens": {
+         "display": "2022-1.webp"
         }
        },
        {
@@ -1294,6 +1475,9 @@
          "bump": "#f0f2f2",
          "lines": "#dfe1e1",
          "lens_ring": "#f2f3f3"
+        },
+        "screens": {
+         "display": "2022-2.webp"
         }
        },
        {
@@ -1305,6 +1489,9 @@
          "bump": "#403e3d",
          "lines": "#4c4a49",
          "lens_ring": "#535150"
+        },
+        "screens": {
+         "display": "2022-3.webp"
         }
        }
       ],
@@ -1335,6 +1522,9 @@
          "bump": "#594f63",
          "lines": "#615869",
          "lens_ring": "#6a6173"
+        },
+        "screens": {
+         "display": "promax-2022-0.webp"
         }
        },
        {
@@ -1351,6 +1541,9 @@
          "bump": "#f0f2f2",
          "lines": "#dfe1e1",
          "lens_ring": "#f2f3f3"
+        },
+        "screens": {
+         "display": "promax-2022-2.webp"
         }
        },
        {
@@ -1362,6 +1555,9 @@
          "bump": "#403e3d",
          "lines": "#4c4a49",
          "lens_ring": "#535150"
+        },
+        "screens": {
+         "display": "promax-2022-3.webp"
         }
        }
       ],
@@ -1392,6 +1588,9 @@
          "back": "#232a31",
          "lines": "#33393f",
          "lens_ring": "#393f46"
+        },
+        "screens": {
+         "display": "se-2022-0.webp"
         }
        },
        {
@@ -1408,6 +1607,9 @@
          "back": "#bf0013",
          "lines": "#b61626",
          "lens_ring": "#c51a2b"
+        },
+        "screens": {
+         "display": "se-2022-2.webp"
         }
        }
       ],
@@ -1457,6 +1659,9 @@
          "bump": "#276787",
          "lines": "#376c87",
          "lens_ring": "#3d7693"
+        },
+        "screens": {
+         "display": "2021-1.webp"
         }
        },
        {
@@ -1468,6 +1673,9 @@
          "bump": "#232a31",
          "lines": "#33393f",
          "lens_ring": "#393f46"
+        },
+        "screens": {
+         "display": "2021-2.webp"
         }
        },
        {
@@ -1479,6 +1687,9 @@
          "bump": "#faf6f2",
          "lines": "#e8e4e1",
          "lens_ring": "#faf7f3"
+        },
+        "screens": {
+         "display": "2021-3.webp"
         }
        },
        {
@@ -1490,6 +1701,9 @@
          "bump": "#bf0013",
          "lines": "#b61626",
          "lens_ring": "#c51a2b"
+        },
+        "screens": {
+         "display": "2021-4.webp"
         }
        },
        {
@@ -1501,6 +1715,9 @@
          "bump": "#394c38",
          "lines": "#465645",
          "lens_ring": "#4d5e4c"
+        },
+        "screens": {
+         "display": "2021-5.webp"
         }
        }
       ],
@@ -1531,6 +1748,9 @@
          "bump": "#faddd7",
          "lines": "#e8cfca",
          "lens_ring": "#fae0db"
+        },
+        "screens": {
+         "display": "mini-2021-0.webp"
         }
        },
        {
@@ -1547,6 +1767,9 @@
          "bump": "#232a31",
          "lines": "#33393f",
          "lens_ring": "#393f46"
+        },
+        "screens": {
+         "display": "mini-2021-2.webp"
         }
        },
        {
@@ -1558,6 +1781,9 @@
          "bump": "#faf6f2",
          "lines": "#e8e4e1",
          "lens_ring": "#faf7f3"
+        },
+        "screens": {
+         "display": "mini-2021-3.webp"
         }
        },
        {
@@ -1569,6 +1795,9 @@
          "bump": "#bf0013",
          "lines": "#b61626",
          "lens_ring": "#c51a2b"
+        },
+        "screens": {
+         "display": "mini-2021-4.webp"
         }
        },
        {
@@ -1580,6 +1809,9 @@
          "bump": "#394c38",
          "lines": "#465645",
          "lens_ring": "#4d5e4c"
+        },
+        "screens": {
+         "display": "mini-2021-5.webp"
         }
        }
       ],
@@ -1615,6 +1847,9 @@
          "bump": "#f1f2ed",
          "lines": "#e0e1dd",
          "lens_ring": "#f2f3ef"
+        },
+        "screens": {
+         "display": "pro-2021-1.webp"
         }
        },
        {
@@ -1626,6 +1861,9 @@
          "bump": "#fae7cf",
          "lines": "#e8d8c4",
          "lens_ring": "#fae9d4"
+        },
+        "screens": {
+         "display": "pro-2021-2.webp"
         }
        },
        {
@@ -1637,6 +1875,9 @@
          "bump": "#54524f",
          "lines": "#5c5b58",
          "lens_ring": "#656361"
+        },
+        "screens": {
+         "display": "pro-2021-3.webp"
         }
        },
        {
@@ -1648,6 +1889,9 @@
          "bump": "#576856",
          "lines": "#5f6d5e",
          "lens_ring": "#687767"
+        },
+        "screens": {
+         "display": "pro-2021-4.webp"
         }
        }
       ],
@@ -1678,6 +1922,9 @@
          "bump": "#a7c1d9",
          "lines": "#a2b8cc",
          "lens_ring": "#b0c7dd"
+        },
+        "screens": {
+         "display": "promax-2021-0.webp"
         }
        },
        {
@@ -1689,6 +1936,9 @@
          "bump": "#f1f2ed",
          "lines": "#e0e1dd",
          "lens_ring": "#f2f3ef"
+        },
+        "screens": {
+         "display": "promax-2021-1.webp"
         }
        },
        {
@@ -1700,6 +1950,9 @@
          "bump": "#fae7cf",
          "lines": "#e8d8c4",
          "lens_ring": "#fae9d4"
+        },
+        "screens": {
+         "display": "promax-2021-2.webp"
         }
        },
        {
@@ -1711,6 +1964,9 @@
          "bump": "#54524f",
          "lines": "#5c5b58",
          "lens_ring": "#656361"
+        },
+        "screens": {
+         "display": "promax-2021-3.webp"
         }
        },
        {
@@ -1765,6 +2021,9 @@
          "bump": "#d8efd5",
          "lines": "#cbdfc9",
          "lens_ring": "#dcf1d9"
+        },
+        "screens": {
+         "display": "2020-1.webp"
         }
        },
        {
@@ -1776,6 +2035,9 @@
          "bump": "#d82e2e",
          "lines": "#cb3c3c",
          "lens_ring": "#dc4343"
+        },
+        "screens": {
+         "display": "2020-2.webp"
         }
        },
        {
@@ -1787,6 +2049,9 @@
          "bump": "#f5f5f7",
          "lines": "#e4e4e5",
          "lens_ring": "#f6f6f8"
+        },
+        "screens": {
+         "display": "2020-3.webp"
         }
        },
        {
@@ -1798,6 +2063,9 @@
          "bump": "#25212b",
          "lines": "#35313a",
          "lens_ring": "#3b3740"
+        },
+        "screens": {
+         "display": "2020-4.webp"
         }
        },
        {
@@ -1809,6 +2077,9 @@
          "bump": "#b7afe6",
          "lines": "#afa9d7",
          "lens_ring": "#beb7e8"
+        },
+        "screens": {
+         "display": "2020-5.webp"
         }
        }
       ],
@@ -1839,6 +2110,9 @@
          "bump": "#023b63",
          "lines": "#174769",
          "lens_ring": "#1b4f73"
+        },
+        "screens": {
+         "display": "mini-2020-0.webp"
         }
        },
        {
@@ -1850,6 +2124,9 @@
          "bump": "#d8efd5",
          "lines": "#cbdfc9",
          "lens_ring": "#dcf1d9"
+        },
+        "screens": {
+         "display": "mini-2020-1.webp"
         }
        },
        {
@@ -1861,6 +2138,9 @@
          "bump": "#d82e2e",
          "lines": "#cb3c3c",
          "lens_ring": "#dc4343"
+        },
+        "screens": {
+         "display": "mini-2020-2.webp"
         }
        },
        {
@@ -1872,6 +2152,9 @@
          "bump": "#f5f5f7",
          "lines": "#e4e4e5",
          "lens_ring": "#f6f6f8"
+        },
+        "screens": {
+         "display": "mini-2020-3.webp"
         }
        },
        {
@@ -1883,6 +2166,9 @@
          "bump": "#25212b",
          "lines": "#35313a",
          "lens_ring": "#3b3740"
+        },
+        "screens": {
+         "display": "mini-2020-4.webp"
         }
        },
        {
@@ -1923,6 +2209,9 @@
          "bump": "#fcebd3",
          "lines": "#e9dbc7",
          "lens_ring": "#fcedd7"
+        },
+        "screens": {
+         "display": "pro-2020-1.webp"
         }
        },
        {
@@ -1934,6 +2223,9 @@
          "bump": "#52514d",
          "lines": "#5b5a56",
          "lens_ring": "#63625f"
+        },
+        "screens": {
+         "display": "pro-2020-2.webp"
         }
        },
        {
@@ -1945,6 +2237,9 @@
          "bump": "#e3e4df",
          "lines": "#d4d5d1",
          "lens_ring": "#e6e7e2"
+        },
+        "screens": {
+         "display": "pro-2020-3.webp"
         }
        }
       ],
@@ -1975,6 +2270,9 @@
          "bump": "#2d4e5c",
          "lines": "#3c5763",
          "lens_ring": "#42606c"
+        },
+        "screens": {
+         "display": "promax-2020-0.webp"
         }
        },
        {
@@ -1991,6 +2289,9 @@
          "bump": "#52514d",
          "lines": "#5b5a56",
          "lens_ring": "#63625f"
+        },
+        "screens": {
+         "display": "promax-2020-2.webp"
         }
        },
        {
@@ -2002,6 +2303,9 @@
          "bump": "#e3e4df",
          "lines": "#d4d5d1",
          "lens_ring": "#e6e7e2"
+        },
+        "screens": {
+         "display": "promax-2020-3.webp"
         }
        }
       ],
@@ -2032,6 +2336,9 @@
          "back": "#262529",
          "lines": "#363538",
          "lens_ring": "#3c3b3e"
+        },
+        "screens": {
+         "display": "se-2020-0.webp"
         }
        },
        {
@@ -2043,6 +2350,9 @@
          "back": "#f3f3f3",
          "lines": "#e2e2e2",
          "lens_ring": "#f4f4f4"
+        },
+        "screens": {
+         "display": "se-2020-1.webp"
         }
        },
        {
@@ -2092,6 +2402,9 @@
          "bump": "#d1cdda",
          "lines": "#c5c2cd",
          "lens_ring": "#d6d2de"
+        },
+        "screens": {
+         "display": "2019-0.webp"
         }
        },
        {
@@ -2103,6 +2416,9 @@
          "bump": "#ffe681",
          "lines": "#ecd782",
          "lens_ring": "#ffe88e"
+        },
+        "screens": {
+         "display": "2019-1.webp"
         }
        },
        {
@@ -2119,6 +2435,9 @@
          "bump": "#1f2020",
          "lines": "#303131",
          "lens_ring": "#353636"
+        },
+        "screens": {
+         "display": "2019-3.webp"
         }
        },
        {
@@ -2130,6 +2449,9 @@
          "bump": "#f9f6ef",
          "lines": "#e7e4df",
          "lens_ring": "#faf7f1"
+        },
+        "screens": {
+         "display": "2019-4.webp"
         }
        },
        {
@@ -2141,6 +2463,9 @@
          "bump": "#ba0c2e",
          "lines": "#b2203c",
          "lens_ring": "#c12443"
+        },
+        "screens": {
+         "display": "2019-5.webp"
         }
        }
       ],
@@ -2176,6 +2501,9 @@
          "bump": "#535150",
          "lines": "#5b5a59",
          "lens_ring": "#646262"
+        },
+        "screens": {
+         "display": "pro-2019-1.webp"
         }
        },
        {
@@ -2187,6 +2515,9 @@
          "bump": "#ebebe3",
          "lines": "#dbdbd4",
          "lens_ring": "#edede6"
+        },
+        "screens": {
+         "display": "pro-2019-2.webp"
         }
        },
        {
@@ -2198,6 +2529,9 @@
          "bump": "#fad7bd",
          "lines": "#e8cab5",
          "lens_ring": "#fadbc4"
+        },
+        "screens": {
+         "display": "pro-2019-3.webp"
         }
        }
       ],
@@ -2228,6 +2562,9 @@
          "bump": "#4e5851",
          "lines": "#57605a",
          "lens_ring": "#606962"
+        },
+        "screens": {
+         "display": "promax-2019-0.webp"
         }
        },
        {
@@ -2239,6 +2576,9 @@
          "bump": "#535150",
          "lines": "#5b5a59",
          "lens_ring": "#646262"
+        },
+        "screens": {
+         "display": "promax-2019-1.webp"
         }
        },
        {
@@ -2250,6 +2590,9 @@
          "bump": "#ebebe3",
          "lines": "#dbdbd4",
          "lens_ring": "#edede6"
+        },
+        "screens": {
+         "display": "promax-2019-2.webp"
         }
        },
        {
@@ -2298,6 +2641,9 @@
          "back": "#e4e4e2",
          "lines": "#d5d5d4",
          "lens_ring": "#e7e7e5"
+        },
+        "screens": {
+         "display": "2018-0.webp"
         }
        },
        {
@@ -2308,6 +2654,9 @@
          "back": "#262529",
          "lines": "#363538",
          "lens_ring": "#3c3b3e"
+        },
+        "screens": {
+         "display": "2018-1.webp"
         }
        },
        {
@@ -2342,6 +2691,9 @@
          "back": "#e4e4e2",
          "lines": "#d5d5d4",
          "lens_ring": "#e7e7e5"
+        },
+        "screens": {
+         "display": "xsmax-2018-0.webp"
         }
        },
        {
@@ -2357,6 +2709,9 @@
          "back": "#fadcc2",
          "lines": "#e8cfb9",
          "lens_ring": "#fae0c8"
+        },
+        "screens": {
+         "display": "xsmax-2018-2.webp"
         }
        }
       ],
@@ -2386,6 +2741,9 @@
          "back": "#48aee6",
          "lines": "#52a8d7",
          "lens_ring": "#5ab6e8"
+        },
+        "screens": {
+         "display": "xr-2018-0.webp"
         }
        },
        {
@@ -2396,6 +2754,9 @@
          "back": "#f3f3f3",
          "lines": "#e2e2e2",
          "lens_ring": "#f4f4f4"
+        },
+        "screens": {
+         "display": "xr-2018-1.webp"
         }
        },
        {
@@ -2406,6 +2767,9 @@
          "back": "#2e3034",
          "lines": "#3c3e41",
          "lens_ring": "#434548"
+        },
+        "screens": {
+         "display": "xr-2018-2.webp"
         }
        },
        {
@@ -2416,6 +2780,9 @@
          "back": "#f9d045",
          "lines": "#e7c450",
          "lens_ring": "#fad558"
+        },
+        "screens": {
+         "display": "xr-2018-3.webp"
         }
        },
        {
@@ -2431,6 +2798,9 @@
          "back": "#b41325",
          "lines": "#ad2635",
          "lens_ring": "#bc2b3b"
+        },
+        "screens": {
+         "display": "xr-2018-5.webp"
         }
        }
       ],
@@ -2479,6 +2849,9 @@
          "back": "#262529",
          "lines": "#363538",
          "lens_ring": "#3c3b3e"
+        },
+        "screens": {
+         "display": "2017-1.webp"
         }
        }
       ],
@@ -2511,6 +2884,9 @@
          "lens_ring": "#e5e6e7",
          "face": "#f1f0ec",
          "mesh_front": "#4b4b4e"
+        },
+        "screens": {
+         "display": "eight-2017-0.webp"
         }
        },
        {
@@ -2524,6 +2900,9 @@
          "lens_ring": "#3d3d3e",
          "face": "#050506",
          "mesh_front": "#2a2a2d"
+        },
+        "screens": {
+         "display": "eight-2017-1.webp"
         }
        },
        {
@@ -2542,6 +2921,9 @@
          "lens_ring": "#bc2b3b",
          "face": "#050506",
          "mesh_front": "#2a2a2d"
+        },
+        "screens": {
+         "display": "eight-2017-3.webp"
         }
        }
       ],
@@ -2574,6 +2956,9 @@
          "lens_ring": "#e5e6e7",
          "face": "#f1f0ec",
          "mesh_front": "#4b4b4e"
+        },
+        "screens": {
+         "display": "plus-2017-0.webp"
         }
        },
        {
@@ -2587,6 +2972,9 @@
          "lens_ring": "#3d3d3e",
          "face": "#050506",
          "mesh_front": "#2a2a2d"
+        },
+        "screens": {
+         "display": "plus-2017-1.webp"
         }
        },
        {
@@ -2605,6 +2993,9 @@
          "lens_ring": "#bc2b3b",
          "face": "#050506",
          "mesh_front": "#2a2a2d"
+        },
+        "screens": {
+         "display": "plus-2017-3.webp"
         }
        }
       ],
@@ -2650,6 +3041,9 @@
          "lens_ring": "#e5e6e7",
          "face": "#f1f0ec",
          "mesh_front": "#4b4b4e"
+        },
+        "screens": {
+         "display": "2016-0.webp"
         }
        },
        {
@@ -2662,6 +3056,9 @@
          "lens_ring": "#434548",
          "face": "#050506",
          "mesh_front": "#2a2a2d"
+        },
+        "screens": {
+         "display": "2016-1.webp"
         }
        },
        {
@@ -2674,6 +3071,9 @@
          "lens_ring": "#e6d1bc",
          "face": "#f1f0ec",
          "mesh_front": "#4b4b4e"
+        },
+        "screens": {
+         "display": "2016-2.webp"
         }
        },
        {
@@ -2686,6 +3086,9 @@
          "lens_ring": "#eeccc7",
          "face": "#f1f0ec",
          "mesh_front": "#4b4b4e"
+        },
+        "screens": {
+         "display": "2016-3.webp"
         }
        },
        {
@@ -2703,6 +3106,9 @@
          "lens_ring": "#b73442",
          "face": "#f1f0ec",
          "mesh_front": "#4b4b4e"
+        },
+        "screens": {
+         "display": "2016-5.webp"
         }
        }
       ],
@@ -2734,6 +3140,9 @@
          "lens_ring": "#e5e6e7",
          "face": "#f1f0ec",
          "mesh_front": "#4b4b4e"
+        },
+        "screens": {
+         "display": "plus-2016-0.webp"
         }
        },
        {
@@ -2746,6 +3155,9 @@
          "lens_ring": "#434548",
          "face": "#050506",
          "mesh_front": "#2a2a2d"
+        },
+        "screens": {
+         "display": "plus-2016-1.webp"
         }
        },
        {
@@ -2763,6 +3175,9 @@
          "lens_ring": "#eeccc7",
          "face": "#f1f0ec",
          "mesh_front": "#4b4b4e"
+        },
+        "screens": {
+         "display": "plus-2016-3.webp"
         }
        },
        {
@@ -2775,6 +3190,9 @@
          "lens_ring": "#222222",
          "face": "#050506",
          "mesh_front": "#2a2a2d"
+        },
+        "screens": {
+         "display": "plus-2016-4.webp"
         }
        },
        {
@@ -2787,6 +3205,9 @@
          "lens_ring": "#b73442",
          "face": "#f1f0ec",
          "mesh_front": "#4b4b4e"
+        },
+        "screens": {
+         "display": "plus-2016-5.webp"
         }
        }
       ],
@@ -2818,6 +3239,9 @@
          "lens_ring": "#e5e6e7",
          "face": "#f1f0ec",
          "mesh_front": "#4b4b4e"
+        },
+        "screens": {
+         "display": "se-2016-0.webp"
         }
        },
        {
@@ -2830,6 +3254,9 @@
          "lens_ring": "#b9babe",
          "face": "#050506",
          "mesh_front": "#2a2a2d"
+        },
+        "screens": {
+         "display": "se-2016-1.webp"
         }
        },
        {
@@ -2847,6 +3274,9 @@
          "lens_ring": "#eeccc7",
          "face": "#f1f0ec",
          "mesh_front": "#4b4b4e"
+        },
+        "screens": {
+         "display": "se-2016-3.webp"
         }
        }
       ],
@@ -2892,6 +3322,9 @@
          "lens_ring": "#e5e6e7",
          "face": "#f1f0ec",
          "mesh_front": "#4b4b4e"
+        },
+        "screens": {
+         "display": "2015-0.webp"
         }
        },
        {
@@ -2904,6 +3337,9 @@
          "lens_ring": "#b9babe",
          "face": "#050506",
          "mesh_front": "#2a2a2d"
+        },
+        "screens": {
+         "display": "2015-1.webp"
         }
        },
        {
@@ -2921,6 +3357,9 @@
          "lens_ring": "#eeccc7",
          "face": "#f1f0ec",
          "mesh_front": "#4b4b4e"
+        },
+        "screens": {
+         "display": "2015-3.webp"
         }
        }
       ],
@@ -2957,6 +3396,9 @@
          "lens_ring": "#b9babe",
          "face": "#050506",
          "mesh_front": "#2a2a2d"
+        },
+        "screens": {
+         "display": "plus-2015-1.webp"
         }
        },
        {
@@ -2969,6 +3411,9 @@
          "lens_ring": "#e6d1bc",
          "face": "#f1f0ec",
          "mesh_front": "#4b4b4e"
+        },
+        "screens": {
+         "display": "plus-2015-2.webp"
         }
        },
        {
@@ -2981,6 +3426,9 @@
          "lens_ring": "#eeccc7",
          "face": "#f1f0ec",
          "mesh_front": "#4b4b4e"
+        },
+        "screens": {
+         "display": "plus-2015-3.webp"
         }
        }
       ],
@@ -3026,6 +3474,9 @@
          "lens_ring": "#e5e6e7",
          "face": "#f1f0ec",
          "mesh_front": "#4b4b4e"
+        },
+        "screens": {
+         "display": "2014-0.webp"
         }
        },
        {
@@ -3038,6 +3489,9 @@
          "lens_ring": "#b9babe",
          "face": "#050506",
          "mesh_front": "#2a2a2d"
+        },
+        "screens": {
+         "display": "2014-1.webp"
         }
        },
        {
@@ -3074,6 +3528,9 @@
          "lens_ring": "#e5e6e7",
          "face": "#f1f0ec",
          "mesh_front": "#4b4b4e"
+        },
+        "screens": {
+         "display": "plus-2014-0.webp"
         }
        },
        {
@@ -3091,6 +3548,9 @@
          "lens_ring": "#e6d1bc",
          "face": "#f1f0ec",
          "mesh_front": "#4b4b4e"
+        },
+        "screens": {
+         "display": "plus-2014-2.webp"
         }
        }
       ],
@@ -3136,6 +3596,9 @@
          "lens_ring": "#e5e6e7",
          "face": "#f1f0ec",
          "mesh_front": "#4b4b4e"
+        },
+        "screens": {
+         "display": "2013-0.webp"
         }
        },
        {
@@ -3148,6 +3611,9 @@
          "lens_ring": "#b9babe",
          "face": "#050506",
          "mesh_front": "#2a2a2d"
+        },
+        "screens": {
+         "display": "2013-1.webp"
         }
        },
        {
@@ -3180,6 +3646,9 @@
         "parts": {
          "frame": "#e3e3e1",
          "lens_ring": "#f5f5f3"
+        },
+        "screens": {
+         "display": "c-2013-0.webp"
         }
        },
        {
@@ -3188,6 +3657,9 @@
         "parts": {
          "frame": "#ec6464",
          "lens_ring": "#fe7b7b"
+        },
+        "screens": {
+         "display": "c-2013-1.webp"
         }
        },
        {
@@ -3196,6 +3668,9 @@
         "parts": {
          "frame": "#e0de26",
          "lens_ring": "#f2f13e"
+        },
+        "screens": {
+         "display": "c-2013-2.webp"
         }
        },
        {
@@ -3209,6 +3684,9 @@
         "parts": {
          "frame": "#8fc535",
          "lens_ring": "#a4d84d"
+        },
+        "screens": {
+         "display": "c-2013-4.webp"
         }
        }
       ],
@@ -3259,6 +3737,9 @@
          "face": "#f1f0ec",
          "mesh_front": "#4b4b4e",
          "strip": "#f1f0ec"
+        },
+        "screens": {
+         "display": "2012-1.webp"
         }
        }
       ],
@@ -3300,6 +3781,9 @@
         "parts": {
          "back": "#141416",
          "face": "#141416"
+        },
+        "screens": {
+         "display": "2011-0.webp"
         }
        },
        {
@@ -3351,6 +3835,9 @@
         "parts": {
          "back": "#f4f4f2",
          "face": "#f4f4f2"
+        },
+        "screens": {
+         "display": "2010-1.webp"
         }
        }
       ],

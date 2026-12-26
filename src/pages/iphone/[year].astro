@@ -36,7 +36,10 @@ const facts = Object.keys(models[0].facts);
     <ul class="lineup" style={`--count:${models.length}`}>
       {models.map((model) => (
         <li id={model.id} data-coloured>
-          <Model3d family="iphone" image={model.image} name={model.name} first />
+          <div class="pair">
+            <Model3d family="iphone" image={model.image} name={model.name} first />
+            <Model3d family="iphone" image={model.back!} name={model.name} back first />
+          </div>
           <h2 class="title">{model.name}</h2>
           {(model.colours?.length ?? 0) > 1 && (
             <div class="colours"><ColourPicker label={`Colour of the ${model.name}`} colours={model.colours!} align="start" client:load /></div>
@@ -68,9 +71,9 @@ const facts = Object.keys(models[0].facts);
 <style>
   .lineup {
     display: grid;
-    grid-template-columns: repeat(var(--count), minmax(0, 252px));
+    grid-template-columns: repeat(min(var(--count), 2), minmax(0, 528px));
     justify-content: center;
-    gap: 24px;
+    gap: 88px 24px;
   }
   /* the names, colours and facts of all phones stay on the same lines */
   li {
@@ -80,12 +83,17 @@ const facts = Object.keys(models[0].facts);
     grid-row: span 4;
     gap: 14px;
   }
-  li :global(.model) {
-    justify-self: center;
+  .pair {
+    display: flex;
+    justify-content: center;
+    gap: calc(8px + 16 * var(--t));
+  }
+  .pair :global(.model) {
+    min-width: 0;
   }
   li :global(img) {
     width: auto;
-    max-width: 112%;
+    max-width: 100%;
     height: calc(440px + 60 * var(--t));
     margin-bottom: 20px;
     object-fit: contain;
@@ -125,15 +133,12 @@ const facts = Object.keys(models[0].facts);
     text-decoration: underline;
     text-underline-offset: 4px;
   }
-  @media (max-width: 899px) {
-    .lineup {
-      grid-template-columns: repeat(min(var(--count), 2), minmax(0, 300px));
-      row-gap: 64px;
-    }
-  }
-  @media (max-width: 639px) {
+  @media (max-width: 767px) {
     .lineup {
       grid-template-columns: minmax(0, 1fr);
+    }
+    li :global(img) {
+      height: auto;
     }
     dl > div {
       min-height: 0;

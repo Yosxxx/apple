@@ -19,7 +19,7 @@ export interface Model {
   back?: string;
   tag: string;
   facts: Record<string, string>;
-  colours?: { name: string; hex: string; parts: Record<string, string> | null }[];
+  colours?: { name: string; hex: string; parts: Record<string, string> | null; screens?: Record<string, string> }[];
   /** what tells it from others with the same name: the chip of a MacBook */
   series?: string;
   under?: string;

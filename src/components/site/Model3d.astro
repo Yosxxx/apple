@@ -11,13 +11,15 @@ interface Props {
   image: string;
   name: string;
   first?: boolean;
+  /** the back of a phone. image: of its back */
+  back?: boolean;
   class?: string;
 }
-const { family, image, name, first, class: className } = Astro.props;
+const { family, image, name, first, back = false, class: className } = Astro.props;
 const { zoom } = await spaceOf(image);
 ---
-<Turntable class:list={['model', className]} live="model" data-model={image.split('/')[1]} data-family={family} data-name={name} data-space={zoom.toFixed(3)}>
-  <Picture src={image} alt={name} first={first} />
+<Turntable class:list={['model', className]} live="model" data-model={image.split('/')[1].replace(/-(back|open)$/, '')} data-back={back ? '' : undefined} data-family={family} data-name={name} data-space={zoom.toFixed(3)}>
+  <Picture src={image} alt={back ? `${name}, back` : name} first={first} />
 </Turntable>
 
 <style>

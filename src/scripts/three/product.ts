@@ -1,8 +1,8 @@
 // One MacBook, iPod, AirTag or pair of AirPods in the 3D history of a product. You turn it by hand, and it turns with the scroll.
 import { Box3, DoubleSide, Vector3, type MeshStandardMaterial } from 'three';
 import { turnFreely } from './hand';
-import { collectMaterials, lightScreen, metal } from './materials';
-import { loadPicture, sharedModel } from './models';
+import { collectMaterials, lightScreen, metal, type Screen } from './materials';
+import { loadPicture, sharedModel, sharedPicture } from './models';
 import { lookInside, show, spaceBeside } from './show';
 import { Stand } from './stand';
 import models from '../../live/products/models.json';
@@ -36,13 +36,18 @@ const AIR = 1.02;
 export interface LiveProduct {
   /** turned by the scroll, in radians, on top of how it stands */
   spin(angle: number): void;
-  /** other colours for its parts, or its own again */
-  paint(parts: Parts | null): void;
+  /** other colours for its parts and another picture on its screens, or its own again */
+  paint(finish: Finish): Promise<void>;
 }
-/** the name of a part of the model, and its colour */
-export type Parts = Record<string, string>;
+export interface Finish {
+  /** the name of a part of the model, and its colour. null: as the model is already */
+  parts: Record<string, string> | null;
+  /** the name of a screen, and its picture in live/screens */
+  screens?: Record<string, string>;
+}
+const otherScreens = import.meta.glob<string>('../../live/screens/*.webp', { eager: true, query: '?url', import: 'default' });
 
-export async function startProduct(host: HTMLElement, id: string, family: string, name: string, space = 1): Promise<LiveProduct> {
+export async function startProduct(host: HTMLElement, id: string, family: string, name: string, { space = 1, back = false } = {}): Promise<LiveProduct> {
   const about = MODELS[id];
   const kind = KINDS[id.startsWith('airpods-max') ? 'max' : (family as keyof typeof KINDS)];
   const screenNames = Object.keys(about.screens);
@@ -51,9 +56,10 @@ export async function startProduct(host: HTMLElement, id: string, family: string
     ...screenNames.map((screen) => loadPicture(fileOf(about.screens[screen]))),
   ]);
 
+  const lit: Screen[] = [];
   const materials = collectMaterials(product, (material: MeshStandardMaterial) => {
     const screen = screenNames.indexOf(material.name);
-    if (screen >= 0) return lightScreen(material, pictures[screen]).material;
+    if (screen >= 0) return (lit[screen] = lightScreen(material, pictures[screen])).material;
     if (material.metalness > 0.5) return metal(material, 0.4);
     // the signs are flat, and some of them look the other way
     if (material.name.startsWith('ink')) material.side = DoubleSide;
@@ -62,7 +68,8 @@ export async function startProduct(host: HTMLElement, id: string, family: string
   const middle = new Box3().setFromObject(product).getCenter(new Vector3());
   const stand = new Stand(product, kind.distance, middle);
   let spun = 0;
-  const pose = () => stand.pose(kind.yaw - spun, kind.pitch);
+  const yaw = back ? kind.yaw - Math.PI : kind.yaw;
+  const pose = () => stand.pose(yaw - spun, kind.pitch);
   pose();
   const still = host.querySelector('img')!;
   const design = stand.fit(Number(still.getAttribute('width')), Number(still.getAttribute('height')));
@@ -73,9 +80,9 @@ export async function startProduct(host: HTMLElement, id: string, family: string
   const shown = show({
     host,
     stand,
-    name: `product ${id} ${host.closest('[data-year]')?.id ?? name}`,
+    name: `product ${id} ${host.closest('[data-year]')?.id ?? name}${back ? ' back' : ''}`,
     role: 'application',
-    label: `${name}, 3D model. The arrow keys turn it any way, Home turns it back`,
+    label: `${name}${back ? ', back' : ''}, 3D model. The arrow keys turn it any way, Home turns it back`,
     room: { x: spaceBeside(host, 120), y: 40 },
     materials,
     reflections: { display: 0.1 },
@@ -91,6 +98,7 @@ export async function startProduct(host: HTMLElement, id: string, family: string
   lookInside(id, { stand, materials, shown, hand });
   await shown.start();
 
+  let painted = 0;
   const own = new Map(Object.entries(materials).map(([part, material]) => [part, (material as MeshStandardMaterial).color?.clone()]));
 
   return {
@@ -99,7 +107,13 @@ export async function startProduct(host: HTMLElement, id: string, family: string
       spun = angle;
       shown.draw();
     },
-    paint(parts) {
+    async paint({ parts, screens }) {
+      const mine = ++painted;
+      const next = await Promise.all(
+        screenNames.map((screen, i) => (screens?.[screen] ? sharedPicture(otherScreens[`../../live/screens/${screens[screen]}`]) : pictures[i])),
+      );
+      if (mine !== painted) return; // another colour was chosen while this one was loading
+      next.forEach((picture, i) => lit[i].show(picture));
       for (const [part, colour] of own) {
         if (!colour) continue;
         const { color } = materials[part] as MeshStandardMaterial;

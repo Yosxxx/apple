@@ -1,10 +1,11 @@
 // The colours of a product. The 3D model in the same [data-coloured] part takes the chosen one at once (scripts/products.ts)
 import { useRef, useState } from 'react';
+import type { Finish } from '@/scripts/three/product';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 
 interface Props {
   label: string;
-  colours: { name: string; hex: string; parts: Record<string, string> | null }[];
+  colours: (Finish & { name: string; hex: string })[];
   align?: 'center' | 'start';
 }
 export default function ColourPicker({ label, colours, align = 'center' }: Props) {
@@ -15,7 +16,8 @@ export default function ColourPicker({ label, colours, align = 'center' }: Props
   function choose(name: string) {
     setChosen(name);
     const part = place.current!.closest<HTMLElement>('[data-coloured]')!;
-    part.dataset.parts = JSON.stringify(colours.find((c) => c.name === name)!.parts);
+    const { parts, screens } = colours.find((c) => c.name === name)!;
+    part.dataset.finish = JSON.stringify({ parts, screens });
     part.dispatchEvent(new Event('colour'));
   }
   return (
