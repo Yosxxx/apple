@@ -59,7 +59,7 @@ else:
     out = pathlib.Path(args[0]); out.mkdir(parents=True, exist_ok=True)
     first, last = (int(v) for v in (args[1] if len(args) > 1 else f"0-{3 * LONG - 1}").split("-"))
     studio.set_up()
-    studio.bpy.context.scene.cycles.denoiser = "OPTIX"      # on the graphics card: many pictures, and small ones
+    studio.bpy.context.scene.cycles.denoising_use_gpu = True      # not the OptiX cleaner: Colab does not have it
     studio.FINISH = json.loads((COLOURS / "iphone.colours.json").read_text(encoding="utf-8"))[0]
     import iphone
     iphone.build("iphone")
