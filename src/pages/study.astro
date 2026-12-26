@@ -1,4 +1,5 @@
 ---
+import Icon from '../components/Icon.astro';
 import '@fontsource-variable/inter';
 import '../styles/global.css';
 import History from '../components/History.astro';
@@ -17,7 +18,7 @@ const description =
     <meta name="description" content={description} />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0c0c0d" media="(prefers-color-scheme: dark)" />
-    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <Icon />
     <script is:inline>
       // before the first paint, so the wrong view or a movement never flashes
       (function () {
