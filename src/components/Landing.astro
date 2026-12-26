@@ -5,6 +5,7 @@ import BuyButtons from './BuyButtons.astro';
 import Compare from './Compare.astro';
 import Finishes from './Finishes.astro';
 import HistoryDoor from './HistoryDoor.astro';
+import ProductDoor from './ProductDoor.astro';
 import Story from './Story.astro';
 import Turntable from './Turntable.astro';
 
@@ -64,6 +65,14 @@ const ipods = [
         sizes="(min-width: 1210px) 1080px, 89vw"
       />
     </Turntable>
+  </section>
+
+  <section class="years">
+    <div class="text">
+      <h2 class="headline">From the first MacBook to today</h2>
+      <p class="muted">Twenty years, one big change at a time. Pick a year for a first look.</p>
+    </div>
+    <ProductDoor family="macbook" />
   </section>
 
   <section class="hero finishes alt" id="iphone">
@@ -187,6 +196,14 @@ const ipods = [
     ))}
   </section>
 
+  <section class="years">
+    <div class="text">
+      <h2 class="headline">From the first AirPods to today</h2>
+      <p class="muted">Ten years without a cable. Pick a year for a first look.</p>
+    </div>
+    <ProductDoor family="airpods" />
+  </section>
+
   <section class="airtag alt" id="airtag">
     <div class="text">
       <h2 class="display">AirTag</h2>
@@ -201,6 +218,14 @@ const ipods = [
         sizes="(min-width: 900px) 400px, 300px"
       />
     </div>
+  </section>
+
+  <section class="years alt">
+    <div class="text">
+      <h2 class="headline">From the first AirTag to today</h2>
+      <p class="muted">Two versions in five years. Pick one for a first look.</p>
+    </div>
+    <ProductDoor family="airtag" />
   </section>
 
   <section class="hero ipod" id="ipod">
@@ -224,6 +249,14 @@ const ipods = [
         </li>
       ))}
     </ul>
+  </section>
+
+  <section class="years">
+    <div class="text">
+      <h2 class="headline">From the first iPod to the last</h2>
+      <p class="muted">Twenty-one years of music in a pocket. Pick a year for a first look.</p>
+    </div>
+    <ProductDoor family="ipod" />
   </section>
 
   <Compare />
@@ -416,6 +449,13 @@ const ipods = [
   }
   .years .text {
     gap: 16px;
+  }
+  /* it belongs to the product right above it */
+  .airtag + .years,
+  .ipod + .years,
+  .details + .years,
+  .keyboard + .years {
+    padding-top: 0;
   }
 
   /* ---- AirPods ---- */
