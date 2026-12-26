@@ -1,5 +1,5 @@
-// The switches of the Motion panel (components/menus/Switches.astro). Each is a data attribute of <html>.
-export type Setting = 'motion' | 'replay' | 'smooth' | 'scrollbar';
+// The switches of Settings (components/menus/Switches.astro). Each is a data attribute of <html>.
+export type Setting = 'motion' | 'replay' | 'smooth';
 
 const isOn = (name: Setting) => document.documentElement.dataset[name] !== 'off';
 
@@ -29,8 +29,8 @@ function showSwitches() {
   for (const input of switches()) {
     const name = input.dataset.setting as Setting;
     input.checked = isOn(name);
-    // these two only count while Motion is on
-    input.disabled = (name === 'replay' || name === 'smooth') && !isOn('motion');
+    // the others only count while Motion is on
+    input.disabled = name !== 'motion' && !isOn('motion');
   }
 }
 
@@ -40,7 +40,6 @@ export function startSettings(changed: () => void) {
   // the owner's choice: everything is on at first
   write('replay', remembered('replay') !== 'off');
   write('smooth', remembered('smooth') !== 'off');
-  write('scrollbar', remembered('scrollbar') !== 'off');
   showSwitches();
   for (const input of switches()) {
     input.addEventListener('change', () => {

@@ -1,5 +1,5 @@
 ---
-import MotionMenu from './menus/MotionMenu.astro';
+import SettingsMenu from './menus/SettingsMenu.astro';
 import PhoneMenu from './menus/PhoneMenu.astro';
 
 // The menu of the main page. Each history is reached from its own product, so it is not in here
@@ -18,7 +18,7 @@ const links = [
       {links.map((link) => <li><a href={link.to}>{link.name}</a></li>)}
     </ul>
   </nav>
-  <div class="open-motion"><MotionMenu id="main-motion" /></div>
+  <div class="open-settings"><SettingsMenu id="main-settings" /></div>
   <div class="open-menu"><PhoneMenu links={links} /></div>
 </header>
 
@@ -70,7 +70,7 @@ const links = [
       justify-content: space-between;
     }
     nav,
-    .open-motion {
+    .open-settings {
       display: none;
     }
     .open-menu {

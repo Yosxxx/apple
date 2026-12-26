@@ -2,7 +2,7 @@
 // The one row on top of every product page, also of the 3D histories: a breadcrumb on the left, the pages of the product on the right.
 // The product in the breadcrumb opens a list of all products. On a phone everything is behind Menu
 import { families, pageOf, type FamilyId } from '../../data/site';
-import MotionMenu from '../menus/MotionMenu.astro';
+import SettingsMenu from '../menus/SettingsMenu.astro';
 import PhoneMenu from '../menus/PhoneMenu.astro';
 import ProductMenu from '../menus/ProductMenu.astro';
 
@@ -43,7 +43,7 @@ const isHere = (item: string) => (item === page ? (crumb && crumb !== page ? 'tr
       {menu.map((item) => <li><a href={pageOf(family, item)} aria-current={isHere(item)}>{item}</a></li>)}
     </ul>
   </nav>
-  <div class="open-motion"><MotionMenu id="motion" /></div>
+  <div class="open-settings"><SettingsMenu id="settings" /></div>
   <div class="open-menu">
     <PhoneMenu
       links={menu.map((item) => ({ name: item, to: pageOf(family, item), current: !!isHere(item) }))}
@@ -127,7 +127,7 @@ const isHere = (item: string) => (item === page ? (crumb && crumb !== page ? 'tr
 
   @media (max-width: 899px) {
     .pages,
-    .open-motion {
+    .open-settings {
       display: none;
     }
     .open-menu {

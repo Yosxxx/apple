@@ -181,9 +181,6 @@ fieldset {
   width: 14px;
   touch-action: none;
 }
-[data-scrollbar='off'] .scrollbar {
-  display: none;
-}
 .scrollbar > div {
   width: 6px;
   margin-left: 4px;

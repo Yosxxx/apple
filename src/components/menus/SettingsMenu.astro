@@ -1,5 +1,5 @@
 ---
-// "Motion" in the menu bar: a small window with the switches
+// "Settings" in the menu bar: a small window with the switches
 import { Icon } from 'astro-icon/components';
 import Switches from './Switches.astro';
 
@@ -9,8 +9,8 @@ interface Props {
 }
 const { id } = Astro.props;
 ---
-<button class="text-button caption" type="button" popovertarget={id}>Motion<Icon name="tabler:chevron-down" aria-hidden="true" /></button>
-<div class="panel" id={id} popover role="dialog" aria-label="Motion"><Switches /></div>
+<button class="text-button caption" type="button" popovertarget={id}>Settings<Icon name="tabler:chevron-down" aria-hidden="true" /></button>
+<div class="panel" id={id} popover role="dialog" aria-label="Settings"><Switches /></div>
 
 <style>
   .panel {
