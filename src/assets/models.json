@@ -1,126 +1,126 @@
 {
  "2007": {
-  "file": "iphone/2007.glb",
+  "file": "iphone/iphone.glb",
   "screens": {
    "display": "iphone/screen.webp"
   }
  },
  "2008": {
-  "file": "iphone/2008.glb",
+  "file": "iphone/iphone-3g.glb",
   "screens": {
    "display": "iphone-3g/white.webp"
   }
  },
  "2009": {
-  "file": "iphone/2009.glb",
+  "file": "iphone/iphone-3gs.glb",
   "screens": {
    "display": "iphone-3gs/black.webp"
   }
  },
  "2010": {
-  "file": "iphone/2010.glb",
+  "file": "iphone/iphone-4.glb",
   "screens": {
    "display": "iphone-4/black.webp"
   }
  },
  "2011": {
-  "file": "iphone/2011.glb",
+  "file": "iphone/iphone-4s.glb",
   "screens": {
    "display": "iphone-4s/white.webp"
   }
  },
  "2012": {
-  "file": "iphone/2012.glb",
+  "file": "iphone/iphone-5.glb",
   "screens": {
    "display": "iphone-5/black-slate.webp"
   }
  },
  "2013": {
-  "file": "iphone/2013.glb",
+  "file": "iphone/iphone-5s.glb",
   "screens": {
    "display": "iphone-5s/gold.webp"
   }
  },
  "2014": {
-  "file": "iphone/2014.glb",
+  "file": "iphone/iphone-6.glb",
   "screens": {
    "display": "iphone-6/gold.webp"
   }
  },
  "2015": {
-  "file": "iphone/2015.glb",
+  "file": "iphone/iphone-6s.glb",
   "screens": {
    "display": "iphone-6s/gold.webp"
   }
  },
  "2016": {
-  "file": "iphone/2016.glb",
+  "file": "iphone/iphone-7.glb",
   "screens": {
    "display": "iphone-7/jet-black.webp"
   }
  },
  "2017": {
-  "file": "iphone/2017.glb",
+  "file": "iphone/iphone-x.glb",
   "screens": {
    "display": "iphone-x/silver.webp"
   }
  },
  "2018": {
-  "file": "iphone/2018.glb",
+  "file": "iphone/iphone-xs.glb",
   "screens": {
    "display": "iphone-xs/gold.webp"
   }
  },
  "2019": {
-  "file": "iphone/2019.glb",
+  "file": "iphone/iphone-11.glb",
   "screens": {
    "display": "iphone-11/green.webp"
   }
  },
  "2020": {
-  "file": "iphone/2020.glb",
+  "file": "iphone/iphone-12.glb",
   "screens": {
    "display": "iphone-12/blue.webp"
   }
  },
  "2021": {
-  "file": "iphone/2021.glb",
+  "file": "iphone/iphone-13.glb",
   "screens": {
    "display": "iphone-13/pink.webp"
   }
  },
  "2022": {
-  "file": "iphone/2022.glb",
+  "file": "iphone/iphone-14-pro.glb",
   "screens": {
    "display": "iphone-14-pro/deep-purple.webp"
   }
  },
  "2023": {
-  "file": "iphone/2023.glb",
+  "file": "iphone/iphone-15-pro.glb",
   "screens": {
    "display": "iphone-15-pro/natural-titanium.webp"
   }
  },
  "2024": {
-  "file": "iphone/2024.glb",
+  "file": "iphone/iphone-16.glb",
   "screens": {
    "display": "iphone-16/ultramarine.webp"
   }
  },
  "2025": {
-  "file": "iphone/2025.glb",
+  "file": "iphone/iphone-17.glb",
   "screens": {
    "display": "iphone-17/sage.webp"
   }
  },
  "2026": {
-  "file": "iphone/2026.glb",
+  "file": "iphone/iphone-18-pro.glb",
   "screens": {
    "display": "iphone-18-pro/burgundy.webp"
   }
  },
  "air-2025": {
-  "file": "iphone/air-2025.glb",
+  "file": "iphone/iphone-air.glb",
   "screens": {
    "display": "iphone-air/sky-blue.webp"
   }
@@ -178,44 +178,44 @@
   "screens": {}
  },
  "base-2022": {
-  "file": "iphone/base-2022.glb",
+  "file": "iphone/iphone-14.glb",
   "screens": {
    "display": "iphone-14/purple.webp"
   }
  },
  "base-2023": {
-  "file": "iphone/base-2023.glb",
+  "file": "iphone/iphone-15.glb",
   "screens": {
    "display": "iphone-15/pink.webp"
   }
  },
  "c-2013": {
-  "file": "iphone/c-2013.glb",
+  "file": "iphone/iphone-5c.glb",
   "screens": {
    "display": "iphone-5c/blue.webp"
   }
  },
  "duo-2026": {
-  "file": "iphone/duo-2026.glb",
+  "file": "iphone/iphone-duo.glb",
   "screens": {
    "display": "iphone-duo/star-white.webp",
    "outer_display": "iphone-duo/star-white-cover.webp"
   }
  },
  "e-2025": {
-  "file": "iphone/e-2025.glb",
+  "file": "iphone/iphone-16e.glb",
   "screens": {
    "display": "iphone-16e/white.webp"
   }
  },
  "e-2026": {
-  "file": "iphone/e-2026.glb",
+  "file": "iphone/iphone-17e.glb",
   "screens": {
    "display": "iphone-17e/soft-pink.webp"
   }
  },
  "eight-2017": {
-  "file": "iphone/eight-2017.glb",
+  "file": "iphone/iphone-8.glb",
   "screens": {
    "display": "iphone-8/gold.webp"
   }
@@ -543,163 +543,163 @@
   }
  },
  "mini-2020": {
-  "file": "iphone/mini-2020.glb",
+  "file": "iphone/iphone-12-mini.glb",
   "screens": {
    "display": "iphone-12-mini/purple.webp"
   }
  },
  "mini-2021": {
-  "file": "iphone/mini-2021.glb",
+  "file": "iphone/iphone-13-mini.glb",
   "screens": {
    "display": "iphone-13-mini/blue.webp"
   }
  },
  "plus-2014": {
-  "file": "iphone/plus-2014.glb",
+  "file": "iphone/iphone-6-plus.glb",
   "screens": {
    "display": "iphone-6-plus/space-gray.webp"
   }
  },
  "plus-2015": {
-  "file": "iphone/plus-2015.glb",
+  "file": "iphone/iphone-6s-plus.glb",
   "screens": {
    "display": "iphone-6s-plus/silver.webp"
   }
  },
  "plus-2016": {
-  "file": "iphone/plus-2016.glb",
+  "file": "iphone/iphone-7-plus.glb",
   "screens": {
    "display": "iphone-7-plus/gold.webp"
   }
  },
  "plus-2017": {
-  "file": "iphone/plus-2017.glb",
+  "file": "iphone/iphone-8-plus.glb",
   "screens": {
    "display": "iphone-8-plus/gold.webp"
   }
  },
  "plus-2022": {
-  "file": "iphone/plus-2022.glb",
+  "file": "iphone/iphone-14-plus.glb",
   "screens": {
    "display": "iphone-14-plus/yellow.webp"
   }
  },
  "plus-2023": {
-  "file": "iphone/plus-2023.glb",
+  "file": "iphone/iphone-15-plus.glb",
   "screens": {
    "display": "iphone-15-plus/blue.webp"
   }
  },
  "plus-2024": {
-  "file": "iphone/plus-2024.glb",
+  "file": "iphone/iphone-16-plus.glb",
   "screens": {
    "display": "iphone-16-plus/pink.webp"
   }
  },
  "pro-2019": {
-  "file": "iphone/pro-2019.glb",
+  "file": "iphone/iphone-11-pro.glb",
   "screens": {
    "display": "iphone-11-pro/midnight-green.webp"
   }
  },
  "pro-2020": {
-  "file": "iphone/pro-2020.glb",
+  "file": "iphone/iphone-12-pro.glb",
   "screens": {
    "display": "iphone-12-pro/pacific-blue.webp"
   }
  },
  "pro-2021": {
-  "file": "iphone/pro-2021.glb",
+  "file": "iphone/iphone-13-pro.glb",
   "screens": {
    "display": "iphone-13-pro/sierra-blue.webp"
   }
  },
  "pro-2024": {
-  "file": "iphone/pro-2024.glb",
+  "file": "iphone/iphone-16-pro.glb",
   "screens": {
    "display": "iphone-16-pro/natural-titanium.webp"
   }
  },
  "pro-2025": {
-  "file": "iphone/pro-2025.glb",
+  "file": "iphone/iphone-17-pro.glb",
   "screens": {
    "display": "iphone-17-pro/deep-blue.webp"
   }
  },
  "promax-2019": {
-  "file": "iphone/promax-2019.glb",
+  "file": "iphone/iphone-11-pro-max.glb",
   "screens": {
    "display": "iphone-11-pro-max/gold.webp"
   }
  },
  "promax-2020": {
-  "file": "iphone/promax-2020.glb",
+  "file": "iphone/iphone-12-pro-max.glb",
   "screens": {
    "display": "iphone-12-pro-max/gold.webp"
   }
  },
  "promax-2021": {
-  "file": "iphone/promax-2021.glb",
+  "file": "iphone/iphone-13-pro-max.glb",
   "screens": {
    "display": "iphone-13-pro-max/alpine-green.webp"
   }
  },
  "promax-2022": {
-  "file": "iphone/promax-2022.glb",
+  "file": "iphone/iphone-14-pro-max.glb",
   "screens": {
    "display": "iphone-14-pro-max/gold.webp"
   }
  },
  "promax-2023": {
-  "file": "iphone/promax-2023.glb",
+  "file": "iphone/iphone-15-pro-max.glb",
   "screens": {
    "display": "iphone-15-pro-max/blue-titanium.webp"
   }
  },
  "promax-2024": {
-  "file": "iphone/promax-2024.glb",
+  "file": "iphone/iphone-16-pro-max.glb",
   "screens": {
    "display": "iphone-16-pro-max/natural-titanium.webp"
   }
  },
  "promax-2025": {
-  "file": "iphone/promax-2025.glb",
+  "file": "iphone/iphone-17-pro-max.glb",
   "screens": {
    "display": "iphone-17-pro-max/cosmic-orange.webp"
   }
  },
  "promax-2026": {
-  "file": "iphone/promax-2026.glb",
+  "file": "iphone/iphone-18-pro-max.glb",
   "screens": {
    "display": "iphone-18-pro-max/glacier.webp"
   }
  },
  "se-2016": {
-  "file": "iphone/se-2016.glb",
+  "file": "iphone/iphone-se-2016.glb",
   "screens": {
    "display": "iphone-se-2016/gold.webp"
   }
  },
  "se-2020": {
-  "file": "iphone/se-2020.glb",
+  "file": "iphone/iphone-se-2020.glb",
   "screens": {
    "display": "iphone-se-2020/product-red.webp"
   }
  },
  "se-2022": {
-  "file": "iphone/se-2022.glb",
+  "file": "iphone/iphone-se-2022.glb",
   "screens": {
    "display": "iphone-se-2022/starlight.webp"
   }
  },
  "xr-2018": {
-  "file": "iphone/xr-2018.glb",
+  "file": "iphone/iphone-xr.glb",
   "screens": {
    "display": "iphone-xr/coral.webp"
   }
  },
  "xsmax-2018": {
-  "file": "iphone/xsmax-2018.glb",
+  "file": "iphone/iphone-xs-max.glb",
   "screens": {
    "display": "iphone-xs-max/space-gray.webp"
   }
