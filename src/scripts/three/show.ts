@@ -260,8 +260,17 @@ export function colourDots(host: HTMLElement) {
     );
   return {
     chosen,
-    onChange(changed: (finish: number) => void) {
-      for (const dot of dots) dot.addEventListener('change', () => changed(chosen()));
+    /** load: gets the pictures of a finish. They come when you get near the dots, so a click changes the colour at once */
+    onChange(changed: (finish: number) => void, load: (finish: number) => Promise<unknown>) {
+      const prepare = () => {
+        dots.forEach((_, finish) => load(finish).catch(() => {}));
+        for (const image of host.querySelectorAll<HTMLImageElement>('[data-finish] img')) image.loading = 'eager';
+      };
+      dots[0]?.closest('.dots')!.addEventListener('pointerover', prepare, { once: true });
+      for (const dot of dots) {
+        dot.addEventListener('focus', prepare, { once: true });
+        dot.addEventListener('change', () => changed(chosen()));
+      }
     },
   };
 }

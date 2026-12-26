@@ -101,7 +101,6 @@ if (table) {
   const models: Compared[] = JSON.parse(document.querySelector('[data-models]')!.textContent!);
   const columns = all('[data-column]', table);
   const rows = all<HTMLTableRowElement>('tbody tr', table);
-  let onlyDifferences = false;
 
   function show(column: number, name: string) {
     const model = models.find((m) => m.name === name);
@@ -113,27 +112,11 @@ if (table) {
     columns[column].querySelector('select')!.value = name;
     columns[column].querySelector('.name')!.textContent = name;
     rows.forEach((row, r) => (row.querySelectorAll('td')[column].textContent = model.values[r]));
-    hideSame();
-  }
-  function hideSame() {
-    for (const row of rows) {
-      row.hidden = false;
-      const cells = all('td', row).filter((cell) => cell.offsetParent); // a phone shows two of the three
-      row.hidden = onlyDifferences && new Set(cells.map((cell) => cell.textContent)).size === 1;
-    }
   }
 
   columns.forEach((column, i) => {
     const select = column.querySelector('select')!;
     select.addEventListener('change', () => show(i, select.value));
-  });
-  const choice = document.querySelector<HTMLElement>('[data-differences]')!;
-  choice.addEventListener('click', (event) => {
-    const button = (event.target as Element).closest('button');
-    if (!button) return;
-    press(all('button', choice), button);
-    onlyDifferences = button.value === 'different';
-    hideSame();
   });
   // the one you came from stands first
   const from = new URLSearchParams(location.search).get('with');

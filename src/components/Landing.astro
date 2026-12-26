@@ -71,18 +71,26 @@ const ipods = [
       <h2 class="display">iPhone 18 Pro</h2>
       <p class="muted">It comes in two sizes and four colours. Pick a colour and turn it around.</p>
     </div>
-    <Turntable class="iphone" live="iphone">
-      {iphone.map((finish) => (
-        <div data-finish={finish.id}>
-          <Image
-            src={picture(`product/iphone-back${finish.file}`)}
-            alt={`${finish.name} iPhone, back, with three lenses in a wide camera bar`}
-            widths={[300, 610]}
-            sizes="(min-width: 900px) 252px, 190px"
-          />
-        </div>
+    <div class="both">
+      {(['front', 'back'] as const).map((side) => (
+        <Turntable class="iphone" live={side === 'front' ? 'iphone-front' : 'iphone'}>
+          {iphone.map((finish) => (
+            <div data-finish={finish.id}>
+              <Image
+                src={picture(`product/iphone-${side}${finish.file}`)}
+                alt={
+                  side === 'front'
+                    ? `${finish.name} iPhone, front, with glowing ribbons on its screen`
+                    : `${finish.name} iPhone, back, with three lenses in a wide camera bar`
+                }
+                widths={[300, 610]}
+                sizes="(min-width: 900px) 252px, 42vw"
+              />
+            </div>
+          ))}
+        </Turntable>
       ))}
-    </Turntable>
+    </div>
     <div class="picker">
       <Finishes name="iphone" colours={iphone} />
       <BuyButtons more="#camera" />
@@ -342,8 +350,13 @@ const ipods = [
   }
 
   /* ---- iPhone ---- */
+  .both {
+    display: flex;
+    justify-content: center;
+    gap: calc(16px + 80 * var(--t));
+  }
   .iphone :global(img) {
-    width: calc(190px + 100 * var(--t));
+    width: min(190px + 100 * var(--t), 42vw);
   }
 
   .camera {

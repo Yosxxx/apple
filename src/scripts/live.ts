@@ -34,6 +34,7 @@ const PRODUCTS: Record<string, () => Promise<StartProduct>> = {
   macbook: async () => (await import('./three/macbook')).start,
   keyboard: async () => (await import('./three/keyboard')).start,
   iphone: async () => (await import('./three/iphone')).start,
+  'iphone-front': async () => (await import('./three/iphone')).startFront,
   lens: async () => (await import('./three/lenses')).start,
   'duo-closed': async () => (await import('./three/duo')).startClosed,
   duo: async () => (await import('./three/duo')).start,

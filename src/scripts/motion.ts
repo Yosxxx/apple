@@ -61,7 +61,7 @@ function bringIn(section: HTMLElement) {
     rise([...words.children, product], product);
   } else {
     if (words) rise(words.children, words);
-    const products = product?.closest('.folding') ?? product; // the two Duos come in as one
+    const products = product?.closest('.folding, .both') ?? product; // two phones beside each other come in as one
     if (products) rise([products], products);
   }
 

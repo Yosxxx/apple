@@ -81,7 +81,7 @@ export async function createDuo(finish = 0) {
     materials,
     /** the parts that move on their own */
     halves: [body, cover],
-    changeFinish: finishChanger({ materials, coloursOf, screens, picturesOf, shown: pictures }),
+    changeFinish: finishChanger({ materials, coloursOf, screens, picturesOf }),
     foldTo(fold: number) {
       cover.rotation.y = fold;
       spine.visible = fold > 2.7; // the round edge of the hinge only shows when it is closed
@@ -167,7 +167,7 @@ export async function startClosed(host: HTMLElement) {
     pose: (place, _, roomX, roomY) => stand.aim(design, place.w, place.h, roomX, roomY),
   });
   const hand = turnFreely(host, { stand, changed: shown.draw });
-  dots.onChange((finish) => changeFinish(finish, shown.draw));
+  dots.onChange((finish) => changeFinish(finish, shown.draw), picturesOf);
 
   lookInside('closed', { stand, materials, hand, shown });
   await shown.start();
@@ -239,7 +239,7 @@ export async function start(host: HTMLElement) {
     width: () => shown.place()?.w || 500,
     changed: () => shown.draw(),
   });
-  dots.onChange((finish) => changeFinish(finish, shown.draw));
+  dots.onChange((finish) => changeFinish(finish, shown.draw), picturesOf);
 
   lookInside('duo', { stand, materials, shown, hand });
   hand.describe();

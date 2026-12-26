@@ -1,4 +1,4 @@
-// The iPhone 18 Pro of the landing page. It shows its back, and you turn it around by hand.
+// The iPhone 18 Pro of the landing page: the front on the left, the back on the right. You turn each of them by hand.
 import { Box3, Color, Mesh, MeshPhysicalMaterial } from 'three';
 import lensFile from '../../live/iphone-lenses.webp?url';
 import finishes from '../../live/iphone.colours.json';
@@ -100,34 +100,38 @@ export async function createPhone(finish: number) {
       coloursOf,
       screens: [screen],
       picturesOf: async (next) => [await screenOf(next)],
-      shown: [screenPicture],
     }),
   };
 }
 
-export async function start(host: HTMLElement) {
+export const start = (host: HTMLElement) => startSide(host, 'back');
+export const startFront = (host: HTMLElement) => startSide(host, 'front');
+
+async function startSide(host: HTMLElement, side: 'front' | 'back') {
+  const isFront = side === 'front';
   const dots = colourDots(host);
   const { phone, stand, materials, middleX, changeFinish } = await createPhone(dots.chosen());
+  if (isFront) stand.pose(Math.PI, 0);
   stand.loosen([phone]);
 
   const shown = show({
     host,
     stand,
-    name: 'iphone',
+    name: isFront ? 'iphone-front' : 'iphone',
     role: 'application',
-    label: 'iPhone 18 Pro, 3D model. The arrow keys turn it any way, Home turns it back',
+    label: `iPhone 18 Pro, ${side}, 3D model. The arrow keys turn it any way, Home turns it back`,
     room: { x: spaceBeside(host, 170), y: 40 },
     materials,
     reflections: { display: 0.22, face: 0.3, pit: 0.3 },
     isAsInPicture: () => hand.isStraight(),
     pose(place, _, roomX, roomY) {
       const half = ((HEIGHT / 2) * place.w) / place.h;
-      stand.aim({ half, middleX, middleY: 0 }, place.w, place.h, roomX, roomY);
+      stand.aim({ half, middleX: isFront ? -middleX : middleX, middleY: 0 }, place.w, place.h, roomX, roomY);
     },
   });
   const hand = turnFreely(host, { stand, changed: shown.draw });
-  dots.onChange((finish) => changeFinish(finish, shown.draw));
+  dots.onChange((finish) => changeFinish(finish, shown.draw), screenOf);
 
-  lookInside('iphone', { stand, materials, hand, shown });
+  lookInside(isFront ? 'iphone-front' : 'iphone', { stand, materials, hand, shown });
   await shown.start();
 }

@@ -58,7 +58,7 @@ def painted(folder):
     Image.Image.crop = crop; pathlib.Path.read_text = read
     return [(folder / f"{n}.jpg", f"stage/{n}", 84, False) for n in ("2023-wide", "2023-tall", "pause-wide", "pause-tall") if (folder / f"{n}.jpg").exists()]
 
-jobs = [(STILLS / f"{n}.png", f"product/{n}", 90, False) for n in ["macbook-front", "macbook-keyboard", "airpods-pair", "duo-back", "duo-back-night", "duo-open", "duo-open-night"] + [f"iphone-back{c}" for c in ("", "-black", "-silver", "-glacier")] + ["iphone-front"]]
+jobs = [(STILLS / f"{n}.png", f"product/{n}", 90, False) for n in ["macbook-front", "macbook-keyboard", "airpods-pair", "duo-back", "duo-back-night", "duo-open", "duo-open-night"] + [f"iphone-{side}{c}" for side in ("back", "front") for c in ("", "-black", "-silver", "-glacier")]]
 jobs += [(STILLS / f"history-{y}-front.png", f"lineup/{y}", 88, True) for y in YEARS] + [(STILLS / f"side-{n}-front.png", f"lineup/{n}", 88, True) for n in SIDE]
 jobs += [(BACK / f"{y}-{k}.png", f"stage/{y}-{k}", 84, False) for y in [*YEARS, "duo"] for k in ("wide", "tall") if (BACK / f"{y}-{k}.png").exists()]
 jobs += [(STILLS / f"pose-{y}{k}.png", f"pose/{y}{k}", 90, False) for y in [*YEARS, "duo"] for k in ("", "-phone")]

@@ -10,9 +10,7 @@ import {
   type Object3D,
   type Texture,
 } from 'three';
-import gsap from 'gsap';
 import { live } from '../live';
-import { motionIsOn } from '../page';
 
 export type Materials = Record<string, MeshStandardMaterial>;
 
@@ -201,53 +199,23 @@ interface Finishes {
   screens: Screen[];
   /** the pictures of the screens in this finish, in the same order */
   picturesOf(finish: number): Promise<Texture[]>;
-  /** the pictures that are on the screens now */
-  shown: Texture[];
 }
 
 export function paintFinish(materials: Materials, colours: Record<string, Color>) {
   for (const [name, colour] of Object.entries(colours)) materials[name]?.color.copy(colour);
 }
 
-/** returns how to change the finish: the metal and the screens fade over to it together */
-export function finishChanger({ materials, coloursOf, screens, picturesOf, shown }: Finishes) {
+/** returns how to change the finish: at once, without a fade (the owner's choice) */
+export function finishChanger({ materials, coloursOf, screens, picturesOf }: Finishes) {
   let wanted = -1;
-  let fade: gsap.core.Tween | undefined;
 
   return async (finish: number, draw: () => void) => {
     wanted = finish;
     const pictures = await picturesOf(finish);
     if (wanted !== finish) return; // another dot was clicked while this one was loading
 
-    fade?.kill();
-    screens.forEach((screen, i) => {
-      screen.show(shown[i]);
-      screen.next.value = pictures[i];
-      screen.mixed.value = 0;
-    });
-    shown = pictures;
-
-    const changes = Object.entries(coloursOf(finish))
-      .filter(([name]) => materials[name])
-      .map(([name, to]) => ({ color: materials[name].color, from: materials[name].color.clone(), to }));
-    const progress = { value: 0 };
-    fade = gsap.to(progress, {
-      value: 1,
-      duration: motionIsOn() ? 0.25 : 0,
-      ease: 'none',
-      onUpdate() {
-        for (const { color, from, to } of changes) color.lerpColors(from, to, progress.value);
-        for (const screen of screens) screen.mixed.value = progress.value;
-        draw();
-      },
-      onComplete() {
-        for (const { color, to } of changes) color.copy(to);
-        screens.forEach((screen, i) => {
-          screen.show(pictures[i]);
-          screen.mixed.value = 0;
-        });
-        draw();
-      },
-    });
+    paintFinish(materials, coloursOf(finish));
+    screens.forEach((screen, i) => screen.show(pictures[i]));
+    draw();
   };
 }

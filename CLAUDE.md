@@ -39,9 +39,9 @@ A new live product is one file in `scripts/three/`, a `<Turntable live="name">` 
 ## How it behaves (the owner's choices)
 
 - Only the lenses, the three story pictures and the AirPods follow the scroll. Every other product moves by hand only.
-- A product goes back to how it stands in the design 3 seconds after you let go (`REST_AFTER` in `hand.ts`): the turn, the MacBook lid and the Duo's fold. A chosen colour stays.
+- A product goes back to how it stands in the design 3 seconds after you let go (`REST_AFTER` in `hand.ts`): the turn, the MacBook lid and the Duo's fold. A chosen colour stays, and changes at once, without a fade.
 - The closed Duo on the left turns freely and does not fold. The open one on the right only folds.
-- Only the iPhone 18 Pro is burgundy. Its colour dots change only the phone you can turn. The MacBook is blue, and the Duo has a desert: by day for Star White, by night for Night Sky.
+- Only the iPhone 18 Pro is burgundy. Its colour dots change only the two phones you can turn. The MacBook is blue, and the Duo has a desert: by day for Star White, by night for Night Sky.
 - Everything comes in the same way: fade in and rise 40 px (`rise` in `motion.ts`). Never a title without its picture, or the other way round.
 - The switches Motion, Always play and Smooth scroll are all on at first. Motion starts off when the system asks for less motion.
 - Changing pages has no animation, and nothing fades or rises on the product pages. Only the main page moves (GSAP and Three.js).
@@ -54,7 +54,7 @@ A new live product is one file in `scripts/three/`, a `<Turntable live="name">` 
 |---|---|---|
 | MacBook Pro | Drag to turn it any way. Click or Enter shuts it and opens it again | Nothing |
 | Keyboard | Press a key on your own keyboard, or tap one: it goes down and lights up. The page only watches the keys, they keep their normal work | Nothing |
-| iPhone 18 Pro | Drag to turn it any way. Four colour dots | Nothing |
+| iPhone 18 Pro, front (left) and back (right) | Drag to turn each any way. Four colour dots for both | Nothing |
 | Three lenses | Move the mouse, or tilt by dragging: light slides over the glass, up to 8° | The view moves closer |
 | Explore the full story | Nothing | Three series of pictures play, and play backwards when you scroll up. No video |
 | iPhone Duo, closed | Drag to turn it any way. Two colour dots for both Duos. Not shown on a phone | Nothing |
