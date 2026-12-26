@@ -114,7 +114,7 @@ You only need this to change a product, a screen or a background.
 - The originals in full quality are in `apple-originals`, next to this folder. `tools/paths.py` knows where; set `APPLE_ORIGINALS` or `BLENDER` to use another place.
 - One picture is much quicker than all of them. Every script says at its top how to run it by itself. For example, one picture of the iPhone: `blender -b --factory-startup -P tools/models/render.py -- iphone iphone-back`, and then `python tools/make.py site`.
 - What to change: the colours of a product in `tools/colours`, its shape in `tools/models/<name>.py`, the angle of a picture in `tools/models/shots.py`, a stage in `tools/backgrounds/years_*.py`, where phones stand in `tools/history/scenes.html`.
-- `apple-originals` also has Resident Evil 4 art that belongs to Capcom. It must never get into the site: `site_pictures.py` uses our own village for 2023.
+- `apple-originals` also has Resident Evil 4 art that belongs to Capcom. It must never get into the site: `site_pictures.py` uses our own village for 2023. The owner's own 2023 card with that art is `apple-drafts/private/2023.webp`: only `npm run dev` shows it (`astro.config.mjs`), a build shows our village.
 
 ## Done means
 

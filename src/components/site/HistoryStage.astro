@@ -1,6 +1,7 @@
 ---
 // The history: a stage for one year at a time, and below it the list of all years.
 // Without JavaScript all years stand below each other
+import { existsSync } from 'node:fs';
 import type { ImageMetadata } from 'astro';
 import { families, modelPage, pictureOf, type FamilyId } from '../../data/site';
 import Picture from './Picture.astro';
@@ -16,6 +17,10 @@ const isPhone = family === 'iphone';
 const scenes = import.meta.glob<{ default: ImageMetadata }>('../../assets/stage/*.webp', { eager: true });
 const sceneOf = (year: string, shape: 'wide' | 'tall') =>
   isPhone ? scenes[`../../assets/stage/${year}-${shape}.webp`]?.default : undefined;
+
+// 2023 on the owner's computer only: see astro.config.mjs
+const isPrivate = (year: string) =>
+  import.meta.env.DEV && isPhone && year === '2023' && existsSync('../apple-drafts/private/2023.webp');
 
 const yearPage = (year: string) => {
   if (isPhone) return `/iphone/${year}/`;
@@ -37,7 +42,11 @@ const modelOf = (year: string, image: string) => {
       <article class="year" class:list={{ filmed: item.film }} id={item.year} data-year={item.year} hidden={item.year !== stage.start}>
         {item.film && (
           <div class="film">
-            <Picture src={item.film} alt={`${item.name} in front of its scene`} first={item.year === stage.start} />
+            {isPrivate(item.year) ? (
+              <img src="/private/2023.webp" width="2560" height="1344" alt={`${item.name} in front of its scene`} decoding="async" />
+            ) : (
+              <Picture src={item.film} alt={`${item.name} in front of its scene`} first={item.year === stage.start} />
+            )}
             {item.loop && <video src={item.loop} poster={pictureOf(item.film).src} muted loop playsinline preload="none" aria-hidden="true"></video>}
           </div>
         )}
