@@ -63,7 +63,7 @@ const modelOf = (year: string, image: string) => {
           <p>{item.note}</p>
           <div class="actions">
             <a class="button primary" href={yearPage(item.year)}>All of {item.year}</a>
-            {isPhone && <a class="button" href={`/#history/${item.year}`}>See it in 3D</a>}
+            <a class="button" href={isPhone ? `/#history/${item.year}` : `/${family}/3d/#${item.year}`}>See it in 3D</a>
             {!isPhone && modelOf(item.year, item.image) && <a class="button" href={modelOf(item.year, item.image)}>Details</a>}
           </div>
         </div>

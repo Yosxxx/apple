@@ -1,0 +1,156 @@
+{
+ "airpods-1": {
+  "file": "airpods-1.glb",
+  "screens": {}
+ },
+ "airpods-3": {
+  "file": "airpods-3.glb",
+  "screens": {}
+ },
+ "airpods-4": {
+  "file": "airpods-4.glb",
+  "screens": {}
+ },
+ "airpods-5": {
+  "file": "airpods-4.glb",
+  "screens": {}
+ },
+ "airpods-max-1": {
+  "file": "airpods-max-1.glb",
+  "screens": {}
+ },
+ "airpods-pro-1": {
+  "file": "airpods-pro-1.glb",
+  "screens": {}
+ },
+ "airpods-pro-2": {
+  "file": "airpods-pro-1.glb",
+  "screens": {}
+ },
+ "airpods-pro-3": {
+  "file": "airpods-pro-1.glb",
+  "screens": {}
+ },
+ "airtag-1": {
+  "file": "airtag-1.glb",
+  "screens": {}
+ },
+ "airtag-2": {
+  "file": "airtag-1.glb",
+  "screens": {}
+ },
+ "ipod": {
+  "file": "ipod.glb",
+  "screens": {
+   "display": "ipod-0.webp"
+  }
+ },
+ "ipod-dock-connector": {
+  "file": "ipod-dock-connector.glb",
+  "screens": {
+   "display": "ipod-dock-connector-0.webp"
+  }
+ },
+ "ipod-mini": {
+  "file": "ipod-mini.glb",
+  "screens": {
+   "display": "ipod-mini-0.webp"
+  }
+ },
+ "ipod-nano": {
+  "file": "ipod-nano.glb",
+  "screens": {
+   "display": "ipod-nano-0.webp"
+  }
+ },
+ "ipod-touch": {
+  "file": "ipod-touch.glb",
+  "screens": {
+   "display": "ipod-touch-0.webp"
+  }
+ },
+ "ipod-touch-4": {
+  "file": "ipod-touch-4.glb",
+  "screens": {
+   "display": "ipod-touch-4-0.webp"
+  }
+ },
+ "ipod-touch-5": {
+  "file": "ipod-touch-5.glb",
+  "screens": {
+   "display": "ipod-touch-5-0.webp"
+  }
+ },
+ "ipod-touch-7": {
+  "file": "ipod-touch-7.glb",
+  "screens": {
+   "display": "ipod-touch-7-0.webp"
+  }
+ },
+ "ipod-touch-wheel": {
+  "file": "ipod-touch-wheel.glb",
+  "screens": {
+   "display": "ipod-touch-wheel-0.webp"
+  }
+ },
+ "macbook-12": {
+  "file": "macbook-12.glb",
+  "screens": {
+   "display": "macbook-12-0.webp"
+  }
+ },
+ "macbook-air-13": {
+  "file": "macbook-air-13.glb",
+  "screens": {
+   "display": "macbook-air-13-0.webp"
+  }
+ },
+ "macbook-air-13-2010": {
+  "file": "macbook-air-13-2010.glb",
+  "screens": {
+   "display": "macbook-air-13-2010-0.webp"
+  }
+ },
+ "macbook-air-2008": {
+  "file": "macbook-air-2008.glb",
+  "screens": {
+   "display": "macbook-air-2008-0.webp"
+  }
+ },
+ "macbook-air-retina": {
+  "file": "macbook-air-retina.glb",
+  "screens": {
+   "display": "macbook-air-retina-0.webp"
+  }
+ },
+ "macbook-pro-14": {
+  "file": "macbook-pro-14.glb",
+  "screens": {
+   "display": "macbook-pro-14-0.webp"
+  }
+ },
+ "macbook-pro-15-retina": {
+  "file": "macbook-pro-15-retina.glb",
+  "screens": {
+   "display": "macbook-pro-15-retina-0.webp"
+  }
+ },
+ "macbook-pro-15-with-touch-bar": {
+  "file": "macbook-pro-15-with-touch-bar.glb",
+  "screens": {
+   "display": "macbook-pro-15-with-touch-bar-0.webp"
+  }
+ },
+ "macbook-pro-proled-xdr-14": {
+  "file": "macbook-pro-proled-xdr-14.glb",
+  "screens": {
+   "display": "macbook-pro-proled-xdr-14-0.webp"
+  }
+ },
+ "macbook-white-2006": {
+  "file": "macbook-white-2006.glb",
+  "screens": {
+   "display": "macbook-white-2006-0.webp"
+  }
+ }
+}

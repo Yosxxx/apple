@@ -1,0 +1,205 @@
+---
+// The 3D history of a MacBook, AirPods, AirTag or iPod: scroll from year to year, and turn each product by hand.
+// Without JavaScript the years stand below each other, with their pictures (scripts/years3d.ts)
+import { families, modelPage, type FamilyId } from '../../data/site';
+import Turntable from '../Turntable.astro';
+import Picture from './Picture.astro';
+
+interface Props {
+  family: FamilyId;
+}
+const { family } = Astro.props;
+const { name, history, stage, years } = families[family];
+const pageFor = (year: string, image: string) => {
+  const model = years.find((y) => y.year === year)?.models.find((m) => m.image === image);
+  return model ? modelPage(family, model, year) : `/${family}/models/`;
+};
+---
+<h1 class="hidden">{name} history in 3D</h1>
+<div class:list={['track', family]} style={`--stops:${history.length}`} data-years3d={family}>
+  <div class="frame">
+    <p class="title name">{stage.title}</p>
+    {history.map((item, i) => (
+      <article class="stage" id={item.year} data-year data-model={item.image.split('/')[1]} data-name={item.name}>
+        <div class="words">
+          <h2 class="display">{item.year}</h2>
+          <p class="title">{item.name}</p>
+          <p class="label change"><span class="muted">{item.old} <span aria-hidden="true">→</span><span class="hidden">becomes</span></span> {item.new}</p>
+          <p class="muted">{item.note}</p>
+          <div class="actions">
+            <a class="button primary" href={pageFor(item.year, item.image)}>Details<span class="hidden"> of {item.name}</span></a>
+            <a class="button" href={`/${family}/history/#${item.year}`}>What changed</a>
+          </div>
+        </div>
+        <Turntable class="product" live="product"><Picture src={item.image} alt={item.name} first={i === 0} /></Turntable>
+      </article>
+    ))}
+    <nav class="timeline caption" aria-label="Years">
+      {history.map((item) => <a href={`#${item.year}`}>{item.year}</a>)}
+    </nav>
+  </div>
+</div>
+<script>
+  import '../../scripts/years3d';
+</script>
+
+<style>
+  .track {
+    --glow: 120 150 210;
+  }
+  .airpods {
+    --glow: 170 170 190;
+  }
+  .airtag {
+    --glow: 140 165 175;
+  }
+  .ipod {
+    --glow: 160 135 215;
+  }
+  .frame {
+    position: relative;
+  }
+  .name {
+    position: absolute;
+    z-index: 2;
+    left: var(--margin);
+    top: 32px;
+  }
+  .stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    align-items: center;
+    gap: 40px;
+    min-height: var(--stage-height);
+    padding: 96px var(--margin);
+    background:
+      linear-gradient(transparent 78%, rgb(var(--glow) / 0.12) 78%, transparent),
+      radial-gradient(52% 70% at 70% 48%, rgb(var(--glow) / 0.34), transparent);
+  }
+  .words {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 14px;
+    justify-items: start;
+  }
+  .words > p {
+    max-width: 24em;
+  }
+  .change .muted {
+    margin-right: 0.25em;
+  }
+  .words .actions {
+    margin-top: 10px;
+  }
+  .stage :global(.product) {
+    justify-self: center;
+  }
+  .stage :global(.product img) {
+    width: min(620px, 100%);
+    max-height: 62svh;
+    object-fit: contain;
+  }
+
+  /* ---- with JavaScript all years share one pinned stage ---- */
+  :global(.js) .track {
+    height: calc((var(--stops) - 1) * 75svh + var(--stage-height));
+  }
+  :global(.js) .frame {
+    position: sticky;
+    top: 0;
+    height: var(--stage-height);
+    overflow: hidden;
+  }
+  :global(.js) .stage {
+    position: absolute;
+    inset: 0;
+    display: none;
+  }
+  :global(.js) .stage.near {
+    display: grid;
+  }
+  :global(.js) .stage {
+    background: none;
+  }
+  :global(.js) .frame::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(transparent 78%, rgb(var(--glow) / 0.12) 78%, transparent),
+      radial-gradient(52% 70% at 70% 48%, rgb(var(--glow) / 0.34), transparent);
+  }
+  :global(.js) .words {
+    opacity: var(--words, 1);
+  }
+  :global(.js) .stage :global(.product) {
+    opacity: var(--seen, 1);
+  }
+
+  .timeline {
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    right: 0;
+    bottom: 24px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 6px var(--margin);
+  }
+  :global(html:not(.js)) .timeline {
+    position: static;
+  }
+  .timeline a {
+    flex: 1 0 40px;
+    min-height: 44px;
+    padding-top: 10px;
+    border-top: 3px solid var(--shape-2);
+    color: var(--muted);
+  }
+  .timeline a.past,
+  .timeline a[aria-current] {
+    border-color: var(--text);
+  }
+  .timeline a[aria-current],
+  .timeline a:hover {
+    color: var(--text);
+  }
+
+  @media (max-width: 899px) {
+    .stage {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      gap: 16px;
+      padding: 84px var(--margin) 96px;
+    }
+    .words {
+      gap: 8px;
+    }
+    .stage :global(.product img) {
+      width: min(420px, 82vw);
+      max-height: 40svh;
+    }
+    :global(.js) .frame::before {
+      background:
+        linear-gradient(transparent 82%, rgb(var(--glow) / 0.12) 82%, transparent),
+        radial-gradient(90% 40% at 50% 66%, rgb(var(--glow) / 0.34), transparent);
+    }
+  }
+  /* a phone held sideways, or a low window */
+  @media (min-width: 640px) and (max-height: 560px) {
+    .stage {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-rows: auto;
+      padding-block: 64px 72px;
+    }
+    .name {
+      top: 16px;
+    }
+    .stage :global(.product img) {
+      max-height: 56svh;
+    }
+  }
+</style>

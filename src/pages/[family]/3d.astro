@@ -1,0 +1,14 @@
+---
+// The 3D history. The one of the iPhone is on the main page: /#history
+import Years3d from '../../components/site/Years3d.astro';
+import { families, type FamilyId } from '../../data/site';
+import Page from '../../layouts/Page.astro';
+
+export const getStaticPaths = () =>
+  Object.keys(families)
+    .filter((family) => family !== 'iphone')
+    .map((family) => ({ params: { family } }));
+const family = Astro.params.family as FamilyId;
+const { name } = families[family];
+---
+<Page title={`${name} history in 3D`} product={name} family={family} page="History" dark><Years3d family={family} /></Page>
