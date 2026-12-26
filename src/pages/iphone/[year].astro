@@ -1,5 +1,6 @@
 ---
 // One release: every iPhone of that year beside each other
+import { buttonVariants } from '@/components/ui/button';
 import Picture from '../../components/site/Picture.astro';
 import { families, type Year } from '../../data/site';
 import Page from '../../layouts/Page.astro';
@@ -24,8 +25,8 @@ const facts = Object.keys(models[0].facts);
     <p class="title">Released in {release.year}</p>
     <p class="muted">{release.line}</p>
     <div class="actions">
-      <a class="button primary" href={`/iphone/compare/?with=${encodeURIComponent(models[0].name)}`}>Compare</a>
-      <a class="button" href={`/iphone/history/#${release.year}`}>{release.year} in the history</a>
+      <a class={buttonVariants()} href={`/iphone/compare/?with=${encodeURIComponent(models[0].name)}`}>Compare</a>
+      <a class={buttonVariants({ variant: 'outline' })} href={`/iphone/history/#${release.year}`}>{release.year} in the history</a>
     </div>
   </section>
 

@@ -107,14 +107,13 @@ if (table) {
     image.removeAttribute('width');
     image.removeAttribute('height');
     image.src = model.image;
-    columns[column].querySelector('select')!.value = name;
-    columns[column].querySelector('.name')!.textContent = name;
+    columns[column].querySelector('[data-model-name]')!.textContent = name;
+    columns[column].dispatchEvent(new Event('shown'));
     for (const row of rows) row.querySelectorAll('td')[column].textContent = model.values[Number(row.dataset.row)];
   }
 
   columns.forEach((column, i) => {
-    const select = column.querySelector('select')!;
-    select.addEventListener('change', () => show(i, select.value));
+    column.addEventListener('choose', (event) => show(i, (event as CustomEvent<string>).detail));
   });
   // simplified or detailed
   const detail = document.querySelector<HTMLElement>('[data-detail]')!;

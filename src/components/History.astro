@@ -1,4 +1,7 @@
 ---
+import { buttonVariants } from '@/components/ui/button';
+import { Pause, Play } from 'lucide-react';
+import { cn } from 'cn';
 import { FAMILIES } from '../data/phones';
 import stages from '../data/stages.json';
 import HistoryTabs from './HistoryTabs.astro';
@@ -17,8 +20,9 @@ const timeline = years.map((stage, index) => ({ ...stage, index })).filter((stag
     <div class="track" style={`--stops:${years.length}`} data-track>
       <div class="frame">
         {years.map((stage) => <Stage stage={stage} title="From the first iPhone to today" />)}
-        <button class="button play" type="button" data-play aria-label="Play the years by themselves">
-          <span aria-hidden="true"></span>
+        <button class={cn(buttonVariants({ variant: 'outline' }), 'play')} type="button" data-play aria-label="Play the years by themselves">
+          <Play className="to-play" aria-hidden="true" />
+          <Pause className="to-pause" aria-hidden="true" />
           <b>Play</b>
         </button>
         <nav class="timeline caption" aria-label="Years">
@@ -177,15 +181,15 @@ const timeline = years.map((stage, index) => ({ ...stage, index })).filter((stag
     font-weight: inherit;
     text-align: left;
   }
-  /* a triangle, and two bars while it plays */
-  .play span {
-    width: 12px;
-    height: 14px;
-    background: currentColor;
-    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  .play :global(svg) {
+    fill: currentColor;
   }
-  .play:global(.playing) span {
-    clip-path: polygon(0 0, 35% 0, 35% 100%, 65% 100%, 65% 0, 100% 0, 100% 100%, 0 100%);
+  .play :global(.to-pause),
+  .play:global(.playing) :global(.to-play) {
+    display: none;
+  }
+  .play:global(.playing) :global(.to-pause) {
+    display: block;
   }
 
   /* ---- the timeline ---- */

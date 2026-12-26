@@ -1,6 +1,9 @@
 ---
 // The 3D history of a MacBook, AirPods, AirTag or iPod: scroll from year to year, and turn each product by hand.
 // Without JavaScript the years stand below each other, with their pictures (scripts/years3d.ts)
+import { buttonVariants } from '@/components/ui/button';
+import { Pause, Play } from 'lucide-react';
+import { cn } from 'cn';
 import { families, modelPage, type FamilyId } from '../../data/site';
 import Turntable from '../Turntable.astro';
 import Picture from './Picture.astro';
@@ -35,8 +38,9 @@ const pageFor = (year: string, image: string) => {
         <Turntable class="product" live="product"><Picture src={item.image} alt={item.name} first={i === 0} /></Turntable>
       </article>
     ))}
-    <button class="button play" type="button" data-play aria-label="Play the years by themselves">
-      <span aria-hidden="true"></span>
+    <button class={cn(buttonVariants({ variant: 'outline' }), 'play')} type="button" data-play aria-label="Play the years by themselves">
+      <Play className="to-play" aria-hidden="true" />
+      <Pause className="to-pause" aria-hidden="true" />
       <b>Play</b>
     </button>
     <nav class="timeline caption" aria-label="Years">
@@ -174,15 +178,15 @@ const pageFor = (year: string, image: string) => {
     font-weight: inherit;
     text-align: left;
   }
-  /* a triangle, and two bars while it plays */
-  .play span {
-    width: 12px;
-    height: 14px;
-    background: currentColor;
-    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  .play :global(svg) {
+    fill: currentColor;
   }
-  .play:global(.playing) span {
-    clip-path: polygon(0 0, 35% 0, 35% 100%, 65% 100%, 65% 0, 100% 0, 100% 100%, 0 100%);
+  .play :global(.to-pause),
+  .play:global(.playing) :global(.to-play) {
+    display: none;
+  }
+  .play:global(.playing) :global(.to-pause) {
+    display: block;
   }
 
   /* ---- the timeline ---- */

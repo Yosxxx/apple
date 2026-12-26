@@ -1,6 +1,9 @@
 ---
 // The history of a MacBook, AirPods, AirTag or iPod in short, on the landing page: the same window and row as the
 // iPhone has (HistoryDoor.astro). It starts at the very first one. Radio buttons and CSS, so it works without JavaScript
+import { buttonVariants } from '@/components/ui/button';
+import { ArrowRight } from 'lucide-react';
+import { cn } from 'cn';
 import { Image } from 'astro:assets';
 import { families, pictureOf, type FamilyId } from '../data/site';
 
@@ -39,11 +42,9 @@ const showChosen = `${chosen} { opacity: 1; visibility: visible; transition-dela
             {item.new}
           </p>
           <p class="line muted">{item.note}</p>
-          <a class="button primary" href={`/${family}/3d/#${item.year}`}>
+          <a class={cn(buttonVariants(), 'explore')} href={`/${family}/3d/#${item.year}`}>
             Explore the full history
-            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-              <path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
+            <ArrowRight aria-hidden="true" />
           </a>
         </div>
       </div>
@@ -81,9 +82,7 @@ const showChosen = `${chosen} { opacity: 1; visibility: visible; transition-dela
     aspect-ratio: 1.9;
     overflow: hidden;
     border-radius: var(--round);
-    background:
-      linear-gradient(transparent 81%, rgb(var(--glow) / 0.16) 81%, transparent),
-      radial-gradient(60% 78% at 74% 46%, rgb(var(--glow) / 0.42), transparent), #0a0a0c;
+    background: radial-gradient(60% 78% at 74% 46%, rgb(var(--glow) / 0.42), transparent), #0a0a0c;
     color: var(--text);
   }
   .door-airpods .window {
@@ -142,21 +141,21 @@ const showChosen = `${chosen} { opacity: 1; visibility: visible; transition-dela
   .change .muted {
     margin-right: 0.25em;
   }
-  .button {
+  .explore {
     gap: 10px;
     margin-top: 16px;
   }
   /* the whole window is the door */
-  .button::after {
+  .explore::after {
     content: '';
     position: absolute;
     inset: 0;
   }
-  svg {
+  .explore :global(svg) {
     flex: none;
     transition: translate 0.2s;
   }
-  .window:hover svg {
+  .window:hover :global(svg) {
     translate: 4px;
   }
 
@@ -265,7 +264,7 @@ const showChosen = `${chosen} { opacity: 1; visibility: visible; transition-dela
     .words > :is(.title, .change, .line) {
       max-width: none;
     }
-    .button {
+    .explore {
       position: absolute;
       left: 24px;
       right: 24px;
@@ -273,7 +272,7 @@ const showChosen = `${chosen} { opacity: 1; visibility: visible; transition-dela
       margin: 0;
       padding-inline: 8px;
     }
-    .button::after {
+    .explore::after {
       inset: -600px -24px -24px;
     }
   }

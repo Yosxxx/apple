@@ -1,16 +1,10 @@
-// The three switches of the Motion panel. The phone menu has the same ones, so each switch exists twice.
-import { motionIsOn, root } from './page';
+// The three switches of the Motion panel (components/menus/MotionSwitches.tsx). Each is a data attribute of <html>.
+export type Setting = 'motion' | 'replay' | 'smooth';
 
-type Setting = 'motion' | 'replay' | 'smooth';
+export const isOn = (name: Setting) => document.documentElement.dataset[name] !== 'off';
 
-/** a private window may refuse to remember anything */
-function remember(name: Setting, value: string) {
-  try {
-    localStorage.setItem(name, value);
-  } catch {
-    // then the choice only lasts until the page closes
-  }
-}
+const write = (name: Setting, on: boolean) => (document.documentElement.dataset[name] = on ? 'on' : 'off');
+
 function remembered(name: Setting) {
   try {
     return localStorage.getItem(name);
@@ -19,29 +13,29 @@ function remembered(name: Setting) {
   }
 }
 
-const switchesOf = (name: Setting) => [...document.querySelectorAll<HTMLInputElement>(`[data-setting='${name}']`)];
+export function changeSetting(name: Setting, on: boolean) {
+  write(name, on);
+  try {
+    localStorage.setItem(name, on ? 'on' : 'off');
+  } catch {
+    // a private window may refuse to remember anything: then the choice only lasts until the page closes
+  }
+  document.dispatchEvent(new CustomEvent('setting', { detail: name }));
+}
 
-function set(name: Setting, on: boolean) {
-  root.dataset[name] = on ? 'on' : 'off';
-  for (const input of switchesOf(name)) input.checked = on;
-  // the other two only count while Motion is on
-  for (const input of [...switchesOf('replay'), ...switchesOf('smooth')]) input.disabled = !motionIsOn();
+export function watchSettings(changed: () => void) {
+  const observer = new MutationObserver(changed);
+  observer.observe(document.documentElement, { attributeFilter: ['data-motion', 'data-replay', 'data-smooth'] });
+  return () => observer.disconnect();
 }
 
 /** changed: the movements on the page have to be made again */
 export function startSettings(changed: () => void) {
-  set('motion', motionIsOn()); // already chosen before the first paint, in index.astro
+  // Motion is already chosen before the first paint, in the head of the page.
   // the owner's choice: everything is on at first
-  set('replay', remembered('replay') !== 'off');
-  set('smooth', remembered('smooth') !== 'off');
-
-  for (const name of ['motion', 'replay', 'smooth'] as const) {
-    for (const input of switchesOf(name)) {
-      input.addEventListener('change', () => {
-        set(name, input.checked);
-        remember(name, input.checked ? 'on' : 'off');
-        if (name !== 'smooth') changed();
-      });
-    }
-  }
+  write('replay', remembered('replay') !== 'off');
+  write('smooth', remembered('smooth') !== 'off');
+  document.addEventListener('setting', (event) => {
+    if ((event as CustomEvent<Setting>).detail !== 'smooth') changed();
+  });
 }

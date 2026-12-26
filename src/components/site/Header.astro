@@ -1,8 +1,12 @@
 ---
 // The one row on top of every product page, also of the 3D histories: a breadcrumb on the left, the pages of the product on the right.
 // The product in the breadcrumb opens a list of all products. On a phone everything is behind Menu
+import { buttonVariants } from '@/components/ui/button';
+import { cn } from 'cn';
 import { PRODUCTS, families, pageOf, type FamilyId } from '../../data/site';
-import MotionSettings from '../MotionSettings.astro';
+import MotionMenu from '../menus/MotionMenu';
+import MotionSwitches from '../menus/MotionSwitches';
+import ProductMenu from '../menus/ProductMenu';
 
 interface Props {
   family: FamilyId;
@@ -22,7 +26,7 @@ const isHere = (item: string) => (item === page ? (crumb && crumb !== page ? 'tr
   <nav class="crumbs label" aria-label="Breadcrumb">
     <a href="/">Apple</a>
     <span class="slash" aria-hidden="true">/</span>
-    <button class="product" type="button" popovertarget="products" aria-label={`${name}, choose another product`}>{name}</button>
+    <ProductMenu name={name} products={PRODUCTS} client:load />
     {crumb && (
       <>
         <span class="slash" aria-hidden="true">/</span>
@@ -35,21 +39,14 @@ const isHere = (item: string) => (item === page ? (crumb && crumb !== page ? 'tr
       {menu.map((item) => <li><a href={pageOf(family, item)} aria-current={isHere(item)}>{item}</a></li>)}
     </ul>
   </nav>
-  <button class="open-motion caption" type="button" popovertarget="product-motion">Motion</button>
-  <button class="text-button open-menu caption" type="button" data-menu-open aria-haspopup="dialog">Menu</button>
+  <div class="open-motion"><MotionMenu client:load /></div>
+  <button class={cn(buttonVariants({ variant: 'text', size: 'caption' }), 'open-menu')} type="button" data-menu-open aria-haspopup="dialog">Menu</button>
 </header>
-
-<div class="panel products" id="products" popover>
-  <ul class="label">
-    {PRODUCTS.map((p) => <li><a href={p.to} aria-current={p.name === name ? 'true' : undefined}>{p.name}</a></li>)}
-  </ul>
-</div>
-<div class="panel motion-panel" id="product-motion" popover aria-label="Motion"><MotionSettings /></div>
 
 <dialog class="menu" data-menu aria-label="Menu">
   <div class="bar">
     <a class="label" href="/">Apple</a>
-    <button class="text-button caption" type="button" data-menu-close>Close</button>
+    <button class={buttonVariants({ variant: 'text', size: 'caption' })} type="button" data-menu-close>Close</button>
   </div>
   <ul class="big-links" aria-label={name}>
     {menu.map((item) => <li><a class="headline" href={pageOf(family, item)} aria-current={isHere(item)}>{item}</a></li>)}
@@ -57,7 +54,7 @@ const isHere = (item: string) => (item === page ? (crumb && crumb !== page ? 'tr
   <ul class="others label" aria-label="Products">
     {PRODUCTS.map((p) => <li><a href={p.to} aria-current={p.name === name ? 'true' : undefined}>{p.name}</a></li>)}
   </ul>
-  <MotionSettings />
+  <div class="switches"><MotionSwitches client:idle /></div>
 </dialog>
 
 <style>
@@ -103,7 +100,6 @@ const isHere = (item: string) => (item === page ? (crumb && crumb !== page ? 'tr
     margin-right: auto;
   }
   .crumbs a,
-  .product,
   .bar a {
     display: flex;
     align-items: center;
@@ -118,15 +114,6 @@ const isHere = (item: string) => (item === page ? (crumb && crumb !== page ? 'tr
     font-weight: 400;
     text-overflow: ellipsis;
     white-space: nowrap;
-  }
-  .product {
-    padding: 0;
-    border: 0;
-    background: none;
-    font-size: inherit;
-    font-weight: inherit;
-    white-space: nowrap;
-    cursor: pointer;
   }
 
   /* ---- the pages of the product ---- */
@@ -149,77 +136,8 @@ const isHere = (item: string) => (item === page ? (crumb && crumb !== page ? 'tr
     text-underline-offset: 4px;
   }
 
-  .text-button {
-    min-height: 44px;
-    margin-right: -8px;
-    padding: 0 8px;
-    border: 0;
-    background: none;
-    cursor: pointer;
-  }
   .open-menu {
     display: none;
-  }
-  .open-motion {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0;
-    border: 0;
-    background: none;
-    cursor: pointer;
-  }
-  /* a small arrow down */
-  .open-motion::after,
-  .product::after {
-    content: '';
-    width: 6px;
-    height: 6px;
-    margin: -4px 0 0 6px;
-    border: solid currentColor;
-    border-width: 0 1.5px 1.5px 0;
-    rotate: 45deg;
-  }
-
-  /* ---- the two small windows ---- */
-  .panel {
-    margin: 0;
-    border: 1px solid var(--hairline);
-    border-radius: 24px;
-    background: var(--page);
-    color: var(--text);
-    box-shadow: 0 16px 48px rgb(0 0 0 / 0.16);
-  }
-  .motion-panel {
-    inset: 60px var(--margin) auto auto;
-    width: min(360px, calc(100vw - 48px));
-    padding: 6px 24px;
-  }
-  .motion-panel :global(.setting) {
-    padding: 14px 0;
-  }
-  .motion-panel :global(.setting + .setting) {
-    border-top: 1px solid var(--hairline);
-  }
-  .products {
-    inset: 60px auto auto calc(var(--margin) + 44px);
-    min-width: 180px;
-    padding: 8px;
-  }
-  .products a {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 16px;
-    border-radius: 16px;
-    color: var(--muted);
-  }
-  .products a:hover {
-    background: var(--page-alt);
-    text-decoration: none;
-  }
-  .products a:is(:hover, [aria-current]) {
-    color: var(--text);
   }
 
   /* ---- the menu on a phone ---- */
@@ -234,6 +152,9 @@ const isHere = (item: string) => (item === page ? (crumb && crumb !== page ? 'tr
     overflow-y: auto;
     background: var(--page);
     color: var(--text);
+  }
+  .switches {
+    padding: 0 var(--margin) 24px;
   }
   .big-links {
     display: grid;

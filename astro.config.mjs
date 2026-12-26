@@ -1,4 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
+import react from '@astrojs/react';
+import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
 
 // Pictures that only the owner may see, on this computer: they stay outside this folder,
@@ -23,5 +25,7 @@ export default defineConfig({
   output: 'static',
   build: { assets: 'assets' },
   devToolbar: { enabled: false },
-  vite: { plugins: [privatePictures] },
+  // only for the menus and buttons of shadcn (src/components/ui)
+  integrations: [react()],
+  vite: { plugins: [privatePictures, tailwindcss()] },
 });

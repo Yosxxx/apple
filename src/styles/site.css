@@ -106,29 +106,6 @@
   margin-inline: calc(-1 * var(--margin));
   padding: 4px var(--margin);
 }
-.chip {
-  flex: none;
-  min-height: 44px;
-  padding: 0 16px;
-  border: 1px solid var(--hairline);
-  border-radius: 22px;
-  background: none;
-  font-size: 14px;
-  line-height: 20px;
-  cursor: pointer;
-}
-.chip:hover {
-  border-color: var(--text);
-}
-.chip[aria-pressed='true'] {
-  background: var(--text);
-  border-color: var(--text);
-  color: var(--on-text);
-}
-.chip:focus-visible {
-  outline-offset: 2px;
-  border-radius: 22px;
-}
 html:not(.js) .needs-script {
   display: none;
 }

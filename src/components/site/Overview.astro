@@ -1,5 +1,6 @@
 ---
 // The first page of every product: only the newest
+import { buttonVariants } from '@/components/ui/button';
 import { describe, families, fullName, modelPage, type FamilyId } from '../../data/site';
 import Designs from './Designs.astro';
 import Picture from './Picture.astro';
@@ -27,8 +28,8 @@ const compareWith = (name: string) => `/${family}/compare/${isPhone ? `?with=${e
   <p class="label">{top.line}</p>
   <p class="muted">{hero!.text}</p>
   <div class="actions">
-    <a class="button primary" href={top.to}>{more}</a>
-    <a class="button" href={compareWith(hero!.name)}>Compare</a>
+    <a class={buttonVariants()} href={top.to}>{more}</a>
+    <a class={buttonVariants({ variant: 'outline' })} href={compareWith(hero!.name)}>Compare</a>
   </div>
   <div class="hero" class:list={{ phone: isPhone }}><Picture src={hero!.image} alt={top.full} first /></div>
 </section>
@@ -40,8 +41,8 @@ const compareWith = (name: string) => `/${family}/compare/${isPhone ? `?with=${e
       <p class="label">{card.line}</p>
       <p class="muted">{card.text}</p>
       <div class="actions">
-        <a class="button primary" href={card.to}>{more}<span class="hidden"> of {card.name}</span></a>
-        <a class="button" href={compareWith(card.name)}>Compare<span class="hidden"> {card.name}</span></a>
+        <a class={buttonVariants()} href={card.to}>{more}<span class="hidden"> of {card.name}</span></a>
+        <a class={buttonVariants({ variant: 'outline' })} href={compareWith(card.name)}>Compare<span class="hidden"> {card.name}</span></a>
       </div>
       <Picture src={card.image} alt={card.name} class={isPhone ? 'tall' : undefined} />
     </article>
@@ -75,8 +76,8 @@ const compareWith = (name: string) => `/${family}/compare/${isPhone ? `?with=${e
     <h2 class="headline">{story![0]}</h2>
     <p class="muted">{story![1]}</p>
     <div class="actions">
-      <a class="button primary" href={`/${family}/history/`}>Open the history</a>
-      <a class="button" href={`/${family}/models/`}>All models</a>
+      <a class={buttonVariants()} href={`/${family}/history/`}>Open the history</a>
+      <a class={buttonVariants({ variant: 'outline' })} href={`/${family}/models/`}>All models</a>
     </div>
   </div>
 </section>

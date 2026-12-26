@@ -1,5 +1,6 @@
 ---
 // The two parts of the history
+import { buttonVariants } from '@/components/ui/button';
 interface Props {
   current: 'years' | 'spin-offs';
 }
@@ -11,6 +12,6 @@ const tabs = [
 ---
 <div class="actions">
   {tabs.map((tab) => (
-    <a class:list={['button', { primary: tab.id === current }]} href={tab.to} aria-current={tab.id === current ? 'true' : undefined}>{tab.name}</a>
+    <a class={buttonVariants({ variant: tab.id === current ? 'default' : 'outline' })} href={tab.to} aria-current={tab.id === current ? 'true' : undefined}>{tab.name}</a>
   ))}
 </div>

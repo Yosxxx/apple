@@ -133,7 +133,7 @@ fieldset {
   min-width: 0;
   border: 0;
 }
-:focus-visible {
+:where(:focus-visible) {
   outline: 2px solid currentColor;
   outline-offset: 4px;
   border-radius: 4px;
@@ -204,40 +204,6 @@ fieldset {
   text-wrap: pretty;
 }
 
-/* ---- buttons ---- */
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 9px 23px;
-  border: 1px solid var(--shape-3);
-  border-radius: 22px;
-  background: none;
-  font-size: var(--label-size);
-  line-height: 24px;
-  font-weight: 600;
-  white-space: nowrap;
-  cursor: pointer;
-  transition:
-    background-color 0.15s,
-    border-color 0.15s;
-}
-.button:hover {
-  border-color: var(--text);
-}
-.button:focus-visible {
-  border-radius: 22px;
-}
-.button.primary {
-  background: var(--text);
-  border-color: var(--text);
-  color: var(--on-text);
-}
-.button.primary:hover {
-  background: var(--muted);
-  border-color: var(--muted);
-}
 .actions {
   display: flex;
   flex-wrap: wrap;

@@ -1,4 +1,5 @@
 ---
+import { buttonVariants } from '@/components/ui/button';
 import { Image } from 'astro:assets';
 import { picture } from '../data/pictures';
 import BuyButtons from './BuyButtons.astro';
@@ -232,7 +233,7 @@ const ipods = [
     <div class="text">
       <h2 class="display">iPod</h2>
       <p class="muted">A thousand songs in a pocket, from 2001 to 2022. It started with a wheel and ended with a touch.</p>
-      <div class="actions"><a class="button" href="/ipod/">Learn more</a></div>
+      <div class="actions"><a class={buttonVariants({ variant: 'outline' })} href="/ipod/">Learn more</a></div>
     </div>
     <ul class="columns">
       {ipods.map((ipod) => (

@@ -1,5 +1,6 @@
 ---
 // "Buy" opens a note that nothing is for sale (scripts/main.ts)
+import { buttonVariants } from '@/components/ui/button';
 interface Props {
   /** where "Learn more" leads */
   more: string;
@@ -7,6 +8,6 @@ interface Props {
 const { more } = Astro.props;
 ---
 <div class="actions">
-  <button class="button primary" type="button" data-buy>Buy</button>
-  <a class="button" href={more}>Learn more</a>
+  <button class={buttonVariants()} type="button" data-buy>Buy</button>
+  <a class={buttonVariants({ variant: 'outline' })} href={more}>Learn more</a>
 </div>

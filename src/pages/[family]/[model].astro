@@ -1,5 +1,6 @@
 ---
 // The page of one MacBook, AirPods, AirTag or iPod
+import { buttonVariants } from '@/components/ui/button';
 import Changes from '../../components/site/Changes.astro';
 import Picture from '../../components/site/Picture.astro';
 import { describe, families, fullName, type FamilyId, type Model } from '../../data/site';
@@ -31,8 +32,8 @@ const canCompare = compare?.models.some((m) => m.name === model.name);
     <p class="title">{model.series ? describe(model, year) : (model.under ?? `${family === 'ipod' ? 'Introduced' : 'Released'} in ${year}`)}</p>
     {(model.line || !model.series) && <p class="muted">{model.line ?? model.info}</p>}
     <div class="actions">
-      {canCompare && <a class="button primary" href={`/${family}/compare/`}>Compare</a>}
-      <a class="button" href={`/${family}/models/#y${year}`}>All of {year}</a>
+      {canCompare && <a class={buttonVariants()} href={`/${family}/compare/`}>Compare</a>}
+      <a class={buttonVariants({ variant: 'outline' })} href={`/${family}/models/#y${year}`}>All of {year}</a>
     </div>
     <div class="product"><Picture src={model.image} alt={fullName(model)} first /></div>
     {!!model.colours?.length && (

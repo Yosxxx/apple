@@ -1,6 +1,9 @@
 ---
 // The history in short, on the landing page: a window onto one of its stages, and nine phones to choose which one.
 // The whole window is a link to that year in the history. Plain radio buttons and CSS, like the colour dots, so it works without JavaScript
+import { buttonVariants } from '@/components/ui/button';
+import { ArrowRight } from 'lucide-react';
+import { cn } from 'cn';
 import { TALL_WINDOW } from '../data/layout';
 import { HIGHLIGHTS } from '../data/phones';
 import { picture, pictureFile, pictureSet } from '../data/pictures';
@@ -71,11 +74,9 @@ const showChosen = `${chosen} { opacity: 1; visibility: visible; transition-dela
           <p class="display">{year.year}</p>
           <h3 class="title">{year.model}</h3>
           <p class="line muted">{year.line}</p>
-          <a class="button primary" href={`#history/${year.id}`}>
+          <a class={cn(buttonVariants(), 'explore')} href={`#history/${year.id}`}>
             Explore the full history
-            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-              <path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
+            <ArrowRight aria-hidden="true" />
           </a>
         </div>
       </div>
@@ -184,21 +185,21 @@ const showChosen = `${chosen} { opacity: 1; visibility: visible; transition-dela
     max-width: 19em;
     min-height: 2.86em;
   }
-  .button {
+  .explore {
     gap: 10px;
     margin-top: 16px;
   }
   /* the whole window is the door */
-  .button::after {
+  .explore::after {
     content: '';
     position: absolute;
     inset: 0;
   }
-  svg {
+  .explore :global(svg) {
     flex: none;
     transition: translate 0.2s;
   }
-  .window:hover svg {
+  .window:hover :global(svg) {
     translate: 4px;
   }
 
@@ -313,7 +314,7 @@ const showChosen = `${chosen} { opacity: 1; visibility: visible; transition-dela
       gap: 8px;
       padding-top: 64px;
     }
-    .button {
+    .explore {
       position: absolute;
       left: 24px;
       right: 24px;
@@ -321,7 +322,7 @@ const showChosen = `${chosen} { opacity: 1; visibility: visible; transition-dela
       margin: 0;
       padding-inline: 8px;
     }
-    .button::after {
+    .explore::after {
       inset: -600px -24px -24px;
     }
   }

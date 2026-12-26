@@ -1,7 +1,9 @@
 ---
+import { buttonVariants } from '@/components/ui/button';
 import Icon from '../components/Icon.astro';
 import '@fontsource-variable/inter';
 import '../styles/global.css';
+import '../styles/tailwind.css';
 import History from '../components/History.astro';
 import Landing from '../components/Landing.astro';
 import Nav from '../components/Nav.astro';
@@ -50,7 +52,7 @@ const description =
     <dialog class="note" data-buy-note aria-labelledby="note-title">
       <h2 class="title" id="note-title">Nothing is for sale here</h2>
       <p class="muted">This page is a design study, made to learn from. The buttons are only there to show how the page would look.</p>
-      <form method="dialog"><button class="button primary">Close</button></form>
+      <form method="dialog"><button class={buttonVariants()}>Close</button></form>
     </dialog>
     <script>
       import '../scripts/main';

@@ -1,6 +1,8 @@
 ---
 // Two or three models beside each other. Each can be changed. The page already shows the first choice without JavaScript
+import { buttonVariants } from '@/components/ui/button';
 import { families, pictureOf, type FamilyId } from '../../data/site';
+import ModelSelect from '../menus/ModelSelect';
 import Picture from './Picture.astro';
 
 interface Props {
@@ -23,8 +25,8 @@ const data = models.map((m) => ({ ...m, image: pictureOf(m.image).src }));
     <p class="muted">{models.length > 2 ? 'Choose two or three. The one you came from is already filled in.' : 'Both versions beside each other.'}</p>
   </div>
   <div class="chips needs-script" role="group" aria-label="Specifications" data-detail>
-    <button class="chip" type="button" value="simple" aria-pressed="true">Simplified</button>
-    <button class="chip" type="button" value="detailed" aria-pressed="false">Detailed</button>
+    <button class={buttonVariants({ variant: 'chip', size: 'chip' })} type="button" value="simple" aria-pressed="true">Simplified</button>
+    <button class={buttonVariants({ variant: 'chip', size: 'chip' })} type="button" value="detailed" aria-pressed="false">Detailed</button>
   </div>
 </section>
 
@@ -36,10 +38,10 @@ const data = models.map((m) => ({ ...m, image: pictureOf(m.image).src }));
         {chosen.map((model, column) => (
           <th scope="col" data-column={column}>
             <Picture src={model.image} first />
-            <span class="name label">{model.name}</span>
-            <select class="label needs-script" aria-label={`Model ${column + 1}`}>
-              {models.map((m) => <option selected={m === model}>{m.name}</option>)}
-            </select>
+            <span class="name label" data-model-name>{model.name}</span>
+            <div class="needs-script">
+              <ModelSelect label={`Model ${column + 1}`} models={models.map((m) => m.name)} first={model.name} client:load />
+            </div>
           </th>
         ))}
       </tr>
@@ -93,22 +95,6 @@ const data = models.map((m) => ({ ...m, image: pictureOf(m.image).src }));
   }
   :global(.js) .name {
     display: none;
-  }
-  select {
-    max-width: 100%;
-    min-height: 44px;
-    padding: 0 8px;
-    border: 1px solid transparent;
-    border-radius: 12px;
-    background: var(--page);
-    color: var(--text);
-    letter-spacing: inherit;
-    text-align: center;
-    text-overflow: ellipsis;
-    cursor: pointer;
-  }
-  select:hover {
-    border-color: var(--hairline);
   }
   tbody tr {
     border-top: 1px solid var(--hairline);
