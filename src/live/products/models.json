@@ -1,5 +1,135 @@
 {
+ "2007": {
+  "file": "2007.glb",
+  "screens": {
+   "display": "2007-0.webp"
+  }
+ },
+ "2008": {
+  "file": "2008.glb",
+  "screens": {
+   "display": "2008-0.webp"
+  }
+ },
+ "2009": {
+  "file": "2009.glb",
+  "screens": {
+   "display": "2009-0.webp"
+  }
+ },
+ "2010": {
+  "file": "2010.glb",
+  "screens": {
+   "display": "2010-0.webp"
+  }
+ },
+ "2011": {
+  "file": "2011.glb",
+  "screens": {
+   "display": "2011-0.webp"
+  }
+ },
+ "2012": {
+  "file": "2012.glb",
+  "screens": {
+   "display": "2012-0.webp"
+  }
+ },
+ "2013": {
+  "file": "2013.glb",
+  "screens": {
+   "display": "2013-0.webp"
+  }
+ },
+ "2014": {
+  "file": "2014.glb",
+  "screens": {
+   "display": "2014-0.webp"
+  }
+ },
+ "2015": {
+  "file": "2015.glb",
+  "screens": {
+   "display": "2015-0.webp"
+  }
+ },
+ "2016": {
+  "file": "2016.glb",
+  "screens": {
+   "display": "2016-0.webp"
+  }
+ },
+ "2017": {
+  "file": "2017.glb",
+  "screens": {
+   "display": "2017-0.webp"
+  }
+ },
+ "2018": {
+  "file": "2018.glb",
+  "screens": {
+   "display": "2018-0.webp"
+  }
+ },
+ "2019": {
+  "file": "2019.glb",
+  "screens": {
+   "display": "2019-0.webp"
+  }
+ },
+ "2020": {
+  "file": "2020.glb",
+  "screens": {
+   "display": "2020-0.webp"
+  }
+ },
+ "2021": {
+  "file": "2021.glb",
+  "screens": {
+   "display": "2021-0.webp"
+  }
+ },
+ "2022": {
+  "file": "2022.glb",
+  "screens": {
+   "display": "2022-0.webp"
+  }
+ },
+ "2023": {
+  "file": "2023.glb",
+  "screens": {
+   "display": "2023-0.webp"
+  }
+ },
+ "2024": {
+  "file": "2024.glb",
+  "screens": {
+   "display": "2024-0.webp"
+  }
+ },
+ "2025": {
+  "file": "2025.glb",
+  "screens": {
+   "display": "2025-0.webp"
+  }
+ },
+ "2026": {
+  "file": "2026.glb",
+  "screens": {
+   "display": "2026-0.webp"
+  }
+ },
+ "air-2025": {
+  "file": "air-2025.glb",
+  "screens": {
+   "display": "air-2025-0.webp"
+  }
+ },
  "airpods-1": {
+  "file": "airpods-1.glb",
+  "screens": {}
+ },
+ "airpods-2": {
   "file": "airpods-1.glb",
   "screens": {}
  },
@@ -17,6 +147,14 @@
  },
  "airpods-max-1": {
   "file": "airpods-max-1.glb",
+  "screens": {}
+ },
+ "airpods-max-1-usb-c": {
+  "file": "airpods-max-1-usb-c.glb",
+  "screens": {}
+ },
+ "airpods-max-2": {
+  "file": "airpods-max-2.glb",
   "screens": {}
  },
  "airpods-pro-1": {
@@ -39,10 +177,71 @@
   "file": "airtag-1.glb",
   "screens": {}
  },
+ "base-2022": {
+  "file": "base-2022.glb",
+  "screens": {
+   "display": "base-2022-0.webp"
+  }
+ },
+ "base-2023": {
+  "file": "base-2023.glb",
+  "screens": {
+   "display": "base-2023-0.webp"
+  }
+ },
+ "c-2013": {
+  "file": "c-2013.glb",
+  "screens": {
+   "display": "c-2013-0.webp"
+  }
+ },
+ "duo-2026": {
+  "file": "duo-2026.glb",
+  "screens": {
+   "display": "duo-2026-0.webp",
+   "outer_display": "duo-2026-1.webp"
+  }
+ },
+ "e-2025": {
+  "file": "e-2025.glb",
+  "screens": {
+   "display": "e-2025-0.webp"
+  }
+ },
+ "e-2026": {
+  "file": "e-2026.glb",
+  "screens": {
+   "display": "e-2026-0.webp"
+  }
+ },
+ "eight-2017": {
+  "file": "eight-2017.glb",
+  "screens": {
+   "display": "eight-2017-0.webp"
+  }
+ },
  "ipod": {
   "file": "ipod.glb",
   "screens": {
    "display": "ipod-0.webp"
+  }
+ },
+ "ipod-5": {
+  "file": "ipod-5.glb",
+  "screens": {
+   "display": "ipod-5-0.webp"
+  }
+ },
+ "ipod-classic": {
+  "file": "ipod-classic.glb",
+  "screens": {
+   "display": "ipod-classic-0.webp"
+  }
+ },
+ "ipod-click-wheel": {
+  "file": "ipod-click-wheel.glb",
+  "screens": {
+   "display": "ipod-click-wheel-0.webp"
   }
  },
  "ipod-dock-connector": {
@@ -57,16 +256,92 @@
    "display": "ipod-mini-0.webp"
   }
  },
+ "ipod-mini-2": {
+  "file": "ipod-mini-2.glb",
+  "screens": {
+   "display": "ipod-mini-2-0.webp"
+  }
+ },
  "ipod-nano": {
   "file": "ipod-nano.glb",
   "screens": {
    "display": "ipod-nano-0.webp"
   }
  },
+ "ipod-nano-2": {
+  "file": "ipod-nano-2.glb",
+  "screens": {
+   "display": "ipod-nano-2-0.webp"
+  }
+ },
+ "ipod-nano-3": {
+  "file": "ipod-nano-3.glb",
+  "screens": {
+   "display": "ipod-nano-3-0.webp"
+  }
+ },
+ "ipod-nano-4": {
+  "file": "ipod-nano-4.glb",
+  "screens": {
+   "display": "ipod-nano-4-0.webp"
+  }
+ },
+ "ipod-nano-5": {
+  "file": "ipod-nano-5.glb",
+  "screens": {
+   "display": "ipod-nano-5-0.webp"
+  }
+ },
+ "ipod-nano-6": {
+  "file": "ipod-nano-6.glb",
+  "screens": {
+   "display": "ipod-nano-6-0.webp"
+  }
+ },
+ "ipod-nano-7": {
+  "file": "ipod-nano-7.glb",
+  "screens": {
+   "display": "ipod-nano-7-0.webp"
+  }
+ },
+ "ipod-photo": {
+  "file": "ipod-photo.glb",
+  "screens": {
+   "display": "ipod-photo-0.webp"
+  }
+ },
+ "ipod-shuffle": {
+  "file": "ipod-shuffle.glb",
+  "screens": {}
+ },
+ "ipod-shuffle-2": {
+  "file": "ipod-shuffle-2.glb",
+  "screens": {}
+ },
+ "ipod-shuffle-3": {
+  "file": "ipod-shuffle-3.glb",
+  "screens": {}
+ },
+ "ipod-shuffle-4": {
+  "file": "ipod-shuffle-4.glb",
+  "screens": {}
+ },
  "ipod-touch": {
   "file": "ipod-touch.glb",
   "screens": {
    "display": "ipod-touch-0.webp"
+  }
+ },
+ "ipod-touch-2": {
+  "file": "ipod-touch-2.glb",
+  "screens": {
+   "display": "ipod-touch-2-0.webp"
+  }
+ },
+ "ipod-touch-3": {
+  "file": "ipod-touch-3.glb",
+  "screens": {
+   "display": "ipod-touch-3-0.webp"
   }
  },
  "ipod-touch-4": {
@@ -79,6 +354,12 @@
   "file": "ipod-touch-5.glb",
   "screens": {
    "display": "ipod-touch-5-0.webp"
+  }
+ },
+ "ipod-touch-6": {
+  "file": "ipod-touch-6.glb",
+  "screens": {
+   "display": "ipod-touch-6-0.webp"
   }
  },
  "ipod-touch-7": {
@@ -99,6 +380,12 @@
    "display": "macbook-12-0.webp"
   }
  },
+ "macbook-air-11-2010": {
+  "file": "macbook-air-11-2010.glb",
+  "screens": {
+   "display": "macbook-air-11-2010-0.webp"
+  }
+ },
  "macbook-air-13": {
   "file": "macbook-air-13.glb",
   "screens": {
@@ -109,6 +396,18 @@
   "file": "macbook-air-13-2010.glb",
   "screens": {
    "display": "macbook-air-13-2010-0.webp"
+  }
+ },
+ "macbook-air-13-midnight": {
+  "file": "macbook-air-13-midnight.glb",
+  "screens": {
+   "display": "macbook-air-13-midnight-0.webp"
+  }
+ },
+ "macbook-air-15": {
+  "file": "macbook-air-15.glb",
+  "screens": {
+   "display": "macbook-air-15-0.webp"
   }
  },
  "macbook-air-2008": {
@@ -123,10 +422,64 @@
    "display": "macbook-air-retina-0.webp"
   }
  },
+ "macbook-aluminium": {
+  "file": "macbook-aluminium.glb",
+  "screens": {
+   "display": "macbook-aluminium-0.webp"
+  }
+ },
+ "macbook-black": {
+  "file": "macbook-black.glb",
+  "screens": {
+   "display": "macbook-black-0.webp"
+  }
+ },
+ "macbook-neo": {
+  "file": "macbook-neo.glb",
+  "screens": {
+   "display": "macbook-neo-0.webp"
+  }
+ },
+ "macbook-pro-13-2016": {
+  "file": "macbook-pro-13-2016.glb",
+  "screens": {
+   "display": "macbook-pro-13-2016-0.webp"
+  }
+ },
+ "macbook-pro-13-retina": {
+  "file": "macbook-pro-13-retina.glb",
+  "screens": {
+   "display": "macbook-pro-13-retina-0.webp"
+  }
+ },
+ "macbook-pro-13-unibody": {
+  "file": "macbook-aluminium.glb",
+  "screens": {
+   "display": "macbook-aluminium-0.webp"
+  }
+ },
+ "macbook-pro-13-with-touch-bar": {
+  "file": "macbook-pro-13-with-touch-bar.glb",
+  "screens": {
+   "display": "macbook-pro-13-with-touch-bar-0.webp"
+  }
+ },
  "macbook-pro-14": {
   "file": "macbook-pro-14.glb",
   "screens": {
    "display": "macbook-pro-14-0.webp"
+  }
+ },
+ "macbook-pro-14-m6": {
+  "file": "macbook-pro-14-m6.glb",
+  "screens": {
+   "display": "macbook-pro-14-m6-0.webp"
+  }
+ },
+ "macbook-pro-15-2006": {
+  "file": "macbook-pro-15-2006.glb",
+  "screens": {
+   "display": "macbook-pro-15-2006-0.webp"
   }
  },
  "macbook-pro-15-retina": {
@@ -135,10 +488,40 @@
    "display": "macbook-pro-15-retina-0.webp"
   }
  },
+ "macbook-pro-15-unibody": {
+  "file": "macbook-pro-15-unibody.glb",
+  "screens": {
+   "display": "macbook-pro-15-unibody-0.webp"
+  }
+ },
  "macbook-pro-15-with-touch-bar": {
   "file": "macbook-pro-15-with-touch-bar.glb",
   "screens": {
    "display": "macbook-pro-15-with-touch-bar-0.webp"
+  }
+ },
+ "macbook-pro-16": {
+  "file": "macbook-pro-16.glb",
+  "screens": {
+   "display": "macbook-pro-16-0.webp"
+  }
+ },
+ "macbook-pro-16-with-touch-bar": {
+  "file": "macbook-pro-16-with-touch-bar.glb",
+  "screens": {
+   "display": "macbook-pro-16-with-touch-bar-0.webp"
+  }
+ },
+ "macbook-pro-17-2006": {
+  "file": "macbook-pro-17-2006.glb",
+  "screens": {
+   "display": "macbook-pro-17-2006-0.webp"
+  }
+ },
+ "macbook-pro-17-unibody": {
+  "file": "macbook-pro-17-unibody.glb",
+  "screens": {
+   "display": "macbook-pro-17-unibody-0.webp"
   }
  },
  "macbook-pro-proled-xdr-14": {
@@ -151,6 +534,174 @@
   "file": "macbook-white-2006.glb",
   "screens": {
    "display": "macbook-white-2006-0.webp"
+  }
+ },
+ "macbook-white-unibody": {
+  "file": "macbook-white-unibody.glb",
+  "screens": {
+   "display": "macbook-white-unibody-0.webp"
+  }
+ },
+ "mini-2020": {
+  "file": "mini-2020.glb",
+  "screens": {
+   "display": "mini-2020-0.webp"
+  }
+ },
+ "mini-2021": {
+  "file": "mini-2021.glb",
+  "screens": {
+   "display": "mini-2021-0.webp"
+  }
+ },
+ "plus-2014": {
+  "file": "plus-2014.glb",
+  "screens": {
+   "display": "plus-2014-0.webp"
+  }
+ },
+ "plus-2015": {
+  "file": "plus-2015.glb",
+  "screens": {
+   "display": "plus-2015-0.webp"
+  }
+ },
+ "plus-2016": {
+  "file": "plus-2016.glb",
+  "screens": {
+   "display": "plus-2016-0.webp"
+  }
+ },
+ "plus-2017": {
+  "file": "plus-2017.glb",
+  "screens": {
+   "display": "plus-2017-0.webp"
+  }
+ },
+ "plus-2022": {
+  "file": "plus-2022.glb",
+  "screens": {
+   "display": "plus-2022-0.webp"
+  }
+ },
+ "plus-2023": {
+  "file": "plus-2023.glb",
+  "screens": {
+   "display": "plus-2023-0.webp"
+  }
+ },
+ "plus-2024": {
+  "file": "plus-2024.glb",
+  "screens": {
+   "display": "plus-2024-0.webp"
+  }
+ },
+ "pro-2019": {
+  "file": "pro-2019.glb",
+  "screens": {
+   "display": "pro-2019-0.webp"
+  }
+ },
+ "pro-2020": {
+  "file": "pro-2020.glb",
+  "screens": {
+   "display": "pro-2020-0.webp"
+  }
+ },
+ "pro-2021": {
+  "file": "pro-2021.glb",
+  "screens": {
+   "display": "pro-2021-0.webp"
+  }
+ },
+ "pro-2024": {
+  "file": "pro-2024.glb",
+  "screens": {
+   "display": "pro-2024-0.webp"
+  }
+ },
+ "pro-2025": {
+  "file": "pro-2025.glb",
+  "screens": {
+   "display": "pro-2025-0.webp"
+  }
+ },
+ "promax-2019": {
+  "file": "promax-2019.glb",
+  "screens": {
+   "display": "promax-2019-0.webp"
+  }
+ },
+ "promax-2020": {
+  "file": "promax-2020.glb",
+  "screens": {
+   "display": "promax-2020-0.webp"
+  }
+ },
+ "promax-2021": {
+  "file": "promax-2021.glb",
+  "screens": {
+   "display": "promax-2021-0.webp"
+  }
+ },
+ "promax-2022": {
+  "file": "promax-2022.glb",
+  "screens": {
+   "display": "promax-2022-0.webp"
+  }
+ },
+ "promax-2023": {
+  "file": "promax-2023.glb",
+  "screens": {
+   "display": "promax-2023-0.webp"
+  }
+ },
+ "promax-2024": {
+  "file": "promax-2024.glb",
+  "screens": {
+   "display": "promax-2024-0.webp"
+  }
+ },
+ "promax-2025": {
+  "file": "promax-2025.glb",
+  "screens": {
+   "display": "promax-2025-0.webp"
+  }
+ },
+ "promax-2026": {
+  "file": "promax-2026.glb",
+  "screens": {
+   "display": "promax-2026-0.webp"
+  }
+ },
+ "se-2016": {
+  "file": "se-2016.glb",
+  "screens": {
+   "display": "se-2016-0.webp"
+  }
+ },
+ "se-2020": {
+  "file": "se-2020.glb",
+  "screens": {
+   "display": "se-2020-0.webp"
+  }
+ },
+ "se-2022": {
+  "file": "se-2022.glb",
+  "screens": {
+   "display": "se-2022-0.webp"
+  }
+ },
+ "xr-2018": {
+  "file": "xr-2018.glb",
+  "screens": {
+   "display": "xr-2018-0.webp"
+  }
+ },
+ "xsmax-2018": {
+  "file": "xsmax-2018.glb",
+  "screens": {
+   "display": "xsmax-2018-0.webp"
   }
  }
 }

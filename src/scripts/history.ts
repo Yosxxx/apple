@@ -21,7 +21,7 @@ export function startHistory(): History {
   /** the quiet moment of 2011: a stage without a year of its own */
   const pause = stages.findIndex((stage) => stage.dataset.year === 'pause');
 
-  const isVisible = () => root.dataset.view === 'history' && root.dataset.part === 'years';
+  const isVisible = () => root.dataset.view === 'history';
 
   /* ---- from the scroll position to a place: 2.5 is halfway between the third and the fourth stage ---- */
   const trackTop = () => track.getBoundingClientRect().top + scrollY;
@@ -195,15 +195,6 @@ export function startHistory(): History {
         draw();
       })
       .catch(keepPictures);
-
-    // the folding phone of the spin-offs, once you get there
-    const foldingPhone = document.querySelector<HTMLElement>('[data-fold] .floor')!;
-    const nearby = new IntersectionObserver((entries) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return;
-      nearby.disconnect();
-      import('./three/fold').then((fold) => fold.start(foldingPhone)).catch(keepPictures);
-    });
-    nearby.observe(foldingPhone);
   }
 
   return { goTo, draw };

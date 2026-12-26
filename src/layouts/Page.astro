@@ -4,6 +4,7 @@ import Icon from '../components/Icon.astro';
 import '@fontsource-variable/inter';
 import '../styles/global.css';
 import '../styles/site.css';
+import '../styles/history.css';
 import '../styles/tailwind.css';
 import Header from '../components/site/Header.astro';
 import type { FamilyId } from '../data/site';
@@ -52,7 +53,7 @@ const description =
   </head>
   <body id="top">
     <a class="skip label" href="#content">Skip to the content</a>
-    <Header family={family} page={page} crumb={crumb} stage={stage} />
+    <Header family={family} page={page} crumb={crumb} over={stage ? '3d' : page === 'History' ? 'history' : undefined} />
     <main id="content"><slot /></main>
     {!stage && (
       <footer class="footer caption">

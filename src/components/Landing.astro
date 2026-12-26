@@ -1,12 +1,9 @@
 ---
-import { buttonVariants } from '@/components/ui/button';
 import { Image } from 'astro:assets';
 import { picture } from '../data/pictures';
-import BuyButtons from './BuyButtons.astro';
+import { spaceOf } from '../data/space';
 import Compare from './Compare.astro';
 import Finishes from './Finishes.astro';
-import HistoryDoor from './HistoryDoor.astro';
-import ProductDoor from './ProductDoor.astro';
 import Story from './Story.astro';
 import Turntable from './Turntable.astro';
 
@@ -28,18 +25,27 @@ const airpodsDetails = [
 ];
 // width: of the picture, in pixels. They are as big beside each other as in real life
 const ipods = [
-  { name: 'iPod', year: '2001', image: 'ipod-2001', width: 182 },
-  { name: 'iPod classic', year: '2007', image: 'ipod-classic', width: 176 },
-  { name: 'iPod nano 5', year: '2009', image: 'ipod-nano-5', width: 105 },
-  { name: 'iPod touch 7', year: '2019', image: 'ipod-touch-7', width: 162 },
+  { name: 'iPod', year: '2001', image: 'ipod-2001', model: 'ipod', width: 182 },
+  { name: 'iPod classic', year: '2007', image: 'ipod-classic', model: 'ipod-classic', width: 176 },
+  { name: 'iPod nano 5', year: '2009', image: 'ipod-nano-5', model: 'ipod-nano-5', width: 105 },
+  { name: 'iPod touch 7', year: '2019', image: 'ipod-touch-7', model: 'ipod-touch-7', width: 162 },
 ];
+/** what the live model of a picture needs to be as large as in it */
+const turns = async (family: string, model: string, name: string, image: string) => ({
+  live: 'model',
+  'data-family': family,
+  'data-model': model,
+  'data-name': name,
+  'data-space': (await spaceOf(`product/${image}`)).zoom.toFixed(3),
+});
+const airtag = await turns('airtag', 'airtag-2', 'AirTag', 'airtag');
+const ipodTurns = await Promise.all(ipods.map((ipod) => turns('ipod', ipod.model, ipod.name, ipod.image)));
 ---
 <main id="view-home">
   <section class="hero" id="macbook">
     <div class="text">
       <h1 class="display">MacBook Pro</h1>
       <p class="muted">The new 14-inch for 2026, with the M6 chip. Made for long days away from your desk.</p>
-      <BuyButtons more="#keyboard" />
     </div>
     <Turntable class="macbook" live="macbook">
       <Image
@@ -66,14 +72,6 @@ const ipods = [
         sizes="(min-width: 1210px) 1080px, 89vw"
       />
     </Turntable>
-  </section>
-
-  <section class="years">
-    <div class="text">
-      <h2 class="headline">From the first MacBook to today</h2>
-      <p class="muted">Twenty years, one big change at a time. Pick a year for a first look.</p>
-    </div>
-    <ProductDoor family="macbook" />
   </section>
 
   <section class="hero finishes alt" id="iphone">
@@ -103,7 +101,6 @@ const ipods = [
     </div>
     <div class="picker">
       <Finishes name="iphone" colours={iphone} />
-      <BuyButtons more="#camera" />
     </div>
   </section>
 
@@ -159,23 +156,13 @@ const ipods = [
     </div>
     <div class="picker">
       <Finishes name="duo" colours={duo} />
-      <BuyButtons more="#spin-offs" />
     </div>
-  </section>
-
-  <section class="years alt" id="years">
-    <div class="text">
-      <h2 class="headline">From the first iPhone to today</h2>
-      <p class="muted">Twenty years, each on its own stage. Pick a phone for a first look.</p>
-    </div>
-    <HistoryDoor />
   </section>
 
   <section class="airpods" id="airpods">
     <div class="text">
       <h2 class="display">AirPods Pro 3</h2>
       <p class="muted">Small enough to forget you are wearing them. Put them in and the music carries on.</p>
-      <BuyButtons more="#airpods-details" />
     </div>
     <Turntable class="pods" live="airpods">
       <Image
@@ -197,67 +184,41 @@ const ipods = [
     ))}
   </section>
 
-  <section class="years">
-    <div class="text">
-      <h2 class="headline">From the first AirPods to today</h2>
-      <p class="muted">Ten years without a cable. Pick a year for a first look.</p>
-    </div>
-    <ProductDoor family="airpods" />
-  </section>
-
   <section class="airtag alt" id="airtag">
     <div class="text">
       <h2 class="display">AirTag</h2>
       <p class="muted">Find your keys, your bag or your suitcase. The new one is easier to find.</p>
-      <BuyButtons more="/airtag/" />
     </div>
-    <div class="tag" data-still>
+    <Turntable class="tag" {...airtag}>
       <Image
         src={picture('product/airtag')}
         alt="A round white tag with a polished steel front"
         widths={[400, 800, 1180]}
         sizes="(min-width: 900px) 400px, 300px"
       />
-    </div>
-  </section>
-
-  <section class="years alt">
-    <div class="text">
-      <h2 class="headline">From the first AirTag to today</h2>
-      <p class="muted">Two versions in five years. Pick one for a first look.</p>
-    </div>
-    <ProductDoor family="airtag" />
+    </Turntable>
   </section>
 
   <section class="hero ipod" id="ipod">
     <div class="text">
       <h2 class="display">iPod</h2>
       <p class="muted">A thousand songs in a pocket, from 2001 to 2022. It started with a wheel and ended with a touch.</p>
-      <div class="actions"><a class={buttonVariants({ variant: 'outline' })} href="/ipod/">Learn more</a></div>
     </div>
     <ul class="columns">
-      {ipods.map((ipod) => (
+      {ipods.map((ipod, i) => (
         <li>
-          <Image
+          <Turntable class="pod" {...ipodTurns[i]}><Image
             src={picture(`product/${ipod.image}`)}
             alt=""
             widths={[ipod.width, ipod.width * 2]}
             sizes={`${ipod.width}px`}
             style={`--width:${ipod.width}`}
-          />
+          /></Turntable>
           <h3 class="label">{ipod.name}</h3>
           <p class="caption muted">{ipod.year}</p>
         </li>
       ))}
     </ul>
-  </section>
-
-  <section class="years">
-    <div class="text">
-      <h2 class="headline">From the first iPod to the last</h2>
-      <p class="muted">Twenty-one years of music in a pocket. Pick a year for a first look.</p>
-    </div>
-    <ProductDoor family="ipod" />
   </section>
 
   <Compare />
@@ -310,6 +271,12 @@ const ipods = [
   .finishes:has([value='white']:checked) :global([data-finish='white']),
   .finishes:has([value='night']:checked) :global([data-finish='night']) {
     display: block;
+  }
+
+  /* another colour of the page begins below it */
+  #duo,
+  #ipod {
+    padding-bottom: var(--s160);
   }
 
   /* ---- MacBook ---- */
@@ -440,23 +407,6 @@ const ipods = [
   .open {
     flex: 0 1 530px;
     min-width: 0;
-  }
-
-  /* ---- history ---- */
-  .years {
-    display: grid;
-    gap: var(--s64);
-    padding-block: var(--s160) var(--s120);
-  }
-  .years .text {
-    gap: 16px;
-  }
-  /* it belongs to the product right above it */
-  .airtag + .years,
-  .ipod + .years,
-  .details + .years,
-  .keyboard + .years {
-    padding-top: 0;
   }
 
   /* ---- AirPods ---- */

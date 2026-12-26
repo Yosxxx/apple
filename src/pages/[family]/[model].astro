@@ -1,8 +1,10 @@
 ---
 // The page of one MacBook, AirPods, AirTag or iPod
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { buttonVariants } from '@/components/ui/button';
 import Changes from '../../components/site/Changes.astro';
-import Picture from '../../components/site/Picture.astro';
+import ColourPicker from '../../components/menus/ColourPicker';
+import Model3d from '../../components/site/Model3d.astro';
 import { describe, families, fullName, type FamilyId, type Model } from '../../data/site';
 import Page from '../../layouts/Page.astro';
 
@@ -27,20 +29,13 @@ const { name, compare } = families[family];
 const canCompare = compare?.models.some((m) => m.name === model.name);
 ---
 <Page title={`${fullName(model)}, ${year}`} family={family} page="All models" crumb={model.series ? `${model.series}, ${year}` : model.name}>
-  <section class="part top centre">
+  <section class="part top centre" data-coloured>
     <h1 class="display">{model.name}</h1>
     <p class="title">{model.series ? describe(model, year) : (model.under ?? `${family === 'ipod' ? 'Introduced' : 'Released'} in ${year}`)}</p>
     {(model.line || !model.series) && <p class="muted">{model.line ?? model.info}</p>}
-    <div class="actions">
-      {canCompare && <a class={buttonVariants()} href={`/${family}/compare/`}>Compare</a>}
-      <a class={buttonVariants({ variant: 'outline' })} href={`/${family}/models/#y${year}`}>All of {year}</a>
-    </div>
-    <div class="product"><Picture src={model.image} alt={fullName(model)} first /></div>
-    {!!model.colours?.length && (
-      <ul class="colours">
-        {model.colours.map((c) => <li><span class="dot" style={`--dot:${c.hex}`}></span><span class="caption">{c.name}</span></li>)}
-      </ul>
-    )}
+    {canCompare && <div class="actions"><a class={buttonVariants()} href={`/${family}/compare/`}>Compare</a></div>}
+    <div class="product"><Model3d family={family} image={model.image} name={fullName(model)} first /></div>
+    {(model.colours?.length ?? 0) > 1 && <ColourPicker label={`Colour of the ${fullName(model)}`} colours={model.colours!} client:load />}
   </section>
 
   {model.changed && (
@@ -60,8 +55,8 @@ const canCompare = compare?.models.some((m) => m.name === model.name);
 
   <nav class="part near" aria-label="Other models">
     <div class="line label">
-      {older ? <a href={`/${family}/${older.id}/`}><span aria-hidden="true">←</span> {fullName(older)}</a> : <span></span>}
-      {newer && <a href={`/${family}/${newer.id}/`}>{fullName(newer)} <span aria-hidden="true">→</span></a>}
+      {older ? <a href={`/${family}/${older.id}/`}><ArrowLeft className="arrow-icon" aria-hidden="true" /> {fullName(older)}</a> : <span></span>}
+      {newer && <a href={`/${family}/${newer.id}/`}>{fullName(newer)} <ArrowRight className="arrow-icon" aria-hidden="true" /></a>}
     </div>
   </nav>
 </Page>
@@ -71,15 +66,6 @@ const canCompare = compare?.models.some((m) => m.name === model.name);
     width: min(100%, 560px);
     max-height: 420px;
     object-fit: contain;
-  }
-  .colours {
-    display: flex;
-    gap: 32px;
-  }
-  .colours li {
-    display: grid;
-    justify-items: center;
-    gap: 8px;
   }
   .line {
     display: flex;

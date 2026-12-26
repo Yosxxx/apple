@@ -1,0 +1,29 @@
+---
+// A product that you turn by hand: its picture, and the live 3D model over it once that is ready (scripts/products.ts).
+// It takes the colours of the ColourPicker in the same [data-coloured] part of the page
+import { spaceOf } from '../../data/space';
+import type { FamilyId } from '../../data/site';
+import Turntable from '../Turntable.astro';
+import Picture from './Picture.astro';
+
+interface Props {
+  family: FamilyId;
+  image: string;
+  name: string;
+  first?: boolean;
+  class?: string;
+}
+const { family, image, name, first, class: className } = Astro.props;
+const { zoom } = await spaceOf(image);
+---
+<Turntable class:list={['model', className]} live="model" data-model={image.split('/')[1]} data-family={family} data-name={name} data-space={zoom.toFixed(3)}>
+  <Picture src={image} alt={name} first={first} />
+</Turntable>
+
+<style>
+  .model {
+    display: grid;
+    place-items: center;
+    max-width: 100%;
+  }
+</style>

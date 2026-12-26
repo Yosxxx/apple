@@ -4,38 +4,25 @@
 import { buttonVariants } from '@/components/ui/button';
 import { Pause, Play } from 'lucide-react';
 import { cn } from 'cn';
-import { families, modelPage, type FamilyId } from '../../data/site';
+import { families, type FamilyId } from '../../data/site';
 import Turntable from '../Turntable.astro';
 import Picture from './Picture.astro';
+import YearWords from './YearWords.astro';
 
 interface Props {
   family: FamilyId;
 }
 const { family } = Astro.props;
-const { name, history, stage, years } = families[family];
-// the size and the chip of the MacBook on the stage
-const insideOf = ({ year, image }: { year: string; image: string }) =>
-  years.find((y) => y.year === year)?.models.find((m) => m.image === image)?.info;
-const pageFor = (year: string, image: string) => {
-  const model = years.find((y) => y.year === year)?.models.find((m) => m.image === image);
-  return model ? modelPage(family, model, year) : `/${family}/models/`;
-};
+const { name, history, stage } = families[family];
 ---
 <h1 class="hidden">{name} history in 3D</h1>
-<div class:list={['track', family]} style={`--stops:${history.length}`} data-years3d={family}>
+<div class:list={['track', 'stage-light', family]} style={`--stops:${history.length}`} data-years3d={family}>
   <div class="frame">
-    <p class="title name">{stage.title}</p>
+    <p class="title stage-title">{stage.title}</p>
     {history.map((item, i) => (
       <article class="stage" id={item.year} data-year data-model={item.image.split('/')[1]} data-name={item.name}>
-        <div class="info">
-          <h2 class="display">{item.year}</h2>
-          <h3 class="title">{item.name}</h3>
-          <p class="line muted">{item.note}</p>
-          <p class="surprise">{item.old} <span aria-hidden="true">→</span><span class="hidden">becomes</span> {item.new}</p>
-          {family === 'macbook' && insideOf(item) && <p class="caption muted inside">{insideOf(item)}</p>}
-          <p class="details"><a class="caption muted" href={pageFor(item.year, item.image)}>Details<span class="hidden"> of {item.name}</span></a></p>
-        </div>
-        <Turntable class="product" live="product"><Picture src={item.image} alt={item.name} first={i === 0} /></Turntable>
+        <YearWords family={family} item={item} view="3d" />
+        <Turntable class="product stage-product" live="product"><Picture tight src={item.image} alt={item.name} first={i === 0} /></Turntable>
       </article>
     ))}
     <button class={cn(buttonVariants({ variant: 'outline' }), 'play')} type="button" data-play aria-label="Play the years by themselves">
@@ -43,7 +30,7 @@ const pageFor = (year: string, image: string) => {
       <Pause className="to-pause" aria-hidden="true" />
       <b>Play</b>
     </button>
-    <nav class="timeline caption" aria-label="Years">
+    <nav class="timeline stage-years caption" aria-label="Years">
       <ol>
         {history.map((item) => <li><a href={`#${item.year}`}>{item.year}</a></li>)}
       </ol>
@@ -55,23 +42,6 @@ const pageFor = (year: string, image: string) => {
 </script>
 
 <style>
-  /* every measure is the one of the iPhone history (Stage.astro and History.astro), so both feel like one page */
-  .track {
-    --glow: 120 150 210;
-    --light:
-      linear-gradient(rgb(8 8 10 / 0.9), rgb(8 8 10 / 0.6) 50px, transparent 170px),
-      linear-gradient(transparent 70%, rgb(8 8 10 / 0.8)),
-      radial-gradient(48% 66% at 70% 52%, rgb(var(--glow) / 0.42), transparent);
-  }
-  .airpods {
-    --glow: 170 170 190;
-  }
-  .airtag {
-    --glow: 140 165 175;
-  }
-  .ipod {
-    --glow: 160 135 215;
-  }
   .frame {
     position: relative;
   }
@@ -79,61 +49,6 @@ const pageFor = (year: string, image: string) => {
     position: relative;
     height: var(--stage-height);
     background: var(--light);
-  }
-  .name,
-  .info {
-    position: absolute;
-    z-index: 2;
-    left: var(--margin);
-  }
-  .name {
-    top: 12.45%;
-  }
-  .info {
-    top: 33.3%;
-    max-width: 400px;
-  }
-  h2,
-  h3 {
-    margin-bottom: 16px;
-  }
-  .line,
-  .surprise {
-    text-wrap: balance;
-  }
-  .surprise {
-    margin-top: 16px;
-    font-size: var(--label-size);
-    line-height: 24px;
-    font-weight: 600;
-  }
-  .inside {
-    margin-top: 12px;
-  }
-  .details a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-  .details a:hover {
-    color: var(--text);
-  }
-  /* the product stands in the free part on the right, between Play and the years */
-  .stage :global(.product) {
-    position: absolute;
-    right: var(--margin);
-    top: 20%;
-    width: min(600px, 54%);
-    height: 62%;
-    display: grid;
-    place-items: center;
-  }
-  .stage :global(.product img) {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
   }
 
   /* ---- with JavaScript all years share one pinned stage ---- */
@@ -156,7 +71,7 @@ const pageFor = (year: string, image: string) => {
   :global(.js) .stage.near {
     display: block;
   }
-  :global(.js) .info {
+  :global(.js) .stage :global(.info) {
     opacity: var(--words, 1);
   }
   :global(.js) .stage :global(.product) {
@@ -189,131 +104,13 @@ const pageFor = (year: string, image: string) => {
     display: block;
   }
 
-  /* ---- the timeline ---- */
-  .timeline {
-    position: absolute;
-    z-index: 5;
-    left: var(--margin);
-    right: var(--margin);
-    bottom: 6.2%;
-  }
-  .timeline ol {
-    display: flex;
-    gap: 8px;
-  }
-  .timeline li {
-    flex: 1;
-    min-width: 0;
-  }
-  .timeline a {
-    display: block;
-    height: 44px;
-    color: var(--muted);
-  }
-  .timeline a::before {
-    content: '';
-    display: block;
-    height: 3px;
-    margin-bottom: 12px;
-    border-radius: 2px;
-    background: var(--shape-2);
-  }
-  .timeline a:hover,
-  .timeline a[aria-current] {
-    color: var(--text);
-  }
-  .timeline a:global(.passed)::before {
-    background: var(--text);
-  }
-  :global(html:not(.js)) :is(.play, .timeline) {
+  :global(html:not(.js)) .play {
     display: none;
   }
 
-  /* the tall stage: words above, the product below */
   @media (max-aspect-ratio: 145/100), (max-width: 999px) and (min-height: 560px) {
-    .track {
-      --light:
-        linear-gradient(rgb(8 8 10 / 0.8), transparent 46%), linear-gradient(transparent 74%, rgb(8 8 10 / 0.8)),
-        radial-gradient(80% 34% at 50% 64%, rgb(var(--glow) / 0.42), transparent);
-    }
-    .name {
-      top: 10.4%;
-      font-size: 17px;
-      line-height: 24px;
-    }
-    .info {
-      top: 17%;
-      right: var(--margin);
-      max-width: 480px;
-    }
-    h2,
-    h3 {
-      margin-bottom: 8px;
-    }
-    h2 {
-      font-size: 48px;
-    }
-    h3 {
-      font-size: 21px;
-    }
-    .surprise {
-      margin-top: 8px;
-      font-size: 14px;
-      line-height: 20px;
-    }
     .play {
       top: calc(10.4% - 10px);
-    }
-    .stage :global(.product) {
-      left: 50%;
-      right: auto;
-      translate: -50%;
-      top: 46%;
-      width: min(560px, 84vw);
-      height: 39%;
-    }
-  }
-  /* the years are a strip that slides along, as for the iPhone. A product with few years keeps them all in view */
-  @media (max-aspect-ratio: 145/100), (max-width: 999px) {
-    .timeline {
-      left: 0;
-      right: 0;
-      overflow-x: auto;
-      scrollbar-width: none;
-      mask: linear-gradient(90deg, transparent, #000 15% 85%, transparent);
-    }
-    .timeline ol {
-      width: max-content;
-      padding-inline: calc(50vw - 24px);
-    }
-    .timeline li {
-      flex: 0 0 48px;
-    }
-  }
-  /* a phone held sideways: only the words that fit */
-  @media (max-height: 559px) and (min-aspect-ratio: 145/100) {
-    .name,
-    .details {
-      display: none;
-    }
-    .info {
-      top: 19%;
-      max-width: 42vw;
-    }
-    h2,
-    h3 {
-      margin-bottom: 6px;
-    }
-    h2 {
-      font-size: 40px;
-    }
-    .line,
-    .surprise {
-      font-size: 14px;
-      line-height: 20px;
-    }
-    .surprise {
-      margin-top: 6px;
     }
   }
   /* sideways, Play stands under the words, clear of the product */
@@ -323,9 +120,6 @@ const pageFor = (year: string, image: string) => {
       right: auto;
       left: var(--margin);
       bottom: 56px;
-    }
-    .timeline {
-      bottom: 0;
     }
   }
   /* a phone: only the sign, so the title has room */

@@ -8,7 +8,7 @@ export const replayIsOn = () => root.dataset.replay === 'on';
 export const smoothScrollIsOn = () => root.dataset.smooth === 'on';
 
 /** also a list or a small window of a menu */
-export const dialogIsOpen = () => !!document.querySelector('dialog[open], [data-radix-popper-content-wrapper]');
+export const dialogIsOpen = () => !!document.querySelector('[role=dialog][data-state=open], [data-radix-popper-content-wrapper]');
 
 export const hasModifierKey = (event: KeyboardEvent | WheelEvent) => event.altKey || event.ctrlKey || event.metaKey;
 

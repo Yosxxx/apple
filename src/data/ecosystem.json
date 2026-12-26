@@ -76,20 +76,42 @@
       "tag": "Pro",
       "colours": [
        {
+        "name": "Burgundy",
+        "hex": "#4d1722",
+        "parts": null
+       },
+       {
         "name": "Black",
-        "hex": "#2C2C2E"
+        "hex": "#3c3c3c",
+        "parts": {
+         "frame": "#383838",
+         "panel": "#3c3c3c",
+         "lines": "#484848",
+         "camera_button": "#2a2a2a",
+         "lens_ring": "#505050"
+        }
        },
        {
         "name": "Silver",
-        "hex": "#D9DADC"
+        "hex": "#f0f0f0",
+        "parts": {
+         "frame": "#dfdfdf",
+         "panel": "#f0f0f0",
+         "lines": "#dfdfdf",
+         "camera_button": "#a8a8a8",
+         "lens_ring": "#f2f2f2"
+        }
        },
        {
         "name": "Glacier",
-        "hex": "#A9C1D1"
-       },
-       {
-        "name": "Burgundy",
-        "hex": "#66303B"
+        "hex": "#c9dcee",
+        "parts": {
+         "frame": "#bbcddd",
+         "panel": "#c9dcee",
+         "lines": "#bfcfde",
+         "camera_button": "#8d9aa7",
+         "lens_ring": "#cee0f0"
+        }
        }
       ],
       "facts": {
@@ -111,20 +133,42 @@
       "tag": "Pro",
       "colours": [
        {
+        "name": "Burgundy",
+        "hex": "#4d1722",
+        "parts": {
+         "frame": "#481520",
+         "panel": "#4d1722",
+         "lines": "#562932",
+         "camera_button": "#361018",
+         "lens_ring": "#5f2e38"
+        }
+       },
+       {
         "name": "Black",
-        "hex": "#2C2C2E"
+        "hex": "#3c3c3c",
+        "parts": {
+         "frame": "#383838",
+         "panel": "#3c3c3c",
+         "lines": "#484848",
+         "camera_button": "#2a2a2a",
+         "lens_ring": "#505050"
+        }
        },
        {
         "name": "Silver",
-        "hex": "#D9DADC"
+        "hex": "#f0f0f0",
+        "parts": {
+         "frame": "#dfdfdf",
+         "panel": "#f0f0f0",
+         "lines": "#dfdfdf",
+         "camera_button": "#a8a8a8",
+         "lens_ring": "#f2f2f2"
+        }
        },
        {
         "name": "Glacier",
-        "hex": "#A9C1D1"
-       },
-       {
-        "name": "Burgundy",
-        "hex": "#66303B"
+        "hex": "#c9dcee",
+        "parts": null
        }
       ],
       "facts": {
@@ -146,12 +190,19 @@
       "tag": "",
       "colours": [
        {
-        "name": "Star White",
-        "hex": "#F1EFEA"
+        "name": "Night Sky",
+        "hex": "#394452",
+        "parts": {
+         "frame": "#353f4c",
+         "back": "#394452",
+         "bar": "#394452",
+         "lens_ring": "#4d5763"
+        }
        },
        {
-        "name": "Night Sky",
-        "hex": "#2B3346"
+        "name": "Star White",
+        "hex": "#f7f6f5",
+        "parts": null
        }
       ],
       "facts": {
@@ -171,7 +222,33 @@
       "image": "iphone/e-2026",
       "back": "iphone/e-2026-back",
       "tag": "SE and e",
-      "colours": [],
+      "colours": [
+       {
+        "name": "Black",
+        "hex": "#3c4042",
+        "parts": {
+         "frame": "#383c3d",
+         "back": "#3c4042",
+         "lines": "#484c4d",
+         "lens_ring": "#505355"
+        }
+       },
+       {
+        "name": "White",
+        "hex": "#fafafa",
+        "parts": {
+         "frame": "#e8e8e8",
+         "back": "#fafafa",
+         "lines": "#e8e8e8",
+         "lens_ring": "#fafafa"
+        }
+       },
+       {
+        "name": "Soft Pink",
+        "hex": "#fce7e6",
+        "parts": null
+       }
+      ],
       "facts": {
        "Announced": "2 March 2026",
        "Screen": "6.1 inch",
@@ -211,7 +288,61 @@
       "image": "iphone/2025",
       "back": "iphone/2025-back",
       "tag": "",
-      "colours": [],
+      "colours": [
+       {
+        "name": "Black",
+        "hex": "#353839",
+        "parts": {
+         "frame": "#313435",
+         "back": "#353839",
+         "bump": "#353839",
+         "lines": "#424546",
+         "camera_button": "#252728",
+         "lens_ring": "#494c4d"
+        }
+       },
+       {
+        "name": "White",
+        "hex": "#f5f5f5",
+        "parts": {
+         "frame": "#e4e4e4",
+         "back": "#f5f5f5",
+         "bump": "#f5f5f5",
+         "lines": "#e4e4e4",
+         "camera_button": "#acacac",
+         "lens_ring": "#f6f6f6"
+        }
+       },
+       {
+        "name": "Mist Blue",
+        "hex": "#96aed1",
+        "parts": {
+         "frame": "#8ca2c2",
+         "back": "#96aed1",
+         "bump": "#96aed1",
+         "lines": "#94a8c5",
+         "camera_button": "#697a92",
+         "lens_ring": "#a0b6d6"
+        }
+       },
+       {
+        "name": "Sage",
+        "hex": "#a9b689",
+        "parts": null
+       },
+       {
+        "name": "Lavender",
+        "hex": "#dfceea",
+        "parts": {
+         "frame": "#cfc0da",
+         "back": "#dfceea",
+         "bump": "#dfceea",
+         "lines": "#d1c3da",
+         "camera_button": "#9c90a4",
+         "lens_ring": "#e2d3ec"
+        }
+       }
+      ],
       "facts": {
        "Announced": "9 September 2025",
        "Screen": "6.3 inch",
@@ -229,7 +360,49 @@
       "image": "iphone/air-2025",
       "back": "iphone/air-2025-back",
       "tag": "",
-      "colours": [],
+      "colours": [
+       {
+        "name": "Space Black",
+        "hex": "#1c1c1e",
+        "parts": {
+         "frame": "#1a1a1c",
+         "back": "#1c1c1e",
+         "bump": "#1c1c1e",
+         "lines": "#2d2d2f",
+         "camera_button": "#141415",
+         "lens_ring": "#333334"
+        }
+       },
+       {
+        "name": "Cloud White",
+        "hex": "#fcfcfc",
+        "parts": {
+         "frame": "#eaeaea",
+         "back": "#fcfcfc",
+         "bump": "#fcfcfc",
+         "lines": "#e9e9e9",
+         "camera_button": "#b0b0b0",
+         "lens_ring": "#fcfcfc"
+        }
+       },
+       {
+        "name": "Light Gold",
+        "hex": "#fff3dc",
+        "parts": {
+         "frame": "#ede2cd",
+         "back": "#fff3dc",
+         "bump": "#fff3dc",
+         "lines": "#ece2cf",
+         "camera_button": "#b2aa9a",
+         "lens_ring": "#fff4e0"
+        }
+       },
+       {
+        "name": "Sky Blue",
+        "hex": "#dcecf8",
+        "parts": null
+       }
+      ],
       "facts": {
        "Announced": "9 September 2025",
        "Screen": "6.5 inch",
@@ -247,7 +420,35 @@
       "image": "iphone/pro-2025",
       "back": "iphone/pro-2025-back",
       "tag": "Pro",
-      "colours": [],
+      "colours": [
+       {
+        "name": "Silver",
+        "hex": "#f5f5f5",
+        "parts": {
+         "frame": "#e4e4e4",
+         "panel": "#f5f5f5",
+         "lines": "#e4e4e4",
+         "camera_button": "#acacac",
+         "lens_ring": "#f6f6f6"
+        }
+       },
+       {
+        "name": "Cosmic Orange",
+        "hex": "#f77e2d",
+        "parts": {
+         "frame": "#e6752a",
+         "panel": "#f77e2d",
+         "lines": "#e5803c",
+         "camera_button": "#ad5820",
+         "lens_ring": "#f88b42"
+        }
+       },
+       {
+        "name": "Deep Blue",
+        "hex": "#32374a",
+        "parts": null
+       }
+      ],
       "facts": {
        "Announced": "9 September 2025",
        "Screen": "6.3 inch",
@@ -265,7 +466,35 @@
       "image": "iphone/promax-2025",
       "back": "iphone/promax-2025-back",
       "tag": "Pro",
-      "colours": [],
+      "colours": [
+       {
+        "name": "Silver",
+        "hex": "#f5f5f5",
+        "parts": {
+         "frame": "#e4e4e4",
+         "panel": "#f5f5f5",
+         "lines": "#e4e4e4",
+         "camera_button": "#acacac",
+         "lens_ring": "#f6f6f6"
+        }
+       },
+       {
+        "name": "Cosmic Orange",
+        "hex": "#f77e2d",
+        "parts": null
+       },
+       {
+        "name": "Deep Blue",
+        "hex": "#32374a",
+        "parts": {
+         "frame": "#2e3345",
+         "panel": "#32374a",
+         "lines": "#404454",
+         "camera_button": "#232634",
+         "lens_ring": "#464b5c"
+        }
+       }
+      ],
       "facts": {
        "Announced": "9 September 2025",
        "Screen": "6.9 inch",
@@ -283,7 +512,23 @@
       "image": "iphone/e-2025",
       "back": "iphone/e-2025-back",
       "tag": "SE and e",
-      "colours": [],
+      "colours": [
+       {
+        "name": "Black",
+        "hex": "#3c4042",
+        "parts": {
+         "frame": "#383c3d",
+         "back": "#3c4042",
+         "lines": "#484c4d",
+         "lens_ring": "#505355"
+        }
+       },
+       {
+        "name": "White",
+        "hex": "#fafafa",
+        "parts": null
+       }
+      ],
       "facts": {
        "Announced": "19 February 2025",
        "Screen": "6.1 inch",
@@ -318,23 +563,56 @@
       "colours": [
        {
         "name": "Black",
-        "hex": "#3C4042"
+        "hex": "#3c4042",
+        "parts": {
+         "frame": "#383c3d",
+         "back": "#3c4042",
+         "bump": "#3c4042",
+         "lines": "#484c4d",
+         "camera_button": "#2a2d2e",
+         "lens_ring": "#505355"
+        }
        },
        {
         "name": "White",
-        "hex": "#FAFAFA"
+        "hex": "#fafafa",
+        "parts": {
+         "frame": "#e8e8e8",
+         "back": "#fafafa",
+         "bump": "#fafafa",
+         "lines": "#e8e8e8",
+         "camera_button": "#afafaf",
+         "lens_ring": "#fafafa"
+        }
        },
        {
         "name": "Pink",
-        "hex": "#F2ADDA"
+        "hex": "#f2adda",
+        "parts": {
+         "frame": "#e1a1cb",
+         "back": "#f2adda",
+         "bump": "#f2adda",
+         "lines": "#e1a7cd",
+         "camera_button": "#a97999",
+         "lens_ring": "#f3b5de"
+        }
        },
        {
         "name": "Teal",
-        "hex": "#B0D4D2"
+        "hex": "#b0d4d2",
+        "parts": {
+         "frame": "#a4c5c3",
+         "back": "#b0d4d2",
+         "bump": "#b0d4d2",
+         "lines": "#aac8c6",
+         "camera_button": "#7b9493",
+         "lens_ring": "#b8d8d6"
+        }
        },
        {
         "name": "Ultramarine",
-        "hex": "#9AADF6"
+        "hex": "#9aadf6",
+        "parts": null
        }
       ],
       "facts": {
@@ -357,23 +635,56 @@
       "colours": [
        {
         "name": "Black",
-        "hex": "#3C4042"
+        "hex": "#3c4042",
+        "parts": {
+         "frame": "#383c3d",
+         "back": "#3c4042",
+         "bump": "#3c4042",
+         "lines": "#484c4d",
+         "camera_button": "#2a2d2e",
+         "lens_ring": "#505355"
+        }
        },
        {
         "name": "White",
-        "hex": "#FAFAFA"
+        "hex": "#fafafa",
+        "parts": {
+         "frame": "#e8e8e8",
+         "back": "#fafafa",
+         "bump": "#fafafa",
+         "lines": "#e8e8e8",
+         "camera_button": "#afafaf",
+         "lens_ring": "#fafafa"
+        }
        },
        {
         "name": "Pink",
-        "hex": "#F2ADDA"
+        "hex": "#f2adda",
+        "parts": null
        },
        {
         "name": "Teal",
-        "hex": "#B0D4D2"
+        "hex": "#b0d4d2",
+        "parts": {
+         "frame": "#a4c5c3",
+         "back": "#b0d4d2",
+         "bump": "#b0d4d2",
+         "lines": "#aac8c6",
+         "camera_button": "#7b9493",
+         "lens_ring": "#b8d8d6"
+        }
        },
        {
         "name": "Ultramarine",
-        "hex": "#9AADF6"
+        "hex": "#9aadf6",
+        "parts": {
+         "frame": "#8fa1e5",
+         "back": "#9aadf6",
+         "bump": "#9aadf6",
+         "lines": "#97a7e4",
+         "camera_button": "#6c79ac",
+         "lens_ring": "#a4b5f7"
+        }
        }
       ],
       "facts": {
@@ -396,19 +707,44 @@
       "colours": [
        {
         "name": "Black Titanium",
-        "hex": "#3C3C3D"
+        "hex": "#3c3c3d",
+        "parts": {
+         "frame": "#383839",
+         "back": "#3c3c3d",
+         "bump": "#3c3c3d",
+         "lines": "#484849",
+         "camera_button": "#2a2a2b",
+         "lens_ring": "#505050"
+        }
        },
        {
         "name": "White Titanium",
-        "hex": "#F2F1ED"
+        "hex": "#f2f1ed",
+        "parts": {
+         "frame": "#e1e0dc",
+         "back": "#f2f1ed",
+         "bump": "#f2f1ed",
+         "lines": "#e1e0dd",
+         "camera_button": "#a9a9a6",
+         "lens_ring": "#f3f2ef"
+        }
        },
        {
         "name": "Natural Titanium",
-        "hex": "#C2BCB2"
+        "hex": "#c2bcb2",
+        "parts": null
        },
        {
         "name": "Desert Titanium",
-        "hex": "#BFA48F"
+        "hex": "#bfa48f",
+        "parts": {
+         "frame": "#b29985",
+         "back": "#bfa48f",
+         "bump": "#bfa48f",
+         "lines": "#b6a08e",
+         "camera_button": "#867364",
+         "lens_ring": "#c5ad9a"
+        }
        }
       ],
       "facts": {
@@ -431,19 +767,44 @@
       "colours": [
        {
         "name": "Black Titanium",
-        "hex": "#3C3C3D"
+        "hex": "#3c3c3d",
+        "parts": {
+         "frame": "#383839",
+         "back": "#3c3c3d",
+         "bump": "#3c3c3d",
+         "lines": "#484849",
+         "camera_button": "#2a2a2b",
+         "lens_ring": "#505050"
+        }
        },
        {
         "name": "White Titanium",
-        "hex": "#F2F1ED"
+        "hex": "#f2f1ed",
+        "parts": {
+         "frame": "#e1e0dc",
+         "back": "#f2f1ed",
+         "bump": "#f2f1ed",
+         "lines": "#e1e0dd",
+         "camera_button": "#a9a9a6",
+         "lens_ring": "#f3f2ef"
+        }
        },
        {
         "name": "Natural Titanium",
-        "hex": "#C2BCB2"
+        "hex": "#c2bcb2",
+        "parts": null
        },
        {
         "name": "Desert Titanium",
-        "hex": "#BFA48F"
+        "hex": "#bfa48f",
+        "parts": {
+         "frame": "#b29985",
+         "back": "#bfa48f",
+         "bump": "#bfa48f",
+         "lines": "#b6a08e",
+         "camera_button": "#867364",
+         "lens_ring": "#c5ad9a"
+        }
        }
       ],
       "facts": {
@@ -485,7 +846,57 @@
       "image": "iphone/base-2023",
       "back": "iphone/base-2023-back",
       "tag": "",
-      "colours": [],
+      "colours": [
+       {
+        "name": "Pink",
+        "hex": "#e3c8ca",
+        "parts": null
+       },
+       {
+        "name": "Yellow",
+        "hex": "#e6e0c1",
+        "parts": {
+         "frame": "#d6d0b3",
+         "back": "#e6e0c1",
+         "bump": "#e6e0c1",
+         "lines": "#d7d2b8",
+         "lens_ring": "#e8e3c7"
+        }
+       },
+       {
+        "name": "Green",
+        "hex": "#cad4c5",
+        "parts": {
+         "frame": "#bcc5b7",
+         "back": "#cad4c5",
+         "bump": "#cad4c5",
+         "lines": "#bfc8bb",
+         "lens_ring": "#cfd8cb"
+        }
+       },
+       {
+        "name": "Blue",
+        "hex": "#ced5d9",
+        "parts": {
+         "frame": "#c0c6ca",
+         "back": "#ced5d9",
+         "bump": "#ced5d9",
+         "lines": "#c3c9cc",
+         "lens_ring": "#d3d9dd"
+        }
+       },
+       {
+        "name": "Black",
+        "hex": "#35393b",
+        "parts": {
+         "frame": "#313537",
+         "back": "#35393b",
+         "bump": "#35393b",
+         "lines": "#424647",
+         "lens_ring": "#494d4f"
+        }
+       }
+      ],
       "facts": {
        "Announced": "12 September 2023",
        "Screen": "6.1 inch",
@@ -503,7 +914,57 @@
       "image": "iphone/plus-2023",
       "back": "iphone/plus-2023-back",
       "tag": "Plus",
-      "colours": [],
+      "colours": [
+       {
+        "name": "Pink",
+        "hex": "#e3c8ca",
+        "parts": {
+         "frame": "#d3babc",
+         "back": "#e3c8ca",
+         "bump": "#e3c8ca",
+         "lines": "#d4bebf",
+         "lens_ring": "#e6cecf"
+        }
+       },
+       {
+        "name": "Yellow",
+        "hex": "#e6e0c1",
+        "parts": {
+         "frame": "#d6d0b3",
+         "back": "#e6e0c1",
+         "bump": "#e6e0c1",
+         "lines": "#d7d2b8",
+         "lens_ring": "#e8e3c7"
+        }
+       },
+       {
+        "name": "Green",
+        "hex": "#cad4c5",
+        "parts": {
+         "frame": "#bcc5b7",
+         "back": "#cad4c5",
+         "bump": "#cad4c5",
+         "lines": "#bfc8bb",
+         "lens_ring": "#cfd8cb"
+        }
+       },
+       {
+        "name": "Blue",
+        "hex": "#ced5d9",
+        "parts": null
+       },
+       {
+        "name": "Black",
+        "hex": "#35393b",
+        "parts": {
+         "frame": "#313537",
+         "back": "#35393b",
+         "bump": "#35393b",
+         "lines": "#424647",
+         "lens_ring": "#494d4f"
+        }
+       }
+      ],
       "facts": {
        "Announced": "12 September 2023",
        "Screen": "6.7 inch",
@@ -521,7 +982,46 @@
       "image": "iphone/2023",
       "back": "iphone/2023-back",
       "tag": "Pro",
-      "colours": [],
+      "colours": [
+       {
+        "name": "Black Titanium",
+        "hex": "#1b1b1b",
+        "parts": {
+         "frame": "#191919",
+         "back": "#1b1b1b",
+         "bump": "#1b1b1b",
+         "lines": "#2c2c2c",
+         "lens_ring": "#323232"
+        }
+       },
+       {
+        "name": "White Titanium",
+        "hex": "#dddddd",
+        "parts": {
+         "frame": "#cecece",
+         "back": "#dddddd",
+         "bump": "#dddddd",
+         "lines": "#cfcfcf",
+         "lens_ring": "#e0e0e0"
+        }
+       },
+       {
+        "name": "Blue Titanium",
+        "hex": "#2f4452",
+        "parts": {
+         "frame": "#2c3f4c",
+         "back": "#2f4452",
+         "bump": "#2f4452",
+         "lines": "#3d4f5b",
+         "lens_ring": "#445763"
+        }
+       },
+       {
+        "name": "Natural Titanium",
+        "hex": "#837f7d",
+        "parts": null
+       }
+      ],
       "facts": {
        "Announced": "12 September 2023",
        "Screen": "6.1 inch",
@@ -539,7 +1039,46 @@
       "image": "iphone/promax-2023",
       "back": "iphone/promax-2023-back",
       "tag": "Pro",
-      "colours": [],
+      "colours": [
+       {
+        "name": "Black Titanium",
+        "hex": "#1b1b1b",
+        "parts": {
+         "frame": "#191919",
+         "back": "#1b1b1b",
+         "bump": "#1b1b1b",
+         "lines": "#2c2c2c",
+         "lens_ring": "#323232"
+        }
+       },
+       {
+        "name": "White Titanium",
+        "hex": "#dddddd",
+        "parts": {
+         "frame": "#cecece",
+         "back": "#dddddd",
+         "bump": "#dddddd",
+         "lines": "#cfcfcf",
+         "lens_ring": "#e0e0e0"
+        }
+       },
+       {
+        "name": "Blue Titanium",
+        "hex": "#2f4452",
+        "parts": null
+       },
+       {
+        "name": "Natural Titanium",
+        "hex": "#837f7d",
+        "parts": {
+         "frame": "#7a7674",
+         "back": "#837f7d",
+         "bump": "#837f7d",
+         "lines": "#84807f",
+         "lens_ring": "#8f8c8a"
+        }
+       }
+      ],
       "facts": {
        "Announced": "12 September 2023",
        "Screen": "6.7 inch",
@@ -571,7 +1110,68 @@
       "image": "iphone/base-2022",
       "back": "iphone/base-2022-back",
       "tag": "",
-      "colours": [],
+      "colours": [
+       {
+        "name": "Blue",
+        "hex": "#a0b4c7",
+        "parts": {
+         "frame": "#95a7b9",
+         "back": "#a0b4c7",
+         "bump": "#a0b4c7",
+         "lines": "#9cadbd",
+         "lens_ring": "#aabccd"
+        }
+       },
+       {
+        "name": "Purple",
+        "hex": "#e6ddeb",
+        "parts": null
+       },
+       {
+        "name": "Midnight",
+        "hex": "#222930",
+        "parts": {
+         "frame": "#20262d",
+         "back": "#222930",
+         "bump": "#222930",
+         "lines": "#32383e",
+         "lens_ring": "#383e45"
+        }
+       },
+       {
+        "name": "Starlight",
+        "hex": "#faf6f2",
+        "parts": {
+         "frame": "#e8e5e1",
+         "back": "#faf6f2",
+         "bump": "#faf6f2",
+         "lines": "#e8e4e1",
+         "lens_ring": "#faf7f3"
+        }
+       },
+       {
+        "name": "(PRODUCT)RED",
+        "hex": "#fc0324",
+        "parts": {
+         "frame": "#ea0321",
+         "back": "#fc0324",
+         "bump": "#fc0324",
+         "lines": "#e91834",
+         "lens_ring": "#fc1c3a"
+        }
+       },
+       {
+        "name": "Yellow",
+        "hex": "#f9e479",
+        "parts": {
+         "frame": "#e8d471",
+         "back": "#f9e479",
+         "bump": "#f9e479",
+         "lines": "#e7d57b",
+         "lens_ring": "#fae786"
+        }
+       }
+      ],
       "facts": {
        "Announced": "7 September 2022",
        "Screen": "6.1 inch",
@@ -589,7 +1189,68 @@
       "image": "iphone/plus-2022",
       "back": "iphone/plus-2022-back",
       "tag": "Plus",
-      "colours": [],
+      "colours": [
+       {
+        "name": "Blue",
+        "hex": "#a0b4c7",
+        "parts": {
+         "frame": "#95a7b9",
+         "back": "#a0b4c7",
+         "bump": "#a0b4c7",
+         "lines": "#9cadbd",
+         "lens_ring": "#aabccd"
+        }
+       },
+       {
+        "name": "Purple",
+        "hex": "#e6ddeb",
+        "parts": {
+         "frame": "#d6cedb",
+         "back": "#e6ddeb",
+         "bump": "#e6ddeb",
+         "lines": "#d7cfdb",
+         "lens_ring": "#e8e0ed"
+        }
+       },
+       {
+        "name": "Midnight",
+        "hex": "#222930",
+        "parts": {
+         "frame": "#20262d",
+         "back": "#222930",
+         "bump": "#222930",
+         "lines": "#32383e",
+         "lens_ring": "#383e45"
+        }
+       },
+       {
+        "name": "Starlight",
+        "hex": "#faf6f2",
+        "parts": {
+         "frame": "#e8e5e1",
+         "back": "#faf6f2",
+         "bump": "#faf6f2",
+         "lines": "#e8e4e1",
+         "lens_ring": "#faf7f3"
+        }
+       },
+       {
+        "name": "(PRODUCT)RED",
+        "hex": "#fc0324",
+        "parts": {
+         "frame": "#ea0321",
+         "back": "#fc0324",
+         "bump": "#fc0324",
+         "lines": "#e91834",
+         "lens_ring": "#fc1c3a"
+        }
+       },
+       {
+        "name": "Yellow",
+        "hex": "#f9e479",
+        "parts": null
+       }
+      ],
       "facts": {
        "Announced": "7 September 2022",
        "Screen": "6.7 inch",
@@ -607,7 +1268,46 @@
       "image": "iphone/2022",
       "back": "iphone/2022-back",
       "tag": "Pro",
-      "colours": [],
+      "colours": [
+       {
+        "name": "Deep Purple",
+        "hex": "#594f63",
+        "parts": null
+       },
+       {
+        "name": "Gold",
+        "hex": "#f4e8ce",
+        "parts": {
+         "frame": "#e3d8c0",
+         "back": "#f4e8ce",
+         "bump": "#f4e8ce",
+         "lines": "#e3d9c3",
+         "lens_ring": "#f5ead3"
+        }
+       },
+       {
+        "name": "Silver",
+        "hex": "#f0f2f2",
+        "parts": {
+         "frame": "#dfe1e1",
+         "back": "#f0f2f2",
+         "bump": "#f0f2f2",
+         "lines": "#dfe1e1",
+         "lens_ring": "#f2f3f3"
+        }
+       },
+       {
+        "name": "Space Black",
+        "hex": "#403e3d",
+        "parts": {
+         "frame": "#3c3a39",
+         "back": "#403e3d",
+         "bump": "#403e3d",
+         "lines": "#4c4a49",
+         "lens_ring": "#535150"
+        }
+       }
+      ],
       "facts": {
        "Announced": "7 September 2022",
        "Screen": "6.1 inch",
@@ -625,7 +1325,46 @@
       "image": "iphone/promax-2022",
       "back": "iphone/promax-2022-back",
       "tag": "Pro",
-      "colours": [],
+      "colours": [
+       {
+        "name": "Deep Purple",
+        "hex": "#594f63",
+        "parts": {
+         "frame": "#53495c",
+         "back": "#594f63",
+         "bump": "#594f63",
+         "lines": "#615869",
+         "lens_ring": "#6a6173"
+        }
+       },
+       {
+        "name": "Gold",
+        "hex": "#f4e8ce",
+        "parts": null
+       },
+       {
+        "name": "Silver",
+        "hex": "#f0f2f2",
+        "parts": {
+         "frame": "#dfe1e1",
+         "back": "#f0f2f2",
+         "bump": "#f0f2f2",
+         "lines": "#dfe1e1",
+         "lens_ring": "#f2f3f3"
+        }
+       },
+       {
+        "name": "Space Black",
+        "hex": "#403e3d",
+        "parts": {
+         "frame": "#3c3a39",
+         "back": "#403e3d",
+         "bump": "#403e3d",
+         "lines": "#4c4a49",
+         "lens_ring": "#535150"
+        }
+       }
+      ],
       "facts": {
        "Announced": "7 September 2022",
        "Screen": "6.7 inch",
@@ -643,7 +1382,35 @@
       "image": "iphone/se-2022",
       "back": "iphone/se-2022-back",
       "tag": "SE and e",
-      "colours": [],
+      "colours": [
+       {
+        "name": "Midnight",
+        "hex": "#232a31",
+        "parts": {
+         "frame": "#21272e",
+         "home_ring": "#21272e",
+         "back": "#232a31",
+         "lines": "#33393f",
+         "lens_ring": "#393f46"
+        }
+       },
+       {
+        "name": "Starlight",
+        "hex": "#faf6f2",
+        "parts": null
+       },
+       {
+        "name": "(PRODUCT)RED",
+        "hex": "#bf0013",
+        "parts": {
+         "frame": "#b20012",
+         "home_ring": "#b20012",
+         "back": "#bf0013",
+         "lines": "#b61626",
+         "lens_ring": "#c51a2b"
+        }
+       }
+      ],
       "facts": {
        "Announced": "8 March 2022",
        "Screen": "4.7 inch",
@@ -675,7 +1442,68 @@
       "image": "iphone/2021",
       "back": "iphone/2021-back",
       "tag": "",
-      "colours": [],
+      "colours": [
+       {
+        "name": "Pink",
+        "hex": "#faddd7",
+        "parts": null
+       },
+       {
+        "name": "Blue",
+        "hex": "#276787",
+        "parts": {
+         "frame": "#24607e",
+         "back": "#276787",
+         "bump": "#276787",
+         "lines": "#376c87",
+         "lens_ring": "#3d7693"
+        }
+       },
+       {
+        "name": "Midnight",
+        "hex": "#232a31",
+        "parts": {
+         "frame": "#21272e",
+         "back": "#232a31",
+         "bump": "#232a31",
+         "lines": "#33393f",
+         "lens_ring": "#393f46"
+        }
+       },
+       {
+        "name": "Starlight",
+        "hex": "#faf6f2",
+        "parts": {
+         "frame": "#e8e5e1",
+         "back": "#faf6f2",
+         "bump": "#faf6f2",
+         "lines": "#e8e4e1",
+         "lens_ring": "#faf7f3"
+        }
+       },
+       {
+        "name": "(PRODUCT)RED",
+        "hex": "#bf0013",
+        "parts": {
+         "frame": "#b20012",
+         "back": "#bf0013",
+         "bump": "#bf0013",
+         "lines": "#b61626",
+         "lens_ring": "#c51a2b"
+        }
+       },
+       {
+        "name": "Green",
+        "hex": "#394c38",
+        "parts": {
+         "frame": "#354734",
+         "back": "#394c38",
+         "bump": "#394c38",
+         "lines": "#465645",
+         "lens_ring": "#4d5e4c"
+        }
+       }
+      ],
       "facts": {
        "Announced": "14 September 2021",
        "Screen": "6.1 inch",
@@ -693,7 +1521,68 @@
       "image": "iphone/mini-2021",
       "back": "iphone/mini-2021-back",
       "tag": "mini",
-      "colours": [],
+      "colours": [
+       {
+        "name": "Pink",
+        "hex": "#faddd7",
+        "parts": {
+         "frame": "#e8cec8",
+         "back": "#faddd7",
+         "bump": "#faddd7",
+         "lines": "#e8cfca",
+         "lens_ring": "#fae0db"
+        }
+       },
+       {
+        "name": "Blue",
+        "hex": "#276787",
+        "parts": null
+       },
+       {
+        "name": "Midnight",
+        "hex": "#232a31",
+        "parts": {
+         "frame": "#21272e",
+         "back": "#232a31",
+         "bump": "#232a31",
+         "lines": "#33393f",
+         "lens_ring": "#393f46"
+        }
+       },
+       {
+        "name": "Starlight",
+        "hex": "#faf6f2",
+        "parts": {
+         "frame": "#e8e5e1",
+         "back": "#faf6f2",
+         "bump": "#faf6f2",
+         "lines": "#e8e4e1",
+         "lens_ring": "#faf7f3"
+        }
+       },
+       {
+        "name": "(PRODUCT)RED",
+        "hex": "#bf0013",
+        "parts": {
+         "frame": "#b20012",
+         "back": "#bf0013",
+         "bump": "#bf0013",
+         "lines": "#b61626",
+         "lens_ring": "#c51a2b"
+        }
+       },
+       {
+        "name": "Green",
+        "hex": "#394c38",
+        "parts": {
+         "frame": "#354734",
+         "back": "#394c38",
+         "bump": "#394c38",
+         "lines": "#465645",
+         "lens_ring": "#4d5e4c"
+        }
+       }
+      ],
       "facts": {
        "Announced": "14 September 2021",
        "Screen": "5.4 inch",
@@ -711,7 +1600,57 @@
       "image": "iphone/pro-2021",
       "back": "iphone/pro-2021-back",
       "tag": "Pro",
-      "colours": [],
+      "colours": [
+       {
+        "name": "Sierra Blue",
+        "hex": "#a7c1d9",
+        "parts": null
+       },
+       {
+        "name": "Silver",
+        "hex": "#f1f2ed",
+        "parts": {
+         "frame": "#e0e1dc",
+         "back": "#f1f2ed",
+         "bump": "#f1f2ed",
+         "lines": "#e0e1dd",
+         "lens_ring": "#f2f3ef"
+        }
+       },
+       {
+        "name": "Gold",
+        "hex": "#fae7cf",
+        "parts": {
+         "frame": "#e8d7c1",
+         "back": "#fae7cf",
+         "bump": "#fae7cf",
+         "lines": "#e8d8c4",
+         "lens_ring": "#fae9d4"
+        }
+       },
+       {
+        "name": "Graphite",
+        "hex": "#54524f",
+        "parts": {
+         "frame": "#4e4c49",
+         "back": "#54524f",
+         "bump": "#54524f",
+         "lines": "#5c5b58",
+         "lens_ring": "#656361"
+        }
+       },
+       {
+        "name": "Alpine Green",
+        "hex": "#576856",
+        "parts": {
+         "frame": "#516150",
+         "back": "#576856",
+         "bump": "#576856",
+         "lines": "#5f6d5e",
+         "lens_ring": "#687767"
+        }
+       }
+      ],
       "facts": {
        "Announced": "14 September 2021",
        "Screen": "6.1 inch",
@@ -729,7 +1668,57 @@
       "image": "iphone/promax-2021",
       "back": "iphone/promax-2021-back",
       "tag": "Pro",
-      "colours": [],
+      "colours": [
+       {
+        "name": "Sierra Blue",
+        "hex": "#a7c1d9",
+        "parts": {
+         "frame": "#9bb3ca",
+         "back": "#a7c1d9",
+         "bump": "#a7c1d9",
+         "lines": "#a2b8cc",
+         "lens_ring": "#b0c7dd"
+        }
+       },
+       {
+        "name": "Silver",
+        "hex": "#f1f2ed",
+        "parts": {
+         "frame": "#e0e1dc",
+         "back": "#f1f2ed",
+         "bump": "#f1f2ed",
+         "lines": "#e0e1dd",
+         "lens_ring": "#f2f3ef"
+        }
+       },
+       {
+        "name": "Gold",
+        "hex": "#fae7cf",
+        "parts": {
+         "frame": "#e8d7c1",
+         "back": "#fae7cf",
+         "bump": "#fae7cf",
+         "lines": "#e8d8c4",
+         "lens_ring": "#fae9d4"
+        }
+       },
+       {
+        "name": "Graphite",
+        "hex": "#54524f",
+        "parts": {
+         "frame": "#4e4c49",
+         "back": "#54524f",
+         "bump": "#54524f",
+         "lines": "#5c5b58",
+         "lens_ring": "#656361"
+        }
+       },
+       {
+        "name": "Alpine Green",
+        "hex": "#576856",
+        "parts": null
+       }
+      ],
       "facts": {
        "Announced": "14 September 2021",
        "Screen": "6.7 inch",
@@ -761,7 +1750,68 @@
       "image": "iphone/2020",
       "back": "iphone/2020-back",
       "tag": "",
-      "colours": [],
+      "colours": [
+       {
+        "name": "Blue",
+        "hex": "#023b63",
+        "parts": null
+       },
+       {
+        "name": "Green",
+        "hex": "#d8efd5",
+        "parts": {
+         "frame": "#c9dec6",
+         "back": "#d8efd5",
+         "bump": "#d8efd5",
+         "lines": "#cbdfc9",
+         "lens_ring": "#dcf1d9"
+        }
+       },
+       {
+        "name": "(PRODUCT)RED",
+        "hex": "#d82e2e",
+        "parts": {
+         "frame": "#c92b2b",
+         "back": "#d82e2e",
+         "bump": "#d82e2e",
+         "lines": "#cb3c3c",
+         "lens_ring": "#dc4343"
+        }
+       },
+       {
+        "name": "White",
+        "hex": "#f5f5f7",
+        "parts": {
+         "frame": "#e4e4e6",
+         "back": "#f5f5f7",
+         "bump": "#f5f5f7",
+         "lines": "#e4e4e5",
+         "lens_ring": "#f6f6f8"
+        }
+       },
+       {
+        "name": "Black",
+        "hex": "#25212b",
+        "parts": {
+         "frame": "#221f28",
+         "back": "#25212b",
+         "bump": "#25212b",
+         "lines": "#35313a",
+         "lens_ring": "#3b3740"
+        }
+       },
+       {
+        "name": "Purple",
+        "hex": "#b7afe6",
+        "parts": {
+         "frame": "#aaa3d6",
+         "back": "#b7afe6",
+         "bump": "#b7afe6",
+         "lines": "#afa9d7",
+         "lens_ring": "#beb7e8"
+        }
+       }
+      ],
       "facts": {
        "Announced": "13 October 2020",
        "Screen": "6.1 inch",
@@ -779,7 +1829,68 @@
       "image": "iphone/mini-2020",
       "back": "iphone/mini-2020-back",
       "tag": "mini",
-      "colours": [],
+      "colours": [
+       {
+        "name": "Blue",
+        "hex": "#023b63",
+        "parts": {
+         "frame": "#02375c",
+         "back": "#023b63",
+         "bump": "#023b63",
+         "lines": "#174769",
+         "lens_ring": "#1b4f73"
+        }
+       },
+       {
+        "name": "Green",
+        "hex": "#d8efd5",
+        "parts": {
+         "frame": "#c9dec6",
+         "back": "#d8efd5",
+         "bump": "#d8efd5",
+         "lines": "#cbdfc9",
+         "lens_ring": "#dcf1d9"
+        }
+       },
+       {
+        "name": "(PRODUCT)RED",
+        "hex": "#d82e2e",
+        "parts": {
+         "frame": "#c92b2b",
+         "back": "#d82e2e",
+         "bump": "#d82e2e",
+         "lines": "#cb3c3c",
+         "lens_ring": "#dc4343"
+        }
+       },
+       {
+        "name": "White",
+        "hex": "#f5f5f7",
+        "parts": {
+         "frame": "#e4e4e6",
+         "back": "#f5f5f7",
+         "bump": "#f5f5f7",
+         "lines": "#e4e4e5",
+         "lens_ring": "#f6f6f8"
+        }
+       },
+       {
+        "name": "Black",
+        "hex": "#25212b",
+        "parts": {
+         "frame": "#221f28",
+         "back": "#25212b",
+         "bump": "#25212b",
+         "lines": "#35313a",
+         "lens_ring": "#3b3740"
+        }
+       },
+       {
+        "name": "Purple",
+        "hex": "#b7afe6",
+        "parts": null
+       }
+      ],
       "facts": {
        "Announced": "13 October 2020",
        "Screen": "5.4 inch",
@@ -797,7 +1908,46 @@
       "image": "iphone/pro-2020",
       "back": "iphone/pro-2020-back",
       "tag": "Pro",
-      "colours": [],
+      "colours": [
+       {
+        "name": "Pacific Blue",
+        "hex": "#2d4e5c",
+        "parts": null
+       },
+       {
+        "name": "Gold",
+        "hex": "#fcebd3",
+        "parts": {
+         "frame": "#eadbc4",
+         "back": "#fcebd3",
+         "bump": "#fcebd3",
+         "lines": "#e9dbc7",
+         "lens_ring": "#fcedd7"
+        }
+       },
+       {
+        "name": "Graphite",
+        "hex": "#52514d",
+        "parts": {
+         "frame": "#4c4b48",
+         "back": "#52514d",
+         "bump": "#52514d",
+         "lines": "#5b5a56",
+         "lens_ring": "#63625f"
+        }
+       },
+       {
+        "name": "Silver",
+        "hex": "#e3e4df",
+        "parts": {
+         "frame": "#d3d4cf",
+         "back": "#e3e4df",
+         "bump": "#e3e4df",
+         "lines": "#d4d5d1",
+         "lens_ring": "#e6e7e2"
+        }
+       }
+      ],
       "facts": {
        "Announced": "13 October 2020",
        "Screen": "6.1 inch",
@@ -815,7 +1965,46 @@
       "image": "iphone/promax-2020",
       "back": "iphone/promax-2020-back",
       "tag": "Pro",
-      "colours": [],
+      "colours": [
+       {
+        "name": "Pacific Blue",
+        "hex": "#2d4e5c",
+        "parts": {
+         "frame": "#2a4956",
+         "back": "#2d4e5c",
+         "bump": "#2d4e5c",
+         "lines": "#3c5763",
+         "lens_ring": "#42606c"
+        }
+       },
+       {
+        "name": "Gold",
+        "hex": "#fcebd3",
+        "parts": null
+       },
+       {
+        "name": "Graphite",
+        "hex": "#52514d",
+        "parts": {
+         "frame": "#4c4b48",
+         "back": "#52514d",
+         "bump": "#52514d",
+         "lines": "#5b5a56",
+         "lens_ring": "#63625f"
+        }
+       },
+       {
+        "name": "Silver",
+        "hex": "#e3e4df",
+        "parts": {
+         "frame": "#d3d4cf",
+         "back": "#e3e4df",
+         "bump": "#e3e4df",
+         "lines": "#d4d5d1",
+         "lens_ring": "#e6e7e2"
+        }
+       }
+      ],
       "facts": {
        "Announced": "13 October 2020",
        "Screen": "6.7 inch",
@@ -833,7 +2022,35 @@
       "image": "iphone/se-2020",
       "back": "iphone/se-2020-back",
       "tag": "SE and e",
-      "colours": [],
+      "colours": [
+       {
+        "name": "Black",
+        "hex": "#262529",
+        "parts": {
+         "frame": "#232226",
+         "home_ring": "#232226",
+         "back": "#262529",
+         "lines": "#363538",
+         "lens_ring": "#3c3b3e"
+        }
+       },
+       {
+        "name": "White",
+        "hex": "#f3f3f3",
+        "parts": {
+         "frame": "#e2e2e2",
+         "home_ring": "#e2e2e2",
+         "back": "#f3f3f3",
+         "lines": "#e2e2e2",
+         "lens_ring": "#f4f4f4"
+        }
+       },
+       {
+        "name": "(PRODUCT)RED",
+        "hex": "#b41325",
+        "parts": null
+       }
+      ],
       "facts": {
        "Announced": "15 April 2020",
        "Screen": "4.7 inch",
@@ -865,7 +2082,68 @@
       "image": "iphone/2019",
       "back": "iphone/2019-back",
       "tag": "",
-      "colours": [],
+      "colours": [
+       {
+        "name": "Purple",
+        "hex": "#d1cdda",
+        "parts": {
+         "frame": "#c2bfcb",
+         "back": "#d1cdda",
+         "bump": "#d1cdda",
+         "lines": "#c5c2cd",
+         "lens_ring": "#d6d2de"
+        }
+       },
+       {
+        "name": "Yellow",
+        "hex": "#ffe681",
+        "parts": {
+         "frame": "#edd678",
+         "back": "#ffe681",
+         "bump": "#ffe681",
+         "lines": "#ecd782",
+         "lens_ring": "#ffe88e"
+        }
+       },
+       {
+        "name": "Green",
+        "hex": "#aee1cd",
+        "parts": null
+       },
+       {
+        "name": "Black",
+        "hex": "#1f2020",
+        "parts": {
+         "frame": "#1d1e1e",
+         "back": "#1f2020",
+         "bump": "#1f2020",
+         "lines": "#303131",
+         "lens_ring": "#353636"
+        }
+       },
+       {
+        "name": "White",
+        "hex": "#f9f6ef",
+        "parts": {
+         "frame": "#e8e5de",
+         "back": "#f9f6ef",
+         "bump": "#f9f6ef",
+         "lines": "#e7e4df",
+         "lens_ring": "#faf7f1"
+        }
+       },
+       {
+        "name": "(PRODUCT)RED",
+        "hex": "#ba0c2e",
+        "parts": {
+         "frame": "#ad0b2b",
+         "back": "#ba0c2e",
+         "bump": "#ba0c2e",
+         "lines": "#b2203c",
+         "lens_ring": "#c12443"
+        }
+       }
+      ],
       "facts": {
        "Announced": "10 September 2019",
        "Screen": "6.1 inch",
@@ -883,7 +2161,46 @@
       "image": "iphone/pro-2019",
       "back": "iphone/pro-2019-back",
       "tag": "Pro",
-      "colours": [],
+      "colours": [
+       {
+        "name": "Midnight Green",
+        "hex": "#4e5851",
+        "parts": null
+       },
+       {
+        "name": "Space Gray",
+        "hex": "#535150",
+        "parts": {
+         "frame": "#4d4b4a",
+         "back": "#535150",
+         "bump": "#535150",
+         "lines": "#5b5a59",
+         "lens_ring": "#646262"
+        }
+       },
+       {
+        "name": "Silver",
+        "hex": "#ebebe3",
+        "parts": {
+         "frame": "#dbdbd3",
+         "back": "#ebebe3",
+         "bump": "#ebebe3",
+         "lines": "#dbdbd4",
+         "lens_ring": "#edede6"
+        }
+       },
+       {
+        "name": "Gold",
+        "hex": "#fad7bd",
+        "parts": {
+         "frame": "#e8c8b0",
+         "back": "#fad7bd",
+         "bump": "#fad7bd",
+         "lines": "#e8cab5",
+         "lens_ring": "#fadbc4"
+        }
+       }
+      ],
       "facts": {
        "Announced": "10 September 2019",
        "Screen": "5.8 inch",
@@ -901,7 +2218,46 @@
       "image": "iphone/promax-2019",
       "back": "iphone/promax-2019-back",
       "tag": "Pro",
-      "colours": [],
+      "colours": [
+       {
+        "name": "Midnight Green",
+        "hex": "#4e5851",
+        "parts": {
+         "frame": "#49524b",
+         "back": "#4e5851",
+         "bump": "#4e5851",
+         "lines": "#57605a",
+         "lens_ring": "#606962"
+        }
+       },
+       {
+        "name": "Space Gray",
+        "hex": "#535150",
+        "parts": {
+         "frame": "#4d4b4a",
+         "back": "#535150",
+         "bump": "#535150",
+         "lines": "#5b5a59",
+         "lens_ring": "#646262"
+        }
+       },
+       {
+        "name": "Silver",
+        "hex": "#ebebe3",
+        "parts": {
+         "frame": "#dbdbd3",
+         "back": "#ebebe3",
+         "bump": "#ebebe3",
+         "lines": "#dbdbd4",
+         "lens_ring": "#edede6"
+        }
+       },
+       {
+        "name": "Gold",
+        "hex": "#fad7bd",
+        "parts": null
+       }
+      ],
       "facts": {
        "Announced": "10 September 2019",
        "Screen": "6.5 inch",
@@ -933,7 +2289,33 @@
       "image": "iphone/2018",
       "back": "iphone/2018-back",
       "tag": "",
-      "colours": [],
+      "colours": [
+       {
+        "name": "Silver",
+        "hex": "#e4e4e2",
+        "parts": {
+         "frame": "#d4d4d2",
+         "back": "#e4e4e2",
+         "lines": "#d5d5d4",
+         "lens_ring": "#e7e7e5"
+        }
+       },
+       {
+        "name": "Space Gray",
+        "hex": "#262529",
+        "parts": {
+         "frame": "#232226",
+         "back": "#262529",
+         "lines": "#363538",
+         "lens_ring": "#3c3b3e"
+        }
+       },
+       {
+        "name": "Gold",
+        "hex": "#fadcc2",
+        "parts": null
+       }
+      ],
       "facts": {
        "Announced": "12 September 2018",
        "Screen": "5.8 inch",
@@ -951,7 +2333,33 @@
       "image": "iphone/xsmax-2018",
       "back": "iphone/xsmax-2018-back",
       "tag": "",
-      "colours": [],
+      "colours": [
+       {
+        "name": "Silver",
+        "hex": "#e4e4e2",
+        "parts": {
+         "frame": "#d4d4d2",
+         "back": "#e4e4e2",
+         "lines": "#d5d5d4",
+         "lens_ring": "#e7e7e5"
+        }
+       },
+       {
+        "name": "Space Gray",
+        "hex": "#262529",
+        "parts": null
+       },
+       {
+        "name": "Gold",
+        "hex": "#fadcc2",
+        "parts": {
+         "frame": "#e8cdb4",
+         "back": "#fadcc2",
+         "lines": "#e8cfb9",
+         "lens_ring": "#fae0c8"
+        }
+       }
+      ],
       "facts": {
        "Announced": "12 September 2018",
        "Screen": "6.5 inch",
@@ -969,7 +2377,63 @@
       "image": "iphone/xr-2018",
       "back": "iphone/xr-2018-back",
       "tag": "",
-      "colours": [],
+      "colours": [
+       {
+        "name": "Blue",
+        "hex": "#48aee6",
+        "parts": {
+         "frame": "#43a2d6",
+         "back": "#48aee6",
+         "lines": "#52a8d7",
+         "lens_ring": "#5ab6e8"
+        }
+       },
+       {
+        "name": "White",
+        "hex": "#f3f3f3",
+        "parts": {
+         "frame": "#e2e2e2",
+         "back": "#f3f3f3",
+         "lines": "#e2e2e2",
+         "lens_ring": "#f4f4f4"
+        }
+       },
+       {
+        "name": "Black",
+        "hex": "#2e3034",
+        "parts": {
+         "frame": "#2b2d30",
+         "back": "#2e3034",
+         "lines": "#3c3e41",
+         "lens_ring": "#434548"
+        }
+       },
+       {
+        "name": "Yellow",
+        "hex": "#f9d045",
+        "parts": {
+         "frame": "#e8c140",
+         "back": "#f9d045",
+         "lines": "#e7c450",
+         "lens_ring": "#fad558"
+        }
+       },
+       {
+        "name": "Coral",
+        "hex": "#ff6e5a",
+        "parts": null
+       },
+       {
+        "name": "(PRODUCT)RED",
+        "hex": "#b41325",
+        "parts": {
+         "frame": "#a71222",
+         "back": "#b41325",
+         "lines": "#ad2635",
+         "lens_ring": "#bc2b3b"
+        }
+       }
+      ],
       "facts": {
        "Announced": "12 September 2018",
        "Screen": "6.1 inch",
@@ -1001,7 +2465,23 @@
       "image": "iphone/2017",
       "back": "iphone/2017-back",
       "tag": "",
-      "colours": [],
+      "colours": [
+       {
+        "name": "Silver",
+        "hex": "#e4e4e2",
+        "parts": null
+       },
+       {
+        "name": "Space Gray",
+        "hex": "#262529",
+        "parts": {
+         "frame": "#232226",
+         "back": "#262529",
+         "lines": "#363538",
+         "lens_ring": "#3c3b3e"
+        }
+       }
+      ],
       "facts": {
        "Announced": "12 September 2017",
        "Screen": "5.8 inch",
@@ -1019,7 +2499,52 @@
       "image": "iphone/eight-2017",
       "back": "iphone/eight-2017-back",
       "tag": "",
-      "colours": [],
+      "colours": [
+       {
+        "name": "Silver",
+        "hex": "#e2e3e4",
+        "parts": {
+         "frame": "#d2d3d4",
+         "home_ring": "#d2d3d4",
+         "back": "#e2e3e4",
+         "lines": "#d4d4d5",
+         "lens_ring": "#e5e6e7",
+         "face": "#f1f0ec",
+         "mesh_front": "#4b4b4e"
+        }
+       },
+       {
+        "name": "Space Gray",
+        "hex": "#272729",
+        "parts": {
+         "frame": "#242426",
+         "home_ring": "#242426",
+         "back": "#272729",
+         "lines": "#373738",
+         "lens_ring": "#3d3d3e",
+         "face": "#050506",
+         "mesh_front": "#2a2a2d"
+        }
+       },
+       {
+        "name": "Gold",
+        "hex": "#f7e8dd",
+        "parts": null
+       },
+       {
+        "name": "(PRODUCT)RED",
+        "hex": "#b41325",
+        "parts": {
+         "frame": "#a71222",
+         "home_ring": "#a71222",
+         "back": "#b41325",
+         "lines": "#ad2635",
+         "lens_ring": "#bc2b3b",
+         "face": "#050506",
+         "mesh_front": "#2a2a2d"
+        }
+       }
+      ],
       "facts": {
        "Announced": "12 September 2017",
        "Screen": "4.7 inch",
@@ -1037,7 +2562,52 @@
       "image": "iphone/plus-2017",
       "back": "iphone/plus-2017-back",
       "tag": "Plus",
-      "colours": [],
+      "colours": [
+       {
+        "name": "Silver",
+        "hex": "#e2e3e4",
+        "parts": {
+         "frame": "#d2d3d4",
+         "home_ring": "#d2d3d4",
+         "back": "#e2e3e4",
+         "lines": "#d4d4d5",
+         "lens_ring": "#e5e6e7",
+         "face": "#f1f0ec",
+         "mesh_front": "#4b4b4e"
+        }
+       },
+       {
+        "name": "Space Gray",
+        "hex": "#272729",
+        "parts": {
+         "frame": "#242426",
+         "home_ring": "#242426",
+         "back": "#272729",
+         "lines": "#373738",
+         "lens_ring": "#3d3d3e",
+         "face": "#050506",
+         "mesh_front": "#2a2a2d"
+        }
+       },
+       {
+        "name": "Gold",
+        "hex": "#f7e8dd",
+        "parts": null
+       },
+       {
+        "name": "(PRODUCT)RED",
+        "hex": "#b41325",
+        "parts": {
+         "frame": "#a71222",
+         "home_ring": "#a71222",
+         "back": "#b41325",
+         "lines": "#ad2635",
+         "lens_ring": "#bc2b3b",
+         "face": "#050506",
+         "mesh_front": "#2a2a2d"
+        }
+       }
+      ],
       "facts": {
        "Announced": "12 September 2017",
        "Screen": "5.5 inch",
@@ -1069,7 +2639,73 @@
       "image": "iphone/2016",
       "back": "iphone/2016-back",
       "tag": "",
-      "colours": [],
+      "colours": [
+       {
+        "name": "Silver",
+        "hex": "#e2e3e4",
+        "parts": {
+         "frame": "#d2d3d4",
+         "home_ring": "#d2d3d4",
+         "lines": "#d4d4d5",
+         "lens_ring": "#e5e6e7",
+         "face": "#f1f0ec",
+         "mesh_front": "#4b4b4e"
+        }
+       },
+       {
+        "name": "Black",
+        "hex": "#2e3034",
+        "parts": {
+         "frame": "#2b2d30",
+         "home_ring": "#2b2d30",
+         "lines": "#3c3e41",
+         "lens_ring": "#434548",
+         "face": "#050506",
+         "mesh_front": "#2a2a2d"
+        }
+       },
+       {
+        "name": "Gold",
+        "hex": "#e3ccb4",
+        "parts": {
+         "frame": "#d3bea7",
+         "home_ring": "#d3bea7",
+         "lines": "#d4c1ad",
+         "lens_ring": "#e6d1bc",
+         "face": "#f1f0ec",
+         "mesh_front": "#4b4b4e"
+        }
+       },
+       {
+        "name": "Rose Gold",
+        "hex": "#ecc6c1",
+        "parts": {
+         "frame": "#dbb8b3",
+         "home_ring": "#dbb8b3",
+         "lines": "#dcbcb8",
+         "lens_ring": "#eeccc7",
+         "face": "#f1f0ec",
+         "mesh_front": "#4b4b4e"
+        }
+       },
+       {
+        "name": "Jet Black",
+        "hex": "#0a0a0a",
+        "parts": null
+       },
+       {
+        "name": "(PRODUCT)RED",
+        "hex": "#af1e2d",
+        "parts": {
+         "frame": "#a31c2a",
+         "home_ring": "#a31c2a",
+         "lines": "#a92f3c",
+         "lens_ring": "#b73442",
+         "face": "#f1f0ec",
+         "mesh_front": "#4b4b4e"
+        }
+       }
+      ],
       "facts": {
        "Announced": "7 September 2016",
        "Screen": "4.7 inch",
@@ -1087,7 +2723,73 @@
       "image": "iphone/plus-2016",
       "back": "iphone/plus-2016-back",
       "tag": "Plus",
-      "colours": [],
+      "colours": [
+       {
+        "name": "Silver",
+        "hex": "#e2e3e4",
+        "parts": {
+         "frame": "#d2d3d4",
+         "home_ring": "#d2d3d4",
+         "lines": "#d4d4d5",
+         "lens_ring": "#e5e6e7",
+         "face": "#f1f0ec",
+         "mesh_front": "#4b4b4e"
+        }
+       },
+       {
+        "name": "Black",
+        "hex": "#2e3034",
+        "parts": {
+         "frame": "#2b2d30",
+         "home_ring": "#2b2d30",
+         "lines": "#3c3e41",
+         "lens_ring": "#434548",
+         "face": "#050506",
+         "mesh_front": "#2a2a2d"
+        }
+       },
+       {
+        "name": "Gold",
+        "hex": "#e3ccb4",
+        "parts": null
+       },
+       {
+        "name": "Rose Gold",
+        "hex": "#ecc6c1",
+        "parts": {
+         "frame": "#dbb8b3",
+         "home_ring": "#dbb8b3",
+         "lines": "#dcbcb8",
+         "lens_ring": "#eeccc7",
+         "face": "#f1f0ec",
+         "mesh_front": "#4b4b4e"
+        }
+       },
+       {
+        "name": "Jet Black",
+        "hex": "#0a0a0a",
+        "parts": {
+         "frame": "#090909",
+         "home_ring": "#090909",
+         "lines": "#1e1e1e",
+         "lens_ring": "#222222",
+         "face": "#050506",
+         "mesh_front": "#2a2a2d"
+        }
+       },
+       {
+        "name": "(PRODUCT)RED",
+        "hex": "#af1e2d",
+        "parts": {
+         "frame": "#a31c2a",
+         "home_ring": "#a31c2a",
+         "lines": "#a92f3c",
+         "lens_ring": "#b73442",
+         "face": "#f1f0ec",
+         "mesh_front": "#4b4b4e"
+        }
+       }
+      ],
       "facts": {
        "Announced": "7 September 2016",
        "Screen": "5.5 inch",
@@ -1105,7 +2807,49 @@
       "image": "iphone/se-2016",
       "back": "iphone/se-2016-back",
       "tag": "SE and e",
-      "colours": [],
+      "colours": [
+       {
+        "name": "Silver",
+        "hex": "#e2e3e4",
+        "parts": {
+         "frame": "#d2d3d4",
+         "home_ring": "#d2d3d4",
+         "lines": "#d4d4d5",
+         "lens_ring": "#e5e6e7",
+         "face": "#f1f0ec",
+         "mesh_front": "#4b4b4e"
+        }
+       },
+       {
+        "name": "Space Gray",
+        "hex": "#b1b2b7",
+        "parts": {
+         "frame": "#a5a6aa",
+         "home_ring": "#a5a6aa",
+         "lines": "#aaabaf",
+         "lens_ring": "#b9babe",
+         "face": "#050506",
+         "mesh_front": "#2a2a2d"
+        }
+       },
+       {
+        "name": "Gold",
+        "hex": "#e3ccb4",
+        "parts": null
+       },
+       {
+        "name": "Rose Gold",
+        "hex": "#ecc6c1",
+        "parts": {
+         "frame": "#dbb8b3",
+         "home_ring": "#dbb8b3",
+         "lines": "#dcbcb8",
+         "lens_ring": "#eeccc7",
+         "face": "#f1f0ec",
+         "mesh_front": "#4b4b4e"
+        }
+       }
+      ],
       "facts": {
        "Announced": "21 March 2016",
        "Screen": "4 inch",
@@ -1137,7 +2881,49 @@
       "image": "iphone/2015",
       "back": "iphone/2015-back",
       "tag": "",
-      "colours": [],
+      "colours": [
+       {
+        "name": "Silver",
+        "hex": "#e2e3e4",
+        "parts": {
+         "frame": "#d2d3d4",
+         "home_ring": "#d2d3d4",
+         "lines": "#d4d4d5",
+         "lens_ring": "#e5e6e7",
+         "face": "#f1f0ec",
+         "mesh_front": "#4b4b4e"
+        }
+       },
+       {
+        "name": "Space Gray",
+        "hex": "#b1b2b7",
+        "parts": {
+         "frame": "#a5a6aa",
+         "home_ring": "#a5a6aa",
+         "lines": "#aaabaf",
+         "lens_ring": "#b9babe",
+         "face": "#050506",
+         "mesh_front": "#2a2a2d"
+        }
+       },
+       {
+        "name": "Gold",
+        "hex": "#e3ccb4",
+        "parts": null
+       },
+       {
+        "name": "Rose Gold",
+        "hex": "#ecc6c1",
+        "parts": {
+         "frame": "#dbb8b3",
+         "home_ring": "#dbb8b3",
+         "lines": "#dcbcb8",
+         "lens_ring": "#eeccc7",
+         "face": "#f1f0ec",
+         "mesh_front": "#4b4b4e"
+        }
+       }
+      ],
       "facts": {
        "Announced": "9 September 2015",
        "Screen": "4.7 inch",
@@ -1155,7 +2941,49 @@
       "image": "iphone/plus-2015",
       "back": "iphone/plus-2015-back",
       "tag": "Plus",
-      "colours": [],
+      "colours": [
+       {
+        "name": "Silver",
+        "hex": "#e2e3e4",
+        "parts": null
+       },
+       {
+        "name": "Space Gray",
+        "hex": "#b1b2b7",
+        "parts": {
+         "frame": "#a5a6aa",
+         "home_ring": "#a5a6aa",
+         "lines": "#aaabaf",
+         "lens_ring": "#b9babe",
+         "face": "#050506",
+         "mesh_front": "#2a2a2d"
+        }
+       },
+       {
+        "name": "Gold",
+        "hex": "#e3ccb4",
+        "parts": {
+         "frame": "#d3bea7",
+         "home_ring": "#d3bea7",
+         "lines": "#d4c1ad",
+         "lens_ring": "#e6d1bc",
+         "face": "#f1f0ec",
+         "mesh_front": "#4b4b4e"
+        }
+       },
+       {
+        "name": "Rose Gold",
+        "hex": "#ecc6c1",
+        "parts": {
+         "frame": "#dbb8b3",
+         "home_ring": "#dbb8b3",
+         "lines": "#dcbcb8",
+         "lens_ring": "#eeccc7",
+         "face": "#f1f0ec",
+         "mesh_front": "#4b4b4e"
+        }
+       }
+      ],
       "facts": {
        "Announced": "9 September 2015",
        "Screen": "5.5 inch",
@@ -1187,7 +3015,37 @@
       "image": "iphone/2014",
       "back": "iphone/2014-back",
       "tag": "",
-      "colours": [],
+      "colours": [
+       {
+        "name": "Silver",
+        "hex": "#e2e3e4",
+        "parts": {
+         "frame": "#d2d3d4",
+         "home_ring": "#d2d3d4",
+         "lines": "#d4d4d5",
+         "lens_ring": "#e5e6e7",
+         "face": "#f1f0ec",
+         "mesh_front": "#4b4b4e"
+        }
+       },
+       {
+        "name": "Space Gray",
+        "hex": "#b1b2b7",
+        "parts": {
+         "frame": "#a5a6aa",
+         "home_ring": "#a5a6aa",
+         "lines": "#aaabaf",
+         "lens_ring": "#b9babe",
+         "face": "#050506",
+         "mesh_front": "#2a2a2d"
+        }
+       },
+       {
+        "name": "Gold",
+        "hex": "#e3ccb4",
+        "parts": null
+       }
+      ],
       "facts": {
        "Announced": "9 September 2014",
        "Screen": "4.7 inch",
@@ -1205,7 +3063,37 @@
       "image": "iphone/plus-2014",
       "back": "iphone/plus-2014-back",
       "tag": "Plus",
-      "colours": [],
+      "colours": [
+       {
+        "name": "Silver",
+        "hex": "#e2e3e4",
+        "parts": {
+         "frame": "#d2d3d4",
+         "home_ring": "#d2d3d4",
+         "lines": "#d4d4d5",
+         "lens_ring": "#e5e6e7",
+         "face": "#f1f0ec",
+         "mesh_front": "#4b4b4e"
+        }
+       },
+       {
+        "name": "Space Gray",
+        "hex": "#b1b2b7",
+        "parts": null
+       },
+       {
+        "name": "Gold",
+        "hex": "#e3ccb4",
+        "parts": {
+         "frame": "#d3bea7",
+         "home_ring": "#d3bea7",
+         "lines": "#d4c1ad",
+         "lens_ring": "#e6d1bc",
+         "face": "#f1f0ec",
+         "mesh_front": "#4b4b4e"
+        }
+       }
+      ],
       "facts": {
        "Announced": "9 September 2014",
        "Screen": "5.5 inch",
@@ -1237,7 +3125,37 @@
       "image": "iphone/2013",
       "back": "iphone/2013-back",
       "tag": "",
-      "colours": [],
+      "colours": [
+       {
+        "name": "Silver",
+        "hex": "#e2e3e4",
+        "parts": {
+         "frame": "#d2d3d4",
+         "home_ring": "#d2d3d4",
+         "lines": "#d4d4d5",
+         "lens_ring": "#e5e6e7",
+         "face": "#f1f0ec",
+         "mesh_front": "#4b4b4e"
+        }
+       },
+       {
+        "name": "Space Gray",
+        "hex": "#b1b2b7",
+        "parts": {
+         "frame": "#a5a6aa",
+         "home_ring": "#a5a6aa",
+         "lines": "#aaabaf",
+         "lens_ring": "#b9babe",
+         "face": "#050506",
+         "mesh_front": "#2a2a2d"
+        }
+       },
+       {
+        "name": "Gold",
+        "hex": "#e3ccb4",
+        "parts": null
+       }
+      ],
       "facts": {
        "Announced": "10 September 2013",
        "Screen": "4 inch",
@@ -1255,7 +3173,45 @@
       "image": "iphone/c-2013",
       "back": "iphone/c-2013-back",
       "tag": "",
-      "colours": [],
+      "colours": [
+       {
+        "name": "White",
+        "hex": "#f4f4f2",
+        "parts": {
+         "frame": "#e3e3e1",
+         "lens_ring": "#f5f5f3"
+        }
+       },
+       {
+        "name": "Pink",
+        "hex": "#fe6c6c",
+        "parts": {
+         "frame": "#ec6464",
+         "lens_ring": "#fe7b7b"
+        }
+       },
+       {
+        "name": "Yellow",
+        "hex": "#f1ef29",
+        "parts": {
+         "frame": "#e0de26",
+         "lens_ring": "#f2f13e"
+        }
+       },
+       {
+        "name": "Blue",
+        "hex": "#47b2e3",
+        "parts": null
+       },
+       {
+        "name": "Green",
+        "hex": "#9ad439",
+        "parts": {
+         "frame": "#8fc535",
+         "lens_ring": "#a4d84d"
+        }
+       }
+      ],
       "facts": {
        "Announced": "10 September 2013",
        "Screen": "4 inch",
@@ -1287,7 +3243,25 @@
       "image": "iphone/2012",
       "back": "iphone/2012-back",
       "tag": "",
-      "colours": [],
+      "colours": [
+       {
+        "name": "Black & Slate",
+        "hex": "#3b3f48",
+        "parts": null
+       },
+       {
+        "name": "White & Silver",
+        "hex": "#e2e3e4",
+        "parts": {
+         "frame": "#d2d3d4",
+         "lines": "#e8e8e6",
+         "lens_ring": "#e5e6e7",
+         "face": "#f1f0ec",
+         "mesh_front": "#4b4b4e",
+         "strip": "#f1f0ec"
+        }
+       }
+      ],
       "facts": {
        "Announced": "12 September 2012",
        "Screen": "4 inch",
@@ -1319,7 +3293,21 @@
       "image": "iphone/2011",
       "back": "iphone/2011-back",
       "tag": "",
-      "colours": [],
+      "colours": [
+       {
+        "name": "Black",
+        "hex": "#141416",
+        "parts": {
+         "back": "#141416",
+         "face": "#141416"
+        }
+       },
+       {
+        "name": "White",
+        "hex": "#f4f4f2",
+        "parts": null
+       }
+      ],
       "facts": {
        "Announced": "4 October 2011",
        "Screen": "3.5 inch",
@@ -1351,7 +3339,21 @@
       "image": "iphone/2010",
       "back": "iphone/2010-back",
       "tag": "",
-      "colours": [],
+      "colours": [
+       {
+        "name": "Black",
+        "hex": "#141416",
+        "parts": null
+       },
+       {
+        "name": "White",
+        "hex": "#f4f4f2",
+        "parts": {
+         "back": "#f4f4f2",
+         "face": "#f4f4f2"
+        }
+       }
+      ],
       "facts": {
        "Announced": "7 June 2010",
        "Screen": "3.5 inch",
@@ -1383,7 +3385,20 @@
       "image": "iphone/2009",
       "back": "iphone/2009-back",
       "tag": "",
-      "colours": [],
+      "colours": [
+       {
+        "name": "Black",
+        "hex": "#141416",
+        "parts": null
+       },
+       {
+        "name": "White",
+        "hex": "#f4f4f2",
+        "parts": {
+         "back": "#f4f4f2"
+        }
+       }
+      ],
       "facts": {
        "Announced": "8 June 2009",
        "Screen": "3.5 inch",
@@ -1415,7 +3430,20 @@
       "image": "iphone/2008",
       "back": "iphone/2008-back",
       "tag": "",
-      "colours": [],
+      "colours": [
+       {
+        "name": "Black",
+        "hex": "#141416",
+        "parts": {
+         "back": "#141416"
+        }
+       },
+       {
+        "name": "White",
+        "hex": "#f4f4f2",
+        "parts": null
+       }
+      ],
       "facts": {
        "Announced": "9 June 2008",
        "Screen": "3.5 inch",
@@ -4351,18 +6379,24 @@
        "Colours": "Silver and Space Black"
       },
       "series": "PROLED XDR",
-      "line": "The first Mac with a touch screen, now thinner and lighter.",
-      "versus": "Next to the MacBook Pro from earlier in 2026.",
       "colours": [
        {
         "name": "Silver",
-        "hex": "#DADBDD"
+        "hex": "#e3e4e5",
+        "parts": {
+         "base_shell": "#e3e4e5",
+         "lid_shell": "#e3e4e5",
+         "trackpad": "#e3e4e5"
+        }
        },
        {
         "name": "Space Black",
-        "hex": "#2E2E30"
+        "hex": "#2e2c2e",
+        "parts": null
        }
       ],
+      "line": "The first Mac with a touch screen, now thinner and lighter.",
+      "versus": "Next to the MacBook Pro from earlier in 2026.",
       "changed": [
        [
         "Display",
@@ -4409,7 +6443,23 @@
        "Chip": "M6",
        "New that year": "Look → Touch"
       },
-      "series": "M6"
+      "series": "M6",
+      "colours": [
+       {
+        "name": "Space Black",
+        "hex": "#2e2c2e",
+        "parts": {
+         "base_shell": "#2e2c2e",
+         "lid_shell": "#2e2c2e",
+         "trackpad": "#2e2c2e"
+        }
+       },
+       {
+        "name": "Silver",
+        "hex": "#e3e4e5",
+        "parts": null
+       }
+      ]
      },
      {
       "name": "MacBook Pro",
@@ -4423,7 +6473,23 @@
        "Chip": "M5 Pro or M5 Max",
        "New that year": "Look → Touch"
       },
-      "series": "M5 Pro or M5 Max"
+      "series": "M5 Pro or M5 Max",
+      "colours": [
+       {
+        "name": "Space Black",
+        "hex": "#2e2c2e",
+        "parts": {
+         "base_shell": "#2e2c2e",
+         "lid_shell": "#2e2c2e",
+         "trackpad": "#2e2c2e"
+        }
+       },
+       {
+        "name": "Silver",
+        "hex": "#e3e4e5",
+        "parts": null
+       }
+      ]
      },
      {
       "name": "MacBook Air",
@@ -4437,7 +6503,41 @@
        "Chip": "M5",
        "New that year": "Look → Touch"
       },
-      "series": "M5"
+      "series": "M5",
+      "colours": [
+       {
+        "name": "Sky Blue",
+        "hex": "#c8d8e0",
+        "parts": null
+       },
+       {
+        "name": "Silver",
+        "hex": "#e3e4e5",
+        "parts": {
+         "base_shell": "#e3e4e5",
+         "lid_shell": "#e3e4e5",
+         "trackpad": "#e3e4e5"
+        }
+       },
+       {
+        "name": "Starlight",
+        "hex": "#f0e4d3",
+        "parts": {
+         "base_shell": "#f0e4d3",
+         "lid_shell": "#f0e4d3",
+         "trackpad": "#f0e4d3"
+        }
+       },
+       {
+        "name": "Midnight",
+        "hex": "#2e3642",
+        "parts": {
+         "base_shell": "#2e3642",
+         "lid_shell": "#2e3642",
+         "trackpad": "#2e3642"
+        }
+       }
+      ]
      },
      {
       "name": "MacBook Neo",
@@ -4451,7 +6551,41 @@
        "Chip": "A18 Pro",
        "New that year": "Look → Touch"
       },
-      "series": "A18 Pro"
+      "series": "A18 Pro",
+      "colours": [
+       {
+        "name": "Silver",
+        "hex": "#e3e4e5",
+        "parts": {
+         "base_shell": "#e3e4e5",
+         "lid_shell": "#e3e4e5",
+         "trackpad": "#e3e4e5"
+        }
+       },
+       {
+        "name": "Blush",
+        "hex": "#e8d0d0",
+        "parts": {
+         "base_shell": "#e8d0d0",
+         "lid_shell": "#e8d0d0",
+         "trackpad": "#e8d0d0"
+        }
+       },
+       {
+        "name": "Citrus",
+        "hex": "#dddc8c",
+        "parts": null
+       },
+       {
+        "name": "Indigo",
+        "hex": "#596680",
+        "parts": {
+         "base_shell": "#596680",
+         "lid_shell": "#596680",
+         "trackpad": "#596680"
+        }
+       }
+      ]
      }
     ]
    },
@@ -4469,7 +6603,23 @@
        "Size": "14 inch",
        "Chip": "M5"
       },
-      "series": "M5"
+      "series": "M5",
+      "colours": [
+       {
+        "name": "Space Black",
+        "hex": "#2e2c2e",
+        "parts": {
+         "base_shell": "#2e2c2e",
+         "lid_shell": "#2e2c2e",
+         "trackpad": "#2e2c2e"
+        }
+       },
+       {
+        "name": "Silver",
+        "hex": "#e3e4e5",
+        "parts": null
+       }
+      ]
      },
      {
       "name": "MacBook Air",
@@ -4482,7 +6632,41 @@
        "Size": "13 and 15 inch",
        "Chip": "M4"
       },
-      "series": "M4"
+      "series": "M4",
+      "colours": [
+       {
+        "name": "Sky Blue",
+        "hex": "#c8d8e0",
+        "parts": null
+       },
+       {
+        "name": "Silver",
+        "hex": "#e3e4e5",
+        "parts": {
+         "base_shell": "#e3e4e5",
+         "lid_shell": "#e3e4e5",
+         "trackpad": "#e3e4e5"
+        }
+       },
+       {
+        "name": "Starlight",
+        "hex": "#f0e4d3",
+        "parts": {
+         "base_shell": "#f0e4d3",
+         "lid_shell": "#f0e4d3",
+         "trackpad": "#f0e4d3"
+        }
+       },
+       {
+        "name": "Midnight",
+        "hex": "#2e3642",
+        "parts": {
+         "base_shell": "#2e3642",
+         "lid_shell": "#2e3642",
+         "trackpad": "#2e3642"
+        }
+       }
+      ]
      }
     ]
    },
@@ -4500,7 +6684,23 @@
        "Size": "14 and 16 inch",
        "Chip": "M4, M4 Pro or M4 Max"
       },
-      "series": "M4, M4 Pro or M4 Max"
+      "series": "M4, M4 Pro or M4 Max",
+      "colours": [
+       {
+        "name": "Space Black",
+        "hex": "#2e2c2e",
+        "parts": {
+         "base_shell": "#2e2c2e",
+         "lid_shell": "#2e2c2e",
+         "trackpad": "#2e2c2e"
+        }
+       },
+       {
+        "name": "Silver",
+        "hex": "#e3e4e5",
+        "parts": null
+       }
+      ]
      },
      {
       "name": "MacBook Air",
@@ -4513,7 +6713,41 @@
        "Size": "13 and 15 inch",
        "Chip": "M3"
       },
-      "series": "M3"
+      "series": "M3",
+      "colours": [
+       {
+        "name": "Midnight",
+        "hex": "#2e3642",
+        "parts": null
+       },
+       {
+        "name": "Starlight",
+        "hex": "#f0e4d3",
+        "parts": {
+         "base_shell": "#f0e4d3",
+         "lid_shell": "#f0e4d3",
+         "trackpad": "#f0e4d3"
+        }
+       },
+       {
+        "name": "Space Gray",
+        "hex": "#7d7e80",
+        "parts": {
+         "base_shell": "#7d7e80",
+         "lid_shell": "#7d7e80",
+         "trackpad": "#7d7e80"
+        }
+       },
+       {
+        "name": "Silver",
+        "hex": "#e3e4e5",
+        "parts": {
+         "base_shell": "#e3e4e5",
+         "lid_shell": "#e3e4e5",
+         "trackpad": "#e3e4e5"
+        }
+       }
+      ]
      }
     ]
    },
@@ -4531,7 +6765,41 @@
        "Size": "15 inch",
        "Chip": "M2"
       },
-      "series": "M2"
+      "series": "M2",
+      "colours": [
+       {
+        "name": "Midnight",
+        "hex": "#2e3642",
+        "parts": {
+         "base_shell": "#2e3642",
+         "lid_shell": "#2e3642",
+         "trackpad": "#2e3642"
+        }
+       },
+       {
+        "name": "Starlight",
+        "hex": "#f0e4d3",
+        "parts": {
+         "base_shell": "#f0e4d3",
+         "lid_shell": "#f0e4d3",
+         "trackpad": "#f0e4d3"
+        }
+       },
+       {
+        "name": "Space Gray",
+        "hex": "#7d7e80",
+        "parts": {
+         "base_shell": "#7d7e80",
+         "lid_shell": "#7d7e80",
+         "trackpad": "#7d7e80"
+        }
+       },
+       {
+        "name": "Silver",
+        "hex": "#e3e4e5",
+        "parts": null
+       }
+      ]
      },
      {
       "name": "MacBook Pro",
@@ -4544,7 +6812,32 @@
        "Size": "14 and 16 inch",
        "Chip": "M3, M3 Pro or M3 Max"
       },
-      "series": "M3, M3 Pro or M3 Max"
+      "series": "M3, M3 Pro or M3 Max",
+      "colours": [
+       {
+        "name": "Space Black",
+        "hex": "#2e2c2e",
+        "parts": {
+         "base_shell": "#2e2c2e",
+         "lid_shell": "#2e2c2e",
+         "trackpad": "#2e2c2e"
+        }
+       },
+       {
+        "name": "Silver",
+        "hex": "#e3e4e5",
+        "parts": null
+       },
+       {
+        "name": "Space Gray",
+        "hex": "#7d7e80",
+        "parts": {
+         "base_shell": "#7d7e80",
+         "lid_shell": "#7d7e80",
+         "trackpad": "#7d7e80"
+        }
+       }
+      ]
      },
      {
       "name": "MacBook Pro",
@@ -4557,7 +6850,23 @@
        "Size": "14 and 16 inch",
        "Chip": "M2 Pro or M2 Max"
       },
-      "series": "M2 Pro or M2 Max"
+      "series": "M2 Pro or M2 Max",
+      "colours": [
+       {
+        "name": "Silver",
+        "hex": "#e3e4e5",
+        "parts": null
+       },
+       {
+        "name": "Space Gray",
+        "hex": "#7d7e80",
+        "parts": {
+         "base_shell": "#7d7e80",
+         "lid_shell": "#7d7e80",
+         "trackpad": "#7d7e80"
+        }
+       }
+      ]
      }
     ]
    },
@@ -4576,7 +6885,41 @@
        "Chip": "M2",
        "New that year": "Wedge → Flat"
       },
-      "series": "M2"
+      "series": "M2",
+      "colours": [
+       {
+        "name": "Midnight",
+        "hex": "#2e3642",
+        "parts": {
+         "base_shell": "#2e3642",
+         "lid_shell": "#2e3642",
+         "trackpad": "#2e3642"
+        }
+       },
+       {
+        "name": "Starlight",
+        "hex": "#f0e4d3",
+        "parts": {
+         "base_shell": "#f0e4d3",
+         "lid_shell": "#f0e4d3",
+         "trackpad": "#f0e4d3"
+        }
+       },
+       {
+        "name": "Space Gray",
+        "hex": "#7d7e80",
+        "parts": {
+         "base_shell": "#7d7e80",
+         "lid_shell": "#7d7e80",
+         "trackpad": "#7d7e80"
+        }
+       },
+       {
+        "name": "Silver",
+        "hex": "#e3e4e5",
+        "parts": null
+       }
+      ]
      },
      {
       "name": "MacBook Pro 13 with Touch Bar",
@@ -4589,7 +6932,23 @@
        "Size": "13 inch",
        "Chip": "M2"
       },
-      "series": "M2"
+      "series": "M2",
+      "colours": [
+       {
+        "name": "Silver",
+        "hex": "#e3e4e5",
+        "parts": {
+         "base_shell": "#e3e4e5",
+         "lid_shell": "#e3e4e5",
+         "trackpad": "#e3e4e5"
+        }
+       },
+       {
+        "name": "Space Gray",
+        "hex": "#7d7e80",
+        "parts": null
+       }
+      ]
      }
     ]
    },
@@ -4608,7 +6967,23 @@
        "Chip": "M1 Pro or M1 Max",
        "New that year": "USB-C → MagSafe again"
       },
-      "series": "M1 Pro or M1 Max"
+      "series": "M1 Pro or M1 Max",
+      "colours": [
+       {
+        "name": "Silver",
+        "hex": "#e3e4e5",
+        "parts": null
+       },
+       {
+        "name": "Space Gray",
+        "hex": "#7d7e80",
+        "parts": {
+         "base_shell": "#7d7e80",
+         "lid_shell": "#7d7e80",
+         "trackpad": "#7d7e80"
+        }
+       }
+      ]
      },
      {
       "name": "MacBook Pro 16",
@@ -4622,7 +6997,23 @@
        "Chip": "M1 Pro or M1 Max",
        "New that year": "USB-C → MagSafe again"
       },
-      "series": "M1 Pro or M1 Max"
+      "series": "M1 Pro or M1 Max",
+      "colours": [
+       {
+        "name": "Silver",
+        "hex": "#e3e4e5",
+        "parts": null
+       },
+       {
+        "name": "Space Gray",
+        "hex": "#7d7e80",
+        "parts": {
+         "base_shell": "#7d7e80",
+         "lid_shell": "#7d7e80",
+         "trackpad": "#7d7e80"
+        }
+       }
+      ]
      }
     ]
    },
@@ -4640,7 +7031,32 @@
        "Size": "13 inch",
        "Chip": "M1"
       },
-      "series": "M1"
+      "series": "M1",
+      "colours": [
+       {
+        "name": "Space Gray",
+        "hex": "#7d7e80",
+        "parts": {
+         "base_shell": "#7d7e80",
+         "lid_shell": "#7d7e80",
+         "trackpad": "#7d7e80"
+        }
+       },
+       {
+        "name": "Silver",
+        "hex": "#e3e4e5",
+        "parts": {
+         "base_shell": "#e3e4e5",
+         "lid_shell": "#e3e4e5",
+         "trackpad": "#e3e4e5"
+        }
+       },
+       {
+        "name": "Gold",
+        "hex": "#f9d4c2",
+        "parts": null
+       }
+      ]
      },
      {
       "name": "MacBook Pro 13 with Touch Bar",
@@ -4653,7 +7069,23 @@
        "Size": "13 inch",
        "Chip": "M1"
       },
-      "series": "M1"
+      "series": "M1",
+      "colours": [
+       {
+        "name": "Silver",
+        "hex": "#e3e4e5",
+        "parts": {
+         "base_shell": "#e3e4e5",
+         "lid_shell": "#e3e4e5",
+         "trackpad": "#e3e4e5"
+        }
+       },
+       {
+        "name": "Space Gray",
+        "hex": "#7d7e80",
+        "parts": null
+       }
+      ]
      },
      {
       "name": "MacBook Pro 13 with Touch Bar",
@@ -4666,7 +7098,23 @@
        "Size": "13 inch",
        "Chip": "Intel Core i5 or i7"
       },
-      "series": "Core i5 or i7"
+      "series": "Core i5 or i7",
+      "colours": [
+       {
+        "name": "Silver",
+        "hex": "#e3e4e5",
+        "parts": {
+         "base_shell": "#e3e4e5",
+         "lid_shell": "#e3e4e5",
+         "trackpad": "#e3e4e5"
+        }
+       },
+       {
+        "name": "Space Gray",
+        "hex": "#7d7e80",
+        "parts": null
+       }
+      ]
      },
      {
       "name": "MacBook Air Retina",
@@ -4679,7 +7127,32 @@
        "Size": "13 inch",
        "Chip": "Intel Core i3, i5 or i7"
       },
-      "series": "Core i3, i5 or i7"
+      "series": "Core i3, i5 or i7",
+      "colours": [
+       {
+        "name": "Space Gray",
+        "hex": "#7d7e80",
+        "parts": {
+         "base_shell": "#7d7e80",
+         "lid_shell": "#7d7e80",
+         "trackpad": "#7d7e80"
+        }
+       },
+       {
+        "name": "Silver",
+        "hex": "#e3e4e5",
+        "parts": {
+         "base_shell": "#e3e4e5",
+         "lid_shell": "#e3e4e5",
+         "trackpad": "#e3e4e5"
+        }
+       },
+       {
+        "name": "Gold",
+        "hex": "#f9d4c2",
+        "parts": null
+       }
+      ]
      }
     ]
    },
@@ -4697,7 +7170,23 @@
        "Size": "16 inch",
        "Chip": "Intel Core i7 or i9"
       },
-      "series": "Core i7 or i9"
+      "series": "Core i7 or i9",
+      "colours": [
+       {
+        "name": "Silver",
+        "hex": "#e3e4e5",
+        "parts": {
+         "base_shell": "#e3e4e5",
+         "lid_shell": "#e3e4e5",
+         "trackpad": "#e3e4e5"
+        }
+       },
+       {
+        "name": "Space Gray",
+        "hex": "#7d7e80",
+        "parts": null
+       }
+      ]
      },
      {
       "name": "MacBook Air Retina",
@@ -4710,7 +7199,32 @@
        "Size": "13 inch",
        "Chip": "Intel Core i5"
       },
-      "series": "Core i5"
+      "series": "Core i5",
+      "colours": [
+       {
+        "name": "Space Gray",
+        "hex": "#7d7e80",
+        "parts": {
+         "base_shell": "#7d7e80",
+         "lid_shell": "#7d7e80",
+         "trackpad": "#7d7e80"
+        }
+       },
+       {
+        "name": "Silver",
+        "hex": "#e3e4e5",
+        "parts": {
+         "base_shell": "#e3e4e5",
+         "lid_shell": "#e3e4e5",
+         "trackpad": "#e3e4e5"
+        }
+       },
+       {
+        "name": "Gold",
+        "hex": "#f9d4c2",
+        "parts": null
+       }
+      ]
      },
      {
       "name": "MacBook Pro 15 with Touch Bar",
@@ -4723,7 +7237,23 @@
        "Size": "15 inch",
        "Chip": "Intel Core i7 or i9"
       },
-      "series": "Core i7 or i9"
+      "series": "Core i7 or i9",
+      "colours": [
+       {
+        "name": "Silver",
+        "hex": "#e3e4e5",
+        "parts": {
+         "base_shell": "#e3e4e5",
+         "lid_shell": "#e3e4e5",
+         "trackpad": "#e3e4e5"
+        }
+       },
+       {
+        "name": "Space Gray",
+        "hex": "#7d7e80",
+        "parts": null
+       }
+      ]
      },
      {
       "name": "MacBook Pro 13 with Touch Bar",
@@ -4736,7 +7266,23 @@
        "Size": "13 inch",
        "Chip": "Intel Core i5 or i7"
       },
-      "series": "Core i5 or i7"
+      "series": "Core i5 or i7",
+      "colours": [
+       {
+        "name": "Silver",
+        "hex": "#e3e4e5",
+        "parts": {
+         "base_shell": "#e3e4e5",
+         "lid_shell": "#e3e4e5",
+         "trackpad": "#e3e4e5"
+        }
+       },
+       {
+        "name": "Space Gray",
+        "hex": "#7d7e80",
+        "parts": null
+       }
+      ]
      }
     ]
    },
@@ -4755,7 +7301,32 @@
        "Chip": "Intel Core i5",
        "New that year": "Password → Touch ID"
       },
-      "series": "Core i5"
+      "series": "Core i5",
+      "colours": [
+       {
+        "name": "Space Gray",
+        "hex": "#7d7e80",
+        "parts": {
+         "base_shell": "#7d7e80",
+         "lid_shell": "#7d7e80",
+         "trackpad": "#7d7e80"
+        }
+       },
+       {
+        "name": "Silver",
+        "hex": "#e3e4e5",
+        "parts": {
+         "base_shell": "#e3e4e5",
+         "lid_shell": "#e3e4e5",
+         "trackpad": "#e3e4e5"
+        }
+       },
+       {
+        "name": "Gold",
+        "hex": "#f9d4c2",
+        "parts": null
+       }
+      ]
      },
      {
       "name": "MacBook Pro 15 with Touch Bar",
@@ -4768,7 +7339,23 @@
        "Size": "15 inch",
        "Chip": "Intel Core i7 or i9"
       },
-      "series": "Core i7 or i9"
+      "series": "Core i7 or i9",
+      "colours": [
+       {
+        "name": "Silver",
+        "hex": "#e3e4e5",
+        "parts": {
+         "base_shell": "#e3e4e5",
+         "lid_shell": "#e3e4e5",
+         "trackpad": "#e3e4e5"
+        }
+       },
+       {
+        "name": "Space Gray",
+        "hex": "#7d7e80",
+        "parts": null
+       }
+      ]
      },
      {
       "name": "MacBook Pro 13 with Touch Bar",
@@ -4781,7 +7368,23 @@
        "Size": "13 inch",
        "Chip": "Intel Core i5 or i7"
       },
-      "series": "Core i5 or i7"
+      "series": "Core i5 or i7",
+      "colours": [
+       {
+        "name": "Silver",
+        "hex": "#e3e4e5",
+        "parts": {
+         "base_shell": "#e3e4e5",
+         "lid_shell": "#e3e4e5",
+         "trackpad": "#e3e4e5"
+        }
+       },
+       {
+        "name": "Space Gray",
+        "hex": "#7d7e80",
+        "parts": null
+       }
+      ]
      }
     ]
    },
@@ -4799,7 +7402,23 @@
        "Size": "15 inch",
        "Chip": "Intel Core i7"
       },
-      "series": "Core i7"
+      "series": "Core i7",
+      "colours": [
+       {
+        "name": "Silver",
+        "hex": "#e3e4e5",
+        "parts": {
+         "base_shell": "#e3e4e5",
+         "lid_shell": "#e3e4e5",
+         "trackpad": "#e3e4e5"
+        }
+       },
+       {
+        "name": "Space Gray",
+        "hex": "#7d7e80",
+        "parts": null
+       }
+      ]
      },
      {
       "name": "MacBook Pro 13 with Touch Bar",
@@ -4812,7 +7431,23 @@
        "Size": "13 inch",
        "Chip": "Intel Core i5 or i7"
       },
-      "series": "Core i5 or i7"
+      "series": "Core i5 or i7",
+      "colours": [
+       {
+        "name": "Silver",
+        "hex": "#e3e4e5",
+        "parts": {
+         "base_shell": "#e3e4e5",
+         "lid_shell": "#e3e4e5",
+         "trackpad": "#e3e4e5"
+        }
+       },
+       {
+        "name": "Space Gray",
+        "hex": "#7d7e80",
+        "parts": null
+       }
+      ]
      },
      {
       "name": "MacBook Pro 13",
@@ -4825,7 +7460,23 @@
        "Size": "13 inch",
        "Chip": "Intel Core i5 or i7"
       },
-      "series": "Core i5 or i7"
+      "series": "Core i5 or i7",
+      "colours": [
+       {
+        "name": "Silver",
+        "hex": "#e3e4e5",
+        "parts": null
+       },
+       {
+        "name": "Space Gray",
+        "hex": "#7d7e80",
+        "parts": {
+         "base_shell": "#7d7e80",
+         "lid_shell": "#7d7e80",
+         "trackpad": "#7d7e80"
+        }
+       }
+      ]
      },
      {
       "name": "MacBook 12",
@@ -4838,7 +7489,41 @@
        "Size": "12 inch",
        "Chip": "Intel Core m3, i5 or i7"
       },
-      "series": "Core m3, i5 or i7"
+      "series": "Core m3, i5 or i7",
+      "colours": [
+       {
+        "name": "Silver",
+        "hex": "#e3e4e5",
+        "parts": {
+         "base_shell": "#e3e4e5",
+         "lid_shell": "#e3e4e5",
+         "trackpad": "#e3e4e5"
+        }
+       },
+       {
+        "name": "Space Gray",
+        "hex": "#7d7e82",
+        "parts": {
+         "base_shell": "#7d7e82",
+         "lid_shell": "#7d7e82",
+         "trackpad": "#7d7e82"
+        }
+       },
+       {
+        "name": "Gold",
+        "hex": "#f6ccb8",
+        "parts": null
+       },
+       {
+        "name": "Rose Gold",
+        "hex": "#c9a29b",
+        "parts": {
+         "base_shell": "#c9a29b",
+         "lid_shell": "#c9a29b",
+         "trackpad": "#c9a29b"
+        }
+       }
+      ]
      },
      {
       "name": "MacBook Air 13",
@@ -4851,7 +7536,8 @@
        "Size": "13 inch",
        "Chip": "Intel Core i5 or i7"
       },
-      "series": "Core i5 or i7"
+      "series": "Core i5 or i7",
+      "colours": []
      }
     ]
    },
@@ -4870,7 +7556,23 @@
        "Chip": "Intel Core i7",
        "New that year": "MagSafe → USB-C"
       },
-      "series": "Core i7"
+      "series": "Core i7",
+      "colours": [
+       {
+        "name": "Silver",
+        "hex": "#e3e4e5",
+        "parts": {
+         "base_shell": "#e3e4e5",
+         "lid_shell": "#e3e4e5",
+         "trackpad": "#e3e4e5"
+        }
+       },
+       {
+        "name": "Space Gray",
+        "hex": "#7d7e80",
+        "parts": null
+       }
+      ]
      },
      {
       "name": "MacBook Pro 13 with Touch Bar",
@@ -4884,7 +7586,23 @@
        "Chip": "Intel Core i5 or i7",
        "New that year": "MagSafe → USB-C"
       },
-      "series": "Core i5 or i7"
+      "series": "Core i5 or i7",
+      "colours": [
+       {
+        "name": "Silver",
+        "hex": "#e3e4e5",
+        "parts": {
+         "base_shell": "#e3e4e5",
+         "lid_shell": "#e3e4e5",
+         "trackpad": "#e3e4e5"
+        }
+       },
+       {
+        "name": "Space Gray",
+        "hex": "#7d7e80",
+        "parts": null
+       }
+      ]
      },
      {
       "name": "MacBook Pro 13",
@@ -4898,7 +7616,23 @@
        "Chip": "Intel Core i5 or i7",
        "New that year": "MagSafe → USB-C"
       },
-      "series": "Core i5 or i7"
+      "series": "Core i5 or i7",
+      "colours": [
+       {
+        "name": "Silver",
+        "hex": "#e3e4e5",
+        "parts": null
+       },
+       {
+        "name": "Space Gray",
+        "hex": "#7d7e80",
+        "parts": {
+         "base_shell": "#7d7e80",
+         "lid_shell": "#7d7e80",
+         "trackpad": "#7d7e80"
+        }
+       }
+      ]
      },
      {
       "name": "MacBook 12",
@@ -4911,7 +7645,41 @@
        "Size": "12 inch",
        "Chip": "Intel Core m3, m5 or m7"
       },
-      "series": "Core m3, m5 or m7"
+      "series": "Core m3, m5 or m7",
+      "colours": [
+       {
+        "name": "Silver",
+        "hex": "#e3e4e5",
+        "parts": {
+         "base_shell": "#e3e4e5",
+         "lid_shell": "#e3e4e5",
+         "trackpad": "#e3e4e5"
+        }
+       },
+       {
+        "name": "Space Gray",
+        "hex": "#7d7e82",
+        "parts": {
+         "base_shell": "#7d7e82",
+         "lid_shell": "#7d7e82",
+         "trackpad": "#7d7e82"
+        }
+       },
+       {
+        "name": "Gold",
+        "hex": "#c9b6a0",
+        "parts": null
+       },
+       {
+        "name": "Rose Gold",
+        "hex": "#c9a29b",
+        "parts": {
+         "base_shell": "#c9a29b",
+         "lid_shell": "#c9a29b",
+         "trackpad": "#c9a29b"
+        }
+       }
+      ]
      }
     ]
    },
@@ -4930,7 +7698,32 @@
        "Chip": "Intel Core M",
        "New that year": "Many ports → One USB-C port"
       },
-      "series": "Core M"
+      "series": "Core M",
+      "colours": [
+       {
+        "name": "Silver",
+        "hex": "#e3e4e5",
+        "parts": {
+         "base_shell": "#e3e4e5",
+         "lid_shell": "#e3e4e5",
+         "trackpad": "#e3e4e5"
+        }
+       },
+       {
+        "name": "Space Gray",
+        "hex": "#7d7e82",
+        "parts": {
+         "base_shell": "#7d7e82",
+         "lid_shell": "#7d7e82",
+         "trackpad": "#7d7e82"
+        }
+       },
+       {
+        "name": "Gold",
+        "hex": "#c9b6a0",
+        "parts": null
+       }
+      ]
      },
      {
       "name": "MacBook Pro 15 Retina",
@@ -4943,7 +7736,8 @@
        "Size": "15 inch",
        "Chip": "Intel Core i7"
       },
-      "series": "Core i7"
+      "series": "Core i7",
+      "colours": []
      },
      {
       "name": "MacBook Pro 13 Retina",
@@ -4956,7 +7750,8 @@
        "Size": "13 inch",
        "Chip": "Intel Core i5 or i7"
       },
-      "series": "Core i5 or i7"
+      "series": "Core i5 or i7",
+      "colours": []
      },
      {
       "name": "MacBook Air 13",
@@ -4969,7 +7764,8 @@
        "Size": "13 inch",
        "Chip": "Intel Core i5 or i7"
       },
-      "series": "Core i5 or i7"
+      "series": "Core i5 or i7",
+      "colours": []
      },
      {
       "name": "MacBook Air 11",
@@ -4982,7 +7778,8 @@
        "Size": "11 inch",
        "Chip": "Intel Core i5 or i7"
       },
-      "series": "Core i5 or i7"
+      "series": "Core i5 or i7",
+      "colours": []
      }
     ]
    },
@@ -5000,7 +7797,8 @@
        "Size": "15 inch",
        "Chip": "Intel Core i7"
       },
-      "series": "Core i7"
+      "series": "Core i7",
+      "colours": []
      },
      {
       "name": "MacBook Pro 13 Retina",
@@ -5013,7 +7811,8 @@
        "Size": "13 inch",
        "Chip": "Intel Core i5 or i7"
       },
-      "series": "Core i5 or i7"
+      "series": "Core i5 or i7",
+      "colours": []
      },
      {
       "name": "MacBook Air 13",
@@ -5026,7 +7825,8 @@
        "Size": "13 inch",
        "Chip": "Intel Core i5 or i7"
       },
-      "series": "Core i5 or i7"
+      "series": "Core i5 or i7",
+      "colours": []
      },
      {
       "name": "MacBook Air 11",
@@ -5039,7 +7839,8 @@
        "Size": "11 inch",
        "Chip": "Intel Core i5 or i7"
       },
-      "series": "Core i5 or i7"
+      "series": "Core i5 or i7",
+      "colours": []
      }
     ]
    },
@@ -5057,7 +7858,8 @@
        "Size": "15 inch",
        "Chip": "Intel Core i7"
       },
-      "series": "Core i7"
+      "series": "Core i7",
+      "colours": []
      },
      {
       "name": "MacBook Pro 13 Retina",
@@ -5070,7 +7872,8 @@
        "Size": "13 inch",
        "Chip": "Intel Core i5 or i7"
       },
-      "series": "Core i5 or i7"
+      "series": "Core i5 or i7",
+      "colours": []
      },
      {
       "name": "MacBook Air 13",
@@ -5083,7 +7886,8 @@
        "Size": "13 inch",
        "Chip": "Intel Core i5 or i7"
       },
-      "series": "Core i5 or i7"
+      "series": "Core i5 or i7",
+      "colours": []
      },
      {
       "name": "MacBook Air 11",
@@ -5096,7 +7900,8 @@
        "Size": "11 inch",
        "Chip": "Intel Core i5 or i7"
       },
-      "series": "Core i5 or i7"
+      "series": "Core i5 or i7",
+      "colours": []
      }
     ]
    },
@@ -5115,7 +7920,8 @@
        "Chip": "Intel Core i7",
        "New that year": "Normal screen → Retina"
       },
-      "series": "Core i7"
+      "series": "Core i7",
+      "colours": []
      },
      {
       "name": "MacBook Pro 13 Retina",
@@ -5129,7 +7935,8 @@
        "Chip": "Intel Core i5 or i7",
        "New that year": "Normal screen → Retina"
       },
-      "series": "Core i5 or i7"
+      "series": "Core i5 or i7",
+      "colours": []
      },
      {
       "name": "MacBook Pro 15 unibody",
@@ -5142,7 +7949,8 @@
        "Size": "15 inch",
        "Chip": "Intel Core i7"
       },
-      "series": "Core i7"
+      "series": "Core i7",
+      "colours": []
      },
      {
       "name": "MacBook Pro 13 unibody",
@@ -5155,7 +7963,8 @@
        "Size": "13 inch",
        "Chip": "Intel Core i5 or i7"
       },
-      "series": "Core i5 or i7"
+      "series": "Core i5 or i7",
+      "colours": []
      },
      {
       "name": "MacBook Air 13",
@@ -5168,7 +7977,8 @@
        "Size": "13 inch",
        "Chip": "Intel Core i5 or i7"
       },
-      "series": "Core i5 or i7"
+      "series": "Core i5 or i7",
+      "colours": []
      },
      {
       "name": "MacBook Air 11",
@@ -5181,7 +7991,8 @@
        "Size": "11 inch",
        "Chip": "Intel Core i5 or i7"
       },
-      "series": "Core i5 or i7"
+      "series": "Core i5 or i7",
+      "colours": []
      }
     ]
    },
@@ -5199,7 +8010,8 @@
        "Size": "17 inch",
        "Chip": "Intel Core i7"
       },
-      "series": "Core i7"
+      "series": "Core i7",
+      "colours": []
      },
      {
       "name": "MacBook Pro 15 unibody",
@@ -5212,7 +8024,8 @@
        "Size": "15 inch",
        "Chip": "Intel Core i7"
       },
-      "series": "Core i7"
+      "series": "Core i7",
+      "colours": []
      },
      {
       "name": "MacBook Pro 13 unibody",
@@ -5225,7 +8038,8 @@
        "Size": "13 inch",
        "Chip": "Intel Core i5 or i7"
       },
-      "series": "Core i5 or i7"
+      "series": "Core i5 or i7",
+      "colours": []
      },
      {
       "name": "MacBook Air 13",
@@ -5238,7 +8052,8 @@
        "Size": "13 inch",
        "Chip": "Intel Core i5 or i7"
       },
-      "series": "Core i5 or i7"
+      "series": "Core i5 or i7",
+      "colours": []
      },
      {
       "name": "MacBook Air 11",
@@ -5251,7 +8066,8 @@
        "Size": "11 inch",
        "Chip": "Intel Core i5 or i7"
       },
-      "series": "Core i5 or i7"
+      "series": "Core i5 or i7",
+      "colours": []
      }
     ]
    },
@@ -5270,7 +8086,8 @@
        "Chip": "Intel Core 2 Duo",
        "New that year": "Hard disk → Flash storage"
       },
-      "series": "Core 2 Duo"
+      "series": "Core 2 Duo",
+      "colours": []
      },
      {
       "name": "MacBook Air 11",
@@ -5284,7 +8101,8 @@
        "Chip": "Intel Core 2 Duo",
        "New that year": "Hard disk → Flash storage"
       },
-      "series": "Core 2 Duo"
+      "series": "Core 2 Duo",
+      "colours": []
      },
      {
       "name": "MacBook white unibody",
@@ -5297,7 +8115,8 @@
        "Size": "13 inch",
        "Chip": "Intel Core 2 Duo"
       },
-      "series": "Core 2 Duo"
+      "series": "Core 2 Duo",
+      "colours": []
      },
      {
       "name": "MacBook Pro 17 unibody",
@@ -5310,7 +8129,8 @@
        "Size": "17 inch",
        "Chip": "Intel Core i5 or i7"
       },
-      "series": "Core i5 or i7"
+      "series": "Core i5 or i7",
+      "colours": []
      },
      {
       "name": "MacBook Pro 15 unibody",
@@ -5323,7 +8143,8 @@
        "Size": "15 inch",
        "Chip": "Intel Core i5 or i7"
       },
-      "series": "Core i5 or i7"
+      "series": "Core i5 or i7",
+      "colours": []
      },
      {
       "name": "MacBook Pro 13 unibody",
@@ -5336,7 +8157,8 @@
        "Size": "13 inch",
        "Chip": "Intel Core 2 Duo"
       },
-      "series": "Core 2 Duo"
+      "series": "Core 2 Duo",
+      "colours": []
      }
     ]
    },
@@ -5354,7 +8176,8 @@
        "Size": "17 inch",
        "Chip": "Intel Core 2 Duo"
       },
-      "series": "Core 2 Duo"
+      "series": "Core 2 Duo",
+      "colours": []
      },
      {
       "name": "MacBook Pro 13 unibody",
@@ -5367,7 +8190,8 @@
        "Size": "13 inch",
        "Chip": "Intel Core 2 Duo"
       },
-      "series": "Core 2 Duo"
+      "series": "Core 2 Duo",
+      "colours": []
      },
      {
       "name": "MacBook white unibody",
@@ -5380,7 +8204,8 @@
        "Size": "13 inch",
        "Chip": "Intel Core 2 Duo"
       },
-      "series": "Core 2 Duo"
+      "series": "Core 2 Duo",
+      "colours": []
      },
      {
       "name": "MacBook Pro 15 unibody",
@@ -5393,7 +8218,8 @@
        "Size": "15 inch",
        "Chip": "Intel Core 2 Duo"
       },
-      "series": "Core 2 Duo"
+      "series": "Core 2 Duo",
+      "colours": []
      },
      {
       "name": "MacBook Air",
@@ -5406,7 +8232,8 @@
        "Size": "13 inch",
        "Chip": "Intel Core 2 Duo"
       },
-      "series": "Core 2 Duo"
+      "series": "Core 2 Duo",
+      "colours": []
      },
      {
       "name": "MacBook white",
@@ -5419,7 +8246,8 @@
        "Size": "13 inch",
        "Chip": "Intel Core 2 Duo"
       },
-      "series": "Core 2 Duo"
+      "series": "Core 2 Duo",
+      "colours": []
      }
     ]
    },
@@ -5438,7 +8266,8 @@
        "Chip": "Intel Core 2 Duo",
        "New that year": "Many parts → One piece of aluminium"
       },
-      "series": "Core 2 Duo"
+      "series": "Core 2 Duo",
+      "colours": []
      },
      {
       "name": "MacBook aluminium",
@@ -5452,7 +8281,8 @@
        "Chip": "Intel Core 2 Duo",
        "New that year": "Many parts → One piece of aluminium"
       },
-      "series": "Core 2 Duo"
+      "series": "Core 2 Duo",
+      "colours": []
      },
      {
       "name": "MacBook Air",
@@ -5466,7 +8296,8 @@
        "Chip": "Intel Core 2 Duo",
        "New that year": "Many parts → One piece of aluminium"
       },
-      "series": "Core 2 Duo"
+      "series": "Core 2 Duo",
+      "colours": []
      },
      {
       "name": "MacBook Pro 17",
@@ -5479,7 +8310,8 @@
        "Size": "17 inch",
        "Chip": "Intel Core 2 Duo"
       },
-      "series": "Core 2 Duo"
+      "series": "Core 2 Duo",
+      "colours": []
      },
      {
       "name": "MacBook Pro 15",
@@ -5492,7 +8324,8 @@
        "Size": "15 inch",
        "Chip": "Intel Core 2 Duo"
       },
-      "series": "Core 2 Duo"
+      "series": "Core 2 Duo",
+      "colours": []
      },
      {
       "name": "MacBook white",
@@ -5505,7 +8338,8 @@
        "Size": "13 inch",
        "Chip": "Intel Core 2 Duo"
       },
-      "series": "Core 2 Duo"
+      "series": "Core 2 Duo",
+      "colours": []
      },
      {
       "name": "MacBook black",
@@ -5518,7 +8352,8 @@
        "Size": "13 inch",
        "Chip": "Intel Core 2 Duo"
       },
-      "series": "Core 2 Duo"
+      "series": "Core 2 Duo",
+      "colours": []
      }
     ]
    },
@@ -5536,7 +8371,8 @@
        "Size": "17 inch",
        "Chip": "Intel Core 2 Duo"
       },
-      "series": "Core 2 Duo"
+      "series": "Core 2 Duo",
+      "colours": []
      },
      {
       "name": "MacBook Pro 15",
@@ -5549,7 +8385,8 @@
        "Size": "15 inch",
        "Chip": "Intel Core 2 Duo"
       },
-      "series": "Core 2 Duo"
+      "series": "Core 2 Duo",
+      "colours": []
      },
      {
       "name": "MacBook white",
@@ -5562,7 +8399,8 @@
        "Size": "13 inch",
        "Chip": "Intel Core 2 Duo"
       },
-      "series": "Core 2 Duo"
+      "series": "Core 2 Duo",
+      "colours": []
      },
      {
       "name": "MacBook black",
@@ -5575,7 +8413,8 @@
        "Size": "13 inch",
        "Chip": "Intel Core 2 Duo"
       },
-      "series": "Core 2 Duo"
+      "series": "Core 2 Duo",
+      "colours": []
      }
     ]
    },
@@ -5594,7 +8433,8 @@
        "Chip": "Intel Core Duo",
        "New that year": "PowerPC → Intel"
       },
-      "series": "Core Duo"
+      "series": "Core Duo",
+      "colours": []
      },
      {
       "name": "MacBook Pro 15",
@@ -5608,7 +8448,8 @@
        "Chip": "Intel Core Duo",
        "New that year": "PowerPC → Intel"
       },
-      "series": "Core Duo"
+      "series": "Core Duo",
+      "colours": []
      },
      {
       "name": "MacBook white",
@@ -5622,7 +8463,8 @@
        "Chip": "Intel Core Duo",
        "New that year": "PowerPC → Intel"
       },
-      "series": "Core Duo"
+      "series": "Core Duo",
+      "colours": []
      },
      {
       "name": "MacBook black",
@@ -5636,7 +8478,8 @@
        "Chip": "Intel Core Duo",
        "New that year": "PowerPC → Intel"
       },
-      "series": "Core Duo"
+      "series": "Core Duo",
+      "colours": []
      },
      {
       "name": "MacBook Pro 17",
@@ -5649,7 +8492,8 @@
        "Size": "17 inch",
        "Chip": "Intel Core 2 Duo"
       },
-      "series": "Core 2 Duo"
+      "series": "Core 2 Duo",
+      "colours": []
      },
      {
       "name": "MacBook Pro 15",
@@ -5662,7 +8506,8 @@
        "Size": "15 inch",
        "Chip": "Intel Core 2 Duo"
       },
-      "series": "Core 2 Duo"
+      "series": "Core 2 Duo",
+      "colours": []
      },
      {
       "name": "MacBook white",
@@ -5675,7 +8520,8 @@
        "Size": "13 inch",
        "Chip": "Intel Core 2 Duo"
       },
-      "series": "Core 2 Duo"
+      "series": "Core 2 Duo",
+      "colours": []
      },
      {
       "name": "MacBook black",
@@ -5688,7 +8534,8 @@
        "Size": "13 inch",
        "Chip": "Intel Core 2 Duo"
       },
-      "series": "Core 2 Duo"
+      "series": "Core 2 Duo",
+      "colours": []
      }
     ]
    }
@@ -6199,7 +9046,8 @@
        "Released": "2026",
        "What it is": "With or without wireless charging case",
        "New that year": "In one version → In both versions"
-      }
+      },
+      "colours": []
      },
      {
       "name": "AirPods Max 2",
@@ -6211,7 +9059,54 @@
        "Released": "2026",
        "What it is": "H2 chip",
        "New that year": "In one version → In both versions"
-      }
+      },
+      "colours": [
+       {
+        "name": "Midnight",
+        "hex": "#2e3642",
+        "parts": null
+       },
+       {
+        "name": "Starlight",
+        "hex": "#f0e4d3",
+        "parts": {
+         "cup": "#f0e4d3",
+         "cushion": "#b4aba0",
+         "canopy": "#f5ede2",
+         "frame": "#f5ede2"
+        }
+       },
+       {
+        "name": "Blue",
+        "hex": "#8fb0d0",
+        "parts": {
+         "cup": "#8fb0d0",
+         "cushion": "#6e869e",
+         "canopy": "#b6cce0",
+         "frame": "#b6cce0"
+        }
+       },
+       {
+        "name": "Purple",
+        "hex": "#c9bfd6",
+        "parts": {
+         "cup": "#c9bfd6",
+         "cushion": "#9891a2",
+         "canopy": "#dcd5e4",
+         "frame": "#dcd5e4"
+        }
+       },
+       {
+        "name": "Orange",
+        "hex": "#f0a078",
+        "parts": {
+         "cup": "#f0a078",
+         "cushion": "#b47a5e",
+         "canopy": "#f5c1a7",
+         "frame": "#f5c1a7"
+        }
+       }
+      ]
      }
     ]
    },
@@ -6230,15 +9125,10 @@
        "Battery": "Up to 8 hours with noise cancelling",
        "Translation": "Live, with your iPhone"
       },
+      "colours": [],
       "under": "Released in 2025",
       "line": "The first AirPods that measure your heart rate.",
       "versus": "Next to AirPods Pro 2.",
-      "colours": [
-       {
-        "name": "White",
-        "hex": "#F4F4F3"
-       }
-      ],
       "changed": [
        [
         "Noise cancelling",
@@ -6278,7 +9168,8 @@
        "Released": "2024",
        "What it is": "With or without noise cancelling",
        "New that year": "Only in the Pro → Noise cancelling"
-      }
+      },
+      "colours": []
      },
      {
       "name": "AirPods Max",
@@ -6290,7 +9181,54 @@
        "Released": "2024",
        "What it is": "Now with USB-C",
        "New that year": "Only in the Pro → Noise cancelling"
-      }
+      },
+      "colours": [
+       {
+        "name": "Midnight",
+        "hex": "#2e3642",
+        "parts": {
+         "cup": "#2e3642",
+         "cushion": "#282e37",
+         "canopy": "#24282f",
+         "frame": "#24282f"
+        }
+       },
+       {
+        "name": "Starlight",
+        "hex": "#f0e4d3",
+        "parts": {
+         "cup": "#f0e4d3",
+         "cushion": "#b4aba0",
+         "canopy": "#f5ede2",
+         "frame": "#f5ede2"
+        }
+       },
+       {
+        "name": "Blue",
+        "hex": "#8fb0d0",
+        "parts": {
+         "cup": "#8fb0d0",
+         "cushion": "#6e869e",
+         "canopy": "#b6cce0",
+         "frame": "#b6cce0"
+        }
+       },
+       {
+        "name": "Purple",
+        "hex": "#c9bfd6",
+        "parts": null
+       },
+       {
+        "name": "Orange",
+        "hex": "#f0a078",
+        "parts": {
+         "cup": "#f0a078",
+         "cushion": "#b47a5e",
+         "canopy": "#f5c1a7",
+         "frame": "#f5c1a7"
+        }
+       }
+      ]
      }
     ]
    },
@@ -6307,7 +9245,8 @@
        "Released": "2023",
        "What it is": "Now with USB-C",
        "New that year": "Lightning → USB-C"
-      }
+      },
+      "colours": []
      }
     ]
    },
@@ -6323,7 +9262,8 @@
       "facts": {
        "Released": "2022",
        "What it is": "Lightning"
-      }
+      },
+      "colours": []
      }
     ]
    },
@@ -6340,7 +9280,8 @@
        "Released": "2021",
        "What it is": "Shorter stems",
        "New that year": "Long stems → Short stems"
-      }
+      },
+      "colours": []
      }
     ]
    },
@@ -6357,7 +9298,54 @@
        "Released": "2020",
        "What it is": "Lightning",
        "New that year": "In your ear → Over your ears"
-      }
+      },
+      "colours": [
+       {
+        "name": "Space Gray",
+        "hex": "#5c5d61",
+        "parts": null
+       },
+       {
+        "name": "Silver",
+        "hex": "#e3e4e5",
+        "parts": {
+         "cup": "#e3e4e5",
+         "cushion": "#ababad",
+         "canopy": "#ededee",
+         "frame": "#ededee"
+        }
+       },
+       {
+        "name": "Sky Blue",
+        "hex": "#a9c2d8",
+        "parts": {
+         "cup": "#a9c2d8",
+         "cushion": "#8193a3",
+         "canopy": "#c7d7e6",
+         "frame": "#c7d7e6"
+        }
+       },
+       {
+        "name": "Green",
+        "hex": "#c3d6c4",
+        "parts": {
+         "cup": "#c3d6c4",
+         "cushion": "#94a195",
+         "canopy": "#d8e4d9",
+         "frame": "#d8e4d9"
+        }
+       },
+       {
+        "name": "Pink",
+        "hex": "#e8a79b",
+        "parts": {
+         "cup": "#e8a79b",
+         "cushion": "#ae8077",
+         "canopy": "#f0c6be",
+         "frame": "#f0c6be"
+        }
+       }
+      ]
      }
     ]
    },
@@ -6374,7 +9362,8 @@
        "Released": "2019",
        "What it is": "The first with noise cancelling",
        "New that year": "All sounds → Noise cancelling"
-      }
+      },
+      "colours": []
      },
      {
       "name": "AirPods 2",
@@ -6386,7 +9375,8 @@
        "Released": "2019",
        "What it is": "Same look as the first",
        "New that year": "All sounds → Noise cancelling"
-      }
+      },
+      "colours": []
      }
     ]
    },
@@ -6403,7 +9393,8 @@
        "Released": "2016",
        "What it is": "The first pair",
        "New that year": "Cable → No cable"
-      }
+      },
+      "colours": []
      }
     ]
    }
@@ -6799,7 +9790,64 @@
       "facts": {
        "Introduced": "2019",
        "What it is": "Introduced in 2019"
-      }
+      },
+      "colours": [
+       {
+        "name": "Space Gray",
+        "hex": "#7a7c80",
+        "parts": {
+         "shell": "#7a7c80",
+         "face": "#050506",
+         "home": "#0d0d0f",
+         "home_sign": "#55555a"
+        }
+       },
+       {
+        "name": "Silver",
+        "hex": "#e2e3e4",
+        "parts": {
+         "shell": "#e2e3e4",
+         "face": "#f4f4f2",
+         "home": "#e9e9e7",
+         "home_sign": "#b9b9ba"
+        }
+       },
+       {
+        "name": "Gold",
+        "hex": "#e9d4b9",
+        "parts": {
+         "shell": "#e9d4b9",
+         "face": "#f4f4f2",
+         "home": "#e9e9e7",
+         "home_sign": "#b9b9ba"
+        }
+       },
+       {
+        "name": "Pink",
+        "hex": "#f13284",
+        "parts": null
+       },
+       {
+        "name": "Blue",
+        "hex": "#197ccc",
+        "parts": {
+         "shell": "#197ccc",
+         "face": "#f4f4f2",
+         "home": "#e9e9e7",
+         "home_sign": "#b9b9ba"
+        }
+       },
+       {
+        "name": "(PRODUCT)RED",
+        "hex": "#dd0000",
+        "parts": {
+         "shell": "#dd0000",
+         "face": "#f4f4f2",
+         "home": "#e9e9e7",
+         "home_sign": "#b9b9ba"
+        }
+       }
+      ]
      }
     ]
    },
@@ -6815,7 +9863,64 @@
       "facts": {
        "Introduced": "2015",
        "What it is": "Introduced in 2015"
-      }
+      },
+      "colours": [
+       {
+        "name": "Space Gray",
+        "hex": "#7a7c80",
+        "parts": {
+         "shell": "#7a7c80",
+         "face": "#050506",
+         "home": "#0d0d0f",
+         "home_sign": "#55555a"
+        }
+       },
+       {
+        "name": "Silver",
+        "hex": "#e2e3e4",
+        "parts": {
+         "shell": "#e2e3e4",
+         "face": "#f4f4f2",
+         "home": "#e9e9e7",
+         "home_sign": "#b9b9ba"
+        }
+       },
+       {
+        "name": "Gold",
+        "hex": "#e9d4b9",
+        "parts": {
+         "shell": "#e9d4b9",
+         "face": "#f4f4f2",
+         "home": "#e9e9e7",
+         "home_sign": "#b9b9ba"
+        }
+       },
+       {
+        "name": "Pink",
+        "hex": "#f13284",
+        "parts": {
+         "shell": "#f13284",
+         "face": "#f4f4f2",
+         "home": "#e9e9e7",
+         "home_sign": "#b9b9ba"
+        }
+       },
+       {
+        "name": "Blue",
+        "hex": "#197ccc",
+        "parts": null
+       },
+       {
+        "name": "(PRODUCT)RED",
+        "hex": "#dd0000",
+        "parts": {
+         "shell": "#dd0000",
+         "face": "#f4f4f2",
+         "home": "#e9e9e7",
+         "home_sign": "#b9b9ba"
+        }
+       }
+      ]
      }
     ]
    },
@@ -6832,7 +9937,64 @@
        "Introduced": "2012",
        "What it is": "Introduced in 2012",
        "New that year": "30-pin plug → Lightning"
-      }
+      },
+      "colours": [
+       {
+        "name": "Slate",
+        "hex": "#4d5966",
+        "parts": {
+         "shell": "#4d5966",
+         "face": "#050506",
+         "home": "#0d0d0f",
+         "home_sign": "#55555a"
+        }
+       },
+       {
+        "name": "Silver",
+        "hex": "#e2e3e4",
+        "parts": {
+         "shell": "#e2e3e4",
+         "face": "#f4f4f2",
+         "home": "#e9e9e7",
+         "home_sign": "#b9b9ba"
+        }
+       },
+       {
+        "name": "Pink",
+        "hex": "#fe6c6c",
+        "parts": {
+         "shell": "#fe6c6c",
+         "face": "#f4f4f2",
+         "home": "#e9e9e7",
+         "home_sign": "#b9b9ba"
+        }
+       },
+       {
+        "name": "Yellow",
+        "hex": "#f1ef29",
+        "parts": {
+         "shell": "#f1ef29",
+         "face": "#f4f4f2",
+         "home": "#e9e9e7",
+         "home_sign": "#b9b9ba"
+        }
+       },
+       {
+        "name": "Blue",
+        "hex": "#47b2e3",
+        "parts": null
+       },
+       {
+        "name": "(PRODUCT)RED",
+        "hex": "#dd0000",
+        "parts": {
+         "shell": "#dd0000",
+         "face": "#f4f4f2",
+         "home": "#e9e9e7",
+         "home_sign": "#b9b9ba"
+        }
+       }
+      ]
      },
      {
       "name": "iPod nano 7",
@@ -6844,7 +10006,77 @@
        "Introduced": "2012",
        "What it is": "Introduced in 2012",
        "New that year": "30-pin plug → Lightning"
-      }
+      },
+      "colours": [
+       {
+        "name": "Slate",
+        "hex": "#333333",
+        "parts": {
+         "shell": "#333333",
+         "face": "#050506",
+         "home": "#0d0d0f"
+        }
+       },
+       {
+        "name": "Silver",
+        "hex": "#dddddd",
+        "parts": {
+         "shell": "#dddddd",
+         "face": "#f4f4f2",
+         "home": "#e9e9e7"
+        }
+       },
+       {
+        "name": "Pink",
+        "hex": "#f58a8a",
+        "parts": null
+       },
+       {
+        "name": "Yellow",
+        "hex": "#e4e400",
+        "parts": {
+         "shell": "#e4e400",
+         "face": "#f4f4f2",
+         "home": "#e9e9e7"
+        }
+       },
+       {
+        "name": "Green",
+        "hex": "#6fc9a2",
+        "parts": {
+         "shell": "#6fc9a2",
+         "face": "#f4f4f2",
+         "home": "#e9e9e7"
+        }
+       },
+       {
+        "name": "Blue",
+        "hex": "#00bded",
+        "parts": {
+         "shell": "#00bded",
+         "face": "#f4f4f2",
+         "home": "#e9e9e7"
+        }
+       },
+       {
+        "name": "Purple",
+        "hex": "#c995c5",
+        "parts": {
+         "shell": "#c995c5",
+         "face": "#f4f4f2",
+         "home": "#e9e9e7"
+        }
+       },
+       {
+        "name": "(PRODUCT)RED",
+        "hex": "#dd0000",
+        "parts": {
+         "shell": "#dd0000",
+         "face": "#f4f4f2",
+         "home": "#e9e9e7"
+        }
+       }
+      ]
      }
     ]
    },
@@ -6861,7 +10093,23 @@
        "Introduced": "2010",
        "What it is": "Introduced in 2010",
        "New that year": "Music → A camera too"
-      }
+      },
+      "colours": [
+       {
+        "name": "Black",
+        "hex": "#141416",
+        "parts": null
+       },
+       {
+        "name": "White",
+        "hex": "#f4f4f2",
+        "parts": {
+         "face": "#f4f4f2",
+         "home": "#e9e9e7",
+         "home_sign": "#b9b9ba"
+        }
+       }
+      ]
      },
      {
       "name": "iPod nano 6",
@@ -6873,7 +10121,56 @@
        "Introduced": "2010",
        "What it is": "Introduced in 2010",
        "New that year": "Music → A camera too"
-      }
+      },
+      "colours": [
+       {
+        "name": "Silver",
+        "hex": "#c5c6c8",
+        "parts": {
+         "shell": "#c5c6c8"
+        }
+       },
+       {
+        "name": "Graphite",
+        "hex": "#656975",
+        "parts": null
+       },
+       {
+        "name": "Blue",
+        "hex": "#78addf",
+        "parts": {
+         "shell": "#78addf"
+        }
+       },
+       {
+        "name": "Green",
+        "hex": "#afc96e",
+        "parts": {
+         "shell": "#afc96e"
+        }
+       },
+       {
+        "name": "Orange",
+        "hex": "#e8af46",
+        "parts": {
+         "shell": "#e8af46"
+        }
+       },
+       {
+        "name": "Pink",
+        "hex": "#e97eb4",
+        "parts": {
+         "shell": "#e97eb4"
+        }
+       },
+       {
+        "name": "(PRODUCT)RED",
+        "hex": "#dd0000",
+        "parts": {
+         "shell": "#dd0000"
+        }
+       }
+      ]
      },
      {
       "name": "iPod shuffle 4",
@@ -6885,7 +10182,46 @@
        "Introduced": "2010",
        "What it is": "Introduced in 2010",
        "New that year": "Music → A camera too"
-      }
+      },
+      "colours": [
+       {
+        "name": "Silver",
+        "hex": "#d5d7d9",
+        "parts": {
+         "shell": "#d5d7d9",
+         "wheel": "#1b1b1d"
+        }
+       },
+       {
+        "name": "Green",
+        "hex": "#9ccf6a",
+        "parts": {
+         "shell": "#9ccf6a",
+         "wheel": "#f4f4f3"
+        }
+       },
+       {
+        "name": "Blue",
+        "hex": "#3f9ad8",
+        "parts": null
+       },
+       {
+        "name": "Orange",
+        "hex": "#f09a4a",
+        "parts": {
+         "shell": "#f09a4a",
+         "wheel": "#f4f4f3"
+        }
+       },
+       {
+        "name": "Pink",
+        "hex": "#e87fae",
+        "parts": {
+         "shell": "#e87fae",
+         "wheel": "#f4f4f3"
+        }
+       }
+      ]
      }
     ]
    },
@@ -6901,7 +10237,42 @@
       "facts": {
        "Introduced": "2009",
        "What it is": "Introduced in 2009"
-      }
+      },
+      "colours": [
+       {
+        "name": "Silver",
+        "hex": "#d5d7d9",
+        "parts": null
+       },
+       {
+        "name": "Black",
+        "hex": "#2a2a2c",
+        "parts": {
+         "shell": "#2a2a2c"
+        }
+       },
+       {
+        "name": "Pink",
+        "hex": "#e58bb0",
+        "parts": {
+         "shell": "#e58bb0"
+        }
+       },
+       {
+        "name": "Blue",
+        "hex": "#5fa8dc",
+        "parts": {
+         "shell": "#5fa8dc"
+        }
+       },
+       {
+        "name": "Green",
+        "hex": "#9ccf6a",
+        "parts": {
+         "shell": "#9ccf6a"
+        }
+       }
+      ]
      },
      {
       "name": "iPod nano 5",
@@ -6912,7 +10283,94 @@
       "facts": {
        "Introduced": "2009",
        "What it is": "Introduced in 2009"
-      }
+      },
+      "colours": [
+       {
+        "name": "Black",
+        "hex": "#030303",
+        "parts": {
+         "shell": "#030303",
+         "wheel": "#2b2b2e",
+         "ink": "#c9c9cc",
+         "window": "#0a0a0b"
+        }
+       },
+       {
+        "name": "Silver",
+        "hex": "#a5a5a7",
+        "parts": {
+         "shell": "#a5a5a7",
+         "wheel": "#f2f2f1",
+         "ink": "#8f9094",
+         "window": "#0a0a0b"
+        }
+       },
+       {
+        "name": "Purple",
+        "hex": "#513599",
+        "parts": {
+         "shell": "#513599",
+         "wheel": "#f2f2f1",
+         "ink": "#8f9094",
+         "window": "#0a0a0b"
+        }
+       },
+       {
+        "name": "Pink",
+        "hex": "#df61b5",
+        "parts": {
+         "shell": "#df61b5",
+         "wheel": "#f2f2f1",
+         "ink": "#8f9094",
+         "window": "#0a0a0b"
+        }
+       },
+       {
+        "name": "Yellow",
+        "hex": "#dfc81a",
+        "parts": {
+         "shell": "#dfc81a",
+         "wheel": "#f2f2f1",
+         "ink": "#8f9094",
+         "window": "#0a0a0b"
+        }
+       },
+       {
+        "name": "Blue",
+        "hex": "#0576ba",
+        "parts": {
+         "shell": "#0576ba",
+         "wheel": "#f2f2f1",
+         "ink": "#8f9094",
+         "window": "#0a0a0b"
+        }
+       },
+       {
+        "name": "Green",
+        "hex": "#177833",
+        "parts": {
+         "shell": "#177833",
+         "wheel": "#f2f2f1",
+         "ink": "#8f9094",
+         "window": "#0a0a0b"
+        }
+       },
+       {
+        "name": "Orange",
+        "hex": "#e3a858",
+        "parts": null
+       },
+       {
+        "name": "(PRODUCT)RED",
+        "hex": "#dd0000",
+        "parts": {
+         "shell": "#dd0000",
+         "wheel": "#f2f2f1",
+         "ink": "#8f9094",
+         "window": "#0a0a0b"
+        }
+       }
+      ]
      },
      {
       "name": "iPod touch 3",
@@ -6923,7 +10381,8 @@
       "facts": {
        "Introduced": "2009",
        "What it is": "Introduced in 2009"
-      }
+      },
+      "colours": []
      }
     ]
    },
@@ -6939,7 +10398,8 @@
       "facts": {
        "Introduced": "2008",
        "What it is": "Introduced in 2008"
-      }
+      },
+      "colours": []
      },
      {
       "name": "iPod nano 4",
@@ -6950,7 +10410,94 @@
       "facts": {
        "Introduced": "2008",
        "What it is": "Introduced in 2008"
-      }
+      },
+      "colours": [
+       {
+        "name": "Silver",
+        "hex": "#dfdfe1",
+        "parts": {
+         "shell": "#dfdfe1",
+         "wheel": "#f2f2f1",
+         "ink": "#8f9094",
+         "window": "#0a0a0b"
+        }
+       },
+       {
+        "name": "Black",
+        "hex": "#030303",
+        "parts": {
+         "shell": "#030303",
+         "wheel": "#2b2b2e",
+         "ink": "#c9c9cc",
+         "window": "#0a0a0b"
+        }
+       },
+       {
+        "name": "Purple",
+        "hex": "#6042b2",
+        "parts": null
+       },
+       {
+        "name": "Blue",
+        "hex": "#097eb4",
+        "parts": {
+         "shell": "#097eb4",
+         "wheel": "#f2f2f1",
+         "ink": "#8f9094",
+         "window": "#0a0a0b"
+        }
+       },
+       {
+        "name": "Green",
+        "hex": "#6cad11",
+        "parts": {
+         "shell": "#6cad11",
+         "wheel": "#f2f2f1",
+         "ink": "#8f9094",
+         "window": "#0a0a0b"
+        }
+       },
+       {
+        "name": "Yellow",
+        "hex": "#eac600",
+        "parts": {
+         "shell": "#eac600",
+         "wheel": "#f2f2f1",
+         "ink": "#8f9094",
+         "window": "#0a0a0b"
+        }
+       },
+       {
+        "name": "Orange",
+        "hex": "#d27204",
+        "parts": {
+         "shell": "#d27204",
+         "wheel": "#f2f2f1",
+         "ink": "#8f9094",
+         "window": "#0a0a0b"
+        }
+       },
+       {
+        "name": "Pink",
+        "hex": "#d72e95",
+        "parts": {
+         "shell": "#d72e95",
+         "wheel": "#f2f2f1",
+         "ink": "#8f9094",
+         "window": "#0a0a0b"
+        }
+       },
+       {
+        "name": "(PRODUCT)RED",
+        "hex": "#dd0000",
+        "parts": {
+         "shell": "#dd0000",
+         "wheel": "#f2f2f1",
+         "ink": "#8f9094",
+         "window": "#0a0a0b"
+        }
+       }
+      ]
      }
     ]
    },
@@ -6967,7 +10514,8 @@
        "Introduced": "2007",
        "What it is": "Introduced in 2007",
        "New that year": "Click wheel → Touch screen"
-      }
+      },
+      "colours": []
      },
      {
       "name": "iPod nano 3",
@@ -6979,7 +10527,64 @@
        "Introduced": "2007",
        "What it is": "Introduced in 2007",
        "New that year": "Click wheel → Touch screen"
-      }
+      },
+      "colours": [
+       {
+        "name": "Silver",
+        "hex": "#ced2d4",
+        "parts": null
+       },
+       {
+        "name": "Blue",
+        "hex": "#98d1e4",
+        "parts": {
+         "shell": "#98d1e4",
+         "wheel": "#f2f2f1",
+         "ink": "#8f9094",
+         "window": "#0a0a0b"
+        }
+       },
+       {
+        "name": "Green",
+        "hex": "#90cbab",
+        "parts": {
+         "shell": "#90cbab",
+         "wheel": "#f2f2f1",
+         "ink": "#8f9094",
+         "window": "#0a0a0b"
+        }
+       },
+       {
+        "name": "Black",
+        "hex": "#030303",
+        "parts": {
+         "shell": "#030303",
+         "wheel": "#2b2b2e",
+         "ink": "#c9c9cc",
+         "window": "#0a0a0b"
+        }
+       },
+       {
+        "name": "(PRODUCT)RED",
+        "hex": "#dd0000",
+        "parts": {
+         "shell": "#dd0000",
+         "wheel": "#f2f2f1",
+         "ink": "#8f9094",
+         "window": "#0a0a0b"
+        }
+       },
+       {
+        "name": "Pink",
+        "hex": "#cb508f",
+        "parts": {
+         "shell": "#cb508f",
+         "wheel": "#f2f2f1",
+         "ink": "#8f9094",
+         "window": "#0a0a0b"
+        }
+       }
+      ]
      },
      {
       "name": "iPod classic",
@@ -6991,7 +10596,24 @@
        "Introduced": "2007",
        "What it is": "Introduced in 2007",
        "New that year": "Click wheel → Touch screen"
-      }
+      },
+      "colours": [
+       {
+        "name": "Silver",
+        "hex": "#c9cacc",
+        "parts": null
+       },
+       {
+        "name": "Black",
+        "hex": "#3a3a3d",
+        "parts": {
+         "shell": "#3a3a3d",
+         "wheel": "#2b2b2e",
+         "ink": "#c9c9cc",
+         "window": "#0a0a0b"
+        }
+       }
+      ]
      }
     ]
    },
@@ -7007,7 +10629,64 @@
       "facts": {
        "Introduced": "2006",
        "What it is": "Introduced in 2006"
-      }
+      },
+      "colours": [
+       {
+        "name": "Silver",
+        "hex": "#dfdfe1",
+        "parts": {
+         "shell": "#dfdfe1",
+         "wheel": "#f2f2f1",
+         "ink": "#8f9094",
+         "window": "#0a0a0b"
+        }
+       },
+       {
+        "name": "Blue",
+        "hex": "#097eb4",
+        "parts": null
+       },
+       {
+        "name": "Green",
+        "hex": "#6cad11",
+        "parts": {
+         "shell": "#6cad11",
+         "wheel": "#f2f2f1",
+         "ink": "#8f9094",
+         "window": "#0a0a0b"
+        }
+       },
+       {
+        "name": "Pink",
+        "hex": "#d72e95",
+        "parts": {
+         "shell": "#d72e95",
+         "wheel": "#f2f2f1",
+         "ink": "#8f9094",
+         "window": "#0a0a0b"
+        }
+       },
+       {
+        "name": "Black",
+        "hex": "#030303",
+        "parts": {
+         "shell": "#030303",
+         "wheel": "#2b2b2e",
+         "ink": "#c9c9cc",
+         "window": "#0a0a0b"
+        }
+       },
+       {
+        "name": "(PRODUCT)RED",
+        "hex": "#dd0000",
+        "parts": {
+         "shell": "#dd0000",
+         "wheel": "#f2f2f1",
+         "ink": "#8f9094",
+         "window": "#0a0a0b"
+        }
+       }
+      ]
      },
      {
       "name": "iPod shuffle 2",
@@ -7018,7 +10697,42 @@
       "facts": {
        "Introduced": "2006",
        "What it is": "Introduced in 2006"
-      }
+      },
+      "colours": [
+       {
+        "name": "Silver",
+        "hex": "#d5d7d9",
+        "parts": null
+       },
+       {
+        "name": "Pink",
+        "hex": "#e58bb0",
+        "parts": {
+         "shell": "#e58bb0"
+        }
+       },
+       {
+        "name": "Orange",
+        "hex": "#ee9a4a",
+        "parts": {
+         "shell": "#ee9a4a"
+        }
+       },
+       {
+        "name": "Green",
+        "hex": "#a8cf5a",
+        "parts": {
+         "shell": "#a8cf5a"
+        }
+       },
+       {
+        "name": "Blue",
+        "hex": "#5fb0dc",
+        "parts": {
+         "shell": "#5fb0dc"
+        }
+       }
+      ]
      }
     ]
    },
@@ -7035,7 +10749,38 @@
        "Introduced": "2005",
        "What it is": "Introduced in 2005",
        "New that year": "iPod mini → Even smaller"
-      }
+      },
+      "colours": [
+       {
+        "name": "Silver",
+        "hex": "#d5d7d9",
+        "parts": {
+         "shell": "#d5d7d9",
+         "ink": "#bbbdbf"
+        }
+       },
+       {
+        "name": "Blue",
+        "hex": "#7fb6de",
+        "parts": {
+         "shell": "#7fb6de",
+         "ink": "#77a3c3"
+        }
+       },
+       {
+        "name": "Green",
+        "hex": "#a8d05f",
+        "parts": {
+         "shell": "#a8d05f",
+         "ink": "#97b75d"
+        }
+       },
+       {
+        "name": "Pink",
+        "hex": "#eba7bd",
+        "parts": null
+       }
+      ]
      },
      {
       "name": "iPod shuffle",
@@ -7047,7 +10792,8 @@
        "Introduced": "2005",
        "What it is": "Introduced in 2005",
        "New that year": "iPod mini → Even smaller"
-      }
+      },
+      "colours": []
      },
      {
       "name": "iPod nano",
@@ -7061,19 +10807,26 @@
        "Controls": "Click wheel",
        "iPod ended": "10 May 2022"
       },
+      "colours": [
+       {
+        "name": "Black",
+        "hex": "#141416",
+        "parts": null
+       },
+       {
+        "name": "White",
+        "hex": "#f4f4f2",
+        "parts": {
+         "shell": "#f4f4f2",
+         "wheel": "#f2f2f1",
+         "ink": "#8f9094",
+         "window": "#d5d8da"
+        }
+       }
+      ],
       "under": "Introduced in 2005",
       "line": "Smaller than the iPod mini, and with a colour screen.",
       "versus": "Next to the iPod mini.",
-      "colours": [
-       {
-        "name": "White",
-        "hex": "#F4F4F2"
-       },
-       {
-        "name": "Black",
-        "hex": "#1D1D1F"
-       }
-      ],
       "changed": [
        [
         "Size",
@@ -7098,7 +10851,24 @@
        "Introduced": "2005",
        "What it is": "Introduced in 2005",
        "New that year": "iPod mini → Even smaller"
-      }
+      },
+      "colours": [
+       {
+        "name": "White",
+        "hex": "#f4f4f2",
+        "parts": {
+         "shell": "#f4f4f2",
+         "wheel": "#f2f2f1",
+         "ink": "#8f9094",
+         "window": "#d5d8da"
+        }
+       },
+       {
+        "name": "Black",
+        "hex": "#141416",
+        "parts": null
+       }
+      ]
      }
     ]
    },
@@ -7115,7 +10885,8 @@
        "Introduced": "2004",
        "What it is": "Introduced in 2004",
        "New that year": "Separate buttons → Click wheel"
-      }
+      },
+      "colours": []
      },
      {
       "name": "iPod photo",
@@ -7127,7 +10898,8 @@
        "Introduced": "2004",
        "What it is": "Introduced in 2004",
        "New that year": "Separate buttons → Click wheel"
-      }
+      },
+      "colours": []
      },
      {
       "name": "iPod mini",
@@ -7139,7 +10911,42 @@
        "Introduced": "2004",
        "What it is": "Introduced in 2004",
        "New that year": "Separate buttons → Click wheel"
-      }
+      },
+      "colours": [
+       {
+        "name": "Silver",
+        "hex": "#d5d7d9",
+        "parts": {
+         "shell": "#d5d7d9"
+        }
+       },
+       {
+        "name": "Blue",
+        "hex": "#9fc3dd",
+        "parts": null
+       },
+       {
+        "name": "Green",
+        "hex": "#b9cf94",
+        "parts": {
+         "shell": "#b9cf94"
+        }
+       },
+       {
+        "name": "Pink",
+        "hex": "#dfaec2",
+        "parts": {
+         "shell": "#dfaec2"
+        }
+       },
+       {
+        "name": "Gold",
+        "hex": "#d9c48a",
+        "parts": {
+         "shell": "#d9c48a"
+        }
+       }
+      ]
      }
     ]
    },
@@ -7156,7 +10963,8 @@
        "Introduced": "2003",
        "What it is": "Introduced in 2003",
        "New that year": "No dock → Dock connector"
-      }
+      },
+      "colours": []
      }
     ]
    },
@@ -7173,7 +10981,8 @@
        "Introduced": "2002",
        "What it is": "Introduced in 2002",
        "New that year": "Turning wheel → Touch wheel"
-      }
+      },
+      "colours": []
      }
     ]
    },
@@ -7190,7 +10999,8 @@
        "Introduced": "2001",
        "What it is": "Introduced in 2001",
        "New that year": "Buttons → Scroll wheel"
-      }
+      },
+      "colours": []
      }
     ]
    }
@@ -7577,6 +11387,7 @@
        "Water and dust": "IP67",
        "Price in the US": "$29"
       },
+      "colours": [],
       "source": "Apple Newsroom, Apple Support",
       "versus": "Next to the first AirTag from 2021.",
       "changed": [
@@ -7622,6 +11433,7 @@
        "Water and dust": "IP67",
        "Price in the US": "$29"
       },
+      "colours": [],
       "source": "Apple Newsroom, Apple Support"
      }
     ]

@@ -1,4 +1,5 @@
 ---
+import { ArrowRight } from 'lucide-react';
 // From the old to the new, one line for each thing
 interface Props {
   changed: string[][];
@@ -11,7 +12,7 @@ interface Props {
       <tr>
         <th class="muted" scope="row">{what}</th>
         <td class="muted">{before}</td>
-        <td class="label"><span class="arrow" aria-hidden="true">→</span>{now}</td>
+        <td class="label"><span class="arrow"><ArrowRight className="arrow-icon" aria-hidden="true" /></span>{now}</td>
       </tr>
     ))}
   </tbody>

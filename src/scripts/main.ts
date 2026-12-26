@@ -1,35 +1,27 @@
 // Starts everything, and switches between the two views of the page.
 import { startHistory, type History } from './history';
 import { startLiveProducts } from './live';
-import { startMenus } from './menu';
 import { setMovement } from './motion';
 import { motionIsOn, root } from './page';
+import './scrollbar';
 import { startSmoothScroll } from './scroll';
 import { startSettings } from './settings';
 import { startStory } from './story';
 
-/* ---- the phone menus, and the note behind the Buy buttons ---- */
-startMenus();
-
-const note = document.querySelector<HTMLDialogElement>('[data-buy-note]')!;
-for (const button of document.querySelectorAll('[data-buy]')) button.addEventListener('click', () => note.showModal());
-
-/* ---- two views in one page. Addresses: #history, #history/2012, #spin-offs, and the sections of the landing page ---- */
+/* ---- two views in one page. Addresses: #history, #history/2012, and the sections of the landing page ---- */
 let history: History | undefined;
 /** where you were on the landing page, for the way back */
 let landingScroll = 0;
 
 const scrollBehavior = (soft: boolean): ScrollBehavior => (soft && motionIsOn() ? 'smooth' : 'instant');
 
-function showHistory(part: 'years' | 'spin', year: string | undefined, isFirst: boolean) {
+function showHistory(year: string | undefined, isFirst: boolean) {
   const cameFrom = root.dataset.view;
-  const isSamePart = !isFirst && cameFrom === 'history' && root.dataset.part === part;
+  const isSamePart = !isFirst && cameFrom === 'history';
   if (cameFrom === 'home') landingScroll = scrollY;
 
   root.dataset.view = 'history';
-  root.dataset.part = part;
-  document.querySelector('[data-crumb]')!.textContent = part === 'years' ? '3D history' : 'Spin-offs';
-  document.title = part === 'years' ? 'iPhone history | Apple' : 'The spin-offs | Apple';
+  document.title = 'iPhone history | Apple';
   if (!isSamePart) setMovement();
 
   history ??= startHistory();
@@ -52,8 +44,7 @@ function showLandingPage(sectionId: string, isFirst: boolean) {
 function followAddress(isFirst = false) {
   const address = decodeURIComponent(location.hash.slice(1));
   const [name, year] = address.split('/');
-  if (name === 'history') showHistory('years', year, isFirst);
-  else if (name === 'spin-offs') showHistory('spin', undefined, isFirst);
+  if (name === 'history') showHistory(year, isFirst);
   else showLandingPage(address, isFirst);
 }
 
@@ -67,7 +58,6 @@ document.addEventListener('click', (event) => {
 });
 
 /* ---- start ---- */
-root.dataset.part = 'years';
 if (location.hash) window.history.scrollRestoration = 'manual';
 // the first screen comes in with CSS, also only once
 document

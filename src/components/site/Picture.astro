@@ -1,19 +1,29 @@
 ---
 // A picture of a product. `src` is its key in assets/products
 import { pictureOf } from '../../data/site';
+import { spaceOf } from '../../data/space';
 
 interface Props {
   src: string;
   alt?: string;
   /** the first big picture of a page loads right away */
   first?: boolean;
+  /** on a stage: without the empty space around the product, as large as its 3D model */
+  tight?: boolean;
   class?: string;
 }
-const { src, alt = '', first = false, class: className } = Astro.props;
+const { src, alt = '', first = false, tight = false, class: className } = Astro.props;
 const image = pictureOf(src);
+
+async function withoutSpace() {
+  const { zoom, shape, x, y } = await spaceOf(src);
+  return `--shape:${shape}; scale:${zoom.toFixed(3)}; translate:${(x * zoom).toFixed(2)}% ${(y * zoom).toFixed(2)}%`;
+}
+const style = tight ? await withoutSpace() : undefined;
 ---
 <img
   class={className}
+  style={style}
   src={image.src}
   width={image.width}
   height={image.height}

@@ -1,12 +1,13 @@
 ---
 // The history: a stage for one year at a time, and below it the list of all years.
 // Without JavaScript all years stand below each other
+import { ArrowRight } from 'lucide-react';
 import { buttonVariants } from '@/components/ui/button';
 import { existsSync } from 'node:fs';
 import type { ImageMetadata } from 'astro';
-import { families, modelPage, pictureOf, type Change, type FamilyId } from '../../data/site';
-import stages from '../../data/stages.json';
+import { families, pictureOf, type FamilyId } from '../../data/site';
 import Picture from './Picture.astro';
+import YearWords from './YearWords.astro';
 
 interface Props {
   family: FamilyId;
@@ -29,22 +30,9 @@ const yearPage = (year: string) => {
   const known = families[family].years.find((y) => y.year === year);
   return known ? `/${family}/models/#y${year}` : `/${family}/models/`;
 };
-const modelOf = ({ year, image }: Change) =>
-  families[family].years.find((y) => y.year === year)?.models.find((m) => m.image === image);
-
-// the event, the surprise and the size of an iPhone are the ones of the 3D history
-const eventOf = (item: Change) => (isPhone ? stages.find((s) => s.id === item.year)?.event : undefined);
-const phoneOf = (item: Change) => (isPhone ? stages.find((s) => s.id === item.year) : undefined);
-// what is not a fact about the model, or is on the stage already
-const SAID = ['Announced', 'In stores', 'Released', 'Introduced', 'What it is', 'New that year', 'Came with', 'Unlocking'];
-const factsOf = (item: Change) => {
-  const facts = Object.entries(modelOf(item)?.facts ?? {}).filter(([fact]) => !SAID.includes(fact));
-  const size = phoneOf(item)?.size?.split(',')[0];
-  return [...facts.slice(0, 4), ...(size ? [['Size', size]] : [])];
-};
 ---
-<section class="stage" data-years={stage.start} aria-label={stage.title}>
-  <h1 class="title">{stage.title}</h1>
+<section class:list={['stage', !isPhone && ['stage-light', family]]} data-years={stage.start} aria-label={stage.title}>
+  <h1 class="title stage-title">{stage.title}</h1>
   {history.map((item) => {
     const wide = sceneOf(item.year, 'wide');
     const tall = sceneOf(item.year, 'tall');
@@ -66,33 +54,18 @@ const factsOf = (item: Change) => {
             <img src={wide.src} alt="" loading="lazy" decoding="async" />
           </picture>
         )}
-        <div class="words">
-          {eventOf(item) && <p class="caption muted">{eventOf(item)}</p>}
-          <h2 class="display">{item.year}</h2>
-          <p class="title">{item.name}</p>
-          <p class="label change"><span class="muted">{item.old} <span aria-hidden="true">→</span><span class="hidden">becomes</span></span> {item.new}</p>
-          <p>{item.note}</p>
-          {phoneOf(item)?.note && <p class="label">{phoneOf(item)!.note}</p>}
-          {!!factsOf(item).length && (
-            <dl class="inside caption">
-              {factsOf(item).map(([fact, value]) => <div><dt class="muted">{fact}</dt><dd>{value}</dd></div>)}
-            </dl>
-          )}
-          <div class="actions">
-            <a class={buttonVariants()} href={yearPage(item.year)}>All of {item.year}</a>
-            <a class={buttonVariants({ variant: 'outline' })} href={isPhone ? `/#history/${item.year}` : `/${family}/3d/#${item.year}`}>See it in 3D</a>
-            {!isPhone && modelOf(item) && <a class={buttonVariants({ variant: 'outline' })} href={modelPage(family, modelOf(item)!, item.year)}>Details</a>}
-          </div>
-        </div>
-        {!item.film && <div class="product" class:list={{ phone: isPhone }}><Picture src={item.image} alt={item.name} first={item.year === stage.start} /></div>}
+        <YearWords family={family} item={item} view="history" />
+        {!item.film && <div class="stage-product"><Picture tight src={item.image} alt={item.name} first={item.year === stage.start} /></div>}
       </article>
     );
   })}
-  <div class="timeline needs-script" role="group" aria-label="Years">
-    {history.map((item) => (
-      <button class="caption" type="button" data-go={item.year} aria-pressed={item.year === stage.start ? 'true' : 'false'}>{item.year}</button>
-    ))}
-  </div>
+  <nav class="stage-years caption" aria-label="Years">
+    <ol>
+      {history.map((item) => (
+        <li><button type="button" data-go={item.year} aria-pressed={item.year === stage.start ? 'true' : 'false'}>{item.year}</button></li>
+      ))}
+    </ol>
+  </nav>
 </section>
 
 <section class="part">
@@ -111,7 +84,7 @@ const factsOf = (item: Change) => {
         <p class="title">{item.year}</p>
         <p class="label model">{item.name}</p>
         <div>
-          <p class="label">{item.old} <span aria-hidden="true">→</span><span class="hidden">becomes</span> {item.new}</p>
+          <p class="label">{item.old} <ArrowRight className="arrow-icon" aria-hidden="true" /><span class="hidden">becomes</span> {item.new}</p>
           <p class="muted">{item.note}</p>
         </div>
         <a class="muted" href={yearPage(item.year)}>See the year<span class="hidden"> {item.year}</span></a>
@@ -124,21 +97,20 @@ const factsOf = (item: Change) => {
 <style>
   .stage {
     position: relative;
-    display: grid;
-    grid-template-rows: auto 1fr auto;
-    gap: 32px;
-    min-height: min(860px, calc(100svh - 118px));
-    padding: 40px var(--margin) 40px;
+    height: var(--stage-height);
     overflow: hidden;
     isolation: isolate;
+    background: var(--light, var(--page));
+  }
+  /* without JavaScript the years stand below each other */
+  :global(html:not(.js)) .stage {
+    height: auto;
   }
   .year {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-    align-items: center;
-    gap: 40px;
+    position: relative;
+    height: var(--stage-height);
     /* an address like #2012 changes the year, but the page stays at its top */
-    scroll-margin-top: 480px;
+    scroll-margin-top: 100vh;
   }
   .scene {
     position: absolute;
@@ -189,69 +161,6 @@ const factsOf = (item: Change) => {
       linear-gradient(90deg, rgb(12 12 13 / 0.82), rgb(12 12 13 / 0.55) 34%, transparent 58%),
       linear-gradient(0deg, rgb(12 12 13 / 0.88), transparent 26%), linear-gradient(rgb(12 12 13 / 0.6), transparent 20%);
   }
-  .words {
-    display: grid;
-    gap: 14px;
-    justify-items: start;
-  }
-  .words > p {
-    max-width: 26em;
-  }
-  .inside {
-    display: grid;
-    grid-template-columns: repeat(2, auto);
-    justify-content: start;
-    gap: 12px 40px;
-    margin-top: 20px;
-  }
-  .inside dd {
-    margin: 0;
-  }
-  .words .actions {
-    margin-top: 10px;
-  }
-  .product {
-    display: grid;
-    justify-items: center;
-  }
-  .product :global(img) {
-    width: min(100%, 520px);
-    max-height: 52svh;
-    object-fit: contain;
-  }
-  .product.phone :global(img) {
-    width: auto;
-    height: min(66svh, 580px);
-    max-height: none;
-  }
-  .timeline {
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    scrollbar-width: none;
-    margin-inline: calc(-1 * var(--margin));
-    padding: 6px var(--margin);
-  }
-  .timeline button {
-    flex: 1 0 40px;
-    min-height: 44px;
-    padding: 0;
-    border: 0;
-    border-top: 3px solid var(--shape-2);
-    background: none;
-    text-align: left;
-    color: var(--muted);
-    cursor: pointer;
-  }
-  .timeline button.past,
-  .timeline button[aria-pressed='true'] {
-    border-color: var(--text);
-  }
-  .timeline button[aria-pressed='true'],
-  .timeline button:hover {
-    color: var(--text);
-  }
-
   .list li {
     display: grid;
     grid-template-columns: 1fr 2fr 2.4fr auto;
@@ -272,32 +181,17 @@ const factsOf = (item: Change) => {
     text-underline-offset: 4px;
   }
 
-  @media (max-width: 899px) {
-    .stage {
-      min-height: 0;
-    }
-    .year {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .product.phone :global(img) {
-      height: 420px;
-    }
-    /* on a phone the scene stands below the words */
+  /* the tall stage: the scene fills the part below the words */
+  @media (max-aspect-ratio: 145/100), (max-width: 999px) and (min-height: 560px) {
     .film {
-      position: relative;
-      z-index: 0;
-      order: 2;
-      aspect-ratio: 1 / 1.05;
-      margin-inline: calc(-1 * var(--margin));
-      overflow: hidden;
+      top: 42%;
     }
     .film :global(img),
     .film video {
       object-position: 72% 50%;
     }
     .film::after {
-      background:
-        linear-gradient(0deg, var(--page), transparent 16%), linear-gradient(var(--page), transparent 14%);
+      background: linear-gradient(0deg, rgb(12 12 13 / 0.94) 14%, transparent 34%), linear-gradient(var(--page), transparent 20%);
     }
     .scene::after {
       background: linear-gradient(rgb(12 12 13 / 0.88), rgb(12 12 13 / 0.62) 46%, transparent 62%, rgb(12 12 13 / 0.9));

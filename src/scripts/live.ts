@@ -39,10 +39,11 @@ const PRODUCTS: Record<string, () => Promise<StartProduct>> = {
   'duo-closed': async () => (await import('./three/duo')).startClosed,
   duo: async () => (await import('./three/duo')).start,
   airpods: async () => (await import('./three/airpods')).start,
+  model: async () => (await import('./products')).startModel,
 };
 
 /** load each live model once its part is about a screen away. Any trouble: the pictures simply stay */
-export function startLiveProducts(failed: () => void) {
+export function startLiveProducts(failed: () => void, which = 'main [data-live]') {
   if (!live.possible) return;
 
   async function startProduct(host: HTMLElement) {
@@ -68,7 +69,7 @@ export function startLiveProducts(failed: () => void) {
     },
     { rootMargin: '100% 0px' },
   );
-  const watchProducts = () => document.querySelectorAll('main [data-live]').forEach((host) => nearby.observe(host));
+  const watchProducts = () => document.querySelectorAll<HTMLElement>(which).forEach((host) => nearby.observe(host));
 
   // first the words and pictures, then the models
   if (document.readyState === 'complete') watchProducts();

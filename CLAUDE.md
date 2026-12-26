@@ -26,15 +26,17 @@ An unofficial study of Apple's products, made to learn frontend, UI and whitespa
 - Buttons, dropdowns, the Motion window, its switches and the lists of the comparison are shadcn components (`src/components/ui`), icons are from `lucide-react` (the owner's choice). They follow our tokens, never shadcn's own look: `src/styles/tailwind.css` ties its colours and corners to the ones in `global.css`. A link that looks like a button gets `buttonVariants()`. What needs React in the page is in `src/components/menus`; everything else stays Astro. Tailwind only reads those two folders, because `.hidden` means "only for screen readers" here.
 - In `cn()` give text a size like `text-[14px]`, not a name of our own: it takes an unknown name for a colour and drops the real one.
 - `src/layouts/Page.astro` is the frame of every page, and `src/components/site/` has its parts. `src/scripts/site.ts` does what moves or can be chosen, `src/styles/site.css` is what these pages share.
-- Every product has two histories. `history` has the year buttons and the list of what changed. The 3D one is `/#history` for the iPhone, and `[family]/3d` for the others: `Years3d.astro`, `scripts/years3d.ts` (the scroll) and `scripts/three/product.ts` (one model). It has the menu, the places and the Play button of the iPhone history. History is not in the menu of the main page: you reach it from each product (the owner's choice). Its models in `src/live/products` come from `apple-drafts/build_rest.py` (web) and `pack_web.py`.
+- Every product has two histories. `history` has the year buttons and the list of what changed. The 3D one is `/#history` for the iPhone, and `[family]/3d` for the others: `Years3d.astro`, `scripts/years3d.ts` (the scroll) and `scripts/three/product.ts` (one model). It has the menu, the places and the Play button of the iPhone history. History is not in the menu of the main page: you reach it from each product (the owner's choice). The models in `src/live/products` (every product, also all iPhones) come from `apple-drafts/build_rest.py` (web) and `pack_web.py`.
 - `src/data/ecosystem.json` and `src/assets/products/` come from `apple-drafts/site_data.py`, next to this folder. Never edit them by hand. The specifications of the Compare pages are in `apple-drafts/specs.py`, with their sources: a simplified view and a detailed one. A finished picture replaces a placeholder there by its name. `src/data/site.ts` is the way to them.
-- The 3D page, in `src/components/`: `Landing.astro` is the landing page, with `Story`, `Compare`, `HistoryDoor` (the iPhone years) and `ProductDoor` (the same for MacBook, AirPods, AirTag and iPod, from the first model on) as parts of their own. `Turntable.astro` is the box around every live product. `History.astro` is the history, and `Stage.astro` one year of it.
+- The main page, in `src/components/`: `Landing.astro`, with `Story` and `Compare` as parts of their own. It has no history blocks and no Buy or Learn more buttons, and Compare and History are not in its menu (the owner's choices). `Turntable.astro` is the box around every live product. `History.astro` is the 3D history of the iPhone, and `Stage.astro` one year of it.
+- On the overview and details pages every product turns by hand and changes colour: `Model3d.astro`, `menus/ColourPicker.tsx` and `scripts/products.ts`. The colours and the parts they paint are in `apple-drafts/colours.py`, with their sources. The AirTag and the iPods of the main page use the same models.
+- The product list in the header stays on the same page: from iPhone history to MacBook history.
 - `src/data/`: texts, lists of pictures, and `layout.ts` for the screen sizes that scripts and styles share.
-- `src/scripts/`: `main.ts` starts everything and switches between the views. `motion.ts` has every scroll movement, `settings.ts` the three switches, `history.ts` the pinned stage, `autoplay.ts` its Play button, `story.ts` the moving pictures, `scroll.ts` the mouse wheel, `live.ts` loads the live products.
+- `src/scripts/`: `main.ts` starts everything and switches between the views. `motion.ts` has every scroll movement, `settings.ts` the switches, `scrollbar.ts` our own scroll bar (it floats over the page and can be switched off), `history.ts` the pinned stage, `autoplay.ts` its Play button, `story.ts` the moving pictures, `scroll.ts` the mouse wheel, `live.ts` loads the live products.
 - `src/scripts/three/`:
   - Shared: `engine.ts` (the one renderer), `light.ts`, `models.ts` (loading), `materials.ts`, `stand.ts` (the camera), `show.ts` (its place in the page), `hand.ts` (dragging, keys, going back).
   - One file per product: `macbook`, `keyboard`, `iphone`, `lenses`, `duo`, `airpods`.
-  - The history: `history.ts` (from year to year), `historyPhone.ts` (one phone), `stage.ts` (where phones stand), `fold.ts` (the Duo).
+  - The history: `history.ts` (from year to year), `historyPhone.ts` (one phone), `stage.ts` (where phones stand).
 - `src/assets/`: finished pictures. `src/live/`: the 3D models, their screens and the story frames. Do not edit these by hand: the scripts in `tools` write them.
 - `tools/`: Python and Blender scripts that make the models and pictures. The site itself never uses them.
 
@@ -63,16 +65,15 @@ A new live product is one file in `scripts/three/`, a `<Turntable live="name">` 
 | Explore the full story | Nothing | Three series of pictures play, and play backwards when you scroll up. No video |
 | iPhone Duo, closed | Drag to turn it any way. Two colour dots for both Duos. Not shown on a phone | Nothing |
 | iPhone Duo, open | Drag sideways to fold it. Click or Enter shuts it and opens it again | Nothing |
-| History window | Choose one of nine years (radio buttons and CSS, no script). The whole window is a link to that year in the history. Pictures only | Nothing |
 | AirPods Pro 3 | Drag to turn them any way | They float apart, turn once around and settle |
 | Compare | Pictures only | Nothing |
 
 ### The history
 
-- Two parts: **Every year** (`#history`, or `#history/2012` for one year) has a stage for each iPhone from 2007 to 2026, and a quiet moment in 2011. It ends on its last stage: no lineup and no footer, as in every 3D history (the owner's choice). **Spin-offs** (`#spin-offs`) has the Duo on its own stage and the lineup of SE, e, mini, Air, Plus and Duo.
+- `#history`, or `#history/2012` for one year, has a stage for each iPhone from 2007 to 2026, and a quiet moment in 2011. It ends on its last stage, without a footer, as every 3D history (the owner's choice). There are no spin-offs: SE, mini, Plus, e, Air and Duo stand under the words of their year, in both histories.
+- The history and the 3D history of a product look the same, so nothing moves when you go from one to the other: `YearWords.astro` has the words and buttons of both, `src/styles/history.css` all places.
 - Scrolling through a year turns its phones a little. The address follows the year, so back and forward work.
 - Clicking a year, or the left and right arrow keys, jumps to it. The Play button goes from year to year with time to read.
-- The Duo opens while you scroll in, and folds by hand like on the landing page.
 - The quiet moment has no phone. Leave it still.
 
 ### For everyone
@@ -119,7 +120,7 @@ You only need this to change a product, a screen or a background.
 - The originals in full quality are in `apple-originals`, next to this folder. `tools/paths.py` knows where; set `APPLE_ORIGINALS` or `BLENDER` to use another place.
 - One picture is much quicker than all of them. Every script says at its top how to run it by itself. For example, one picture of the iPhone: `blender -b --factory-startup -P tools/models/render.py -- iphone iphone-back`, and then `python tools/make.py site`.
 - What to change: the colours of a product in `tools/colours`, its shape in `tools/models/<name>.py`, the angle of a picture in `tools/models/shots.py`, a stage in `tools/backgrounds/years_*.py`, where phones stand in `tools/history/scenes.html`.
-- `apple-originals` also has Resident Evil 4 art that belongs to Capcom. It must never get into the site: `site_pictures.py` uses our own village for 2023. The owner's own 2023 card with that art is `apple-drafts/private/2023.webp`: only `npm run dev` shows it (`astro.config.mjs`), a build shows our village.
+- `apple-originals` also has Resident Evil 4 art that belongs to Capcom. It must never get into the site: `site_pictures.py` uses our own village for 2023. The owner's own 2023 card with that art is `apple-drafts/private/2023.webp`: only `npm run dev` shows it (`astro.config.mjs`), a build shows our village. The 3D history gets its forest, phones and screen from the other `2023-*.webp` there.
 
 ## Done means
 

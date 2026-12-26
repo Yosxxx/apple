@@ -1,8 +1,9 @@
 // Nothing here moves when a page opens (the owner's choice): only the main page has movements.
 // What the pages of the products do: the phone menu, the switches, the choices above a list,
 // the stage of the history, comparing, and the iPhone that changes its design.
-import { startMenus } from './menu';
 import { motionIsOn, watchPage } from './page';
+import { live, startLiveProducts } from './live';
+import './scrollbar';
 import { startSmoothScroll } from './scroll';
 import { startSettings } from './settings';
 
@@ -11,9 +12,6 @@ const all = <T extends HTMLElement>(selector: string, inside: ParentNode = docum
 ];
 const press = (buttons: HTMLElement[], chosen: HTMLElement) =>
   buttons.forEach((button) => button.setAttribute('aria-pressed', String(button === chosen)));
-
-/* ---- the menu on a phone ---- */
-startMenus();
 
 /* ---- the choices above a list ---- */
 for (const group of all('[data-filter]')) {
@@ -36,7 +34,7 @@ if (stage) {
   const years = all('[data-year]', stage);
   const buttons = all('[data-go]', stage);
 
-  function show(year: string) {
+  function show(year: string, soft = true) {
     const index = years.findIndex((item) => item.dataset.year === year);
     if (index < 0) return;
     years.forEach((item, i) => (item.hidden = i !== index));
@@ -45,12 +43,11 @@ if (stage) {
       all<HTMLImageElement>('img', item).forEach((image) => (image.loading = 'eager'));
     playFilm();
     press(buttons, buttons[index]);
-    buttons.forEach((button, i) => button.classList.toggle('past', i < index));
-    const line = buttons[index].parentElement!;
-    line.scrollTo({
-      left: buttons[index].offsetLeft - line.clientWidth / 2,
-      behavior: motionIsOn() ? 'smooth' : 'instant',
-    });
+    buttons.forEach((button, i) => button.classList.toggle('passed', i <= index));
+    // on a phone the years slide along, as in the 3D history
+    const [line, first, chosen] = [buttons[0].closest('nav')!, buttons[0], buttons[index]];
+    const left = chosen.getBoundingClientRect().left - first.getBoundingClientRect().left;
+    line.scrollTo({ left, behavior: soft && motionIsOn() ? 'smooth' : 'instant' });
   }
   /** only the scene you see moves, and none of them with Motion off: then its picture stays */
   function playFilm() {
@@ -84,8 +81,8 @@ if (stage) {
     go(next.dataset.go!);
   });
   addEventListener('hashchange', () => show(location.hash.slice(1)));
-  show(stage.dataset.years!);
-  show(location.hash.slice(1));
+  show(stage.dataset.years!, false);
+  show(location.hash.slice(1), false);
 }
 
 /* ---- comparing ---- */
@@ -158,4 +155,7 @@ if (designs) {
 }
 
 startSettings(() => {});
+document.documentElement.dataset.live = live.possible ? 'yes' : 'no';
+// the stage of a 3D history starts its own (years3d.ts)
+startLiveProducts(() => (document.documentElement.dataset.live = 'no'), "[data-live='model']");
 startSmoothScroll();

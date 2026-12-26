@@ -65,8 +65,8 @@ function bringIn(section: HTMLElement) {
     if (products) rise([products], products);
   }
 
-  for (const item of section.querySelectorAll('.picker, .window')) rise([item], item);
-  for (const row of section.querySelectorAll(':scope > .columns, .door > ul'))
+  for (const item of section.querySelectorAll('.picker')) rise([item], item);
+  for (const row of section.querySelectorAll(':scope > .columns'))
     rise(row.children, row, { stagger: 0.06 });
   if (section.matches('.details')) rise(section.children, section, { stagger: 0.12 });
   for (const title of section.querySelectorAll(':scope > .headline, :scope > .big')) rise([title], title);
@@ -125,21 +125,6 @@ function growPicture(section: HTMLElement) {
   });
 }
 
-/* ---- the history: only the lineup of the spin-offs. The stages have their own way (history.ts) ---- */
-function moveHistory() {
-  const lineup = document.querySelector(`#view-history [data-part='${root.dataset.part}'] .lineup`);
-  if (!lineup) return; // only the spin-offs have one
-  const head = lineup.querySelector('.head')!;
-  const [words, buttons] = head.children;
-  rise([...words.children, buttons], head);
-
-  for (const text of lineup.querySelectorAll('.family > h3, .family > p')) rise([text], text);
-  for (const phone of lineup.querySelectorAll('li')) {
-    const fromLeft = phone.getBoundingClientRect().left / innerWidth; // so a row runs from left to right
-    rise([phone], phone, { delay: fromLeft * 0.4 });
-  }
-}
-
 /* ---- putting it on the page ---- */
 let movements: gsap.Context | undefined;
 
@@ -150,7 +135,8 @@ export function setMovement() {
   resetScrolled();
   root.dataset.live = live.possible ? 'yes' : 'no';
 
-  if (motionIsOn()) movements = gsap.context(root.dataset.view === 'home' ? moveLandingPage : moveHistory);
+  // the history has its own way (history.ts)
+  if (motionIsOn() && root.dataset.view === 'home') movements = gsap.context(moveLandingPage);
   ScrollTrigger.refresh();
   Object.values(redraw).forEach((draw) => draw());
 }

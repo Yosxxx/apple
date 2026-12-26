@@ -1,5 +1,5 @@
-// The three switches of the Motion panel (components/menus/MotionSwitches.tsx). Each is a data attribute of <html>.
-export type Setting = 'motion' | 'replay' | 'smooth';
+// The switches of the Motion panel (components/menus/MotionSwitches.tsx). Each is a data attribute of <html>.
+export type Setting = 'motion' | 'replay' | 'smooth' | 'scrollbar';
 
 export const isOn = (name: Setting) => document.documentElement.dataset[name] !== 'off';
 
@@ -25,7 +25,7 @@ export function changeSetting(name: Setting, on: boolean) {
 
 export function watchSettings(changed: () => void) {
   const observer = new MutationObserver(changed);
-  observer.observe(document.documentElement, { attributeFilter: ['data-motion', 'data-replay', 'data-smooth'] });
+  observer.observe(document.documentElement, { attributeFilter: ['data-motion', 'data-replay', 'data-smooth', 'data-scrollbar'] });
   return () => observer.disconnect();
 }
 
@@ -35,7 +35,8 @@ export function startSettings(changed: () => void) {
   // the owner's choice: everything is on at first
   write('replay', remembered('replay') !== 'off');
   write('smooth', remembered('smooth') !== 'off');
+  write('scrollbar', remembered('scrollbar') !== 'off');
   document.addEventListener('setting', (event) => {
-    if ((event as CustomEvent<Setting>).detail !== 'smooth') changed();
+    if (['motion', 'replay'].includes((event as CustomEvent<Setting>).detail)) changed();
   });
 }

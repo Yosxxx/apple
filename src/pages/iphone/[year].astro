@@ -1,7 +1,9 @@
 ---
 // One release: every iPhone of that year beside each other
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { buttonVariants } from '@/components/ui/button';
-import Picture from '../../components/site/Picture.astro';
+import ColourPicker from '../../components/menus/ColourPicker';
+import Model3d from '../../components/site/Model3d.astro';
 import { families, type Year } from '../../data/site';
 import Page from '../../layouts/Page.astro';
 
@@ -33,14 +35,11 @@ const facts = Object.keys(models[0].facts);
   <section class="part" aria-label="Models">
     <ul class="lineup" style={`--count:${models.length}`}>
       {models.map((model) => (
-        <li>
-          <Picture src={model.image} alt="" first />
+        <li id={model.id} data-coloured>
+          <Model3d family="iphone" image={model.image} name={model.name} first />
           <h2 class="title">{model.name}</h2>
-          {!!model.colours?.length && (
-            <div class="colours">
-              <div class="dots" aria-hidden="true">{model.colours.map((c) => <span class="dot" style={`--dot:${c.hex}`}></span>)}</div>
-              <p class="caption muted">{model.colours.map((c) => c.name).join(', ')}</p>
-            </div>
+          {(model.colours?.length ?? 0) > 1 && (
+            <div class="colours"><ColourPicker label={`Colour of the ${model.name}`} colours={model.colours!} align="start" client:load /></div>
           )}
           <dl>
             {facts.map((fact) => <div><dt class="caption muted">{fact}</dt><dd class="label">{model.facts[fact]}</dd></div>)}
@@ -60,8 +59,8 @@ const facts = Object.keys(models[0].facts);
 
   <nav class="part" aria-label="Other years">
     <div class="line label">
-      {older ? <a href={`/iphone/${older.year}/`}><span aria-hidden="true">←</span> {older.title}</a> : <span></span>}
-      {newer && <a href={`/iphone/${newer.year}/`}>{newer.title} <span aria-hidden="true">→</span></a>}
+      {older ? <a href={`/iphone/${older.year}/`}><ArrowLeft className="arrow-icon" aria-hidden="true" /> {older.title}</a> : <span></span>}
+      {newer && <a href={`/iphone/${newer.year}/`}>{newer.title} <ArrowRight className="arrow-icon" aria-hidden="true" /></a>}
     </div>
   </nav>
 </Page>
@@ -75,13 +74,16 @@ const facts = Object.keys(models[0].facts);
   }
   /* the names, colours and facts of all phones stay on the same lines */
   li {
+    scroll-margin-top: 24px;
     display: grid;
     grid-template-rows: subgrid;
     grid-row: span 4;
     gap: 14px;
   }
-  li :global(img) {
+  li :global(.model) {
     justify-self: center;
+  }
+  li :global(img) {
     width: auto;
     max-width: 112%;
     height: calc(440px + 60 * var(--t));
@@ -95,11 +97,6 @@ const facts = Object.keys(models[0].facts);
     display: grid;
     grid-row: 3;
     align-content: start;
-    gap: 10px;
-  }
-  .dots {
-    display: flex;
-    gap: 10px;
   }
   dl {
     grid-row: 4;

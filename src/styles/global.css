@@ -167,6 +167,35 @@ fieldset {
   }
 }
 
+/* our own bar, over the page (scripts/scrollbar.ts) */
+.own-scrollbar {
+  scrollbar-width: none;
+}
+.own-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar {
+  position: fixed;
+  z-index: 100;
+  inset: 0 0 0 auto;
+  width: 14px;
+  touch-action: none;
+}
+[data-scrollbar='off'] .scrollbar {
+  display: none;
+}
+.scrollbar > div {
+  width: 6px;
+  margin-left: 4px;
+  border-radius: 3px;
+  background: var(--shape-3);
+  opacity: 0.8;
+}
+.scrollbar:is(:hover, .held) > div {
+  background: var(--muted);
+  opacity: 1;
+}
+
 /* ---- text ---- */
 .display,
 .headline,
@@ -204,6 +233,13 @@ fieldset {
   text-wrap: pretty;
 }
 
+/* an arrow of Lucide between words */
+.arrow-icon {
+  display: inline-block;
+  width: 1.05em;
+  height: 1.05em;
+  vertical-align: -0.16em;
+}
 .actions {
   display: flex;
   flex-wrap: wrap;

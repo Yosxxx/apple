@@ -87,7 +87,7 @@ export function startAutoplay({ button, lastStage, placeOfScroll, scrollOf, isQu
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) stop();
   });
-  watchPage(['data-view', 'data-part'], () => {
+  watchPage(['data-view'], () => {
     if (!isVisible()) stop();
   });
 }

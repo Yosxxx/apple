@@ -1,11 +1,9 @@
 ---
 // The one row on top of every product page, also of the 3D histories: a breadcrumb on the left, the pages of the product on the right.
 // The product in the breadcrumb opens a list of all products. On a phone everything is behind Menu
-import { buttonVariants } from '@/components/ui/button';
-import { cn } from 'cn';
-import { PRODUCTS, families, pageOf, type FamilyId } from '../../data/site';
+import { families, pageOf, type FamilyId } from '../../data/site';
 import MotionMenu from '../menus/MotionMenu';
-import MotionSwitches from '../menus/MotionSwitches';
+import PhoneMenu from '../menus/PhoneMenu';
 import ProductMenu from '../menus/ProductMenu';
 
 interface Props {
@@ -14,23 +12,29 @@ interface Props {
   page?: string;
   /** where you are inside that page: a model, or a year */
   crumb?: string;
-  /** over a 3D history: it always stays in view */
-  stage?: boolean;
+  /** over a history: the stage begins behind it. In a 3D history it always stays in view */
+  over?: 'history' | '3d';
 }
-const { family, page, stage = false } = Astro.props;
+const { family, page, over } = Astro.props;
 const { crumb = page === 'Overview' ? undefined : page } = Astro.props;
 const { name, menu } = families[family];
+// another product opens on the same page, if it has that page
+const FAMILIES: FamilyId[] = ['macbook', 'iphone', 'airpods', 'airtag', 'ipod'];
+const products = FAMILIES.map((id) => {
+  const same = page && families[id].menu.includes(page) ? page : 'Overview';
+  return { name: families[id].name, to: over !== '3d' ? pageOf(id, same) : id === 'iphone' ? '/#history' : `/${id}/3d/` };
+});
 const isHere = (item: string) => (item === page ? (crumb && crumb !== page ? 'true' : 'page') : undefined);
 ---
-<header class:list={['nav', { stage }]}>
+<header class:list={['nav', over && 'over', over === '3d' && 'stage']}>
   <nav class="crumbs label" aria-label="Breadcrumb">
     <a href="/">Apple</a>
     <span class="slash" aria-hidden="true">/</span>
-    <ProductMenu name={name} products={PRODUCTS} client:load />
+    <ProductMenu name={name} products={products} client:load />
     {crumb && (
       <>
         <span class="slash" aria-hidden="true">/</span>
-        <span class="muted here" aria-current="page" data-crumb>{crumb}</span>
+        <span class="muted here" aria-current="page">{crumb}</span>
       </>
     )}
   </nav>
@@ -40,26 +44,17 @@ const isHere = (item: string) => (item === page ? (crumb && crumb !== page ? 'tr
     </ul>
   </nav>
   <div class="open-motion"><MotionMenu client:load /></div>
-  <button class={cn(buttonVariants({ variant: 'text', size: 'caption' }), 'open-menu')} type="button" data-menu-open aria-haspopup="dialog">Menu</button>
+  <div class="open-menu">
+    <PhoneMenu
+      links={menu.map((item) => ({ name: item, to: pageOf(family, item), current: !!isHere(item) }))}
+      others={products.map((p) => ({ ...p, current: p.name === name }))}
+      client:load
+    />
+  </div>
 </header>
 
-<dialog class="menu" data-menu aria-label="Menu">
-  <div class="bar">
-    <a class="label" href="/">Apple</a>
-    <button class={buttonVariants({ variant: 'text', size: 'caption' })} type="button" data-menu-close>Close</button>
-  </div>
-  <ul class="big-links" aria-label={name}>
-    {menu.map((item) => <li><a class="headline" href={pageOf(family, item)} aria-current={isHere(item)}>{item}</a></li>)}
-  </ul>
-  <ul class="others label" aria-label="Products">
-    {PRODUCTS.map((p) => <li><a href={p.to} aria-current={p.name === name ? 'true' : undefined}>{p.name}</a></li>)}
-  </ul>
-  <div class="switches"><MotionSwitches client:idle /></div>
-</dialog>
-
 <style>
-  .nav,
-  .bar {
+  .nav {
     display: flex;
     align-items: center;
     height: 64px;
@@ -69,17 +64,17 @@ const isHere = (item: string) => (item === page ? (crumb && crumb !== page ? 'tr
     position: relative;
     gap: clamp(16px, 2.2vw, 32px);
   }
-  .stage {
-    position: fixed;
+  .over {
+    position: absolute;
     z-index: 20;
     inset: 0 0 auto;
+  }
+  .stage {
+    position: fixed;
   }
   /* the main page has its own menu */
   :global([data-view='home']) .stage {
     display: none;
-  }
-  .bar {
-    justify-content: space-between;
   }
 
   /* ---- where you are ---- */
@@ -90,8 +85,7 @@ const isHere = (item: string) => (item === page ? (crumb && crumb !== page ? 'tr
     min-width: 0;
     margin-right: auto;
   }
-  .crumbs a,
-  .bar a {
+  .crumbs a {
     display: flex;
     align-items: center;
     min-height: 44px;
@@ -129,48 +123,6 @@ const isHere = (item: string) => (item === page ? (crumb && crumb !== page ? 'tr
 
   .open-menu {
     display: none;
-  }
-
-  /* ---- the menu on a phone ---- */
-  .menu {
-    width: 100%;
-    height: 100dvh;
-    max-width: none;
-    max-height: none;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    overflow-y: auto;
-    background: var(--page);
-    color: var(--text);
-  }
-  .switches {
-    padding: 0 var(--margin) 24px;
-  }
-  .big-links {
-    display: grid;
-    gap: 20px;
-    padding: 32px var(--margin);
-  }
-  .big-links a {
-    display: inline-block;
-  }
-  .others {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 24px;
-    margin: 0 var(--margin) 24px;
-    padding: 16px 0;
-    border-block: 1px solid var(--hairline);
-  }
-  .others a {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-    color: var(--muted);
-  }
-  .others a[aria-current] {
-    color: var(--text);
   }
 
   @media (max-width: 899px) {

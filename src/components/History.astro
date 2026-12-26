@@ -2,21 +2,17 @@
 import { buttonVariants } from '@/components/ui/button';
 import { Pause, Play } from 'lucide-react';
 import { cn } from 'cn';
-import { FAMILIES } from '../data/phones';
 import stages from '../data/stages.json';
-import HistoryTabs from './HistoryTabs.astro';
-import PhoneCard from './PhoneCard.astro';
 import Stage from './Stage.astro';
 
 const years = stages.filter((stage) => stage.id !== 'duo');
-const duo = stages.find((stage) => stage.id === 'duo')!;
 // the quiet moment has no year of its own
 const timeline = years.map((stage, index) => ({ ...stage, index })).filter((stage) => stage.id !== 'pause');
 ---
 <main id="view-history" class="dark">
   <h1 class="hidden">iPhone history</h1>
 
-  <div data-part="years">
+  <div>
     <div class="track" style={`--stops:${years.length}`} data-track>
       <div class="frame">
         {years.map((stage) => <Stage stage={stage} title="From the first iPhone to today" />)}
@@ -25,7 +21,7 @@ const timeline = years.map((stage, index) => ({ ...stage, index })).filter((stag
           <Pause className="to-pause" aria-hidden="true" />
           <b>Play</b>
         </button>
-        <nav class="timeline caption" aria-label="Years">
+        <nav class="timeline stage-years caption" aria-label="Years">
           <ol>
             {timeline.map((stage) => <li><a href={`#history/${stage.id}`} data-stop={stage.index}>{stage.year}</a></li>)}
           </ol>
@@ -34,42 +30,12 @@ const timeline = years.map((stage, index) => ({ ...stage, index })).filter((stag
     </div>
   </div>
 
-  <div data-part="spin">
-    <div class="fold" data-fold>
-      <Stage stage={duo} title="The spin-offs">
-        <div class="tabs"><HistoryTabs current="spin-offs" /></div>
-      </Stage>
-    </div>
-
-    <section class="lineup">
-      <div class="head">
-        <div>
-          <h2 class="headline">The spin-offs</h2>
-          <p class="muted">Smaller, bigger, thinner or folding. Sixteen phones, all at the same scale.</p>
-        </div>
-        <HistoryTabs current="spin-offs" />
-      </div>
-      <div class="families">
-        {FAMILIES.map((family) => (
-          <section class="family">
-            <h3 class="title">{family.name}</h3>
-            <p class="muted">{family.text}</p>
-            <ul>{family.phones.map((phone) => <li><PhoneCard phone={phone} /></li>)}</ul>
-          </section>
-        ))}
-      </div>
-    </section>
-  </div>
 </main>
 
 <style>
   main {
     background: var(--page-alt);
     color: var(--text);
-  }
-  :global(.js[data-part='years']) [data-part='spin'],
-  :global(.js[data-part='spin']) [data-part='years'] {
-    display: none;
   }
 
   /* ---- the stages. With JavaScript they share one pinned frame and fade into each other while you scroll; without it they simply follow each other ---- */
@@ -110,62 +76,6 @@ const timeline = years.map((stage, index) => ({ ...stage, index })).filter((stag
     visibility: visible;
   }
 
-  /* ---- the folding phone gets a longer way, so it can open while you scroll ---- */
-  :global(.js[data-motion='on'][data-live='yes']) .fold {
-    height: calc(100svh + var(--stage-height));
-  }
-  :global(.js[data-motion='on'][data-live='yes']) .fold :global(.stage) {
-    position: sticky;
-    top: 0;
-  }
-  .fold :global(.live) {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-    transition: opacity 0.3s;
-    pointer-events: none;
-  }
-  /* the words on the left stay free to select */
-  .fold :global(.floor.on) {
-    clip-path: inset(0 0 0 43%);
-    touch-action: pan-y;
-    cursor: grab;
-    user-select: none;
-    -webkit-user-select: none;
-  }
-  .fold :global(.floor.held) {
-    cursor: grabbing;
-  }
-  .fold :global(.floor.on .live) {
-    opacity: 1;
-  }
-  .fold :global(.floor.on img) {
-    opacity: 0;
-    transition: opacity 0s 0.3s;
-  }
-  .fold :global(.floor.steady :is(img, .live)) {
-    transition: none;
-  }
-  .fold :global(.floor.rest .live) {
-    opacity: 0;
-  }
-  .fold :global(.floor.rest img) {
-    opacity: 1;
-    transition: none;
-  }
-  .fold :global(.floor:focus-visible) {
-    outline: 2px solid #fff;
-    outline-offset: -12px;
-  }
-  .tabs {
-    position: absolute;
-    z-index: 5;
-    left: var(--margin);
-    bottom: 6.2%;
-  }
-
   /* ---- the Play button ---- */
   .play {
     position: absolute;
@@ -192,120 +102,11 @@ const timeline = years.map((stage, index) => ({ ...stage, index })).filter((stag
     display: block;
   }
 
-  /* ---- the timeline ---- */
-  .timeline {
-    position: absolute;
-    z-index: 5;
-    left: var(--margin);
-    right: var(--margin);
-    bottom: 6.2%;
-  }
-  .timeline ol {
-    display: flex;
-    gap: 8px;
-  }
-  .timeline li {
-    flex: 1;
-    min-width: 0;
-  }
-  .timeline a {
-    display: block;
-    height: 44px;
-    color: var(--muted);
-  }
-  .timeline a::before {
-    content: '';
-    display: block;
-    height: 3px;
-    margin-bottom: 12px;
-    border-radius: 2px;
-    background: var(--shape-2);
-  }
-  .timeline a:hover,
-  .timeline a[aria-current] {
-    color: var(--text);
-  }
-  .timeline a:global(.passed)::before {
-    background: var(--text);
-  }
-  :global(html:not(.js)) :is(.play, .timeline) {
+  :global(html:not(.js)) .play {
     display: none;
   }
 
-  /* ---- the spin-offs, all at one scale ---- */
-  .lineup {
-    padding: var(--s160) var(--margin);
-  }
-  .head {
-    display: flex;
-    justify-content: space-between;
-    align-items: start;
-    gap: 24px 40px;
-    margin-bottom: var(--s64);
-  }
-  .head > div:first-child {
-    display: grid;
-    gap: 16px;
-  }
-  .head :global(.actions) {
-    padding-top: 8px;
-  }
-  .family ul {
-    --phone: 0.82px;
-  }
-  .families {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 96px 40px;
-  }
-  .family {
-    display: flex;
-    flex-direction: column;
-  }
-  .family h3 {
-    margin-bottom: 4px;
-  }
-  .family ul {
-    flex: 1;
-    display: flex;
-    align-items: end;
-    gap: 10px;
-    margin-top: 32px;
-  }
-  .family li {
-    min-width: 110px;
-  }
-
-  @media (max-width: 1199px) {
-    .families {
-      justify-content: start;
-    }
-    .family ul {
-      flex-wrap: wrap;
-    }
-  }
-  /* the tall stage (TALL_STAGE in data/layout.ts), and a phone held sideways: the years are a strip that slides along */
-  @media (max-aspect-ratio: 145/100), (max-width: 999px) {
-    .timeline {
-      left: 0;
-      right: 0;
-      overflow-x: auto;
-      scrollbar-width: none;
-      mask: linear-gradient(90deg, transparent, #000 15% 85%, transparent);
-    }
-    .timeline ol {
-      width: max-content;
-      padding-inline: calc(50vw - 24px);
-    }
-    .timeline li {
-      flex: 0 0 48px;
-    }
-  }
   @media (max-aspect-ratio: 145/100), (max-width: 999px) and (min-height: 560px) {
-    .fold :global(.floor.on) {
-      clip-path: inset(36% 0 0 0);
-    }
     .play {
       top: calc(10.4% - 10px);
     }
@@ -317,9 +118,6 @@ const timeline = years.map((stage, index) => ({ ...stage, index })).filter((stag
       right: auto;
       left: var(--margin);
       bottom: 56px;
-    }
-    .timeline {
-      bottom: 0;
     }
   }
   @media (max-width: 699px) {

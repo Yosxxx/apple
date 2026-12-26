@@ -159,7 +159,7 @@ export function show(product: Product): Shown {
   function watch() {
     redraw[name] = draw;
     new ResizeObserver(measureAndDraw).observe(host);
-    watchPage(['data-motion', 'data-view', 'data-part'], measureAndDraw);
+    watchPage(['data-motion', 'data-view'], measureAndDraw);
 
     const nearby = new IntersectionObserver(
       ([entry]) => {
