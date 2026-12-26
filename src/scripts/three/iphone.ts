@@ -1,7 +1,7 @@
 // The iPhone 18 Pro of the landing page: the front on the left, the back on the right. You turn each of them by hand.
 import { Box3, MeshPhysicalMaterial } from 'three';
-import lensFile from '../../live/shared/lenses.webp?url';
-import { bareScreen, FINISHES, modelFile } from './files';
+import lensFile from '../../assets/shared/lenses.webp?url';
+import { FINISHES, modelFile, screenFile } from './files';
 import { turnFreely } from './hand';
 import {
   collectMaterials,
@@ -19,7 +19,7 @@ import { colourDots, lookInside, show, spaceBeside } from './show';
 import { Stand } from './stand';
 
 const finishes = FINISHES.iphone;
-const screenOf = (finish: number) => sharedPicture(bareScreen(finishes[finish].screens[0]));
+const screenOf = (finish: number) => sharedPicture(screenFile(finishes[finish].screens[0]));
 const coloursOf = (finish: number) => partColours(finishes[finish].parts);
 
 /** the height of the phone, in metres */

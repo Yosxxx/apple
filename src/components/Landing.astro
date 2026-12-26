@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import { picture } from '../data/pictures';
 import { spaceOf } from '../data/space';
 import Compare from './Compare.astro';
-import colours from '../live/colours/iphone.json';
+import colours from '../assets/colours/iphone.json';
 import DuoPair from './DuoPair.astro';
 import Finishes from './Finishes.astro';
 import Story from './Story.astro';
@@ -34,7 +34,7 @@ const turns = async (family: string, model: string, name: string, image: string)
   'data-family': family,
   'data-model': model,
   'data-name': name,
-  'data-space': (await spaceOf(`product/${image}`)).zoom.toFixed(3),
+  'data-space': (await spaceOf(`main-page/${image}`)).zoom.toFixed(3),
 });
 const airtag = await turns('airtag', 'airtag-2', 'AirTag', 'airtag');
 const ipodTurns = await Promise.all(ipods.map((ipod) => turns('ipod', ipod.model, ipod.name, ipod.image)));
@@ -47,7 +47,7 @@ const ipodTurns = await Promise.all(ipods.map((ipod) => turns('ipod', ipod.model
     </div>
     <Turntable class="macbook" live="macbook">
       <Image
-        src={picture('product/macbook-front')}
+        src={picture('main-page/macbook-front')}
         alt="Silver laptop, open, with glowing blue ribbons on its screen"
         widths={[700, 960, 1760]}
         sizes="(min-width: 1020px) 880px, 86vw"
@@ -64,7 +64,7 @@ const ipodTurns = await Promise.all(ipods.map((ipod) => turns('ipod', ipod.model
     </div>
     <Turntable class="board" live="keyboard">
       <Image
-        src={picture('product/macbook-keyboard')}
+        src={picture('main-page/macbook-keyboard')}
         alt="The keyboard from above, with the trackpad below it and speakers on both sides"
         widths={[700, 1300, 2528]}
         sizes="(min-width: 1210px) 1080px, 89vw"
@@ -83,7 +83,7 @@ const ipodTurns = await Promise.all(ipods.map((ipod) => turns('ipod', ipod.model
           {iphone.map((finish) => (
             <div data-finish={finish.id}>
               <Image
-                src={picture(`product/iphone-${side}${finish.file}`)}
+                src={picture(`main-page/iphone-${side}${finish.file}`)}
                 alt={
                   side === 'front'
                     ? `${finish.name} iPhone, front, with glowing ribbons on its screen`
@@ -109,7 +109,7 @@ const ipodTurns = await Promise.all(ipods.map((ipod) => turns('ipod', ipod.model
     </div>
     <Turntable class="close" live="lens">
       <Image
-        src={picture('product/iphone-back')}
+        src={picture('main-page/iphone-back')}
         alt="Close view of the three lenses"
         widths={[870, 1582]}
         sizes="(min-width: 640px) 672px, 111vw"
@@ -136,7 +136,7 @@ const ipodTurns = await Promise.all(ipods.map((ipod) => turns('ipod', ipod.model
     </div>
     <Turntable class="pods" live="airpods">
       <Image
-        src={picture('product/airpods-pair')}
+        src={picture('main-page/airpods-pair')}
         alt="A pair of white wireless earbuds with soft tips"
         widths={[572, 1144]}
         sizes="(min-width: 900px) 486px, 400px"
@@ -161,7 +161,7 @@ const ipodTurns = await Promise.all(ipods.map((ipod) => turns('ipod', ipod.model
     </div>
     <Turntable class="tag" {...airtag}>
       <Image
-        src={picture('product/airtag')}
+        src={picture('main-page/airtag')}
         alt="A round white tag with a polished steel front"
         widths={[400, 800, 1180]}
         sizes="(min-width: 900px) 400px, 300px"
@@ -178,7 +178,7 @@ const ipodTurns = await Promise.all(ipods.map((ipod) => turns('ipod', ipod.model
       {ipods.map((ipod, i) => (
         <li>
           <Turntable class="pod" {...ipodTurns[i]}><Image
-            src={picture(`product/${ipod.image}`)}
+            src={picture(`main-page/${ipod.image}`)}
             alt=""
             widths={[ipod.width, ipod.width * 2]}
             sizes={`${ipod.width}px`}

@@ -13,8 +13,8 @@ import {
   type Texture,
 } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import data from '../../live/history.json';
-import lensFile from '../../live/shared/lenses.webp?url';
+import data from '../../assets/history.json';
+import lensFile from '../../assets/shared/lenses.webp?url';
 import { engine } from './engine';
 import { aboutModel, modelFile, screenFile } from './files';
 import { collectMaterials, fitLenses, lightScreen, phoneMaterial, type Materials } from './materials';

@@ -10,14 +10,14 @@ interface Space {
   x: number;
   y: number;
 }
-/** key: of a picture in assets/products, or with a folder of its own, like product/airtag */
+/** key: of a picture in assets/products, or with a folder of its own, like main-page/airtag */
 export function spaceOf(key: string) {
   if (!known.has(key)) known.set(key, measure(key));
   return known.get(key)!;
 }
 
 async function measure(key: string): Promise<Space> {
-  const file = sharp(`src/assets/${key.startsWith('product/') ? key : `products/${key}`}.webp`).ensureAlpha().extractChannel(3).raw();
+  const file = sharp(`src/assets/${key.startsWith('main-page/') ? key : `products/${key}`}.webp`).ensureAlpha().extractChannel(3).raw();
   const { data, info } = await file.toBuffer({ resolveWithObject: true });
   const { width, height } = info;
   let [left, top, right, bottom] = [width, height, 0, 0];

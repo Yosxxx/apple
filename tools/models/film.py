@@ -1,7 +1,7 @@
 """The three moving pictures of "Explore the full story" on the landing page: past the lenses, along the metal side, and round to the screen. They follow the scroll.
 
 Usage: blender -b --factory-startup -P film.py -- FOLDER [first-last] [step]     renders the frames that are not there yet, as PNG without a background
-Then: python film.py FOLDER       lays them on a dark glow and writes the three series to src/live/story, and one still of each for the page without movement
+Then: python film.py FOLDER       lays them on a dark glow and writes the three series to src/assets/story, and one still of each for the page without movement
 """
 import math, pathlib, subprocess, sys
 sys.dont_write_bytecode = True
@@ -44,10 +44,10 @@ if "--" not in sys.argv:                                    # normal Python: the
         name, shot_, k, step, box, width, still = job
         im = on_glow(shot_ * LONG + k * step)
         im = im.crop(box) if box else im
-        out = SITE / f"src/live/story/{name}/{k:02}.webp"; out.parent.mkdir(parents=True, exist_ok=True)
+        out = SITE / f"src/assets/story/{name}/{k:02}.webp"; out.parent.mkdir(parents=True, exist_ok=True)
         im.resize((width, round(im.height * width / im.width)), Image.LANCZOS).save(out, quality=82, method=6)
         if k * step == still:
-            im.save(SITE / f"src/assets/product/story-{name}.webp", quality=88, method=6)
+            im.save(SITE / f"src/assets/main-page/story-{name}.webp", quality=88, method=6)
         return out.stat().st_size
     jobs = [(name, n, k, step, box, width, still) for name, n, step, box, width, still in (("lenses", 0, 1, small, 1120, 40), ("side", 1, 1, small, 1120, 60), ("phone", 2, 1, None, 1920, 52)) for k in range(LONG // step)]
     with ThreadPoolExecutor(6) as pool:

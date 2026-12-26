@@ -1,4 +1,4 @@
-// A product with a 3D model from live/models that you turn by hand: on the overview and details pages, and on the main page.
+// A product with a 3D model from assets/models that you turn by hand: on the overview and details pages, and on the main page.
 // It takes the colour that is chosen in the same [data-coloured] part of the page, with the wallpaper that belongs to it
 import type { Finish } from './three/product';
 

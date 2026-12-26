@@ -12,7 +12,7 @@ import {
   type Object3D,
 } from 'three';
 import gsap from 'gsap';
-import layout from '../../live/shared/keyboard.json';
+import layout from '../../assets/shared/keyboard.json';
 import { dialogIsOpen, motionIsOn } from '../page';
 import { modelFile } from './files';
 import { loadPicture, sharedModel } from './models';

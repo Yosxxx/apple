@@ -2,8 +2,8 @@ import { existsSync } from 'node:fs';
 import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
 
-// every picture in src/assets, by its name: picture('product/iphone-back')
-const files = import.meta.glob<{ default: ImageMetadata }>('../assets/**/*.webp', { eager: true });
+// the pictures of the main page and the history, by their name: picture('main-page/iphone-back')
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/{main-page,stage,pose}/*.webp', { eager: true });
 
 export function picture(name: string): ImageMetadata {
   const file = files[`../assets/${name}.webp`];

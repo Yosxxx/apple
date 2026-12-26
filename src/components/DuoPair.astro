@@ -3,7 +3,7 @@
 // It stands in a <section>: the colour dots belong to the products in the same section
 import { Image } from 'astro:assets';
 import { picture } from '../data/pictures';
-import colours from '../live/colours/duo.json';
+import colours from '../assets/colours/duo.json';
 import Finishes from './Finishes.astro';
 import Turntable from './Turntable.astro';
 
@@ -18,7 +18,7 @@ const duo = [
     {duo.map((finish) => (
       <div data-finish={finish.id}>
         <Image
-          src={picture(`product/duo-back${finish.file}`)}
+          src={picture(`main-page/duo-back${finish.file}`)}
           alt={`${finish.name} folding phone, closed, with two cameras side by side`}
           widths={[324, 648]}
           sizes="275px"
@@ -30,7 +30,7 @@ const duo = [
     {duo.map((finish) => (
       <div data-finish={finish.id}>
         <Image
-          src={picture(`product/duo-open${finish.file}`)}
+          src={picture(`main-page/duo-open${finish.file}`)}
           alt={`${finish.name} folding phone, half open like a book, with ${finish.screen} on its big inner screen`}
           widths={[684, 1248]}
           sizes="(min-width: 900px) 530px, 88vw"

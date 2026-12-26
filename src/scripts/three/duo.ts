@@ -1,8 +1,8 @@
 // The iPhone Duo. The closed phone on the left is turned freely, and does not fold.
 // The open one on the right only folds: drag it, or click to shut it and to open it again.
-import lensFile from '../../live/shared/lenses.webp?url';
+import lensFile from '../../assets/shared/lenses.webp?url';
 import { clamp, lerp, smooth } from '../math';
-import { bareScreen, FINISHES, modelFile } from './files';
+import { FINISHES, modelFile, screenFile } from './files';
 import { slideByHand, softNumber, turnFreely } from './hand';
 import {
   collectMaterials,
@@ -32,7 +32,7 @@ export const yawOf = (fold: number) => 0.16 + fold / 2 - 1.31 * smooth((fold - 1
 const finishes = FINISHES.duo;
 /** the two screens of a finish, inside and outside: the desert by day or by night */
 const picturesOf = (finish: number) =>
-  Promise.all(finishes[finish].screens.map((file) => sharedPicture(bareScreen(file))));
+  Promise.all(finishes[finish].screens.map((file) => sharedPicture(screenFile(file))));
 const coloursOf = (finish: number) => partColours(finishes[finish].parts);
 
 /** the phone itself, in one of its finishes, and how to fold it */
@@ -137,7 +137,7 @@ export async function startClosed(host: HTMLElement) {
   const { phone, materials, changeFinish, foldTo } = await createDuo(dots.chosen());
   foldTo(SHUT);
   const stand = new Stand(phone, 1.2);
-  stand.pose(0.42, 0.04); // as in its picture (assets/product/duo-back)
+  stand.pose(0.42, 0.04); // as in its picture (assets/main-page/duo-back)
   const design = stand.fit(1000, 1360);
   stand.loosen([phone]);
 

@@ -12,7 +12,6 @@ from PIL import Image
 
 STILLS, BACK, OUT = ORIGINALS / "stills", ORIGINALS / "backgrounds", SITE / "src/assets"
 YEARS = [str(y) for y in range(2007, 2027)]
-SIDE = ["se-2016", "se-2020", "se-2022", "e-2025", "e-2026", "mini-2020", "mini-2021", "air-2025", "plus-2014", "plus-2015", "plus-2016", "plus-2017", "plus-2022", "plus-2023", "plus-2024", "duo-2026"]
 only = sys.argv[1:]
 wanted = lambda name: not only or any(o in name for o in only)
 
@@ -58,10 +57,9 @@ def painted(folder):
     Image.Image.crop = crop; pathlib.Path.read_text = read
     return [(folder / f"{n}.jpg", f"stage/{n}", 84, False) for n in ("2023-wide", "2023-tall", "pause-wide", "pause-tall") if (folder / f"{n}.jpg").exists()]
 
-jobs = [(STILLS / f"{n}.png", f"product/{n}", 90, False) for n in ["macbook-front", "macbook-keyboard", "airpods-pair", "duo-back", "duo-back-night", "duo-open", "duo-open-night"] + [f"iphone-{side}{c}" for side in ("back", "front") for c in ("", "-black", "-silver", "-glacier")]]
-jobs += [(STILLS / f"history-{y}-front.png", f"lineup/{y}", 88, True) for y in YEARS] + [(STILLS / f"side-{n}-front.png", f"lineup/{n}", 88, True) for n in SIDE]
-jobs += [(BACK / f"{y}-{k}.png", f"stage/{y}-{k}", 84, False) for y in [*YEARS, "duo"] for k in ("wide", "tall") if (BACK / f"{y}-{k}.png").exists()]
-jobs += [(STILLS / f"pose-{y}{k}.png", f"pose/{y}{k}", 90, False) for y in [*YEARS, "duo"] for k in ("", "-phone")]
+jobs = [(STILLS / f"{n}.png", f"main-page/{n}", 90, False) for n in ["macbook-front", "macbook-keyboard", "airpods-pair", "duo-back", "duo-back-night", "duo-open", "duo-open-night"] + [f"iphone-{side}{c}" for side in ("back", "front") for c in ("", "-black", "-silver", "-glacier")]]
+jobs += [(BACK / f"{y}-{k}.png", f"stage/{y}-{k}", 84, False) for y in YEARS for k in ("wide", "tall") if (BACK / f"{y}-{k}.png").exists()]
+jobs += [(STILLS / f"pose-{y}{k}.png", f"pose/{y}{k}", 90, False) for y in YEARS for k in ("", "-phone")]
 if any(wanted(f"stage/{n}") for n in ("2023-wide", "2023-tall", "pause-wide", "pause-tall")):
   with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
     sizes = [pack(j) for j in painted(pathlib.Path(tmp))]

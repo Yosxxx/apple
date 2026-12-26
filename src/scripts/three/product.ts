@@ -1,6 +1,6 @@
 // One product on an overview or details page, or in the 3D history of a product. You turn it by hand, and it turns with the scroll.
 import { Box3, DoubleSide, Vector3, type MeshStandardMaterial } from 'three';
-import lensFile from '../../live/shared/lenses.webp?url';
+import lensFile from '../../assets/shared/lenses.webp?url';
 import { paintBuds, turnBuds } from './airpods';
 import { aboutModel, modelFile, screenFile } from './files';
 import { turnFreely } from './hand';
@@ -30,7 +30,7 @@ export interface LiveProduct {
 export interface Finish {
   /** the name of a part of the model, and its colour. null: as the model is already */
   parts: Record<string, string> | null;
-  /** the name of a screen, and its picture in live/screens */
+  /** the name of a screen, and its picture in assets/screens */
   screens?: Record<string, string>;
 }
 

@@ -1,7 +1,7 @@
 // The frames of one moving picture. In a file of its own, so it only loads when you come near the story.
 import { clamp } from './math';
 
-const files = import.meta.glob<string>('../live/story/*/*.webp', { eager: true, query: '?url', import: 'default' });
+const files = import.meta.glob<string>('../assets/story/*/*.webp', { eager: true, query: '?url', import: 'default' });
 
 const framesOf = (series: string) =>
   Object.keys(files)

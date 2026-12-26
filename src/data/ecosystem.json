@@ -92,7 +92,7 @@
          "gap": "#111112"
         },
         "screens": {
-         "display": "2026-1.webp"
+         "display": "iphone-18-pro/black.webp"
         }
        },
        {
@@ -107,7 +107,7 @@
          "gap": "#6d6d6f"
         },
         "screens": {
-         "display": "2026-2.webp"
+         "display": "iphone-18-pro/silver.webp"
         }
        },
        {
@@ -122,7 +122,7 @@
          "gap": "#536069"
         },
         "screens": {
-         "display": "2026-3.webp"
+         "display": "iphone-18-pro/glacier.webp"
         }
        }
       ],
@@ -156,7 +156,7 @@
          "gap": "#301319"
         },
         "screens": {
-         "display": "promax-2026-0.webp"
+         "display": "iphone-18-pro-max/burgundy.webp"
         }
        },
        {
@@ -171,7 +171,7 @@
          "gap": "#111112"
         },
         "screens": {
-         "display": "promax-2026-1.webp"
+         "display": "iphone-18-pro-max/black.webp"
         }
        },
        {
@@ -186,7 +186,7 @@
          "gap": "#6d6d6f"
         },
         "screens": {
-         "display": "promax-2026-2.webp"
+         "display": "iphone-18-pro-max/silver.webp"
         }
        },
        {
@@ -223,8 +223,8 @@
          "lens_ring": "#4d5865"
         },
         "screens": {
-         "display": "duo-inside-0.webp",
-         "outer_display": "duo-cover-0.webp"
+         "display": "iphone-duo/night-sky.webp",
+         "outer_display": "iphone-duo/night-sky-cover.webp"
         }
        },
        {
@@ -261,7 +261,7 @@
          "lens_ring": "#505355"
         },
         "screens": {
-         "display": "e-2026-0.webp"
+         "display": "iphone-17e/black.webp"
         }
        },
        {
@@ -274,7 +274,7 @@
          "lens_ring": "#fafafa"
         },
         "screens": {
-         "display": "e-2026-1.webp"
+         "display": "iphone-17e/white.webp"
         }
        },
        {
@@ -335,7 +335,7 @@
          "lens_ring": "#494c4d"
         },
         "screens": {
-         "display": "2025-0.webp"
+         "display": "iphone-17/black.webp"
         }
        },
        {
@@ -350,7 +350,7 @@
          "lens_ring": "#f6f6f6"
         },
         "screens": {
-         "display": "2025-1.webp"
+         "display": "iphone-17/white.webp"
         }
        },
        {
@@ -365,7 +365,7 @@
          "lens_ring": "#a0b6d6"
         },
         "screens": {
-         "display": "2025-2.webp"
+         "display": "iphone-17/mist-blue.webp"
         }
        },
        {
@@ -385,7 +385,7 @@
          "lens_ring": "#e2d3ec"
         },
         "screens": {
-         "display": "2025-4.webp"
+         "display": "iphone-17/lavender.webp"
         }
        }
       ],
@@ -419,7 +419,7 @@
          "lens_ring": "#333334"
         },
         "screens": {
-         "display": "air-2025-0.webp"
+         "display": "iphone-air/space-black.webp"
         }
        },
        {
@@ -434,7 +434,7 @@
          "lens_ring": "#fcfcfc"
         },
         "screens": {
-         "display": "air-2025-1.webp"
+         "display": "iphone-air/cloud-white.webp"
         }
        },
        {
@@ -449,7 +449,7 @@
          "lens_ring": "#fff4e0"
         },
         "screens": {
-         "display": "air-2025-2.webp"
+         "display": "iphone-air/light-gold.webp"
         }
        },
        {
@@ -487,7 +487,7 @@
          "lens_ring": "#f6f6f6"
         },
         "screens": {
-         "display": "pro-2025-0.webp"
+         "display": "iphone-17-pro/silver.webp"
         }
        },
        {
@@ -501,7 +501,7 @@
          "lens_ring": "#f88b42"
         },
         "screens": {
-         "display": "pro-2025-1.webp"
+         "display": "iphone-17-pro/cosmic-orange.webp"
         }
        },
        {
@@ -539,7 +539,7 @@
          "lens_ring": "#f6f6f6"
         },
         "screens": {
-         "display": "promax-2025-0.webp"
+         "display": "iphone-17-pro-max/silver.webp"
         }
        },
        {
@@ -558,7 +558,7 @@
          "lens_ring": "#464b5c"
         },
         "screens": {
-         "display": "promax-2025-2.webp"
+         "display": "iphone-17-pro-max/deep-blue.webp"
         }
        }
       ],
@@ -590,7 +590,7 @@
          "lens_ring": "#505355"
         },
         "screens": {
-         "display": "e-2025-0.webp"
+         "display": "iphone-16e/black.webp"
         }
        },
        {
@@ -643,7 +643,7 @@
          "lens_ring": "#505355"
         },
         "screens": {
-         "display": "2024-0.webp"
+         "display": "iphone-16/black.webp"
         }
        },
        {
@@ -658,7 +658,7 @@
          "lens_ring": "#fafafa"
         },
         "screens": {
-         "display": "2024-1.webp"
+         "display": "iphone-16/white.webp"
         }
        },
        {
@@ -673,7 +673,7 @@
          "lens_ring": "#f3b5de"
         },
         "screens": {
-         "display": "2024-2.webp"
+         "display": "iphone-16/pink.webp"
         }
        },
        {
@@ -688,7 +688,7 @@
          "lens_ring": "#b8d8d6"
         },
         "screens": {
-         "display": "2024-3.webp"
+         "display": "iphone-16/teal.webp"
         }
        },
        {
@@ -727,7 +727,7 @@
          "lens_ring": "#505355"
         },
         "screens": {
-         "display": "plus-2024-0.webp"
+         "display": "iphone-16-plus/black.webp"
         }
        },
        {
@@ -742,7 +742,7 @@
          "lens_ring": "#fafafa"
         },
         "screens": {
-         "display": "plus-2024-1.webp"
+         "display": "iphone-16-plus/white.webp"
         }
        },
        {
@@ -762,7 +762,7 @@
          "lens_ring": "#b8d8d6"
         },
         "screens": {
-         "display": "plus-2024-3.webp"
+         "display": "iphone-16-plus/teal.webp"
         }
        },
        {
@@ -777,7 +777,7 @@
          "lens_ring": "#a4b5f7"
         },
         "screens": {
-         "display": "plus-2024-4.webp"
+         "display": "iphone-16-plus/ultramarine.webp"
         }
        }
       ],
@@ -811,7 +811,7 @@
          "lens_ring": "#505050"
         },
         "screens": {
-         "display": "pro-2024-0.webp"
+         "display": "iphone-16-pro/black-titanium.webp"
         }
        },
        {
@@ -826,7 +826,7 @@
          "lens_ring": "#f3f2ef"
         },
         "screens": {
-         "display": "pro-2024-1.webp"
+         "display": "iphone-16-pro/white-titanium.webp"
         }
        },
        {
@@ -846,7 +846,7 @@
          "lens_ring": "#c5ad9a"
         },
         "screens": {
-         "display": "pro-2024-3.webp"
+         "display": "iphone-16-pro/desert-titanium.webp"
         }
        }
       ],
@@ -880,7 +880,7 @@
          "lens_ring": "#505050"
         },
         "screens": {
-         "display": "promax-2024-0.webp"
+         "display": "iphone-16-pro-max/black-titanium.webp"
         }
        },
        {
@@ -895,7 +895,7 @@
          "lens_ring": "#f3f2ef"
         },
         "screens": {
-         "display": "promax-2024-1.webp"
+         "display": "iphone-16-pro-max/white-titanium.webp"
         }
        },
        {
@@ -915,7 +915,7 @@
          "lens_ring": "#c5ad9a"
         },
         "screens": {
-         "display": "promax-2024-3.webp"
+         "display": "iphone-16-pro-max/desert-titanium.webp"
         }
        }
       ],
@@ -975,7 +975,7 @@
          "lens_ring": "#e8e3c7"
         },
         "screens": {
-         "display": "base-2023-1.webp"
+         "display": "iphone-15/yellow.webp"
         }
        },
        {
@@ -989,7 +989,7 @@
          "lens_ring": "#cfd8cb"
         },
         "screens": {
-         "display": "base-2023-2.webp"
+         "display": "iphone-15/green.webp"
         }
        },
        {
@@ -1003,7 +1003,7 @@
          "lens_ring": "#d3d9dd"
         },
         "screens": {
-         "display": "base-2023-3.webp"
+         "display": "iphone-15/blue.webp"
         }
        },
        {
@@ -1017,7 +1017,7 @@
          "lens_ring": "#494d4f"
         },
         "screens": {
-         "display": "base-2023-4.webp"
+         "display": "iphone-15/black.webp"
         }
        }
       ],
@@ -1050,7 +1050,7 @@
          "lens_ring": "#e6cecf"
         },
         "screens": {
-         "display": "plus-2023-0.webp"
+         "display": "iphone-15-plus/pink.webp"
         }
        },
        {
@@ -1064,7 +1064,7 @@
          "lens_ring": "#e8e3c7"
         },
         "screens": {
-         "display": "plus-2023-1.webp"
+         "display": "iphone-15-plus/yellow.webp"
         }
        },
        {
@@ -1078,7 +1078,7 @@
          "lens_ring": "#cfd8cb"
         },
         "screens": {
-         "display": "plus-2023-2.webp"
+         "display": "iphone-15-plus/green.webp"
         }
        },
        {
@@ -1097,7 +1097,7 @@
          "lens_ring": "#494d4f"
         },
         "screens": {
-         "display": "plus-2023-4.webp"
+         "display": "iphone-15-plus/black.webp"
         }
        }
       ],
@@ -1130,7 +1130,7 @@
          "lens_ring": "#323232"
         },
         "screens": {
-         "display": "2023-0.webp"
+         "display": "iphone-15-pro/black-titanium.webp"
         }
        },
        {
@@ -1144,7 +1144,7 @@
          "lens_ring": "#e0e0e0"
         },
         "screens": {
-         "display": "2023-1.webp"
+         "display": "iphone-15-pro/white-titanium.webp"
         }
        },
        {
@@ -1158,7 +1158,7 @@
          "lens_ring": "#445763"
         },
         "screens": {
-         "display": "2023-2.webp"
+         "display": "iphone-15-pro/blue-titanium.webp"
         }
        },
        {
@@ -1196,7 +1196,7 @@
          "lens_ring": "#323232"
         },
         "screens": {
-         "display": "promax-2023-0.webp"
+         "display": "iphone-15-pro-max/black-titanium.webp"
         }
        },
        {
@@ -1210,7 +1210,7 @@
          "lens_ring": "#e0e0e0"
         },
         "screens": {
-         "display": "promax-2023-1.webp"
+         "display": "iphone-15-pro-max/white-titanium.webp"
         }
        },
        {
@@ -1229,7 +1229,7 @@
          "lens_ring": "#8f8c8a"
         },
         "screens": {
-         "display": "promax-2023-3.webp"
+         "display": "iphone-15-pro-max/natural-titanium.webp"
         }
        }
       ],
@@ -1276,7 +1276,7 @@
          "lens_ring": "#aabccd"
         },
         "screens": {
-         "display": "base-2022-0.webp"
+         "display": "iphone-14/blue.webp"
         }
        },
        {
@@ -1295,7 +1295,7 @@
          "lens_ring": "#383e45"
         },
         "screens": {
-         "display": "base-2022-2.webp"
+         "display": "iphone-14/midnight.webp"
         }
        },
        {
@@ -1309,7 +1309,7 @@
          "lens_ring": "#faf7f3"
         },
         "screens": {
-         "display": "base-2022-3.webp"
+         "display": "iphone-14/starlight.webp"
         }
        },
        {
@@ -1323,7 +1323,7 @@
          "lens_ring": "#fc1c3a"
         },
         "screens": {
-         "display": "base-2022-4.webp"
+         "display": "iphone-14/product-red.webp"
         }
        },
        {
@@ -1337,7 +1337,7 @@
          "lens_ring": "#fae786"
         },
         "screens": {
-         "display": "base-2022-5.webp"
+         "display": "iphone-14/yellow.webp"
         }
        }
       ],
@@ -1370,7 +1370,7 @@
          "lens_ring": "#aabccd"
         },
         "screens": {
-         "display": "plus-2022-0.webp"
+         "display": "iphone-14-plus/blue.webp"
         }
        },
        {
@@ -1384,7 +1384,7 @@
          "lens_ring": "#e8e0ed"
         },
         "screens": {
-         "display": "plus-2022-1.webp"
+         "display": "iphone-14-plus/purple.webp"
         }
        },
        {
@@ -1398,7 +1398,7 @@
          "lens_ring": "#383e45"
         },
         "screens": {
-         "display": "plus-2022-2.webp"
+         "display": "iphone-14-plus/midnight.webp"
         }
        },
        {
@@ -1412,7 +1412,7 @@
          "lens_ring": "#faf7f3"
         },
         "screens": {
-         "display": "plus-2022-3.webp"
+         "display": "iphone-14-plus/starlight.webp"
         }
        },
        {
@@ -1426,7 +1426,7 @@
          "lens_ring": "#fc1c3a"
         },
         "screens": {
-         "display": "plus-2022-4.webp"
+         "display": "iphone-14-plus/product-red.webp"
         }
        },
        {
@@ -1469,7 +1469,7 @@
          "lens_ring": "#f5ead3"
         },
         "screens": {
-         "display": "2022-1.webp"
+         "display": "iphone-14-pro/gold.webp"
         }
        },
        {
@@ -1483,7 +1483,7 @@
          "lens_ring": "#f2f3f3"
         },
         "screens": {
-         "display": "2022-2.webp"
+         "display": "iphone-14-pro/silver.webp"
         }
        },
        {
@@ -1497,7 +1497,7 @@
          "lens_ring": "#535150"
         },
         "screens": {
-         "display": "2022-3.webp"
+         "display": "iphone-14-pro/space-black.webp"
         }
        }
       ],
@@ -1530,7 +1530,7 @@
          "lens_ring": "#6a6173"
         },
         "screens": {
-         "display": "promax-2022-0.webp"
+         "display": "iphone-14-pro-max/deep-purple.webp"
         }
        },
        {
@@ -1549,7 +1549,7 @@
          "lens_ring": "#f2f3f3"
         },
         "screens": {
-         "display": "promax-2022-2.webp"
+         "display": "iphone-14-pro-max/silver.webp"
         }
        },
        {
@@ -1563,7 +1563,7 @@
          "lens_ring": "#535150"
         },
         "screens": {
-         "display": "promax-2022-3.webp"
+         "display": "iphone-14-pro-max/space-black.webp"
         }
        }
       ],
@@ -1596,7 +1596,7 @@
          "lens_ring": "#393f46"
         },
         "screens": {
-         "display": "se-2022-0.webp"
+         "display": "iphone-se-2022/midnight.webp"
         }
        },
        {
@@ -1615,7 +1615,7 @@
          "lens_ring": "#c51a2b"
         },
         "screens": {
-         "display": "se-2022-2.webp"
+         "display": "iphone-se-2022/product-red.webp"
         }
        }
       ],
@@ -1667,7 +1667,7 @@
          "lens_ring": "#3d7693"
         },
         "screens": {
-         "display": "2021-1.webp"
+         "display": "iphone-13/blue.webp"
         }
        },
        {
@@ -1681,7 +1681,7 @@
          "lens_ring": "#393f46"
         },
         "screens": {
-         "display": "2021-2.webp"
+         "display": "iphone-13/midnight.webp"
         }
        },
        {
@@ -1695,7 +1695,7 @@
          "lens_ring": "#faf7f3"
         },
         "screens": {
-         "display": "2021-3.webp"
+         "display": "iphone-13/starlight.webp"
         }
        },
        {
@@ -1709,7 +1709,7 @@
          "lens_ring": "#c51a2b"
         },
         "screens": {
-         "display": "2021-4.webp"
+         "display": "iphone-13/product-red.webp"
         }
        },
        {
@@ -1723,7 +1723,7 @@
          "lens_ring": "#4d5e4c"
         },
         "screens": {
-         "display": "2021-5.webp"
+         "display": "iphone-13/green.webp"
         }
        }
       ],
@@ -1756,7 +1756,7 @@
          "lens_ring": "#fae0db"
         },
         "screens": {
-         "display": "mini-2021-0.webp"
+         "display": "iphone-13-mini/pink.webp"
         }
        },
        {
@@ -1775,7 +1775,7 @@
          "lens_ring": "#393f46"
         },
         "screens": {
-         "display": "mini-2021-2.webp"
+         "display": "iphone-13-mini/midnight.webp"
         }
        },
        {
@@ -1789,7 +1789,7 @@
          "lens_ring": "#faf7f3"
         },
         "screens": {
-         "display": "mini-2021-3.webp"
+         "display": "iphone-13-mini/starlight.webp"
         }
        },
        {
@@ -1803,7 +1803,7 @@
          "lens_ring": "#c51a2b"
         },
         "screens": {
-         "display": "mini-2021-4.webp"
+         "display": "iphone-13-mini/product-red.webp"
         }
        },
        {
@@ -1817,7 +1817,7 @@
          "lens_ring": "#4d5e4c"
         },
         "screens": {
-         "display": "mini-2021-5.webp"
+         "display": "iphone-13-mini/green.webp"
         }
        }
       ],
@@ -1855,7 +1855,7 @@
          "lens_ring": "#f2f3ef"
         },
         "screens": {
-         "display": "pro-2021-1.webp"
+         "display": "iphone-13-pro/silver.webp"
         }
        },
        {
@@ -1869,7 +1869,7 @@
          "lens_ring": "#fae9d4"
         },
         "screens": {
-         "display": "pro-2021-2.webp"
+         "display": "iphone-13-pro/gold.webp"
         }
        },
        {
@@ -1883,7 +1883,7 @@
          "lens_ring": "#656361"
         },
         "screens": {
-         "display": "pro-2021-3.webp"
+         "display": "iphone-13-pro/graphite.webp"
         }
        },
        {
@@ -1897,7 +1897,7 @@
          "lens_ring": "#687767"
         },
         "screens": {
-         "display": "pro-2021-4.webp"
+         "display": "iphone-13-pro/alpine-green.webp"
         }
        }
       ],
@@ -1930,7 +1930,7 @@
          "lens_ring": "#b0c7dd"
         },
         "screens": {
-         "display": "promax-2021-0.webp"
+         "display": "iphone-13-pro-max/sierra-blue.webp"
         }
        },
        {
@@ -1944,7 +1944,7 @@
          "lens_ring": "#f2f3ef"
         },
         "screens": {
-         "display": "promax-2021-1.webp"
+         "display": "iphone-13-pro-max/silver.webp"
         }
        },
        {
@@ -1958,7 +1958,7 @@
          "lens_ring": "#fae9d4"
         },
         "screens": {
-         "display": "promax-2021-2.webp"
+         "display": "iphone-13-pro-max/gold.webp"
         }
        },
        {
@@ -1972,7 +1972,7 @@
          "lens_ring": "#656361"
         },
         "screens": {
-         "display": "promax-2021-3.webp"
+         "display": "iphone-13-pro-max/graphite.webp"
         }
        },
        {
@@ -2029,7 +2029,7 @@
          "lens_ring": "#dcf1d9"
         },
         "screens": {
-         "display": "2020-1.webp"
+         "display": "iphone-12/green.webp"
         }
        },
        {
@@ -2043,7 +2043,7 @@
          "lens_ring": "#dc4343"
         },
         "screens": {
-         "display": "2020-2.webp"
+         "display": "iphone-12/product-red.webp"
         }
        },
        {
@@ -2057,7 +2057,7 @@
          "lens_ring": "#f6f6f8"
         },
         "screens": {
-         "display": "2020-3.webp"
+         "display": "iphone-12/white.webp"
         }
        },
        {
@@ -2071,7 +2071,7 @@
          "lens_ring": "#3b3740"
         },
         "screens": {
-         "display": "2020-4.webp"
+         "display": "iphone-12/black.webp"
         }
        },
        {
@@ -2085,7 +2085,7 @@
          "lens_ring": "#beb7e8"
         },
         "screens": {
-         "display": "2020-5.webp"
+         "display": "iphone-12/purple.webp"
         }
        }
       ],
@@ -2118,7 +2118,7 @@
          "lens_ring": "#1b4f73"
         },
         "screens": {
-         "display": "mini-2020-0.webp"
+         "display": "iphone-12-mini/blue.webp"
         }
        },
        {
@@ -2132,7 +2132,7 @@
          "lens_ring": "#dcf1d9"
         },
         "screens": {
-         "display": "mini-2020-1.webp"
+         "display": "iphone-12-mini/green.webp"
         }
        },
        {
@@ -2146,7 +2146,7 @@
          "lens_ring": "#dc4343"
         },
         "screens": {
-         "display": "mini-2020-2.webp"
+         "display": "iphone-12-mini/product-red.webp"
         }
        },
        {
@@ -2160,7 +2160,7 @@
          "lens_ring": "#f6f6f8"
         },
         "screens": {
-         "display": "mini-2020-3.webp"
+         "display": "iphone-12-mini/white.webp"
         }
        },
        {
@@ -2174,7 +2174,7 @@
          "lens_ring": "#3b3740"
         },
         "screens": {
-         "display": "mini-2020-4.webp"
+         "display": "iphone-12-mini/black.webp"
         }
        },
        {
@@ -2217,7 +2217,7 @@
          "lens_ring": "#fcedd7"
         },
         "screens": {
-         "display": "pro-2020-1.webp"
+         "display": "iphone-12-pro/gold.webp"
         }
        },
        {
@@ -2231,7 +2231,7 @@
          "lens_ring": "#63625f"
         },
         "screens": {
-         "display": "pro-2020-2.webp"
+         "display": "iphone-12-pro/graphite.webp"
         }
        },
        {
@@ -2245,7 +2245,7 @@
          "lens_ring": "#e6e7e2"
         },
         "screens": {
-         "display": "pro-2020-3.webp"
+         "display": "iphone-12-pro/silver.webp"
         }
        }
       ],
@@ -2278,7 +2278,7 @@
          "lens_ring": "#42606c"
         },
         "screens": {
-         "display": "promax-2020-0.webp"
+         "display": "iphone-12-pro-max/pacific-blue.webp"
         }
        },
        {
@@ -2297,7 +2297,7 @@
          "lens_ring": "#63625f"
         },
         "screens": {
-         "display": "promax-2020-2.webp"
+         "display": "iphone-12-pro-max/graphite.webp"
         }
        },
        {
@@ -2311,7 +2311,7 @@
          "lens_ring": "#e6e7e2"
         },
         "screens": {
-         "display": "promax-2020-3.webp"
+         "display": "iphone-12-pro-max/silver.webp"
         }
        }
       ],
@@ -2344,7 +2344,7 @@
          "lens_ring": "#3c3b3e"
         },
         "screens": {
-         "display": "se-2020-0.webp"
+         "display": "iphone-se-2020/black.webp"
         }
        },
        {
@@ -2358,7 +2358,7 @@
          "lens_ring": "#f4f4f4"
         },
         "screens": {
-         "display": "se-2020-1.webp"
+         "display": "iphone-se-2020/white.webp"
         }
        },
        {
@@ -2410,7 +2410,7 @@
          "lens_ring": "#d6d2de"
         },
         "screens": {
-         "display": "2019-0.webp"
+         "display": "iphone-11/purple.webp"
         }
        },
        {
@@ -2424,7 +2424,7 @@
          "lens_ring": "#ffe88e"
         },
         "screens": {
-         "display": "2019-1.webp"
+         "display": "iphone-11/yellow.webp"
         }
        },
        {
@@ -2443,7 +2443,7 @@
          "lens_ring": "#353636"
         },
         "screens": {
-         "display": "2019-3.webp"
+         "display": "iphone-11/black.webp"
         }
        },
        {
@@ -2457,7 +2457,7 @@
          "lens_ring": "#faf7f1"
         },
         "screens": {
-         "display": "2019-4.webp"
+         "display": "iphone-11/white.webp"
         }
        },
        {
@@ -2471,7 +2471,7 @@
          "lens_ring": "#c12443"
         },
         "screens": {
-         "display": "2019-5.webp"
+         "display": "iphone-11/product-red.webp"
         }
        }
       ],
@@ -2509,7 +2509,7 @@
          "lens_ring": "#646262"
         },
         "screens": {
-         "display": "pro-2019-1.webp"
+         "display": "iphone-11-pro/space-gray.webp"
         }
        },
        {
@@ -2523,7 +2523,7 @@
          "lens_ring": "#edede6"
         },
         "screens": {
-         "display": "pro-2019-2.webp"
+         "display": "iphone-11-pro/silver.webp"
         }
        },
        {
@@ -2537,7 +2537,7 @@
          "lens_ring": "#fadbc4"
         },
         "screens": {
-         "display": "pro-2019-3.webp"
+         "display": "iphone-11-pro/gold.webp"
         }
        }
       ],
@@ -2570,7 +2570,7 @@
          "lens_ring": "#606962"
         },
         "screens": {
-         "display": "promax-2019-0.webp"
+         "display": "iphone-11-pro-max/midnight-green.webp"
         }
        },
        {
@@ -2584,7 +2584,7 @@
          "lens_ring": "#646262"
         },
         "screens": {
-         "display": "promax-2019-1.webp"
+         "display": "iphone-11-pro-max/space-gray.webp"
         }
        },
        {
@@ -2598,7 +2598,7 @@
          "lens_ring": "#edede6"
         },
         "screens": {
-         "display": "promax-2019-2.webp"
+         "display": "iphone-11-pro-max/silver.webp"
         }
        },
        {
@@ -2649,7 +2649,7 @@
          "lens_ring": "#e7e7e5"
         },
         "screens": {
-         "display": "2018-0.webp"
+         "display": "iphone-xs/silver.webp"
         }
        },
        {
@@ -2662,7 +2662,7 @@
          "lens_ring": "#3c3b3e"
         },
         "screens": {
-         "display": "2018-1.webp"
+         "display": "iphone-xs/space-gray.webp"
         }
        },
        {
@@ -2699,7 +2699,7 @@
          "lens_ring": "#e7e7e5"
         },
         "screens": {
-         "display": "xsmax-2018-0.webp"
+         "display": "iphone-xs-max/silver.webp"
         }
        },
        {
@@ -2717,7 +2717,7 @@
          "lens_ring": "#fae0c8"
         },
         "screens": {
-         "display": "xsmax-2018-2.webp"
+         "display": "iphone-xs-max/gold.webp"
         }
        }
       ],
@@ -2749,7 +2749,7 @@
          "lens_ring": "#5ab6e8"
         },
         "screens": {
-         "display": "xr-2018-0.webp"
+         "display": "iphone-xr/blue.webp"
         }
        },
        {
@@ -2762,7 +2762,7 @@
          "lens_ring": "#f4f4f4"
         },
         "screens": {
-         "display": "xr-2018-1.webp"
+         "display": "iphone-xr/white.webp"
         }
        },
        {
@@ -2775,7 +2775,7 @@
          "lens_ring": "#434548"
         },
         "screens": {
-         "display": "xr-2018-2.webp"
+         "display": "iphone-xr/black.webp"
         }
        },
        {
@@ -2788,7 +2788,7 @@
          "lens_ring": "#fad558"
         },
         "screens": {
-         "display": "xr-2018-3.webp"
+         "display": "iphone-xr/yellow.webp"
         }
        },
        {
@@ -2806,7 +2806,7 @@
          "lens_ring": "#bc2b3b"
         },
         "screens": {
-         "display": "xr-2018-5.webp"
+         "display": "iphone-xr/product-red.webp"
         }
        }
       ],
@@ -2857,7 +2857,7 @@
          "lens_ring": "#3c3b3e"
         },
         "screens": {
-         "display": "2017-1.webp"
+         "display": "iphone-x/space-gray.webp"
         }
        }
       ],
@@ -2892,7 +2892,7 @@
          "mesh_front": "#4b4b4e"
         },
         "screens": {
-         "display": "eight-2017-0.webp"
+         "display": "iphone-8/silver.webp"
         }
        },
        {
@@ -2908,7 +2908,7 @@
          "mesh_front": "#2a2a2d"
         },
         "screens": {
-         "display": "eight-2017-1.webp"
+         "display": "iphone-8/space-gray.webp"
         }
        },
        {
@@ -2929,7 +2929,7 @@
          "mesh_front": "#2a2a2d"
         },
         "screens": {
-         "display": "eight-2017-3.webp"
+         "display": "iphone-8/product-red.webp"
         }
        }
       ],
@@ -2964,7 +2964,7 @@
          "mesh_front": "#4b4b4e"
         },
         "screens": {
-         "display": "plus-2017-0.webp"
+         "display": "iphone-8-plus/silver.webp"
         }
        },
        {
@@ -2980,7 +2980,7 @@
          "mesh_front": "#2a2a2d"
         },
         "screens": {
-         "display": "plus-2017-1.webp"
+         "display": "iphone-8-plus/space-gray.webp"
         }
        },
        {
@@ -3001,7 +3001,7 @@
          "mesh_front": "#2a2a2d"
         },
         "screens": {
-         "display": "plus-2017-3.webp"
+         "display": "iphone-8-plus/product-red.webp"
         }
        }
       ],
@@ -3049,7 +3049,7 @@
          "mesh_front": "#4b4b4e"
         },
         "screens": {
-         "display": "2016-0.webp"
+         "display": "iphone-7/silver.webp"
         }
        },
        {
@@ -3064,7 +3064,7 @@
          "mesh_front": "#2a2a2d"
         },
         "screens": {
-         "display": "2016-1.webp"
+         "display": "iphone-7/black.webp"
         }
        },
        {
@@ -3079,7 +3079,7 @@
          "mesh_front": "#4b4b4e"
         },
         "screens": {
-         "display": "2016-2.webp"
+         "display": "iphone-7/gold.webp"
         }
        },
        {
@@ -3094,7 +3094,7 @@
          "mesh_front": "#4b4b4e"
         },
         "screens": {
-         "display": "2016-3.webp"
+         "display": "iphone-7/rose-gold.webp"
         }
        },
        {
@@ -3114,7 +3114,7 @@
          "mesh_front": "#4b4b4e"
         },
         "screens": {
-         "display": "2016-5.webp"
+         "display": "iphone-7/product-red.webp"
         }
        }
       ],
@@ -3148,7 +3148,7 @@
          "mesh_front": "#4b4b4e"
         },
         "screens": {
-         "display": "plus-2016-0.webp"
+         "display": "iphone-7-plus/silver.webp"
         }
        },
        {
@@ -3163,7 +3163,7 @@
          "mesh_front": "#2a2a2d"
         },
         "screens": {
-         "display": "plus-2016-1.webp"
+         "display": "iphone-7-plus/black.webp"
         }
        },
        {
@@ -3183,7 +3183,7 @@
          "mesh_front": "#4b4b4e"
         },
         "screens": {
-         "display": "plus-2016-3.webp"
+         "display": "iphone-7-plus/rose-gold.webp"
         }
        },
        {
@@ -3198,7 +3198,7 @@
          "mesh_front": "#2a2a2d"
         },
         "screens": {
-         "display": "plus-2016-4.webp"
+         "display": "iphone-7-plus/jet-black.webp"
         }
        },
        {
@@ -3213,7 +3213,7 @@
          "mesh_front": "#4b4b4e"
         },
         "screens": {
-         "display": "plus-2016-5.webp"
+         "display": "iphone-7-plus/product-red.webp"
         }
        }
       ],
@@ -3247,7 +3247,7 @@
          "mesh_front": "#4b4b4e"
         },
         "screens": {
-         "display": "se-2016-0.webp"
+         "display": "iphone-se-2016/silver.webp"
         }
        },
        {
@@ -3262,7 +3262,7 @@
          "mesh_front": "#2a2a2d"
         },
         "screens": {
-         "display": "se-2016-1.webp"
+         "display": "iphone-se-2016/space-gray.webp"
         }
        },
        {
@@ -3282,7 +3282,7 @@
          "mesh_front": "#4b4b4e"
         },
         "screens": {
-         "display": "se-2016-3.webp"
+         "display": "iphone-se-2016/rose-gold.webp"
         }
        }
       ],
@@ -3330,7 +3330,7 @@
          "mesh_front": "#4b4b4e"
         },
         "screens": {
-         "display": "2015-0.webp"
+         "display": "iphone-6s/silver.webp"
         }
        },
        {
@@ -3345,7 +3345,7 @@
          "mesh_front": "#2a2a2d"
         },
         "screens": {
-         "display": "2015-1.webp"
+         "display": "iphone-6s/space-gray.webp"
         }
        },
        {
@@ -3365,7 +3365,7 @@
          "mesh_front": "#4b4b4e"
         },
         "screens": {
-         "display": "2015-3.webp"
+         "display": "iphone-6s/rose-gold.webp"
         }
        }
       ],
@@ -3404,7 +3404,7 @@
          "mesh_front": "#2a2a2d"
         },
         "screens": {
-         "display": "plus-2015-1.webp"
+         "display": "iphone-6s-plus/space-gray.webp"
         }
        },
        {
@@ -3419,7 +3419,7 @@
          "mesh_front": "#4b4b4e"
         },
         "screens": {
-         "display": "plus-2015-2.webp"
+         "display": "iphone-6s-plus/gold.webp"
         }
        },
        {
@@ -3434,7 +3434,7 @@
          "mesh_front": "#4b4b4e"
         },
         "screens": {
-         "display": "plus-2015-3.webp"
+         "display": "iphone-6s-plus/rose-gold.webp"
         }
        }
       ],
@@ -3482,7 +3482,7 @@
          "mesh_front": "#4b4b4e"
         },
         "screens": {
-         "display": "2014-0.webp"
+         "display": "iphone-6/silver.webp"
         }
        },
        {
@@ -3497,7 +3497,7 @@
          "mesh_front": "#2a2a2d"
         },
         "screens": {
-         "display": "2014-1.webp"
+         "display": "iphone-6/space-gray.webp"
         }
        },
        {
@@ -3536,7 +3536,7 @@
          "mesh_front": "#4b4b4e"
         },
         "screens": {
-         "display": "plus-2014-0.webp"
+         "display": "iphone-6-plus/silver.webp"
         }
        },
        {
@@ -3556,7 +3556,7 @@
          "mesh_front": "#4b4b4e"
         },
         "screens": {
-         "display": "plus-2014-2.webp"
+         "display": "iphone-6-plus/gold.webp"
         }
        }
       ],
@@ -3604,7 +3604,7 @@
          "mesh_front": "#4b4b4e"
         },
         "screens": {
-         "display": "2013-0.webp"
+         "display": "iphone-5s/silver.webp"
         }
        },
        {
@@ -3619,7 +3619,7 @@
          "mesh_front": "#2a2a2d"
         },
         "screens": {
-         "display": "2013-1.webp"
+         "display": "iphone-5s/space-gray.webp"
         }
        },
        {
@@ -3654,7 +3654,7 @@
          "lens_ring": "#f5f5f3"
         },
         "screens": {
-         "display": "c-2013-0.webp"
+         "display": "iphone-5c/white.webp"
         }
        },
        {
@@ -3665,7 +3665,7 @@
          "lens_ring": "#fe7b7b"
         },
         "screens": {
-         "display": "c-2013-1.webp"
+         "display": "iphone-5c/pink.webp"
         }
        },
        {
@@ -3676,7 +3676,7 @@
          "lens_ring": "#f2f13e"
         },
         "screens": {
-         "display": "c-2013-2.webp"
+         "display": "iphone-5c/yellow.webp"
         }
        },
        {
@@ -3692,7 +3692,7 @@
          "lens_ring": "#a4d84d"
         },
         "screens": {
-         "display": "c-2013-4.webp"
+         "display": "iphone-5c/green.webp"
         }
        }
       ],
@@ -3745,7 +3745,7 @@
          "strip": "#f1f0ec"
         },
         "screens": {
-         "display": "2012-1.webp"
+         "display": "iphone-5/white-silver.webp"
         }
        }
       ],
@@ -3789,7 +3789,7 @@
          "face": "#141416"
         },
         "screens": {
-         "display": "2011-0.webp"
+         "display": "iphone-4s/black.webp"
         }
        },
        {
@@ -3843,7 +3843,7 @@
          "face": "#f4f4f2"
         },
         "screens": {
-         "display": "2010-1.webp"
+         "display": "iphone-4/white.webp"
         }
        }
       ],
@@ -4001,8 +4001,7 @@
     "tags": [
      "Screen"
     ],
-    "image": "iphone/2007",
-    "film": "scenes/earth"
+    "image": "iphone/2007"
    },
    {
     "year": "2008",
@@ -4011,8 +4010,7 @@
     "new": "App Store",
     "note": "It opens with 500 apps.",
     "tags": [],
-    "image": "iphone/2008",
-    "film": "scenes/tiles"
+    "image": "iphone/2008"
    },
    {
     "year": "2009",
@@ -4023,8 +4021,7 @@
     "tags": [
      "Camera"
     ],
-    "image": "iphone/2009",
-    "film": "scenes/trails"
+    "image": "iphone/2009"
    },
    {
     "year": "2010",
@@ -4033,8 +4030,7 @@
     "new": "Glass and steel",
     "note": "Glass on both sides.",
     "tags": [],
-    "image": "iphone/2010",
-    "film": "scenes/drops"
+    "image": "iphone/2010"
    },
    {
     "year": "2011",
@@ -4043,8 +4039,7 @@
     "new": "Siri",
     "note": "You could ask your phone a question.",
     "tags": [],
-    "image": "iphone/2011",
-    "film": "scenes/voice"
+    "image": "iphone/2011"
    },
    {
     "year": "2012",
@@ -4055,8 +4050,7 @@
     "tags": [
      "Charging"
     ],
-    "image": "iphone/2012",
-    "film": "scenes/ripples"
+    "image": "iphone/2012"
    },
    {
     "year": "2013",
@@ -4067,8 +4061,7 @@
     "tags": [
      "Unlocking"
     ],
-    "image": "iphone/2013",
-    "film": "scenes/touch"
+    "image": "iphone/2013"
    },
    {
     "year": "2014",
@@ -4079,8 +4072,7 @@
     "tags": [
      "Screen"
     ],
-    "image": "iphone/2014",
-    "film": "scenes/mountains"
+    "image": "iphone/2014"
    },
    {
     "year": "2015",
@@ -4091,8 +4083,7 @@
     "tags": [
      "Screen"
     ],
-    "image": "iphone/2015",
-    "film": "scenes/silk"
+    "image": "iphone/2015"
    },
    {
     "year": "2016",
@@ -4101,8 +4092,7 @@
     "new": "No jack",
     "note": "A splash of water does no harm.",
     "tags": [],
-    "image": "iphone/2016",
-    "film": "scenes/ink"
+    "image": "iphone/2016"
    },
    {
     "year": "2017",
@@ -4114,8 +4104,7 @@
      "Unlocking",
      "Screen"
     ],
-    "image": "iphone/2017",
-    "film": "scenes/pavilion"
+    "image": "iphone/2017"
    },
    {
     "year": "2018",
@@ -4124,8 +4113,7 @@
     "new": "Two numbers",
     "note": "The second without a plastic card.",
     "tags": [],
-    "image": "iphone/2018",
-    "film": "scenes/bubble"
+    "image": "iphone/2018"
    },
    {
     "year": "2019",
@@ -4136,8 +4124,7 @@
     "tags": [
      "Camera"
     ],
-    "image": "iphone/2019",
-    "film": "scenes/cube"
+    "image": "iphone/2019"
    },
    {
     "year": "2020",
@@ -4146,8 +4133,7 @@
     "new": "5G",
     "note": "And no charger in the box.",
     "tags": [],
-    "image": "iphone/2020",
-    "film": "scenes/ring"
+    "image": "iphone/2020"
    },
    {
     "year": "2021",
@@ -4158,8 +4144,7 @@
     "tags": [
      "Camera"
     ],
-    "image": "iphone/2021",
-    "film": "scenes/bars"
+    "image": "iphone/2021"
    },
    {
     "year": "2022",
@@ -4170,8 +4155,7 @@
     "tags": [
      "Screen"
     ],
-    "image": "iphone/2022",
-    "film": "scenes/galaxy"
+    "image": "iphone/2022"
    },
    {
     "year": "2023",
@@ -4182,8 +4166,7 @@
     "tags": [
      "Charging"
     ],
-    "image": "iphone/2023",
-    "film": "scenes/village"
+    "image": "iphone/2023"
    },
    {
     "year": "2024",
@@ -4194,8 +4177,7 @@
     "tags": [
      "Camera"
     ],
-    "image": "iphone/2024",
-    "film": "scenes/halo"
+    "image": "iphone/2024"
    },
    {
     "year": "2025",
@@ -4206,8 +4188,7 @@
     "tags": [
      "Screen"
     ],
-    "image": "iphone/2025",
-    "film": "scenes/glass"
+    "image": "iphone/2025"
    },
    {
     "year": "2026",
@@ -4219,8 +4200,7 @@
      "Screen",
      "Camera"
     ],
-    "image": "iphone/duo-2026",
-    "film": "scenes/neon"
+    "image": "iphone/duo-2026"
    }
   ],
   "stage": {

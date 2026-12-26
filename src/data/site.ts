@@ -45,9 +45,6 @@ export interface Change {
   note: string;
   tags: string[];
   image: string;
-  /** a scene from Blender with the phones in it, and its moving version */
-  film?: string;
-  loop?: string;
 }
 export interface Family {
   name: string;
