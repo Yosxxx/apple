@@ -14,7 +14,7 @@ interface Props {
   page?: string;
   /** where you are inside that page: a model, or a year */
   crumb?: string;
-  /** over a 3D history: it always stays in view, and has no line below it */
+  /** over a 3D history: it always stays in view */
   stage?: boolean;
 }
 const { family, page, stage = false } = Astro.props;
@@ -69,19 +69,10 @@ const isHere = (item: string) => (item === page ? (crumb && crumb !== page ? 'tr
     position: relative;
     gap: clamp(16px, 2.2vw, 32px);
   }
-  .nav::after {
-    content: '';
-    position: absolute;
-    inset: auto var(--margin) 0;
-    border-bottom: 1px solid var(--hairline);
-  }
   .stage {
     position: fixed;
     z-index: 20;
     inset: 0 0 auto;
-  }
-  .stage::after {
-    display: none;
   }
   /* the main page has its own menu */
   :global([data-view='home']) .stage {

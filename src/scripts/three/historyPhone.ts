@@ -27,6 +27,18 @@ const files = import.meta.glob<string>('../../live/history/*.{glb,webp}', {
 });
 const fileOf = (name: string) => files[`../../live/history/${name}`];
 
+/** what is on the screen. 2023 has a picture of its own on the owner's computer, never in a build (astro.config.mjs) */
+async function loadScreen(year: string) {
+  if (import.meta.env.DEV && year === '2023') {
+    try {
+      return await loadPicture('/private/2023-screen.webp');
+    } catch {
+      // not the owner's computer
+    }
+  }
+  return loadPicture(fileOf(`${year}.webp`));
+}
+
 export const PHONES = data.phones.map((phone) => ({ ...phone, poses: phone.poses.map(readPose) }));
 type PhoneData = (typeof PHONES)[number];
 
@@ -140,7 +152,7 @@ export async function loadHistoryPhone(about: PhoneData): Promise<HistoryPhone> 
   const [phone, lensPicture, screenPicture] = await Promise.all([
     loadModel(fileOf(`${about.year}.glb`)),
     sharedPicture(lensFile),
-    loadPicture(fileOf(`${about.year}.webp`)),
+    loadScreen(about.year),
   ]);
 
   const lensMaterials = fitHistoryLenses(phone, about, lensPicture);

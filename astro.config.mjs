@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
@@ -9,14 +9,15 @@ const privatePictures = {
   name: 'private-pictures',
   apply: 'serve',
   configureServer(server) {
-    for (const [name, type] of [['2023.webp', 'image/webp'], ['favicon.svg', 'image/svg+xml']]) {
-      server.middlewares.use(`/private/${name}`, (_request, response, next) => {
-        const file = new URL(`../apple-drafts/private/${name}`, import.meta.url);
-        if (!existsSync(file)) return next();
-        response.setHeader('Content-Type', type);
-        response.end(readFileSync(file));
-      });
-    }
+    const folder = new URL('../apple-drafts/private/', import.meta.url);
+    const types = { webp: 'image/webp', svg: 'image/svg+xml' };
+    server.middlewares.use('/private/', (request, response, next) => {
+      const name = request.url.slice(1).split('?')[0];
+      const type = types[name.split('.').pop()];
+      if (!type || !existsSync(folder) || !readdirSync(folder).includes(name)) return next();
+      response.setHeader('Content-Type', type);
+      response.end(readFileSync(new URL(name, folder)));
+    });
   },
 };
 
