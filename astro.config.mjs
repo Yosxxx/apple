@@ -7,7 +7,7 @@ const privatePictures = {
   name: 'private-pictures',
   apply: 'serve',
   configureServer(server) {
-    for (const [name, type] of [['2023.webp', 'image/webp'], ['favicon.ico', 'image/x-icon']]) {
+    for (const [name, type] of [['2023.webp', 'image/webp'], ['favicon.svg', 'image/svg+xml']]) {
       server.middlewares.use(`/private/${name}`, (_request, response, next) => {
         const file = new URL(`../apple-drafts/private/${name}`, import.meta.url);
         if (!existsSync(file)) return next();
