@@ -11,4 +11,4 @@ export const getStaticPaths = () =>
 const family = Astro.params.family as FamilyId;
 const { name } = families[family];
 ---
-<Page title={`${name} history in 3D`} product={name} family={family} dark stage><Years3d family={family} /></Page>
+<Page title={`${name} history in 3D`} family={family} page="History" crumb="3D history" dark stage><Years3d family={family} /></Page>

@@ -18,7 +18,7 @@ const { release, newer, older } = Astro.props;
 const { models } = release;
 const facts = Object.keys(models[0].facts);
 ---
-<Page title={release.title!} product="iPhone" family="iphone" page="All models" crumb={release.year}>
+<Page title={release.title!} family="iphone" page="All models" crumb={release.year}>
   <section class="part top centre">
     <h1 class="display">{release.title}</h1>
     <p class="title">Released in {release.year}</p>

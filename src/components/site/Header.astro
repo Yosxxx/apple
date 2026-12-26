@@ -1,5 +1,5 @@
 ---
-// The one row on top of every product page: a breadcrumb on the left, the pages of the product on the right.
+// The one row on top of every product page, also of the 3D histories: a breadcrumb on the left, the pages of the product on the right.
 // The product in the breadcrumb opens a list of all products. On a phone everything is behind Menu
 import { PRODUCTS, families, pageOf, type FamilyId } from '../../data/site';
 import MotionSettings from '../MotionSettings.astro';
@@ -10,12 +10,15 @@ interface Props {
   page?: string;
   /** where you are inside that page: a model, or a year */
   crumb?: string;
+  /** over a 3D history: it always stays in view, and has no line below it */
+  stage?: boolean;
 }
-const { family, page, crumb } = Astro.props;
+const { family, page, stage = false } = Astro.props;
+const { crumb = page === 'Overview' ? undefined : page } = Astro.props;
 const { name, menu } = families[family];
-const isHere = (item: string) => (item === page ? (crumb ? 'true' : 'page') : undefined);
+const isHere = (item: string) => (item === page ? (crumb && crumb !== page ? 'true' : 'page') : undefined);
 ---
-<header class="nav">
+<header class:list={['nav', { stage }]}>
   <nav class="crumbs label" aria-label="Breadcrumb">
     <a href="/">Apple</a>
     <span class="slash" aria-hidden="true">/</span>
@@ -23,7 +26,7 @@ const isHere = (item: string) => (item === page ? (crumb ? 'true' : 'page') : un
     {crumb && (
       <>
         <span class="slash" aria-hidden="true">/</span>
-        <span class="muted here" aria-current="page">{crumb}</span>
+        <span class="muted here" aria-current="page" data-crumb>{crumb}</span>
       </>
     )}
   </nav>
@@ -32,7 +35,7 @@ const isHere = (item: string) => (item === page ? (crumb ? 'true' : 'page') : un
       {menu.map((item) => <li><a href={pageOf(family, item)} aria-current={isHere(item)}>{item}</a></li>)}
     </ul>
   </nav>
-  <button class="open-motion caption" type="button" popovertarget="motion-panel">Motion</button>
+  <button class="open-motion caption" type="button" popovertarget="product-motion">Motion</button>
   <button class="text-button open-menu caption" type="button" data-menu-open aria-haspopup="dialog">Menu</button>
 </header>
 
@@ -41,7 +44,7 @@ const isHere = (item: string) => (item === page ? (crumb ? 'true' : 'page') : un
     {PRODUCTS.map((p) => <li><a href={p.to} aria-current={p.name === name ? 'true' : undefined}>{p.name}</a></li>)}
   </ul>
 </div>
-<div class="panel motion-panel" id="motion-panel" popover aria-label="Motion"><MotionSettings /></div>
+<div class="panel motion-panel" id="product-motion" popover aria-label="Motion"><MotionSettings /></div>
 
 <dialog class="menu" data-menu aria-label="Menu">
   <div class="bar">
@@ -74,6 +77,18 @@ const isHere = (item: string) => (item === page ? (crumb ? 'true' : 'page') : un
     position: absolute;
     inset: auto var(--margin) 0;
     border-bottom: 1px solid var(--hairline);
+  }
+  .stage {
+    position: fixed;
+    z-index: 20;
+    inset: 0 0 auto;
+  }
+  .stage::after {
+    display: none;
+  }
+  /* the main page has its own menu */
+  :global([data-view='home']) .stage {
+    display: none;
   }
   .bar {
     justify-content: space-between;

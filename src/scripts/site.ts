@@ -1,6 +1,7 @@
 // Nothing here moves when a page opens (the owner's choice): only the main page has movements.
 // What the pages of the products do: the phone menu, the switches, the choices above a list,
 // the stage of the history, comparing, and the iPhone that changes its design.
+import { startMenus } from './menu';
 import { motionIsOn, watchPage } from './page';
 import { startSmoothScroll } from './scroll';
 import { startSettings } from './settings';
@@ -12,10 +13,7 @@ const press = (buttons: HTMLElement[], chosen: HTMLElement) =>
   buttons.forEach((button) => button.setAttribute('aria-pressed', String(button === chosen)));
 
 /* ---- the menu on a phone ---- */
-const menu = document.querySelector<HTMLDialogElement>('[data-menu]')!;
-document.querySelector('[data-menu-open]')!.addEventListener('click', () => menu.showModal());
-document.querySelector('[data-menu-close]')!.addEventListener('click', () => menu.close());
-matchMedia('(min-width: 900px)').addEventListener('change', () => menu.close());
+startMenus();
 
 /* ---- the choices above a list ---- */
 for (const group of all('[data-filter]')) {

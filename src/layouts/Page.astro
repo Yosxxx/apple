@@ -4,25 +4,22 @@ import Icon from '../components/Icon.astro';
 import '@fontsource-variable/inter';
 import '../styles/global.css';
 import '../styles/site.css';
-import Nav from '../components/Nav.astro';
 import Header from '../components/site/Header.astro';
 import type { FamilyId } from '../data/site';
 
 interface Props {
   title: string;
   description?: string;
-  /** the product you are in */
-  product: string;
   family: FamilyId;
   /** the page of the product you are on */
   page?: string;
   /** a model or a year inside that page, for the breadcrumb */
   crumb?: string;
   dark?: boolean;
-  /** a 3D history: a stage that fills the window, with one menu that always stays on top of it, as on the main page */
+  /** a 3D history: a stage that fills the window, with the header always on top of it, as on the main page */
   stage?: boolean;
 }
-const { title, product, family, page, crumb, dark = false, stage = false } = Astro.props;
+const { title, family, page, crumb, dark = false, stage = false } = Astro.props;
 const description =
   Astro.props.description ??
   'An unofficial design study of Apple’s products, with our own models, pictures and words. Not affiliated with Apple.';
@@ -54,7 +51,7 @@ const description =
   </head>
   <body id="top">
     <a class="skip label" href="#content">Skip to the content</a>
-    {stage ? <Nav compare={`/${family}/compare/`} product={product} /> : <Header family={family} page={page} crumb={crumb} />}
+    <Header family={family} page={page} crumb={crumb} stage={stage} />
     <main id="content"><slot /></main>
     {!stage && (
       <footer class="footer caption">

@@ -1,6 +1,6 @@
 ---
 // The first page of every product: only the newest
-import { families, findModel, modelPage, type FamilyId } from '../../data/site';
+import { describe, families, fullName, modelPage, type FamilyId } from '../../data/site';
 import Designs from './Designs.astro';
 import Picture from './Picture.astro';
 import RangeMap from './RangeMap.astro';
@@ -13,31 +13,34 @@ const { hero, cards, news, newsTitle, story, years } = families[family];
 const isPhone = family === 'iphone';
 const more = isPhone ? 'See release' : 'Details';
 // "MacBook Pro" is the name of several models: the picture says which one it is
-const pageFor = (name: string, image: string) => {
-  const year = years.find((y) => y.models.some((m) => m.image === image));
-  if (!year) return findModel(family, name).to;
-  const models = year.models.filter((m) => m.image === image);
-  return modelPage(family, models.find((m) => m.name === name) ?? models[0], year.year);
+const which = ({ name, image }: { name: string; image: string }) => {
+  const year = years.find((y) => y.models.some((m) => m.image === image)) ?? years.find((y) => y.models.some((m) => m.name === name))!;
+  const models = year.models.filter((m) => m.image === image || m.name === name);
+  const model = models.find((m) => m.image === image && m.name === name) ?? models[0];
+  return { to: modelPage(family, model, year.year), line: describe(model, year.year), full: fullName(model) };
 };
+const top = which(hero!);
 const compareWith = (name: string) => `/${family}/compare/${isPhone ? `?with=${encodeURIComponent(name)}` : ''}`;
 ---
 <section class="part top centre">
   <h1 class="display">{hero!.name}</h1>
+  <p class="label">{top.line}</p>
   <p class="muted">{hero!.text}</p>
   <div class="actions">
-    <a class="button primary" href={pageFor(hero!.name, hero!.image)}>{more}</a>
+    <a class="button primary" href={top.to}>{more}</a>
     <a class="button" href={compareWith(hero!.name)}>Compare</a>
   </div>
-  <div class="hero" class:list={{ phone: isPhone }}><Picture src={hero!.image} alt={hero!.name} first /></div>
+  <div class="hero" class:list={{ phone: isPhone }}><Picture src={hero!.image} alt={top.full} first /></div>
 </section>
 
 {!!cards.length && <section class="part cards" aria-label="More models">
-  {cards.map((card) => (
+  {cards.map((card) => ({ ...card, ...which(card) })).map((card) => (
     <article class="card">
       <h2 class="title">{card.name}</h2>
+      <p class="label">{card.line}</p>
       <p class="muted">{card.text}</p>
       <div class="actions">
-        <a class="button primary" href={pageFor(card.name, card.image)}>{more}<span class="hidden"> of {card.name}</span></a>
+        <a class="button primary" href={card.to}>{more}<span class="hidden"> of {card.name}</span></a>
         <a class="button" href={compareWith(card.name)}>Compare<span class="hidden"> {card.name}</span></a>
       </div>
       <Picture src={card.image} alt={card.name} class={isPhone ? 'tall' : undefined} />

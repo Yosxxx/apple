@@ -4336,7 +4336,7 @@
     "models": [
      {
       "name": "MacBook Pro",
-      "info": "PROLED XDR · 14 and 16 inch",
+      "info": "PROLED XDR · 14 and 16 inch · M5 Pro or M5 Max",
       "tag": "Pro",
       "id": "macbook-pro-proled-xdr-14-2026",
       "image": "macbook/macbook-pro-proled-xdr-14",
@@ -4350,7 +4350,7 @@
        "Ports": "Three Thunderbolt 5, HDMI, SD card, MagSafe and headphones",
        "Colours": "Silver and Space Black"
       },
-      "under": "With PROLED XDR display, 2026",
+      "series": "PROLED XDR",
       "line": "The first Mac with a touch screen, now thinner and lighter.",
       "versus": "Next to the MacBook Pro from earlier in 2026.",
       "colours": [
@@ -4405,9 +4405,11 @@
       "image": "macbook/macbook-pro-14-m6",
       "facts": {
        "Released": "2026",
-       "What it is": "14 inch · M6",
+       "Size": "14 inch",
+       "Chip": "M6",
        "New that year": "Look → Touch"
-      }
+      },
+      "series": "M6"
      },
      {
       "name": "MacBook Pro",
@@ -4417,9 +4419,11 @@
       "image": "macbook/macbook-pro-14",
       "facts": {
        "Released": "2026",
-       "What it is": "14 and 16 inch · M5 Pro or M5 Max",
+       "Size": "14 and 16 inch",
+       "Chip": "M5 Pro or M5 Max",
        "New that year": "Look → Touch"
-      }
+      },
+      "series": "M5 Pro or M5 Max"
      },
      {
       "name": "MacBook Air",
@@ -4429,9 +4433,11 @@
       "image": "macbook/macbook-air-13",
       "facts": {
        "Released": "2026",
-       "What it is": "13 and 15 inch · M5",
+       "Size": "13 and 15 inch",
+       "Chip": "M5",
        "New that year": "Look → Touch"
-      }
+      },
+      "series": "M5"
      },
      {
       "name": "MacBook Neo",
@@ -4441,9 +4447,11 @@
       "image": "macbook/macbook-neo",
       "facts": {
        "Released": "2026",
-       "What it is": "13 inch · A18 Pro",
+       "Size": "13 inch",
+       "Chip": "A18 Pro",
        "New that year": "Look → Touch"
-      }
+      },
+      "series": "A18 Pro"
      }
     ]
    },
@@ -4458,8 +4466,10 @@
       "image": "macbook/macbook-pro-14",
       "facts": {
        "Released": "2025",
-       "What it is": "14 inch · M5"
-      }
+       "Size": "14 inch",
+       "Chip": "M5"
+      },
+      "series": "M5"
      },
      {
       "name": "MacBook Air",
@@ -4469,8 +4479,10 @@
       "image": "macbook/macbook-air-15",
       "facts": {
        "Released": "2025",
-       "What it is": "13 and 15 inch · M4"
-      }
+       "Size": "13 and 15 inch",
+       "Chip": "M4"
+      },
+      "series": "M4"
      }
     ]
    },
@@ -4479,14 +4491,16 @@
     "models": [
      {
       "name": "MacBook Pro",
-      "info": "14 and 16 inch · 2024",
+      "info": "14 and 16 inch · M4, M4 Pro or M4 Max",
       "tag": "Pro",
       "id": "macbook-pro-16-2024",
       "image": "macbook/macbook-pro-16",
       "facts": {
        "Released": "2024",
-       "What it is": "14 and 16 inch · 2024"
-      }
+       "Size": "14 and 16 inch",
+       "Chip": "M4, M4 Pro or M4 Max"
+      },
+      "series": "M4, M4 Pro or M4 Max"
      },
      {
       "name": "MacBook Air",
@@ -4496,8 +4510,10 @@
       "image": "macbook/macbook-air-13-midnight",
       "facts": {
        "Released": "2024",
-       "What it is": "13 and 15 inch · M3"
-      }
+       "Size": "13 and 15 inch",
+       "Chip": "M3"
+      },
+      "series": "M3"
      }
     ]
    },
@@ -4506,14 +4522,16 @@
     "models": [
      {
       "name": "MacBook Air 15",
-      "info": "New shape in 2023",
+      "info": "15 inch · M2",
       "tag": "Air",
       "id": "macbook-air-15",
       "image": "macbook/macbook-air-15",
       "facts": {
        "Released": "2023",
-       "What it is": "New shape in 2023"
-      }
+       "Size": "15 inch",
+       "Chip": "M2"
+      },
+      "series": "M2"
      }
     ]
    },
@@ -4522,15 +4540,17 @@
     "models": [
      {
       "name": "MacBook Air 13",
-      "info": "New shape in 2022",
+      "info": "13 inch · M2",
       "tag": "Air",
       "id": "macbook-air-13",
       "image": "macbook/macbook-air-13",
       "facts": {
        "Released": "2022",
-       "What it is": "New shape in 2022",
+       "Size": "13 inch",
+       "Chip": "M2",
        "New that year": "Wedge → Flat"
-      }
+      },
+      "series": "M2"
      }
     ]
    },
@@ -4539,27 +4559,31 @@
     "models": [
      {
       "name": "MacBook Pro 14",
-      "info": "New shape in 2021",
+      "info": "14 inch · M1 Pro or M1 Max",
       "tag": "Pro",
       "id": "macbook-pro-14",
       "image": "macbook/macbook-pro-14",
       "facts": {
        "Released": "2021",
-       "What it is": "New shape in 2021",
+       "Size": "14 inch",
+       "Chip": "M1 Pro or M1 Max",
        "New that year": "USB-C → MagSafe again"
-      }
+      },
+      "series": "M1 Pro or M1 Max"
      },
      {
       "name": "MacBook Pro 16",
-      "info": "New shape in 2021",
+      "info": "16 inch · M1 Pro or M1 Max",
       "tag": "Pro",
       "id": "macbook-pro-16",
       "image": "macbook/macbook-pro-16",
       "facts": {
        "Released": "2021",
-       "What it is": "New shape in 2021",
+       "Size": "16 inch",
+       "Chip": "M1 Pro or M1 Max",
        "New that year": "USB-C → MagSafe again"
-      }
+      },
+      "series": "M1 Pro or M1 Max"
      }
     ]
    },
@@ -4568,14 +4592,16 @@
     "models": [
      {
       "name": "MacBook Pro 16 with Touch Bar",
-      "info": "New shape in 2019",
+      "info": "16 inch · Intel Core i7 or i9",
       "tag": "Pro",
       "id": "macbook-pro-16-with-touch-bar",
       "image": "macbook/macbook-pro-16-with-touch-bar",
       "facts": {
        "Released": "2019",
-       "What it is": "New shape in 2019"
-      }
+       "Size": "16 inch",
+       "Chip": "Intel Core i7 or i9"
+      },
+      "series": "Core i7 or i9"
      }
     ]
    },
@@ -4584,15 +4610,17 @@
     "models": [
      {
       "name": "MacBook Air Retina",
-      "info": "New shape in 2018",
+      "info": "13 inch · Intel Core i5",
       "tag": "Air",
       "id": "macbook-air-retina",
       "image": "macbook/macbook-air-retina",
       "facts": {
        "Released": "2018",
-       "What it is": "New shape in 2018",
+       "Size": "13 inch",
+       "Chip": "Intel Core i5",
        "New that year": "Password → Touch ID"
-      }
+      },
+      "series": "Core i5"
      }
     ]
    },
@@ -4601,39 +4629,45 @@
     "models": [
      {
       "name": "MacBook Pro 15 with Touch Bar",
-      "info": "New shape in 2016",
+      "info": "15 inch · Intel Core i7",
       "tag": "Pro",
       "id": "macbook-pro-15-with-touch-bar",
       "image": "macbook/macbook-pro-15-with-touch-bar",
       "facts": {
        "Released": "2016",
-       "What it is": "New shape in 2016",
+       "Size": "15 inch",
+       "Chip": "Intel Core i7",
        "New that year": "MagSafe → USB-C"
-      }
+      },
+      "series": "Core i7"
      },
      {
       "name": "MacBook Pro 13 with Touch Bar",
-      "info": "New shape in 2016",
+      "info": "13 inch · Intel Core i5 or i7",
       "tag": "Pro",
       "id": "macbook-pro-13-with-touch-bar",
       "image": "macbook/macbook-pro-13-with-touch-bar",
       "facts": {
        "Released": "2016",
-       "What it is": "New shape in 2016",
+       "Size": "13 inch",
+       "Chip": "Intel Core i5 or i7",
        "New that year": "MagSafe → USB-C"
-      }
+      },
+      "series": "Core i5 or i7"
      },
      {
       "name": "MacBook Pro 13",
-      "info": "New shape in 2016",
+      "info": "13 inch · Intel Core i5 or i7",
       "tag": "Pro",
       "id": "macbook-pro-13-2016",
       "image": "macbook/macbook-pro-13-2016",
       "facts": {
        "Released": "2016",
-       "What it is": "New shape in 2016",
+       "Size": "13 inch",
+       "Chip": "Intel Core i5 or i7",
        "New that year": "MagSafe → USB-C"
-      }
+      },
+      "series": "Core i5 or i7"
      }
     ]
    },
@@ -4642,15 +4676,17 @@
     "models": [
      {
       "name": "MacBook 12",
-      "info": "New shape in 2015",
+      "info": "12 inch · Intel Core M",
       "tag": "MacBook",
       "id": "macbook-12",
       "image": "macbook/macbook-12",
       "facts": {
        "Released": "2015",
-       "What it is": "New shape in 2015",
+       "Size": "12 inch",
+       "Chip": "Intel Core M",
        "New that year": "Many ports → One USB-C port"
-      }
+      },
+      "series": "Core M"
      }
     ]
    },
@@ -4659,27 +4695,31 @@
     "models": [
      {
       "name": "MacBook Pro 15 Retina",
-      "info": "New shape in 2012",
+      "info": "15 inch · Intel Core i7",
       "tag": "Pro",
       "id": "macbook-pro-15-retina",
       "image": "macbook/macbook-pro-15-retina",
       "facts": {
        "Released": "2012",
-       "What it is": "New shape in 2012",
+       "Size": "15 inch",
+       "Chip": "Intel Core i7",
        "New that year": "Normal screen → Retina"
-      }
+      },
+      "series": "Core i7"
      },
      {
       "name": "MacBook Pro 13 Retina",
-      "info": "New shape in 2012",
+      "info": "13 inch · Intel Core i5 or i7",
       "tag": "Pro",
       "id": "macbook-pro-13-retina",
       "image": "macbook/macbook-pro-13-retina",
       "facts": {
        "Released": "2012",
-       "What it is": "New shape in 2012",
+       "Size": "13 inch",
+       "Chip": "Intel Core i5 or i7",
        "New that year": "Normal screen → Retina"
-      }
+      },
+      "series": "Core i5 or i7"
      }
     ]
    },
@@ -4688,27 +4728,31 @@
     "models": [
      {
       "name": "MacBook Air 13",
-      "info": "New shape in 2010",
+      "info": "13 inch · Intel Core 2 Duo",
       "tag": "Air",
       "id": "macbook-air-13-2010",
       "image": "macbook/macbook-air-13-2010",
       "facts": {
        "Released": "2010",
-       "What it is": "New shape in 2010",
+       "Size": "13 inch",
+       "Chip": "Intel Core 2 Duo",
        "New that year": "Hard disk → Flash storage"
-      }
+      },
+      "series": "Core 2 Duo"
      },
      {
       "name": "MacBook Air 11",
-      "info": "New shape in 2010",
+      "info": "11 inch · Intel Core 2 Duo",
       "tag": "Air",
       "id": "macbook-air-11-2010",
       "image": "macbook/macbook-air-11-2010",
       "facts": {
        "Released": "2010",
-       "What it is": "New shape in 2010",
+       "Size": "11 inch",
+       "Chip": "Intel Core 2 Duo",
        "New that year": "Hard disk → Flash storage"
-      }
+      },
+      "series": "Core 2 Duo"
      }
     ]
    },
@@ -4717,36 +4761,42 @@
     "models": [
      {
       "name": "MacBook Pro 17 unibody",
-      "info": "New shape in 2009",
+      "info": "17 inch · Intel Core 2 Duo",
       "tag": "Pro",
       "id": "macbook-pro-17-unibody",
       "image": "macbook/macbook-pro-17-unibody",
       "facts": {
        "Released": "2009",
-       "What it is": "New shape in 2009"
-      }
+       "Size": "17 inch",
+       "Chip": "Intel Core 2 Duo"
+      },
+      "series": "Core 2 Duo"
      },
      {
       "name": "MacBook Pro 13 unibody",
-      "info": "New shape in 2009",
+      "info": "13 inch · Intel Core 2 Duo",
       "tag": "Pro",
       "id": "macbook-pro-13-unibody",
       "image": "macbook/macbook-pro-13-unibody",
       "facts": {
        "Released": "2009",
-       "What it is": "New shape in 2009"
-      }
+       "Size": "13 inch",
+       "Chip": "Intel Core 2 Duo"
+      },
+      "series": "Core 2 Duo"
      },
      {
       "name": "MacBook white unibody",
-      "info": "New shape in 2009",
+      "info": "13 inch · Intel Core 2 Duo",
       "tag": "MacBook",
       "id": "macbook-white-unibody",
       "image": "macbook/macbook-white-unibody",
       "facts": {
        "Released": "2009",
-       "What it is": "New shape in 2009"
-      }
+       "Size": "13 inch",
+       "Chip": "Intel Core 2 Duo"
+      },
+      "series": "Core 2 Duo"
      }
     ]
    },
@@ -4755,39 +4805,45 @@
     "models": [
      {
       "name": "MacBook Pro 15 unibody",
-      "info": "New shape in 2008",
+      "info": "15 inch · Intel Core 2 Duo",
       "tag": "Pro",
       "id": "macbook-pro-15-unibody",
       "image": "macbook/macbook-pro-15-unibody",
       "facts": {
        "Released": "2008",
-       "What it is": "New shape in 2008",
+       "Size": "15 inch",
+       "Chip": "Intel Core 2 Duo",
        "New that year": "Many parts → One piece of aluminium"
-      }
+      },
+      "series": "Core 2 Duo"
      },
      {
       "name": "MacBook aluminium",
-      "info": "New shape in 2008",
+      "info": "13 inch · Intel Core 2 Duo",
       "tag": "MacBook",
       "id": "macbook-aluminium",
       "image": "macbook/macbook-aluminium",
       "facts": {
        "Released": "2008",
-       "What it is": "New shape in 2008",
+       "Size": "13 inch",
+       "Chip": "Intel Core 2 Duo",
        "New that year": "Many parts → One piece of aluminium"
-      }
+      },
+      "series": "Core 2 Duo"
      },
      {
       "name": "MacBook Air",
-      "info": "New shape in 2008",
+      "info": "13 inch · Intel Core 2 Duo",
       "tag": "Air",
       "id": "macbook-air-2008",
       "image": "macbook/macbook-air-2008",
       "facts": {
        "Released": "2008",
-       "What it is": "New shape in 2008",
+       "Size": "13 inch",
+       "Chip": "Intel Core 2 Duo",
        "New that year": "Many parts → One piece of aluminium"
-      }
+      },
+      "series": "Core 2 Duo"
      }
     ]
    },
@@ -4796,51 +4852,59 @@
     "models": [
      {
       "name": "MacBook Pro 17",
-      "info": "New shape in 2006",
+      "info": "17 inch · Intel Core Duo",
       "tag": "Pro",
       "id": "macbook-pro-17-2006",
       "image": "macbook/macbook-pro-17-2006",
       "facts": {
        "Released": "2006",
-       "What it is": "New shape in 2006",
+       "Size": "17 inch",
+       "Chip": "Intel Core Duo",
        "New that year": "PowerPC → Intel"
-      }
+      },
+      "series": "Core Duo"
      },
      {
       "name": "MacBook Pro 15",
-      "info": "New shape in 2006",
+      "info": "15 inch · Intel Core Duo",
       "tag": "Pro",
       "id": "macbook-pro-15-2006",
       "image": "macbook/macbook-pro-15-2006",
       "facts": {
        "Released": "2006",
-       "What it is": "New shape in 2006",
+       "Size": "15 inch",
+       "Chip": "Intel Core Duo",
        "New that year": "PowerPC → Intel"
-      }
+      },
+      "series": "Core Duo"
      },
      {
       "name": "MacBook white",
-      "info": "New shape in 2006",
+      "info": "13 inch · Intel Core Duo",
       "tag": "MacBook",
       "id": "macbook-white-2006",
       "image": "macbook/macbook-white-2006",
       "facts": {
        "Released": "2006",
-       "What it is": "New shape in 2006",
+       "Size": "13 inch",
+       "Chip": "Intel Core Duo",
        "New that year": "PowerPC → Intel"
-      }
+      },
+      "series": "Core Duo"
      },
      {
       "name": "MacBook black",
-      "info": "New shape in 2006",
+      "info": "13 inch · Intel Core Duo",
       "tag": "MacBook",
       "id": "macbook-black",
       "image": "macbook/macbook-black",
       "facts": {
        "Released": "2006",
-       "What it is": "New shape in 2006",
+       "Size": "13 inch",
+       "Chip": "Intel Core Duo",
        "New that year": "PowerPC → Intel"
-      }
+      },
+      "series": "Core Duo"
      }
     ]
    }
@@ -5019,7 +5083,7 @@
      ]
     },
     {
-     "name": "MacBook Air 13",
+     "name": "MacBook Air 13 M5",
      "image": "macbook/macbook-air-13",
      "values": [
       "11 March 2026",
@@ -5059,7 +5123,7 @@
      ]
     },
     {
-     "name": "MacBook Pro 14",
+     "name": "MacBook Pro 14 M6",
      "image": "macbook/macbook-pro-14-m6",
      "values": [
       "6 November 2026",

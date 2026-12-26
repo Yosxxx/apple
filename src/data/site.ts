@@ -20,6 +20,8 @@ export interface Model {
   tag: string;
   facts: Record<string, string>;
   colours?: { name: string; hex: string }[];
+  /** what tells it from others with the same name: the chip of a MacBook */
+  series?: string;
   under?: string;
   line?: string;
   versus?: string;
@@ -96,6 +98,11 @@ export function pageOf(id: FamilyId, page: string) {
 /** an iPhone is on the page of its year, every other product has a page of its own */
 export const modelPage = (id: FamilyId, model: Model, year: string) =>
   id === 'iphone' ? `/iphone/${year}/` : `/${id}/${model.id}/`;
+
+/** "MacBook Pro" is the name of many models: with its chip you know which one */
+export const fullName = (model: Model) => (model.series ? `${model.name} ${model.series}` : model.name);
+/** size, chip and year in one line */
+export const describe = (model: Model, year: string) => (model.info.includes(year) ? model.info : `${model.info} · ${year}`);
 
 export function findModel(id: FamilyId, name: string) {
   for (const year of families[id].years) {

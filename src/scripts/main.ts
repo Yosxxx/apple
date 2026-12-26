@@ -1,20 +1,15 @@
 // Starts everything, and switches between the two views of the page.
 import { startHistory, type History } from './history';
 import { startLiveProducts } from './live';
+import { startMenus } from './menu';
 import { setMovement } from './motion';
 import { motionIsOn, root } from './page';
 import { startSmoothScroll } from './scroll';
 import { startSettings } from './settings';
 import { startStory } from './story';
 
-/* ---- the phone menu, and the note behind the Buy buttons ---- */
-const menu = document.querySelector<HTMLDialogElement>('[data-menu]')!;
-document.querySelector('[data-menu-open]')!.addEventListener('click', () => menu.showModal());
-document.querySelector('[data-menu-close]')!.addEventListener('click', () => menu.close());
-menu.addEventListener('click', (event) => {
-  if ((event.target as Element).closest('a')) menu.close();
-});
-matchMedia('(min-width: 900px)').addEventListener('change', () => menu.close());
+/* ---- the phone menus, and the note behind the Buy buttons ---- */
+startMenus();
 
 const note = document.querySelector<HTMLDialogElement>('[data-buy-note]')!;
 for (const button of document.querySelectorAll('[data-buy]')) button.addEventListener('click', () => note.showModal());
@@ -33,6 +28,7 @@ function showHistory(part: 'years' | 'spin', year: string | undefined, isFirst: 
 
   root.dataset.view = 'history';
   root.dataset.part = part;
+  document.querySelector('[data-crumb]')!.textContent = part === 'years' ? '3D history' : 'Spin-offs';
   document.title = part === 'years' ? 'iPhone history | Apple' : 'The spin-offs | Apple';
   if (!isSamePart) setMovement();
 

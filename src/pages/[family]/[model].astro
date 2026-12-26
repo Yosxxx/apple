@@ -2,7 +2,7 @@
 // The page of one MacBook, AirPods, AirTag or iPod
 import Changes from '../../components/site/Changes.astro';
 import Picture from '../../components/site/Picture.astro';
-import { families, type FamilyId, type Model } from '../../data/site';
+import { describe, families, fullName, type FamilyId, type Model } from '../../data/site';
 import Page from '../../layouts/Page.astro';
 
 export function getStaticPaths() {
@@ -25,16 +25,16 @@ const { model, year, newer, older } = Astro.props;
 const { name, compare } = families[family];
 const canCompare = compare?.models.some((m) => m.name === model.name);
 ---
-<Page title={`${model.name}, ${year}`} product={name} family={family} page="All models" crumb={model.name}>
+<Page title={`${fullName(model)}, ${year}`} family={family} page="All models" crumb={model.series ? `${model.series}, ${year}` : model.name}>
   <section class="part top centre">
     <h1 class="display">{model.name}</h1>
-    <p class="title">{model.under ?? `${family === 'ipod' ? 'Introduced' : 'Released'} in ${year}`}</p>
-    <p class="muted">{model.line ?? model.info}</p>
+    <p class="title">{model.series ? describe(model, year) : (model.under ?? `${family === 'ipod' ? 'Introduced' : 'Released'} in ${year}`)}</p>
+    {(model.line || !model.series) && <p class="muted">{model.line ?? model.info}</p>}
     <div class="actions">
       {canCompare && <a class="button primary" href={`/${family}/compare/`}>Compare</a>}
       <a class="button" href={`/${family}/models/#y${year}`}>All of {year}</a>
     </div>
-    <div class="product"><Picture src={model.image} alt={model.name} first /></div>
+    <div class="product"><Picture src={model.image} alt={fullName(model)} first /></div>
     {!!model.colours?.length && (
       <ul class="colours">
         {model.colours.map((c) => <li><span class="dot" style={`--dot:${c.hex}`}></span><span class="caption">{c.name}</span></li>)}
@@ -59,8 +59,8 @@ const canCompare = compare?.models.some((m) => m.name === model.name);
 
   <nav class="part near" aria-label="Other models">
     <div class="line label">
-      {older ? <a href={`/${family}/${older.id}/`}><span aria-hidden="true">←</span> {older.name}</a> : <span></span>}
-      {newer && <a href={`/${family}/${newer.id}/`}>{newer.name} <span aria-hidden="true">→</span></a>}
+      {older ? <a href={`/${family}/${older.id}/`}><span aria-hidden="true">←</span> {fullName(older)}</a> : <span></span>}
+      {newer && <a href={`/${family}/${newer.id}/`}>{fullName(newer)} <span aria-hidden="true">→</span></a>}
     </div>
   </nav>
 </Page>

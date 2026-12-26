@@ -5,6 +5,7 @@ import '../styles/global.css';
 import History from '../components/History.astro';
 import Landing from '../components/Landing.astro';
 import Nav from '../components/Nav.astro';
+import Header from '../components/site/Header.astro';
 
 const description =
   'An unofficial design study of a product page, with our own models, pictures and words. Not affiliated with Apple.';
@@ -38,6 +39,7 @@ const description =
   </head>
   <body id="top">
     <Nav />
+    <Header family="iphone" page="History" crumb="3D history" stage />
     <Landing />
     <History />
     <footer class="caption">

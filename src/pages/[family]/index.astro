@@ -8,4 +8,4 @@ export const getStaticPaths = () => Object.keys(families).map((family) => ({ par
 const family = Astro.params.family as FamilyId;
 const { name } = families[family];
 ---
-<Page title={name} product={name} family={family} page="Overview"><Overview family={family} /></Page>
+<Page title={name} family={family} page="Overview"><Overview family={family} /></Page>
