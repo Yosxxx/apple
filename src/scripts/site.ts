@@ -100,7 +100,7 @@ const table = document.querySelector<HTMLTableElement>('[data-compare]');
 if (table) {
   const models: Compared[] = JSON.parse(document.querySelector('[data-models]')!.textContent!);
   const columns = all('[data-column]', table);
-  const rows = all<HTMLTableRowElement>('tbody tr', table);
+  const rows = all<HTMLTableRowElement>('[data-row]', table);
 
   function show(column: number, name: string) {
     const model = models.find((m) => m.name === name);
@@ -111,12 +111,20 @@ if (table) {
     image.src = model.image;
     columns[column].querySelector('select')!.value = name;
     columns[column].querySelector('.name')!.textContent = name;
-    rows.forEach((row, r) => (row.querySelectorAll('td')[column].textContent = model.values[r]));
+    for (const row of rows) row.querySelectorAll('td')[column].textContent = model.values[Number(row.dataset.row)];
   }
 
   columns.forEach((column, i) => {
     const select = column.querySelector('select')!;
     select.addEventListener('change', () => show(i, select.value));
+  });
+  // simplified or detailed
+  const detail = document.querySelector<HTMLElement>('[data-detail]')!;
+  detail.addEventListener('click', (event) => {
+    const button = (event.target as Element).closest('button');
+    if (!button) return;
+    press(all('button', detail), button);
+    table.dataset.viewNow = button.value;
   });
   // the one you came from stands first
   const from = new URLSearchParams(location.search).get('with');

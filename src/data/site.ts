@@ -63,7 +63,12 @@ export interface Family {
   years: Year[];
   history: Change[];
   stage: { title: string; start: string };
-  compare: { models: { name: string; image: string; values: string[] }[]; rows: string[] } | null;
+  compare: {
+    models: { name: string; image: string; /** one for each row of the groups, in their order */ values: string[] }[];
+    /** simple: this row is in the simplified view too */
+    groups: { name: string; rows: { name: string; simple: boolean }[] }[];
+    source: string;
+  } | null;
 }
 export type FamilyId = 'iphone' | 'macbook' | 'airpods' | 'airtag' | 'ipod';
 

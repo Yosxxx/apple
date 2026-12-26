@@ -10,7 +10,10 @@ interface Props {
 }
 const { family, first } = Astro.props;
 const { compare, plural } = families[family];
-const { models, rows } = compare!;
+const { models, groups, source } = compare!;
+// every row gets its place in the values of a model
+let place = 0;
+const parts = groups.map((group) => ({ ...group, rows: group.rows.map((row) => ({ ...row, place: place++ })) }));
 const chosen = first.map((name) => models.find((m) => m.name === name)!);
 const data = models.map((m) => ({ ...m, image: pictureOf(m.image).src }));
 ---
@@ -19,10 +22,14 @@ const data = models.map((m) => ({ ...m, image: pictureOf(m.image).src }));
     <h1 class="headline">Compare {plural}</h1>
     <p class="muted">{models.length > 2 ? 'Choose two or three. The one you came from is already filled in.' : 'Both versions beside each other.'}</p>
   </div>
+  <div class="chips needs-script" role="group" aria-label="Specifications" data-detail>
+    <button class="chip" type="button" value="simple" aria-pressed="true">Simplified</button>
+    <button class="chip" type="button" value="detailed" aria-pressed="false">Detailed</button>
+  </div>
 </section>
 
 <section class="part table">
-  <table data-compare class:list={{ phones: family === 'iphone' }}>
+  <table data-compare data-view-now="simple" class:list={{ phones: family === 'iphone' }}>
     <thead>
       <tr>
         <td class="corner"></td>
@@ -37,19 +44,27 @@ const data = models.map((m) => ({ ...m, image: pictureOf(m.image).src }));
         ))}
       </tr>
     </thead>
-    <tbody>
-      {rows.map((row, r) => (
-        <tr>
-          <th class="muted" scope="row">{row}</th>
-          {chosen.map((model) => <td class="label">{model.values[r]}</td>)}
-        </tr>
-      ))}
-    </tbody>
+    {parts.map((group) => (
+      <tbody>
+        <tr class="group"><th class="title" scope="rowgroup" colspan={chosen.length + 1}>{group.name}</th></tr>
+        {group.rows.map((row) => (
+          <tr data-row={row.place} class:list={{ more: !row.simple }}>
+            <th class="muted" scope="row">{row.name}</th>
+            {chosen.map((model) => <td class="label">{model.values[row.place]}</td>)}
+          </tr>
+        ))}
+      </tbody>
+    ))}
   </table>
+  <p class="caption muted">Source: {source}.</p>
   <script type="application/json" data-models set:html={JSON.stringify(data).replaceAll('<', '\\u003c')} />
 </section>
 
 <style>
+  /* the simplified view: only the most important rows, without the names of the groups */
+  :global(.js) [data-view-now='simple'] :is(.group, .more) {
+    display: none;
+  }
   .table {
     padding-top: var(--s64);
   }
@@ -107,6 +122,13 @@ const data = models.map((m) => ({ ...m, image: pictureOf(m.image).src }));
     vertical-align: top;
     overflow-wrap: break-word;
   }
+  tbody .group th {
+    padding: 56px 0 16px;
+    font-weight: 600;
+  }
+  tbody:first-of-type .group {
+    border: 0;
+  }
   @media (max-width: 639px) {
     .corner,
     [data-column='2'],
@@ -134,6 +156,11 @@ const data = models.map((m) => ({ ...m, image: pictureOf(m.image).src }));
       grid-column: 1 / -1;
       font-size: 14px;
       line-height: 20px;
+    }
+    tbody .group th {
+      padding: 32px 0 0;
+      font-size: 21px;
+      line-height: 1.16;
     }
     .phones thead :global(img) {
       height: 230px;
