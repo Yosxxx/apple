@@ -1,15 +1,18 @@
 // The live phones of the history. Scrolling through a year turns them a little. Between two years the old phone becomes the new one:
 // both are drawn in the same place, both stretched to the same in-between size, and one fades into the other.
 // The numbers are in assets/history.json.
+import { Object3D, Quaternion } from 'three';
 import { clamp, extraSmooth, lerp, smooth } from '../math';
 import { live } from '../live';
 import { engine, type Layer, type Part, type View } from './engine';
+import { turnFreely } from './hand';
 import { loadHistoryPhone, PHONES, type HistoryPhone, type Shape } from './historyPhone';
 import { lookInside } from './show';
 import { drawShadows, HALF_VIEW, placeOnStage, stageFor, type Pose } from './stage';
 
 /** the phones are a little smaller than drawn, but stand on the same floor (as .floor in Stage.astro) */
 const PHONE_SIZE = 0.9;
+const STRAIGHT = new Quaternion();
 
 /** where the scroll is: between stage `from` and the next one, `way` of it done. The still pictures use `fade` */
 export interface Moment {
@@ -23,6 +26,8 @@ export interface Moment {
 interface Spot extends Pose {
   body: Shape;
   screen: Shape;
+  /** how you turned it by hand */
+  free?: Quaternion;
 }
 
 /* ---- from one year to the next ---- */
@@ -113,6 +118,49 @@ export function start(frame: HTMLElement, stages: HTMLElement[], getMoment: () =
     canvas.style.height = `${area.h}px`;
   }
 
+  /* ---- turning a phone by hand: over each phone of the year lies a box that takes the mouse, a finger and the keys ---- */
+  interface Hand {
+    box: HTMLElement;
+    free: Object3D;
+  }
+  const hands: Hand[][] = [];
+
+  function handsOf(phone: number) {
+    hands[phone] ??= PHONES[phone].poses.map((_, i) => {
+      const box = document.createElement('div');
+      box.className = 'hand on';
+      box.dataset.hand = '';
+      box.tabIndex = 0;
+      box.setAttribute('role', 'application');
+      box.setAttribute('aria-roledescription', '3D model');
+      box.setAttribute('aria-label', `The iPhone of ${PHONES[phone].year}, ${i + 1} of ${PHONES[phone].poses.length}. The arrow keys turn it any way, Home turns it back`);
+      frame.append(box);
+      const free = new Object3D();
+      turnFreely(box, { stand: { free }, changed: () => draw() });
+      return { box, free };
+    });
+    return hands[phone];
+  }
+
+  /** the boxes of the year that you see, exactly over its phones. In between two years there are none */
+  function placeHands() {
+    const moment = getMoment();
+    let here = NONE;
+    if (moment && moment.way < 0.12) here = phoneOf(moment.from);
+    else if (moment && moment.way > 0.88) here = phoneOf(moment.from + 1);
+    hands.forEach((all, phone) => all.forEach(({ box }) => (box.hidden = phone !== here)));
+    if (here === NONE || !ready.has(here)) return;
+    handsOf(here).forEach(({ box }, i) => {
+      const { x, y, size, turn, roll } = placeOnStage(PHONES[here].poses[i], stage);
+      const [halfWidth, halfHeight] = PHONES[here].body;
+      const metre = size * stage.pixel;
+      const width = 2 * halfWidth * metre * Math.max(0.4, Math.abs(Math.cos(turn)));
+      const height = 2 * halfHeight * metre;
+      box.hidden = false;
+      box.style.cssText = `left:${stage.left + x * stage.pixel - width / 2}px;top:${y * stage.pixel - height / 2}px;width:${width}px;height:${height}px;rotate:${-roll}rad`;
+    });
+  }
+
   /* ---- where the phones are ---- */
 
   /** swing: how far the scroll is past this year. The phones turn with it, each its own way */
@@ -120,7 +168,10 @@ export function start(frame: HTMLElement, stages: HTMLElement[], getMoment: () =
     const { poses, body, screen } = PHONES[phone];
     const pose = placeOnStage(poses[poseIndex], stage);
     const turn = pose.turn + swing * (poseIndex % 2 ? 0.95 : -0.8);
-    return { ...pose, turn, body, screen };
+    // on the way to another year it turns back
+    const mine = hands[phone]?.[poseIndex]?.free.quaternion;
+    const free = mine && new Quaternion().slerp(mine, 1 - smooth(Math.abs(swing) / 0.22));
+    return { ...pose, turn, body, screen, free };
   }
   const spotsOf = (phone: number, swing: number) => PHONES[phone].poses.map((_, i) => spotOf(phone, i, swing));
 
@@ -154,6 +205,7 @@ export function start(frame: HTMLElement, stages: HTMLElement[], getMoment: () =
         h: side,
         before() {
           stretchTo(spot.body, spot.screen);
+          stand.free.quaternion.copy(spot.free ?? STRAIGHT);
           stand.pivot.rotation.set(spot.tip, spot.turn + Math.PI, spot.roll, 'ZXY');
           stand.aim({ half: HALF_VIEW, middleX: 0, middleY: 0 }, side, side);
         },
@@ -228,6 +280,7 @@ export function start(frame: HTMLElement, stages: HTMLElement[], getMoment: () =
   let loadTimer = 0;
 
   function draw() {
+    placeHands();
     if (!getMoment()) return;
     engine().draw(part);
     if (!live.simple) return loadNearby();
@@ -266,8 +319,7 @@ export function start(frame: HTMLElement, stages: HTMLElement[], getMoment: () =
       ready.set(index, await loadHistoryPhone(PHONES[index]));
     } catch (error) {
       hasFailed = true;
-      console.warn('The live history could not load a phone, so its pictures come back.', error);
-      document.documentElement.dataset.live = 'no';
+      console.warn('The live history could not load a phone, so there are no phones.', error);
       return;
     } finally {
       loading.delete(index);

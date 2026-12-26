@@ -176,7 +176,7 @@ const KEY_TURN = Math.PI / 12;
 const FARTHEST_ROLL = 2.2;
 
 interface Turning {
-  stand: Stand;
+  stand: Pick<Stand, 'free'>;
   changed(): void;
   tap?(): void;
   /** something on it that moves on its own, like a lid, and goes back together with it */

@@ -1,15 +1,17 @@
 ---
-import { Image } from 'astro:assets';
-import { picture } from '../data/pictures';
+import Still3d from './Still3d.astro';
 
-// width: of the picture, in pixels
+// width: of its place, in pixels
 const products = [
   {
     name: 'MacBook Pro',
     text: 'For work that needs a big screen.',
     screen: 'Large',
     carry: 'A bag',
-    image: 'macbook-front',
+    family: 'macbook',
+    model: 'macbook-pro-14-m6',
+    wallpaper: 'without-icons/macbook-pro/blue.webp',
+    place: 'macbook-front',
     width: 292,
   },
   {
@@ -17,7 +19,10 @@ const products = [
     text: 'For everything between desks.',
     screen: 'Small',
     carry: 'A pocket',
-    image: 'iphone-front',
+    family: 'iphone',
+    model: '2026',
+    wallpaper: 'without-icons/iphone-18-pro/burgundy.webp',
+    place: 'iphone-front',
     width: 100,
   },
   {
@@ -25,7 +30,9 @@ const products = [
     text: 'For music, calls and quiet.',
     screen: 'None',
     carry: 'A pocket',
-    image: 'airpods-pair',
+    family: 'airpods',
+    model: 'airpods-pro-3',
+    place: 'airpods-pair',
     width: 187,
   },
 ];
@@ -36,13 +43,7 @@ const products = [
     {products.map((product) => (
       <article>
         <div class="shelf">
-          <Image
-            src={picture(`main-page/${product.image}`)}
-            alt=""
-            widths={[product.width, product.width * 2]}
-            sizes={`${product.width}px`}
-            style={`width:${product.width}px`}
-          />
+          <Still3d family={product.family} of={`main-page/${product.place}`} model={product.model} front screen={product.wallpaper} style={`width:${product.width}px`} />
         </div>
         <div class="words">
           <h3 class="title">{product.name}</h3>
@@ -81,6 +82,9 @@ const products = [
     justify-content: center;
     align-items: end;
     height: 204px;
+  }
+  .shelf :global(img) {
+    width: 100%;
   }
   .words {
     display: grid;

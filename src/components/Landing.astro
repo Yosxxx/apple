@@ -1,59 +1,50 @@
 ---
 import { Image } from 'astro:assets';
 import { picture } from '../data/pictures';
-import { spaceOf } from '../data/space';
+import { frameOf } from '../data/frames';
 import Compare from './Compare.astro';
 import colours from '../assets/colours/iphone.json';
+import { modelFile, screenFile } from '../scripts/three/files';
 import DuoPair from './DuoPair.astro';
 import Finishes from './Finishes.astro';
+import Place from './Place.astro';
 import Story from './Story.astro';
 import Turntable from './Turntable.astro';
 
-// file: the end of the name of its pictures
-const iphone = [
-  { id: 'burgundy', ...colours[0], file: '' },
-  { id: 'black', ...colours[1], file: '-black' },
-  { id: 'silver', ...colours[2], file: '-silver' },
-  { id: 'glacier', ...colours[3], file: '-glacier' },
-];
+const iphone = colours.map((colour) => ({ id: colour.name.toLowerCase(), ...colour }));
 const airpodsDetails = [
   { name: 'Quiet when you want it', text: 'Press the stem to turn the room down, then press again to let it back in.' },
   { name: 'Charged by the case', text: 'Drop them in between calls and they are ready for the next one.' },
   { name: 'Tips in five sizes', text: 'Swap the soft tips until both sides sit snugly and stay put.' },
 ];
-// width: of the picture, in pixels. They are as big beside each other as in real life
+// width: of its place, in pixels. The first and the last iPod (the owner's choice), as big beside each other as in real life
 const ipods = [
   { name: 'iPod', year: '2001', image: 'ipod-2001', model: 'ipod', width: 182 },
-  { name: 'iPod classic', year: '2007', image: 'ipod-classic', model: 'ipod-classic', width: 176 },
-  { name: 'iPod nano 5', year: '2009', image: 'ipod-nano-5', model: 'ipod-nano-5', width: 105 },
   { name: 'iPod touch 7', year: '2019', image: 'ipod-touch-7', model: 'ipod-touch-7', width: 162 },
 ];
-/** what the live model of a picture needs to be as large as in it */
-const turns = async (family: string, model: string, name: string, image: string) => ({
+/** what a live model needs, and how large it stands */
+const turns = (family: string, model: string, name: string, image: string) => ({
   live: 'model',
+  'data-bare': true,
   'data-family': family,
   'data-model': model,
   'data-name': name,
-  'data-space': (await spaceOf(`main-page/${image}`)).zoom.toFixed(3),
+  'data-space': frameOf(`main-page/${image}`).space,
 });
-const airtag = await turns('airtag', 'airtag-2', 'AirTag', 'airtag');
-const ipodTurns = await Promise.all(ipods.map((ipod) => turns('ipod', ipod.model, ipod.name, ipod.image)));
+const airtag = turns('airtag', 'airtag-2', 'AirTag', 'airtag');
+const ipodTurns = ipods.map((ipod) => turns('ipod', ipod.model, ipod.name, ipod.image));
+const macbook = [modelFile('macbook-pro-14-m6'), screenFile('without-icons/macbook-pro/blue.webp')];
 ---
+<link rel="preload" as="fetch" crossorigin="anonymous" href={macbook[0]} />
+<link rel="preload" as="image" crossorigin="anonymous" href={macbook[1]} />
 <main id="view-home">
   <section class="hero" id="macbook">
     <div class="text">
       <h1 class="display">MacBook Pro</h1>
       <p class="muted">The new 14-inch for 2026, with the M6 chip. Made for long days away from your desk.</p>
     </div>
-    <Turntable class="macbook" live="macbook">
-      <Image
-        src={picture('main-page/macbook-front')}
-        alt="Silver laptop, open, with glowing blue ribbons on its screen"
-        widths={[700, 960, 1760]}
-        sizes="(min-width: 1020px) 880px, 86vw"
-        loading="eager"
-        fetchpriority="high"
-      />
+    <Turntable class="macbook" live="macbook" data-bare data-first>
+      <Place of="main-page/macbook-front" />
     </Turntable>
   </section>
 
@@ -79,21 +70,8 @@ const ipodTurns = await Promise.all(ipods.map((ipod) => turns('ipod', ipod.model
     </div>
     <div class="both">
       {(['front', 'back'] as const).map((side) => (
-        <Turntable class="iphone" live={side === 'front' ? 'iphone-front' : 'iphone'}>
-          {iphone.map((finish) => (
-            <div data-finish={finish.id}>
-              <Image
-                src={picture(`main-page/iphone-${side}${finish.file}`)}
-                alt={
-                  side === 'front'
-                    ? `${finish.name} iPhone, front, with glowing ribbons on its screen`
-                    : `${finish.name} iPhone, back, with three lenses in a wide camera bar`
-                }
-                widths={[300, 610]}
-                sizes="(min-width: 900px) 252px, 42vw"
-              />
-            </div>
-          ))}
+        <Turntable class="iphone" live={side === 'front' ? 'iphone-front' : 'iphone'} data-bare>
+          <Place of={`main-page/iphone-${side}`} />
         </Turntable>
       ))}
     </div>
@@ -107,15 +85,8 @@ const ipodTurns = await Promise.all(ipods.map((ipod) => turns('ipod', ipod.model
       <h2 class="headline">Three lenses for near, normal and far</h2>
       <p class="muted">Step back for the whole room, or stay where you are and fill the frame with one face.</p>
     </div>
-    <Turntable class="close" live="lens">
-      <Image
-        src={picture('main-page/iphone-back')}
-        alt="Close view of the three lenses"
-        widths={[870, 1582]}
-        sizes="(min-width: 640px) 672px, 111vw"
-        data-grow="0.72"
-        data-origin="33% 14%"
-      />
+    <Turntable class="close" live="lens" data-bare>
+      <Place of="main-page/iphone-back" />
     </Turntable>
   </section>
 
@@ -134,14 +105,8 @@ const ipodTurns = await Promise.all(ipods.map((ipod) => turns('ipod', ipod.model
       <h2 class="display">AirPods Pro 3</h2>
       <p class="muted">Small enough to forget you are wearing them. Put them in and the music carries on.</p>
     </div>
-    <Turntable class="pods" live="airpods">
-      <Image
-        src={picture('main-page/airpods-pair')}
-        alt="A pair of white wireless earbuds with soft tips"
-        widths={[572, 1144]}
-        sizes="(min-width: 900px) 486px, 400px"
-        data-grow="0.8"
-      />
+    <Turntable class="pods" live="airpods" data-bare>
+      <Place of="main-page/airpods-pair" />
     </Turntable>
   </section>
 
@@ -160,12 +125,7 @@ const ipodTurns = await Promise.all(ipods.map((ipod) => turns('ipod', ipod.model
       <p class="muted">Find your keys, your bag or your suitcase. The new one is easier to find.</p>
     </div>
     <Turntable class="tag" {...airtag}>
-      <Image
-        src={picture('main-page/airtag')}
-        alt="A round white tag with a polished steel front"
-        widths={[400, 800, 1180]}
-        sizes="(min-width: 900px) 400px, 300px"
-      />
+      <Place of="main-page/airtag" />
     </Turntable>
   </section>
 
@@ -177,13 +137,7 @@ const ipodTurns = await Promise.all(ipods.map((ipod) => turns('ipod', ipod.model
     <ul class="columns">
       {ipods.map((ipod, i) => (
         <li>
-          <Turntable class="pod" {...ipodTurns[i]}><Image
-            src={picture(`main-page/${ipod.image}`)}
-            alt=""
-            widths={[ipod.width, ipod.width * 2]}
-            sizes={`${ipod.width}px`}
-            style={`--width:${ipod.width}`}
-          /></Turntable>
+          <Turntable class="pod" {...ipodTurns[i]}><Place of={`main-page/${ipod.image}`} style={`--width:${ipod.width}`} /></Turntable>
           <h3 class="label">{ipod.name}</h3>
           <p class="caption muted">{ipod.year}</p>
         </li>
@@ -230,7 +184,7 @@ const ipodTurns = await Promise.all(ipods.map((ipod) => turns('ipod', ipod.model
     gap: 40px;
   }
 
-  /* only the picture and the name of the chosen colour are shown (Finishes.astro) */
+  /* only the name of the chosen colour is shown (Finishes.astro) */
   #iphone :global([data-finish]) {
     display: none;
   }

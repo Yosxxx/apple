@@ -72,7 +72,6 @@
       "name": "iPhone 18 Pro",
       "info": "6.3 inch · A20 Pro",
       "image": "iphone/2026",
-      "back": "iphone/2026-back",
       "tag": "Pro",
       "colours": [
        {
@@ -141,7 +140,6 @@
       "name": "iPhone 18 Pro Max",
       "info": "6.9 inch · A20 Pro",
       "image": "iphone/promax-2026",
-      "back": "iphone/promax-2026-back",
       "tag": "Pro",
       "colours": [
        {
@@ -210,7 +208,6 @@
       "name": "iPhone Duo",
       "info": "5.4 and 7.6 inch · A20 Pro",
       "image": "iphone/duo-2026",
-      "back": "iphone/duo-2026-back",
       "tag": "",
       "colours": [
        {
@@ -248,7 +245,6 @@
       "name": "iPhone 17e",
       "info": "6.1 inch · A19",
       "image": "iphone/e-2026",
-      "back": "iphone/e-2026-back",
       "tag": "SE and e",
       "colours": [
        {
@@ -320,7 +316,6 @@
       "name": "iPhone 17",
       "info": "6.3 inch · A19",
       "image": "iphone/2025",
-      "back": "iphone/2025-back",
       "tag": "",
       "colours": [
        {
@@ -404,7 +399,6 @@
       "name": "iPhone Air",
       "info": "6.5 inch · A19 Pro",
       "image": "iphone/air-2025",
-      "back": "iphone/air-2025-back",
       "tag": "",
       "colours": [
        {
@@ -473,7 +467,6 @@
       "name": "iPhone 17 Pro",
       "info": "6.3 inch · A19 Pro",
       "image": "iphone/pro-2025",
-      "back": "iphone/pro-2025-back",
       "tag": "Pro",
       "colours": [
        {
@@ -525,7 +518,6 @@
       "name": "iPhone 17 Pro Max",
       "info": "6.9 inch · A19 Pro",
       "image": "iphone/promax-2025",
-      "back": "iphone/promax-2025-back",
       "tag": "Pro",
       "colours": [
        {
@@ -577,7 +569,6 @@
       "name": "iPhone 16e",
       "info": "6.1 inch · A18",
       "image": "iphone/e-2025",
-      "back": "iphone/e-2025-back",
       "tag": "SE and e",
       "colours": [
        {
@@ -628,7 +619,6 @@
       "name": "iPhone 16",
       "info": "6.1 inch · A18",
       "image": "iphone/2024",
-      "back": "iphone/2024-back",
       "tag": "",
       "colours": [
        {
@@ -712,7 +702,6 @@
       "name": "iPhone 16 Plus",
       "info": "6.7 inch · A18",
       "image": "iphone/plus-2024",
-      "back": "iphone/plus-2024-back",
       "tag": "Plus",
       "colours": [
        {
@@ -796,7 +785,6 @@
       "name": "iPhone 16 Pro",
       "info": "6.3 inch · A18 Pro",
       "image": "iphone/pro-2024",
-      "back": "iphone/pro-2024-back",
       "tag": "Pro",
       "colours": [
        {
@@ -865,7 +853,6 @@
       "name": "iPhone 16 Pro Max",
       "info": "6.9 inch · A18 Pro",
       "image": "iphone/promax-2024",
-      "back": "iphone/promax-2024-back",
       "tag": "Pro",
       "colours": [
        {
@@ -956,7 +943,6 @@
       "name": "iPhone 15",
       "info": "6.1 inch · A16",
       "image": "iphone/base-2023",
-      "back": "iphone/base-2023-back",
       "tag": "",
       "colours": [
        {
@@ -1036,7 +1022,6 @@
       "name": "iPhone 15 Plus",
       "info": "6.7 inch · A16",
       "image": "iphone/plus-2023",
-      "back": "iphone/plus-2023-back",
       "tag": "Plus",
       "colours": [
        {
@@ -1116,7 +1101,6 @@
       "name": "iPhone 15 Pro",
       "info": "6.1 inch · A17 Pro",
       "image": "iphone/2023",
-      "back": "iphone/2023-back",
       "tag": "Pro",
       "colours": [
        {
@@ -1182,7 +1166,6 @@
       "name": "iPhone 15 Pro Max",
       "info": "6.7 inch · A17 Pro",
       "image": "iphone/promax-2023",
-      "back": "iphone/promax-2023-back",
       "tag": "Pro",
       "colours": [
        {
@@ -1262,7 +1245,6 @@
       "name": "iPhone 14",
       "info": "6.1 inch · A15",
       "image": "iphone/base-2022",
-      "back": "iphone/base-2022-back",
       "tag": "",
       "colours": [
        {
@@ -1356,7 +1338,6 @@
       "name": "iPhone 14 Plus",
       "info": "6.7 inch · A15",
       "image": "iphone/plus-2022",
-      "back": "iphone/plus-2022-back",
       "tag": "Plus",
       "colours": [
        {
@@ -1450,7 +1431,6 @@
       "name": "iPhone 14 Pro",
       "info": "6.1 inch · A16",
       "image": "iphone/2022",
-      "back": "iphone/2022-back",
       "tag": "Pro",
       "colours": [
        {
@@ -1516,7 +1496,6 @@
       "name": "iPhone 14 Pro Max",
       "info": "6.7 inch · A16",
       "image": "iphone/promax-2022",
-      "back": "iphone/promax-2022-back",
       "tag": "Pro",
       "colours": [
        {
@@ -1582,7 +1561,6 @@
       "name": "iPhone SE, 2022",
       "info": "4.7 inch · A15",
       "image": "iphone/se-2022",
-      "back": "iphone/se-2022-back",
       "tag": "SE and e",
       "colours": [
        {
@@ -1648,7 +1626,6 @@
       "name": "iPhone 13",
       "info": "6.1 inch · A15",
       "image": "iphone/2021",
-      "back": "iphone/2021-back",
       "tag": "",
       "colours": [
        {
@@ -1742,7 +1719,6 @@
       "name": "iPhone 13 mini",
       "info": "5.4 inch · A15",
       "image": "iphone/mini-2021",
-      "back": "iphone/mini-2021-back",
       "tag": "mini",
       "colours": [
        {
@@ -1836,7 +1812,6 @@
       "name": "iPhone 13 Pro",
       "info": "6.1 inch · A15",
       "image": "iphone/pro-2021",
-      "back": "iphone/pro-2021-back",
       "tag": "Pro",
       "colours": [
        {
@@ -1916,7 +1891,6 @@
       "name": "iPhone 13 Pro Max",
       "info": "6.7 inch · A15",
       "image": "iphone/promax-2021",
-      "back": "iphone/promax-2021-back",
       "tag": "Pro",
       "colours": [
        {
@@ -2010,7 +1984,6 @@
       "name": "iPhone 12",
       "info": "6.1 inch · A14",
       "image": "iphone/2020",
-      "back": "iphone/2020-back",
       "tag": "",
       "colours": [
        {
@@ -2104,7 +2077,6 @@
       "name": "iPhone 12 mini",
       "info": "5.4 inch · A14",
       "image": "iphone/mini-2020",
-      "back": "iphone/mini-2020-back",
       "tag": "mini",
       "colours": [
        {
@@ -2198,7 +2170,6 @@
       "name": "iPhone 12 Pro",
       "info": "6.1 inch · A14",
       "image": "iphone/pro-2020",
-      "back": "iphone/pro-2020-back",
       "tag": "Pro",
       "colours": [
        {
@@ -2264,7 +2235,6 @@
       "name": "iPhone 12 Pro Max",
       "info": "6.7 inch · A14",
       "image": "iphone/promax-2020",
-      "back": "iphone/promax-2020-back",
       "tag": "Pro",
       "colours": [
        {
@@ -2330,7 +2300,6 @@
       "name": "iPhone SE, 2020",
       "info": "4.7 inch · A13",
       "image": "iphone/se-2020",
-      "back": "iphone/se-2020-back",
       "tag": "SE and e",
       "colours": [
        {
@@ -2396,7 +2365,6 @@
       "name": "iPhone 11",
       "info": "6.1 inch · A13",
       "image": "iphone/2019",
-      "back": "iphone/2019-back",
       "tag": "",
       "colours": [
        {
@@ -2490,7 +2458,6 @@
       "name": "iPhone 11 Pro",
       "info": "5.8 inch · A13",
       "image": "iphone/pro-2019",
-      "back": "iphone/pro-2019-back",
       "tag": "Pro",
       "colours": [
        {
@@ -2556,7 +2523,6 @@
       "name": "iPhone 11 Pro Max",
       "info": "6.5 inch · A13",
       "image": "iphone/promax-2019",
-      "back": "iphone/promax-2019-back",
       "tag": "Pro",
       "colours": [
        {
@@ -2636,7 +2602,6 @@
       "name": "iPhone XS",
       "info": "5.8 inch · A12",
       "image": "iphone/2018",
-      "back": "iphone/2018-back",
       "tag": "",
       "colours": [
        {
@@ -2686,7 +2651,6 @@
       "name": "iPhone XS Max",
       "info": "6.5 inch · A12",
       "image": "iphone/xsmax-2018",
-      "back": "iphone/xsmax-2018-back",
       "tag": "",
       "colours": [
        {
@@ -2736,7 +2700,6 @@
       "name": "iPhone XR",
       "info": "6.1 inch · A12",
       "image": "iphone/xr-2018",
-      "back": "iphone/xr-2018-back",
       "tag": "",
       "colours": [
        {
@@ -2839,7 +2802,6 @@
       "name": "iPhone X",
       "info": "5.8 inch · A11",
       "image": "iphone/2017",
-      "back": "iphone/2017-back",
       "tag": "",
       "colours": [
        {
@@ -2876,7 +2838,6 @@
       "name": "iPhone 8",
       "info": "4.7 inch · A11",
       "image": "iphone/eight-2017",
-      "back": "iphone/eight-2017-back",
       "tag": "",
       "colours": [
        {
@@ -2948,7 +2909,6 @@
       "name": "iPhone 8 Plus",
       "info": "5.5 inch · A11",
       "image": "iphone/plus-2017",
-      "back": "iphone/plus-2017-back",
       "tag": "Plus",
       "colours": [
        {
@@ -3034,7 +2994,6 @@
       "name": "iPhone 7",
       "info": "4.7 inch · A10",
       "image": "iphone/2016",
-      "back": "iphone/2016-back",
       "tag": "",
       "colours": [
        {
@@ -3133,7 +3092,6 @@
       "name": "iPhone 7 Plus",
       "info": "5.5 inch · A10",
       "image": "iphone/plus-2016",
-      "back": "iphone/plus-2016-back",
       "tag": "Plus",
       "colours": [
        {
@@ -3232,7 +3190,6 @@
       "name": "iPhone SE, 2016",
       "info": "4 inch · A9",
       "image": "iphone/se-2016",
-      "back": "iphone/se-2016-back",
       "tag": "SE and e",
       "colours": [
        {
@@ -3315,7 +3272,6 @@
       "name": "iPhone 6s",
       "info": "4.7 inch · A9",
       "image": "iphone/2015",
-      "back": "iphone/2015-back",
       "tag": "",
       "colours": [
        {
@@ -3384,7 +3340,6 @@
       "name": "iPhone 6s Plus",
       "info": "5.5 inch · A9",
       "image": "iphone/plus-2015",
-      "back": "iphone/plus-2015-back",
       "tag": "Plus",
       "colours": [
        {
@@ -3467,7 +3422,6 @@
       "name": "iPhone 6",
       "info": "4.7 inch · A8",
       "image": "iphone/2014",
-      "back": "iphone/2014-back",
       "tag": "",
       "colours": [
        {
@@ -3521,7 +3475,6 @@
       "name": "iPhone 6 Plus",
       "info": "5.5 inch · A8",
       "image": "iphone/plus-2014",
-      "back": "iphone/plus-2014-back",
       "tag": "Plus",
       "colours": [
        {
@@ -3589,7 +3542,6 @@
       "name": "iPhone 5s",
       "info": "4 inch · A7",
       "image": "iphone/2013",
-      "back": "iphone/2013-back",
       "tag": "",
       "colours": [
        {
@@ -3643,7 +3595,6 @@
       "name": "iPhone 5c",
       "info": "4 inch · A6",
       "image": "iphone/c-2013",
-      "back": "iphone/c-2013-back",
       "tag": "",
       "colours": [
        {
@@ -3725,7 +3676,6 @@
       "name": "iPhone 5",
       "info": "4 inch · A6",
       "image": "iphone/2012",
-      "back": "iphone/2012-back",
       "tag": "",
       "colours": [
        {
@@ -3778,7 +3728,6 @@
       "name": "iPhone 4S",
       "info": "3.5 inch · A5",
       "image": "iphone/2011",
-      "back": "iphone/2011-back",
       "tag": "",
       "colours": [
        {
@@ -3827,7 +3776,6 @@
       "name": "iPhone 4",
       "info": "3.5 inch · A4",
       "image": "iphone/2010",
-      "back": "iphone/2010-back",
       "tag": "",
       "colours": [
        {
@@ -3876,7 +3824,6 @@
       "name": "iPhone 3GS",
       "info": "3.5 inch",
       "image": "iphone/2009",
-      "back": "iphone/2009-back",
       "tag": "",
       "colours": [
        {
@@ -3921,7 +3868,6 @@
       "name": "iPhone 3G",
       "info": "3.5 inch",
       "image": "iphone/2008",
-      "back": "iphone/2008-back",
       "tag": "",
       "colours": [
        {
@@ -3966,7 +3912,6 @@
       "name": "iPhone",
       "info": "3.5 inch",
       "image": "iphone/2007",
-      "back": "iphone/2007-back",
       "tag": "",
       "colours": [],
       "facts": {
@@ -12720,19 +12665,19 @@
    "name": "Gloss",
    "when": "iPhone OS 1 to iOS 6",
    "text": "Shine, paper and leather, like real things.",
-   "image": "ios/design-gloss"
+   "screen": "designs/gloss.webp"
   },
   {
    "name": "Flat",
    "when": "iOS 7 to iOS 18",
    "text": "Clear colours and thin letters.",
-   "image": "ios/design-flat"
+   "screen": "designs/flat.webp"
   },
   {
    "name": "Liquid Glass",
    "when": "Since iOS 26",
    "text": "Panels bend and mirror what is behind them.",
-   "image": "ios/design-glass"
+   "screen": "designs/glass.webp"
   }
  ]
 }

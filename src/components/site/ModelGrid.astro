@@ -1,7 +1,7 @@
 ---
 // All models, year by year, with the choices above them. Without JavaScript every model stays on the page
 import { families, modelPage, type FamilyId } from '../../data/site';
-import Picture from './Picture.astro';
+import Still3d from '../Still3d.astro';
 
 interface Props {
   family: FamilyId;
@@ -23,14 +23,14 @@ const tall = family === 'iphone';
 </section>
 
 <div class="part years" class:list={{ tall }}>
-  {years.map((year, y) => (
+  {years.map((year) => (
     <section data-filter-group id={`y${year.year}`}>
       <h2 class="headline">{year.year}</h2>
       <ul class="models">
         {year.models.map((model) => (
           <li data-tag={model.tag || 'none'}>
             <a class="frame" href={modelPage(family, model)} tabindex="-1" aria-hidden="true">
-              <Picture src={model.image} first={y === 0} />
+              <Still3d family={family} of={model.image} stands={tall || family === 'ipod'} />
             </a>
             <div>
               <h3 class="label"><a href={modelPage(family, model)}>{model.name}</a></h3>
@@ -84,24 +84,31 @@ const tall = family === 'iphone';
     border-radius: 24px;
     background: var(--page-alt);
   }
-  .frame :global(img) {
-    width: 82%;
-    height: 82%;
-    object-fit: contain;
+  .frame :global(.still) {
+    display: grid;
+    grid-template: 100% / 100%;
+    place-items: center;
+    width: 100%;
+    height: 100%;
     transition: scale 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
   .tall .frame {
     aspect-ratio: 4 / 5;
   }
-  .tall .frame :global(img) {
-    max-width: none;
-    width: 104%;
-    height: 104%;
+  .frame :global(img) {
+    width: auto;
+    max-width: 82%;
+    height: auto;
+    max-height: 82%;
   }
-  li:hover .frame :global(img) {
+  .tall .frame :global(img) {
+    max-width: 100%;
+    max-height: 96%;
+  }
+  li:hover .frame :global(.still) {
     scale: 1.03;
   }
-  :global([data-motion='off']) li:hover .frame :global(img) {
+  :global([data-motion='off']) li:hover .frame :global(.still) {
     scale: none;
   }
   h3 a:hover {

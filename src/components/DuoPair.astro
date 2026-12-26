@@ -1,42 +1,22 @@
 ---
 // The iPhone Duo, closed and open: you turn the closed one, and fold the open one (scripts/three/duo.ts). On the main page and on its details page.
 // It stands in a <section>: the colour dots belong to the products in the same section
-import { Image } from 'astro:assets';
-import { picture } from '../data/pictures';
 import colours from '../assets/colours/duo.json';
 import Finishes from './Finishes.astro';
+import Place from './Place.astro';
 import Turntable from './Turntable.astro';
 
-// file: the end of the name of its pictures. The names and colours are the same list as those of the live model
 const duo = [
-  { id: 'white', ...colours[0], file: '', screen: 'sunny sand dunes' },
-  { id: 'night', ...colours[1], file: '-night', screen: 'a desert under the stars' },
+  { id: 'white', ...colours[0] },
+  { id: 'night', ...colours[1] },
 ];
 ---
 <div class="folding">
-  <Turntable class="closed" live="duo-closed">
-    {duo.map((finish) => (
-      <div data-finish={finish.id}>
-        <Image
-          src={picture(`main-page/duo-back${finish.file}`)}
-          alt={`${finish.name} folding phone, closed, with two cameras side by side`}
-          widths={[324, 648]}
-          sizes="275px"
-        />
-      </div>
-    ))}
+  <Turntable class="closed" live="duo-closed" data-bare>
+    <Place of="main-page/duo-back" />
   </Turntable>
-  <Turntable class="open" live="duo">
-    {duo.map((finish) => (
-      <div data-finish={finish.id}>
-        <Image
-          src={picture(`main-page/duo-open${finish.file}`)}
-          alt={`${finish.name} folding phone, half open like a book, with ${finish.screen} on its big inner screen`}
-          widths={[684, 1248]}
-          sizes="(min-width: 900px) 530px, 88vw"
-        />
-      </div>
-    ))}
+  <Turntable class="open" live="duo" data-bare>
+    <Place of="main-page/duo-open" />
   </Turntable>
 </div>
 <div class="picker">

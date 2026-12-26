@@ -14,9 +14,8 @@ export interface Model {
   id: string;
   name: string;
   info: string;
+  /** its key: the family and the model */
   image: string;
-  /** only the iPhones have a picture of the back */
-  back?: string;
   tag: string;
   facts: Record<string, string>;
   colours?: { name: string; hex: string; parts: Record<string, string> | null; screens?: Record<string, string> }[];
@@ -102,9 +101,10 @@ export const fullName = (model: Model) => (model.series ? `${model.name} ${model
 /** size, chip and year in one line */
 export const describe = (model: Model, year: string) => (model.info.includes(year) ? model.info : `${model.info} · ${year}`);
 
-const files = import.meta.glob<{ default: ImageMetadata }>('../assets/products/**/*.webp', { eager: true });
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/ios/*.webp', { eager: true });
+/** a screen or an icon of iOS. Products have no pictures: they are 3D models */
 export function pictureOf(key: string) {
-  const file = files[`../assets/products/${key}.webp`];
+  const file = files[`../assets/${key}.webp`];
   if (!file) throw new Error(`The picture ${key} is missing. Run apple-drafts/site_data.py`);
   return file.default;
 }

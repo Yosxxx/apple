@@ -2,10 +2,11 @@
 // A product that you turn by hand: only the live 3D model, without a picture before it (the owner's choice; scripts/products.ts).
 // An empty image holds its place, so nothing moves when the model appears. The first one of a page starts at once, and its files load with the page.
 // It takes the colours of the ColourPicker in the same [data-coloured] part of the page
-import { spaceOf } from '../../data/space';
-import { pictureOf, type FamilyId } from '../../data/site';
+import { frameOf } from '../../data/frames';
+import type { FamilyId } from '../../data/site';
 import lensFile from '../../assets/shared/lenses.webp?url';
 import { aboutModel, modelFile, screenFile } from '../../scripts/three/files';
+import Place from '../Place.astro';
 import Turntable from '../Turntable.astro';
 
 interface Props {
@@ -13,15 +14,15 @@ interface Props {
   image: string;
   name: string;
   first?: boolean;
-  /** the back of a phone. image: of its back */
+  /** the back of a phone */
   back?: boolean;
   class?: string;
 }
 const { family, image, name, first, back = false, class: className } = Astro.props;
-const { zoom } = await spaceOf(image);
 const id = image.split('/')[1].replace(/-(back|open)$/, '');
-const { width, height } = pictureOf(image);
-const empty = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='${width}' height='${height}'/%3E`;
+// the Duo is half open, and folds (scripts/products.ts)
+const place = id === 'duo-2026' ? 'main-page/duo-open' : image;
+const { space } = frameOf(place);
 const pictures = [...Object.values(aboutModel(id).screens).map(screenFile), ...(family === 'iphone' ? [lensFile] : [])];
 ---
 {first && !back && (
@@ -30,8 +31,8 @@ const pictures = [...Object.values(aboutModel(id).screens).map(screenFile), ...(
     {pictures.map((file) => <link rel="preload" as="image" crossorigin="anonymous" href={file} />)}
   </Fragment>
 )}
-<Turntable class:list={['model', className]} live="model" data-bare data-first={first ? '' : undefined} data-model={id} data-back={back ? '' : undefined} data-family={family} data-name={name} data-space={zoom.toFixed(3)}>
-  <img src={empty} width={width} height={height} alt="" />
+<Turntable class:list={['model', className]} live="model" data-bare data-first={first ? '' : undefined} data-model={id} data-back={back ? '' : undefined} data-family={family} data-name={name} data-space={space}>
+  <Place of={place} />
 </Turntable>
 
 <script>

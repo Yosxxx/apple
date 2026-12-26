@@ -1,11 +1,12 @@
 ---
 // The years of a MacBook, AirPods, AirTag or iPod, on one stage for both histories: you turn each product by hand.
 // 3d: you scroll or click from year to year. history: you click a year.
-// Without JavaScript the years stand below each other, with their pictures (scripts/years3d.ts)
+// Without JavaScript the years stand below each other (scripts/years3d.ts)
 import { Icon } from 'astro-icon/components';
 import { families, type FamilyId } from '../../data/site';
 import Turntable from '../Turntable.astro';
-import Picture from './Picture.astro';
+import { frameOf } from '../../data/frames';
+import Place from '../Place.astro';
 import YearWords from './YearWords.astro';
 
 interface Props {
@@ -15,6 +16,7 @@ interface Props {
 const { family, view } = Astro.props;
 const { name, history, stage } = families[family];
 const clicked = view === 'history';
+const shapeOf = (key: string) => `--shape:${frameOf(key).width / frameOf(key).height}`;
 ---
 <h1 class="hidden">{name} history{clicked ? '' : ' in 3D'}</h1>
 <div class:list={['track', 'stage-light', family, { clicked }]} style={`--stops:${history.length}`} data-years3d={family} data-view-of={view}>
@@ -23,7 +25,7 @@ const clicked = view === 'history';
     {history.map((item) => (
       <article class="stage" id={item.year} data-year data-model={item.image.split('/')[1]} data-name={item.name}>
         <YearWords family={family} item={item} view={view} />
-        <Turntable class="product stage-product" live="product" data-bare><Picture tight src={item.image} alt={item.name} /></Turntable>
+        <Turntable class="product stage-product" live="product" data-bare><Place of={item.image} style={shapeOf(item.image)} /></Turntable>
       </article>
     ))}
     {!clicked && <button class="button play" type="button" data-play aria-label="Play the years by themselves">
@@ -59,10 +61,6 @@ const clicked = view === 'history';
   /* the history does not scroll through its years: you click them */
   :global(.js) .track.clicked {
     height: var(--stage-height);
-  }
-  /* only the live product, without a picture first. The picture is for a browser without 3D */
-  :global([data-live='yes']) .stage :global(.product img) {
-    visibility: hidden;
   }
   :global(.js) .frame {
     position: sticky;

@@ -60,14 +60,25 @@ const timeline = years.map((stage, index) => ({ ...stage, index })).filter((stag
     display: block;
   }
 
-  /* only the live phones, without a picture first (the owner's choice). Their pictures are for a browser without 3D */
+  /* only the live phones, without a picture first (the owner's choice) */
   .frame :global(.phones) {
     position: absolute;
     z-index: 3;
     pointer-events: none;
   }
-  :global([data-live='yes']) .frame :global(.floor) {
-    visibility: hidden;
+  /* over each phone: here you take it in your hand (scripts/three/history.ts) */
+  .frame :global(.hand) {
+    position: absolute;
+    z-index: 4;
+    border-radius: 12%;
+    touch-action: pan-y;
+    cursor: grab;
+  }
+  .frame :global(.hand.held) {
+    cursor: grabbing;
+  }
+  .frame :global(.hand[hidden]) {
+    display: none;
   }
 
   /* ---- the Play button ---- */

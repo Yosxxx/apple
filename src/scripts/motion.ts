@@ -36,7 +36,6 @@ function moveLandingPage() {
     bringIn(section);
     if (section.matches('.story')) moveStory(section);
     if (live.possible) followScroll(section);
-    else growPicture(section);
   }
 }
 
@@ -110,19 +109,6 @@ function followScroll(section: HTMLElement) {
       scrollTrigger: { trigger: host, start: 'top bottom', end: ends[name], scrub: 0.6 },
     },
   );
-}
-
-/** without live models the pictures of the lenses and the AirPods grow a little instead */
-function growPicture(section: HTMLElement) {
-  const picture = section.querySelector<HTMLElement>('[data-grow]');
-  if (!picture) return;
-  const box = picture.closest('.close') ?? picture;
-  gsap.from(picture, {
-    scale: Number(picture.dataset.grow),
-    transformOrigin: picture.dataset.origin || '50% 50%',
-    ease: 'none',
-    scrollTrigger: { trigger: box, start: 'top bottom', end: 'center center', scrub: 0.6 },
-  });
 }
 
 /* ---- putting it on the page ---- */

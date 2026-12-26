@@ -171,6 +171,8 @@ export function startHistory(): History {
   function onKey(event: KeyboardEvent) {
     const steps: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1 };
     const step = steps[event.key];
+    // on a phone the arrow keys turn it
+    if ((event.target as Element).closest?.('[data-hand]')) return;
     if (!step || !isVisible() || hasModifierKey(event) || dialogIsOpen() || isPastTrack()) return;
     if (isClicked && scrollY > track.offsetHeight / 2) return; // you read the list below
     event.preventDefault();
@@ -218,8 +220,7 @@ export function startHistory(): History {
   /* ---- the live phones ---- */
   function startLivePhones() {
     const keepPictures = (error: unknown) => {
-      console.warn('The live history could not start, so its pictures come back.', error);
-      root.dataset.live = 'no';
+      console.warn('The live history could not start, so there are no phones.', error);
     };
     import('./three/history')
       .then((phones) => {

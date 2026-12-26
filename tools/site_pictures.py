@@ -57,9 +57,8 @@ def painted(folder):
     Image.Image.crop = crop; pathlib.Path.read_text = read
     return [(folder / f"{n}.jpg", f"stage/{n}", 84, False) for n in ("2023-wide", "2023-tall", "pause-wide", "pause-tall") if (folder / f"{n}.jpg").exists()]
 
-jobs = [(STILLS / f"{n}.png", f"main-page/{n}", 90, False) for n in ["macbook-front", "macbook-keyboard", "airpods-pair", "duo-back", "duo-back-night", "duo-open", "duo-open-night"] + [f"iphone-{side}{c}" for side in ("back", "front") for c in ("", "-black", "-silver", "-glacier")]]
+jobs = [(STILLS / f"{n}.png", f"main-page/{n}", 90, False) for n in ["macbook-keyboard"]]
 jobs += [(BACK / f"{y}-{k}.png", f"stage/{y}-{k}", 84, False) for y in YEARS for k in ("wide", "tall") if (BACK / f"{y}-{k}.png").exists()]
-jobs += [(STILLS / f"pose-{y}{k}.png", f"pose/{y}{k}", 90, False) for y in YEARS for k in ("", "-phone")]
 if any(wanted(f"stage/{n}") for n in ("2023-wide", "2023-tall", "pause-wide", "pause-tall")):
   with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
     sizes = [pack(j) for j in painted(pathlib.Path(tmp))]

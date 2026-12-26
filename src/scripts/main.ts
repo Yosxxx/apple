@@ -5,6 +5,7 @@ import { startMenus } from './menu';
 import { setMovement } from './motion';
 import { motionIsOn, root } from './page';
 import './scrollbar';
+import './stills';
 import { startSmoothScroll } from './scroll';
 import { startSettings } from './settings';
 import { startStory } from './story';

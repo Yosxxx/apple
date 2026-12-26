@@ -32,15 +32,17 @@ export const yawOf = (fold: number) => 0.16 + fold / 2 - 1.31 * smooth((fold - 1
 
 const finishes = FINISHES.duo;
 /** the two screens of a finish, inside and outside: the desert by day or by night */
-const picturesOf = (finish: number) =>
-  Promise.all(finishes[finish].screens.map((file) => sharedPicture(screenFile(file))));
+const picturesOf = (finish: number) => Promise.all(finishes[finish].screens.map((file) => sharedPicture(screenFile(file))));
+/** the same two with icons, as on the pages of the iPhone */
+const homeScreensOf = (finish: number) =>
+  Promise.all(finishes[finish].screens.map((file) => sharedPicture(screenFile(file.replace('without-icons/', '')))));
 const coloursOf = (finish: number) => partColours(finishes[finish].parts);
 
 /** the phone itself, in one of its finishes, and how to fold it */
-export async function createDuo(finish = 0) {
+export async function createDuo(finish = 0, screensOf = picturesOf) {
   const [phone, pictures, lensPicture] = await Promise.all([
     sharedModel(modelFile('duo-2026')),
-    picturesOf(finish),
+    screensOf(finish),
     sharedPicture(lensFile),
   ]);
   fitLenses(phone, lensPicture);
@@ -70,7 +72,7 @@ export async function createDuo(finish = 0) {
     materials,
     /** the parts that move on their own */
     halves: [body, cover],
-    changeFinish: finishChanger({ materials, coloursOf, screens, picturesOf }),
+    changeFinish: finishChanger({ materials, coloursOf, screens, picturesOf: screensOf }),
     foldTo(fold: number) {
       cover.rotation.y = fold;
       bendStrips();
@@ -196,7 +198,16 @@ function measureFolding(stand: Stand, pose: (fold: number) => void) {
 
 export async function start(host: HTMLElement) {
   const dots = colourDots(host);
-  const { phone, materials, halves, changeFinish, foldTo } = await createDuo(dots.chosen());
+  const changeTo = await startFolding(host, 'duo', dots.chosen(), picturesOf);
+  dots.onChange(changeTo, picturesOf);
+}
+
+/** the open phone on the pages of the iPhone, with icons on its screens. Returns how to give it another finish */
+export const startWithIcons = (host: HTMLElement, finish: number) =>
+  startFolding(host, `duo ${host.dataset.name}`, finish, homeScreensOf);
+
+async function startFolding(host: HTMLElement, name: string, finish: number, screensOf: typeof picturesOf) {
+  const { phone, materials, halves, changeFinish, foldTo } = await createDuo(finish, screensOf);
   const stand = new Stand(phone, 0.75);
 
   function pose(fold: number) {
@@ -209,7 +220,7 @@ export async function start(host: HTMLElement) {
   const shown = show({
     host,
     stand,
-    name: 'duo',
+    name,
     role: 'slider',
     range: [0, 100],
     label: 'iPhone Duo, 3D model. The left and right arrow keys fold it, Enter folds it shut or open',
@@ -229,9 +240,8 @@ export async function start(host: HTMLElement) {
     width: () => shown.place()?.w || 500,
     changed: () => shown.draw(),
   });
-  dots.onChange((finish) => changeFinish(finish, shown.draw), picturesOf);
-
   lookInside('duo', { stand, materials, shown, hand });
   hand.describe();
   await shown.start();
+  return (next: number) => changeFinish(next, shown.draw);
 }

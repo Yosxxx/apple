@@ -1,0 +1,37 @@
+---
+// A 3D model that you cannot turn: drawn once from the same model as everywhere, for pages with many products (scripts/stills.ts)
+import type { HTMLAttributes } from 'astro/types';
+import { frameOf } from '../data/frames';
+import Place from './Place.astro';
+
+interface Props extends HTMLAttributes<'div'> {
+  family: string;
+  /** its place, a key of data/frames.json */
+  of: string;
+  /** the model. Without this: the one in `of` */
+  model?: string;
+  /** seen from straight ahead, as on the main page */
+  front?: boolean;
+  /** it stands on the bottom of its place, so you can compare heights */
+  stands?: boolean;
+  /** another picture on its screen, of assets/screens */
+  screen?: string;
+}
+const { family, of, model = of.split('/')[1].replace(/-(back|open)$/, ''), front, stands, screen, class: className, ...attributes } = Astro.props;
+const { space } = frameOf(of);
+---
+<div class:list={['still', className]} data-still3d data-model={model} data-family={family} data-space={space} data-front={front ? '' : undefined} data-stands={stands ? '' : undefined} data-screen={screen} {...attributes}>
+  <Place of={of} />
+</div>
+
+<style>
+  .still {
+    position: relative;
+  }
+  .still :global(canvas) {
+    position: absolute;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+  }
+</style>
