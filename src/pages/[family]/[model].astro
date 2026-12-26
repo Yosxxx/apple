@@ -1,6 +1,7 @@
 ---
 // The details of one model: every iPhone, MacBook, AirPods, AirTag and iPod has this page
 import { Icon } from 'astro-icon/components';
+import DuoPair from '../../components/DuoPair.astro';
 import Changes from '../../components/site/Changes.astro';
 import ColourPicker from '../../components/menus/ColourPicker.astro';
 import Model3d from '../../components/site/Model3d.astro';
@@ -39,11 +40,15 @@ const canCompare = compare?.models.some((m) => m.name === model.name);
       {canCompare && <a class="button primary" href={`/${family}/compare/${isPhone ? `?with=${encodeURIComponent(model.name)}` : ''}`}>Compare</a>}
       {isPhone && <a class="button" href={`/iphone/history/#${year}`}>{year} in the history</a>}
     </div>
-    <div class:list={['product', { pair: isPhone }]}>
-      <Model3d family={family} image={model.image} name={fullName(model)} first />
-      {model.back && <Model3d family={family} image={model.back} name={fullName(model)} back first />}
-    </div>
-    {(model.colours?.length ?? 0) > 1 && <ColourPicker name={fullName(model)} colours={model.colours!} />}
+    {model.id === 'duo-2026' ? <DuoPair /> : (
+      <>
+        <div class:list={['product', { pair: isPhone }]}>
+          <Model3d family={family} image={model.image} name={fullName(model)} first />
+          {model.back && <Model3d family={family} image={model.back} name={fullName(model)} back first />}
+        </div>
+        {(model.colours?.length ?? 0) > 1 && <ColourPicker name={fullName(model)} colours={model.colours!} />}
+      </>
+    )}
   </section>
 
   {model.changed && (
@@ -83,6 +88,10 @@ const canCompare = compare?.models.some((m) => m.name === model.name);
     width: min(100%, 560px);
     max-height: 420px;
     object-fit: contain;
+  }
+  /* the Duo (DuoPair.astro) */
+  .centre > :global(.folding) {
+    margin-block: var(--s64) var(--s24);
   }
   .pair {
     display: flex;

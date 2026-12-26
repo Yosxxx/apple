@@ -161,5 +161,5 @@ startMenus();
 startSettings(() => {});
 document.documentElement.dataset.live = live.possible ? 'yes' : 'no';
 // the stage of a 3D history starts its own (years3d.ts)
-startLiveProducts(() => (document.documentElement.dataset.live = 'no'), "[data-live='model']");
+startLiveProducts(() => (document.documentElement.dataset.live = 'no'), "[data-live='model'], [data-live^='duo']");
 startSmoothScroll();
