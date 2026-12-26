@@ -125,9 +125,10 @@ function growPicture(section: HTMLElement) {
   });
 }
 
-/* ---- the history: only the lineups at its end. The stages above them have their own way (history.ts) ---- */
+/* ---- the history: only the lineup of the spin-offs. The stages have their own way (history.ts) ---- */
 function moveHistory() {
-  const lineup = document.querySelector(`#view-history [data-part='${root.dataset.part}'] .lineup`)!;
+  const lineup = document.querySelector(`#view-history [data-part='${root.dataset.part}'] .lineup`);
+  if (!lineup) return; // only the spin-offs have one
   const head = lineup.querySelector('.head')!;
   const [words, buttons] = head.children;
   rise([...words.children, buttons], head);

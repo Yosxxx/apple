@@ -1,27 +1,28 @@
 ---
-// The frame of every page: the head, the two menus, the footer
+// The frame of every page: the head, the menu, the footer
 import Icon from '../components/Icon.astro';
 import '@fontsource-variable/inter';
 import '../styles/global.css';
 import '../styles/site.css';
 import Nav from '../components/Nav.astro';
-import ProductNav from '../components/site/ProductNav.astro';
-import SiteNav from '../components/site/SiteNav.astro';
+import Header from '../components/site/Header.astro';
 import type { FamilyId } from '../data/site';
 
 interface Props {
   title: string;
   description?: string;
   /** the product you are in */
-  product?: string;
-  family?: FamilyId;
+  product: string;
+  family: FamilyId;
   /** the page of the product you are on */
   page?: string;
+  /** a model or a year inside that page, for the breadcrumb */
+  crumb?: string;
   dark?: boolean;
   /** a 3D history: a stage that fills the window, with one menu that always stays on top of it, as on the main page */
   stage?: boolean;
 }
-const { title, product, family, page, dark = false, stage = false } = Astro.props;
+const { title, product, family, page, crumb, dark = false, stage = false } = Astro.props;
 const description =
   Astro.props.description ??
   'An unofficial design study of Apple’s products, with our own models, pictures and words. Not affiliated with Apple.';
@@ -53,13 +54,14 @@ const description =
   </head>
   <body id="top">
     <a class="skip label" href="#content">Skip to the content</a>
-    {stage ? <Nav compare={`/${family}/compare/`} product={product} /> : <SiteNav product={product} />}
-    {family && !stage && <ProductNav family={family} page={page} />}
+    {stage ? <Nav compare={`/${family}/compare/`} product={product} /> : <Header family={family} page={page} crumb={crumb} />}
     <main id="content"><slot /></main>
-    <footer class="footer caption">
-      <p class="muted">An unofficial design study. Not affiliated with Apple.</p>
-      <a href="#top">Back to top</a>
-    </footer>
+    {!stage && (
+      <footer class="footer caption">
+        <p class="muted">An unofficial design study. Not affiliated with Apple.</p>
+        <a href="#top">Back to top</a>
+      </footer>
+    )}
     <script>
       import '../scripts/site';
     </script>

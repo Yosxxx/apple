@@ -1,5 +1,5 @@
 ---
-import { EVERY_YEAR, FAMILIES } from '../data/phones';
+import { FAMILIES } from '../data/phones';
 import stages from '../data/stages.json';
 import HistoryTabs from './HistoryTabs.astro';
 import PhoneCard from './PhoneCard.astro';
@@ -28,19 +28,6 @@ const timeline = years.map((stage, index) => ({ ...stage, index })).filter((stag
         </nav>
       </div>
     </div>
-
-    <section class="lineup">
-      <div class="head">
-        <div>
-          <h2 class="headline">One iPhone for every year</h2>
-          <p class="muted">The phone that changed the most each year, all at the same scale.</p>
-        </div>
-        <HistoryTabs current="years" />
-      </div>
-      <ul class="years">
-        {EVERY_YEAR.map((phone) => <li><a href={`#history/${phone.year}`}><PhoneCard phone={phone} /></a></li>)}
-      </ul>
-    </section>
   </div>
 
   <div data-part="spin">
@@ -241,7 +228,7 @@ const timeline = years.map((stage, index) => ({ ...stage, index })).filter((stag
     display: none;
   }
 
-  /* ---- the lineups at the end ---- */
+  /* ---- the spin-offs, all at one scale ---- */
   .lineup {
     padding: var(--s160) var(--margin);
   }
@@ -259,22 +246,8 @@ const timeline = years.map((stage, index) => ({ ...stage, index })).filter((stag
   .head :global(.actions) {
     padding-top: 8px;
   }
-  .years,
   .family ul {
     --phone: 0.82px;
-  }
-  .years {
-    display: grid;
-    grid-template-columns: repeat(10, 1fr);
-    align-items: end;
-    gap: 64px 0;
-  }
-  .years a {
-    display: block;
-    transition: translate 0.2s;
-  }
-  .years a:is(:hover, :focus-visible) {
-    translate: 0 -8px;
   }
   .families {
     display: flex;
@@ -301,9 +274,6 @@ const timeline = years.map((stage, index) => ({ ...stage, index })).filter((stag
   }
 
   @media (max-width: 1199px) {
-    .years {
-      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-    }
     .families {
       justify-content: start;
     }
@@ -358,10 +328,6 @@ const timeline = years.map((stage, index) => ({ ...stage, index })).filter((stag
     }
     .head {
       flex-direction: column;
-    }
-    .years {
-      grid-template-columns: repeat(3, 1fr);
-      gap: 40px 0;
     }
     .families {
       display: grid;

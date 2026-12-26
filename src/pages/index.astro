@@ -57,6 +57,10 @@ const description =
 </html>
 
 <style>
+  /* a 3D history ends on its stage */
+  :global([data-view='history'][data-part='years']) footer {
+    display: none;
+  }
   footer {
     display: flex;
     flex-wrap: wrap;

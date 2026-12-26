@@ -25,7 +25,7 @@ const { model, year, newer, older } = Astro.props;
 const { name, compare } = families[family];
 const canCompare = compare?.models.some((m) => m.name === model.name);
 ---
-<Page title={`${model.name}, ${year}`} product={name} family={family} page="All models">
+<Page title={`${model.name}, ${year}`} product={name} family={family} page="All models" crumb={model.name}>
   <section class="part top centre">
     <h1 class="display">{model.name}</h1>
     <p class="title">{model.under ?? `${family === 'ipod' ? 'Introduced' : 'Released'} in ${year}`}</p>

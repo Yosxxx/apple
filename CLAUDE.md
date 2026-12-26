@@ -22,6 +22,7 @@ An unofficial study of Apple's products, made to learn frontend, UI and whitespa
 ## Where things are
 
 - `src/pages/`: `index` (the main page, in 3D), `iphone/[year]` (one release with all its phones), `iphone/ios`, and `[family]/` for the pages that every product shares: first page, `models`, `compare`, `history` and one page for each model.
+- `src/components/site/Header.astro` is the one row on top of every product page (the owner's choice, not two rows): a breadcrumb on the left, whose product opens a list of all products, and the pages of the product on the right. The main page and the 3D histories have `Nav.astro`.
 - `src/layouts/Page.astro` is the frame of every page, and `src/components/site/` has its parts. `src/scripts/site.ts` does what moves or can be chosen, `src/styles/site.css` is what these pages share.
 - Every product has two histories. `history` has the year buttons and the list of what changed. The 3D one is `/#history` for the iPhone, and `[family]/3d` for the others: `Years3d.astro`, `scripts/years3d.ts` (the scroll) and `scripts/three/product.ts` (one model). It has the menu, the places and the Play button of the iPhone history. History is not in the menu of the main page: you reach it from each product (the owner's choice). Its models in `src/live/products` come from `apple-drafts/build_rest.py` (web) and `pack_web.py`.
 - `src/data/ecosystem.json` and `src/assets/products/` come from `apple-drafts/site_data.py`, next to this folder. Never edit them by hand. The specifications of the Compare pages are in `apple-drafts/specs.py`, with their sources: a simplified view and a detailed one. A finished picture replaces a placeholder there by its name. `src/data/site.ts` is the way to them.
@@ -66,7 +67,7 @@ A new live product is one file in `scripts/three/`, a `<Turntable live="name">` 
 
 ### The history
 
-- Two parts: **Every year** (`#history`, or `#history/2012` for one year) has a stage for each iPhone from 2007 to 2026, a quiet moment in 2011, and the lineup. **Spin-offs** (`#spin-offs`) has the Duo on its own stage and the lineup of SE, e, mini, Air, Plus and Duo.
+- Two parts: **Every year** (`#history`, or `#history/2012` for one year) has a stage for each iPhone from 2007 to 2026, and a quiet moment in 2011. It ends on its last stage: no lineup and no footer, as in every 3D history (the owner's choice). **Spin-offs** (`#spin-offs`) has the Duo on its own stage and the lineup of SE, e, mini, Air, Plus and Duo.
 - Scrolling through a year turns its phones a little. The address follows the year, so back and forward work.
 - Clicking a year, or the left and right arrow keys, jumps to it. The Play button goes from year to year with time to read.
 - The Duo opens while you scroll in, and folds by hand like on the landing page.
