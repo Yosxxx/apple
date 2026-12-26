@@ -233,7 +233,7 @@ fieldset {
   text-wrap: pretty;
 }
 
-/* an arrow of Lucide between words */
+/* an arrow between words */
 .arrow-icon {
   display: inline-block;
   width: 1.05em;

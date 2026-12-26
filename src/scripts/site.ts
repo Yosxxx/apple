@@ -2,7 +2,9 @@
 // What the pages of the products do: the phone menu, the switches, the choices above a list,
 // the stage of the history, comparing, and the iPhone that changes its design.
 import { motionIsOn, watchPage } from './page';
+import './colours';
 import { live, startLiveProducts } from './live';
+import { startMenus } from './menu';
 import './scrollbar';
 import { startSmoothScroll } from './scroll';
 import { startSettings } from './settings';
@@ -105,12 +107,13 @@ if (table) {
     image.removeAttribute('height');
     image.src = model.image;
     columns[column].querySelector('[data-model-name]')!.textContent = name;
-    columns[column].dispatchEvent(new Event('shown'));
+    columns[column].querySelector('select')!.value = name;
     for (const row of rows) row.querySelectorAll('td')[column].textContent = model.values[Number(row.dataset.row)];
   }
 
   columns.forEach((column, i) => {
-    column.addEventListener('choose', (event) => show(i, (event as CustomEvent<string>).detail));
+    const select = column.querySelector('select')!;
+    select.addEventListener('change', () => show(i, select.value));
   });
   // simplified or detailed
   const detail = document.querySelector<HTMLElement>('[data-detail]')!;
@@ -154,6 +157,7 @@ if (designs) {
   show(0);
 }
 
+startMenus();
 startSettings(() => {});
 document.documentElement.dataset.live = live.possible ? 'yes' : 'no';
 // the stage of a 3D history starts its own (years3d.ts)

@@ -1,8 +1,7 @@
 ---
 // The history: a stage for one year at a time, and below it the list of all years.
 // Without JavaScript all years stand below each other
-import { ArrowRight } from 'lucide-react';
-import { buttonVariants } from '@/components/ui/button';
+import { Icon } from 'astro-icon/components';
 import { existsSync } from 'node:fs';
 import type { ImageMetadata } from 'astro';
 import { families, pictureOf, type FamilyId } from '../../data/site';
@@ -74,7 +73,7 @@ const yearPage = (year: string) => {
   </div>
   <div class="chips needs-script" role="group" aria-label="Show" data-filter="[data-tag]" hidden={filters.length < 2}>
     {filters.map((filter, i) => (
-      <button class={buttonVariants({ variant: 'chip', size: 'chip' })} type="button" value={i === 0 ? '' : filter} aria-pressed={i === 0 ? 'true' : 'false'}>{filter}</button>
+      <button class="chip" type="button" value={i === 0 ? '' : filter} aria-pressed={i === 0 ? 'true' : 'false'}>{filter}</button>
     ))}
   </div>
   <ol class="list">
@@ -83,7 +82,7 @@ const yearPage = (year: string) => {
         <p class="title">{item.year}</p>
         <p class="label model">{item.name}</p>
         <div>
-          <p class="label">{item.old} <ArrowRight className="arrow-icon" aria-hidden="true" /><span class="hidden">becomes</span> {item.new}</p>
+          <p class="label">{item.old} <Icon name="tabler:arrow-right" class="arrow-icon" aria-hidden="true" /><span class="hidden">becomes</span> {item.new}</p>
           <p class="muted">{item.note}</p>
         </div>
         <a class="muted" href={yearPage(item.year)}>See the year<span class="hidden"> {item.year}</span></a>

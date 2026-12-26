@@ -1,9 +1,8 @@
 ---
 // The first page of every product: only the newest
-import { buttonVariants } from '@/components/ui/button';
 import { describe, families, fullName, modelPage, type FamilyId } from '../../data/site';
 import Designs from './Designs.astro';
-import ColourPicker from '../menus/ColourPicker';
+import ColourPicker from '../menus/ColourPicker.astro';
 import Model3d from './Model3d.astro';
 import RangeMap from './RangeMap.astro';
 
@@ -28,11 +27,11 @@ const compareWith = (name: string) => `/${family}/compare/${isPhone ? `?with=${e
   <p class="label">{top.line}</p>
   <p class="muted">{hero!.text}</p>
   <div class="actions">
-    <a class={buttonVariants()} href={top.to}>Details</a>
-    <a class={buttonVariants({ variant: 'outline' })} href={compareWith(hero!.name)}>Compare</a>
+    <a class="button primary" href={top.to}>Details</a>
+    <a class="button" href={compareWith(hero!.name)}>Compare</a>
   </div>
   <div class="hero" class:list={{ phone: isPhone }}><Model3d family={family} image={hero!.image} name={top.full} first /></div>
-  {top.colours.length > 1 && <ColourPicker label={`Colour of the ${top.full}`} colours={top.colours} client:load />}
+  {top.colours.length > 1 && <ColourPicker name={top.full} colours={top.colours} />}
 </section>
 
 {!!cards.length && <section class="part cards" aria-label="More models">
@@ -42,11 +41,11 @@ const compareWith = (name: string) => `/${family}/compare/${isPhone ? `?with=${e
       <p class="label">{card.line}</p>
       <p class="muted">{card.text}</p>
       <div class="actions">
-        <a class={buttonVariants()} href={card.to}>Details<span class="hidden"> of {card.name}</span></a>
-        <a class={buttonVariants({ variant: 'outline' })} href={compareWith(card.name)}>Compare<span class="hidden"> {card.name}</span></a>
+        <a class="button primary" href={card.to}>Details<span class="hidden"> of {card.name}</span></a>
+        <a class="button" href={compareWith(card.name)}>Compare<span class="hidden"> {card.name}</span></a>
       </div>
       <Model3d family={family} image={card.image} name={card.full} class={isPhone ? 'tall' : undefined} />
-      {card.colours.length > 1 && <ColourPicker label={`Colour of the ${card.full}`} colours={card.colours} client:visible />}
+      {card.colours.length > 1 && <ColourPicker name={card.full} colours={card.colours} />}
     </article>
   ))}
 </section>}
@@ -78,8 +77,8 @@ const compareWith = (name: string) => `/${family}/compare/${isPhone ? `?with=${e
     <h2 class="headline">{story![0]}</h2>
     <p class="muted">{story![1]}</p>
     <div class="actions">
-      <a class={buttonVariants()} href={`/${family}/history/`}>Open the history</a>
-      <a class={buttonVariants({ variant: 'outline' })} href={`/${family}/models/`}>All models</a>
+      <a class="button primary" href={`/${family}/history/`}>Open the history</a>
+      <a class="button" href={`/${family}/models/`}>All models</a>
     </div>
   </div>
 </section>

@@ -14,26 +14,15 @@
   position: absolute;
   z-index: 2;
   left: var(--margin);
-  top: 30%;
+  top: 33.3%;
   display: grid;
   gap: 14px;
   justify-items: start;
   width: max-content;
   max-width: 460px;
 }
-/* an iPhone has more to tell */
-.year-words.full {
-  top: 20%;
-}
-.year-words > :is(.event, .note, .surprise) {
+.year-words .note {
   text-wrap: balance;
-}
-.year-words .inside {
-  display: grid;
-  grid-template-columns: repeat(3, auto);
-  justify-content: start;
-  gap: 12px 32px;
-  margin-top: 10px;
 }
 .year-words .actions {
   flex-wrap: nowrap;
@@ -123,17 +112,6 @@ html:not(.js) .stage-years {
   display: none;
 }
 
-/* ---- a low window: fewer words, so they stay clear of the years ---- */
-@media (max-height: 799px) {
-  .year-words .surprise {
-    display: none;
-  }
-}
-@media (max-height: 739px) {
-  .year-words .inside {
-    display: none;
-  }
-}
 
 /* ---- the tall stage: words above, the product below (TALL_STAGE in data/layout.ts) ---- */
 @media (max-aspect-ratio: 145/100), (max-width: 999px) and (min-height: 560px) {
@@ -142,8 +120,7 @@ html:not(.js) .stage-years {
     font-size: 17px;
     line-height: 24px;
   }
-  .year-words,
-  .year-words.full {
+  .year-words {
     top: calc(10.4% + 36px);
     right: var(--margin);
     width: auto;
@@ -158,9 +135,6 @@ html:not(.js) .stage-years {
   .year-words .note {
     font-size: 16px;
     line-height: 23px;
-  }
-  .year-words :is(.event, .surprise, .inside) {
-    display: none;
   }
   .year-words .actions {
     gap: 8px;
@@ -209,11 +183,10 @@ html:not(.js) .stage-years {
 /* a phone held sideways: only the words that fit */
 @media (max-height: 559px) and (min-aspect-ratio: 145/100) {
   .stage-title,
-  .year-words :is(.event, .surprise, .inside, .actions) {
+  .year-words .actions {
     display: none;
   }
-  .year-words,
-  .year-words.full {
+  .year-words {
     top: 19%;
     max-width: 42vw;
     gap: 6px;
@@ -221,7 +194,7 @@ html:not(.js) .stage-years {
   .year-words h2 {
     font-size: 40px;
   }
-  .year-words :is(.note, .label) {
+  .year-words .note {
     font-size: 14px;
     line-height: 20px;
   }

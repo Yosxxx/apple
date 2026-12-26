@@ -1,8 +1,7 @@
 ---
 // Two or three models beside each other. Each can be changed. The page already shows the first choice without JavaScript
-import { buttonVariants } from '@/components/ui/button';
 import { families, pictureOf, type FamilyId } from '../../data/site';
-import ModelSelect from '../menus/ModelSelect';
+import { Icon } from 'astro-icon/components';
 import Picture from './Picture.astro';
 
 interface Props {
@@ -25,8 +24,8 @@ const data = models.map((m) => ({ ...m, image: pictureOf(m.image).src }));
     <p class="muted">{models.length > 2 ? 'Choose two or three. The one you came from is already filled in.' : 'Both versions beside each other.'}</p>
   </div>
   <div class="chips needs-script" role="group" aria-label="Specifications" data-detail>
-    <button class={buttonVariants({ variant: 'chip', size: 'chip' })} type="button" value="simple" aria-pressed="true">Simplified</button>
-    <button class={buttonVariants({ variant: 'chip', size: 'chip' })} type="button" value="detailed" aria-pressed="false">Detailed</button>
+    <button class="chip" type="button" value="simple" aria-pressed="true">Simplified</button>
+    <button class="chip" type="button" value="detailed" aria-pressed="false">Detailed</button>
   </div>
 </section>
 
@@ -40,7 +39,12 @@ const data = models.map((m) => ({ ...m, image: pictureOf(m.image).src }));
             <Picture src={model.image} first />
             <span class="name label" data-model-name>{model.name}</span>
             <div class="needs-script">
-              <ModelSelect label={`Model ${column + 1}`} models={models.map((m) => m.name)} first={model.name} client:load />
+              <span class="select label">
+                <select aria-label={`Model ${column + 1}`} autocomplete="off">
+                  {models.map((m) => <option selected={m === model}>{m.name}</option>)}
+                </select>
+                <Icon name="tabler:chevron-down" aria-hidden="true" />
+              </span>
             </div>
           </th>
         ))}

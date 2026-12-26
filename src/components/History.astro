@@ -1,7 +1,5 @@
 ---
-import { buttonVariants } from '@/components/ui/button';
-import { Pause, Play } from 'lucide-react';
-import { cn } from 'cn';
+import { Icon } from 'astro-icon/components';
 import stages from '../data/stages.json';
 import Stage from './Stage.astro';
 
@@ -16,9 +14,9 @@ const timeline = years.map((stage, index) => ({ ...stage, index })).filter((stag
     <div class="track" style={`--stops:${years.length}`} data-track>
       <div class="frame">
         {years.map((stage) => <Stage stage={stage} title="From the first iPhone to today" />)}
-        <button class={cn(buttonVariants({ variant: 'outline' }), 'play')} type="button" data-play aria-label="Play the years by themselves">
-          <Play className="to-play" aria-hidden="true" />
-          <Pause className="to-pause" aria-hidden="true" />
+        <button class="button play" type="button" data-play aria-label="Play the years by themselves">
+          <Icon name="tabler:player-play-filled" class="to-play" aria-hidden="true" />
+          <Icon name="tabler:player-pause-filled" class="to-pause" aria-hidden="true" />
           <b>Play</b>
         </button>
         <nav class="timeline stage-years caption" aria-label="Years">

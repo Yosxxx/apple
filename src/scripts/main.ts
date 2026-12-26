@@ -1,6 +1,7 @@
 // Starts everything, and switches between the two views of the page.
 import { startHistory, type History } from './history';
 import { startLiveProducts } from './live';
+import { startMenus } from './menu';
 import { setMovement } from './motion';
 import { motionIsOn, root } from './page';
 import './scrollbar';
@@ -64,6 +65,7 @@ document
   .querySelector('#macbook .macbook')!
   .addEventListener('animationend', () => (root.dataset.came = 'yes'), { once: true });
 
+startMenus();
 startSettings(setMovement);
 setMovement();
 startLiveProducts(setMovement);

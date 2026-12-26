@@ -2,9 +2,9 @@
 // The one row on top of every product page, also of the 3D histories: a breadcrumb on the left, the pages of the product on the right.
 // The product in the breadcrumb opens a list of all products. On a phone everything is behind Menu
 import { families, pageOf, type FamilyId } from '../../data/site';
-import MotionMenu from '../menus/MotionMenu';
-import PhoneMenu from '../menus/PhoneMenu';
-import ProductMenu from '../menus/ProductMenu';
+import MotionMenu from '../menus/MotionMenu.astro';
+import PhoneMenu from '../menus/PhoneMenu.astro';
+import ProductMenu from '../menus/ProductMenu.astro';
 
 interface Props {
   family: FamilyId;
@@ -30,7 +30,7 @@ const isHere = (item: string) => (item === page ? (crumb && crumb !== page ? 'tr
   <nav class="crumbs label" aria-label="Breadcrumb">
     <a href="/">Apple</a>
     <span class="slash" aria-hidden="true">/</span>
-    <ProductMenu name={name} products={products} client:load />
+    <ProductMenu name={name} products={products} />
     {crumb && (
       <>
         <span class="slash" aria-hidden="true">/</span>
@@ -43,12 +43,12 @@ const isHere = (item: string) => (item === page ? (crumb && crumb !== page ? 'tr
       {menu.map((item) => <li><a href={pageOf(family, item)} aria-current={isHere(item)}>{item}</a></li>)}
     </ul>
   </nav>
-  <div class="open-motion"><MotionMenu client:load /></div>
+  <div class="open-motion"><MotionMenu id="motion" /></div>
   <div class="open-menu">
     <PhoneMenu
       links={menu.map((item) => ({ name: item, to: pageOf(family, item), current: !!isHere(item) }))}
       others={products.map((p) => ({ ...p, current: p.name === name }))}
-      client:load
+     
     />
   </div>
 </header>

@@ -1,0 +1,21 @@
+---
+// "Motion" in the menu bar: a small window with the switches
+import { Icon } from 'astro-icon/components';
+import Switches from './Switches.astro';
+
+interface Props {
+  /** the main page has two menu bars, so each window needs its own */
+  id: string;
+}
+const { id } = Astro.props;
+---
+<button class="text-button caption" type="button" popovertarget={id}>Motion<Icon name="tabler:chevron-down" aria-hidden="true" /></button>
+<div class="panel" id={id} popover role="dialog" aria-label="Motion"><Switches /></div>
+
+<style>
+  .panel {
+    inset: 60px var(--margin) auto auto;
+    width: min(360px, calc(100vw - 48px));
+    padding: 6px 24px;
+  }
+</style>

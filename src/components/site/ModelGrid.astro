@@ -1,6 +1,5 @@
 ---
 // All models, year by year, with the choices above them. Without JavaScript every model stays on the page
-import { buttonVariants } from '@/components/ui/button';
 import { families, modelPage, type FamilyId } from '../../data/site';
 import Picture from './Picture.astro';
 
@@ -18,7 +17,7 @@ const tall = family === 'iphone';
   </div>
   <div class="chips needs-script" role="group" aria-label="Show" data-filter="[data-tag]" hidden={chips.length < 2}>
     {chips.map((chip, i) => (
-      <button class={buttonVariants({ variant: 'chip', size: 'chip' })} type="button" value={i === 0 ? '' : chip} aria-pressed={i === 0 ? 'true' : 'false'}>{chip}</button>
+      <button class="chip" type="button" value={i === 0 ? '' : chip} aria-pressed={i === 0 ? 'true' : 'false'}>{chip}</button>
     ))}
   </div>
 </section>
@@ -38,11 +37,11 @@ const tall = family === 'iphone';
               <p class="caption muted">{model.info}</p>
             </div>
             <div class="actions">
-              <a class={buttonVariants({ variant: 'outline' })} href={modelPage(family, model)}>
+              <a class="button" href={modelPage(family, model)}>
                 Details<span class="hidden"> of {model.name}</span>
               </a>
               {compare?.models.some((m) => m.name === model.name) && !tall && (
-                <a class={buttonVariants({ variant: 'outline' })} href={`/${family}/compare/`}>Compare</a>
+                <a class="button" href={`/${family}/compare/`}>Compare</a>
               )}
             </div>
           </li>

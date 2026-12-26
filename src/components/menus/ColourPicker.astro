@@ -1,0 +1,25 @@
+---
+// The colours of a product. Its 3D model in the same [data-coloured] part takes the chosen one at once (scripts/colours.ts)
+import type { Model } from '../../data/site';
+
+interface Props {
+  /** of the product */
+  name: string;
+  colours: NonNullable<Model['colours']>;
+}
+const { name, colours } = Astro.props;
+// without parts: as the model and its picture are already
+const first = colours.find((colour) => !colour.parts) ?? colours[0];
+---
+<fieldset class="colours" data-colours>
+  <legend class="hidden">Colour of the {name}</legend>
+  <div>
+    {colours.map(({ name: colour, hex, parts, screens }) => (
+      <label title={colour}>
+        <input type="radio" name={`colour ${name}`} value={colour} aria-label={colour} checked={colour === first.name} autocomplete="off" data-finish={JSON.stringify({ parts, screens })} />
+        <span style={`--dot:${hex}`}></span>
+      </label>
+    ))}
+  </div>
+  <p class="caption muted" data-chosen>{first.name}</p>
+</fieldset>
