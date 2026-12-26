@@ -4527,11 +4527,37 @@
       "id": "macbook-air-15",
       "image": "macbook/macbook-air-15",
       "facts": {
-       "Released": "2023",
+       "Announced": "5 June 2023",
        "Size": "15 inch",
        "Chip": "M2"
       },
       "series": "M2"
+     },
+     {
+      "name": "MacBook Pro",
+      "info": "14 and 16 inch · M3, M3 Pro or M3 Max",
+      "tag": "Pro",
+      "id": "macbook-pro-16-2023",
+      "image": "macbook/macbook-pro-16",
+      "facts": {
+       "Announced": "30 October 2023",
+       "Size": "14 and 16 inch",
+       "Chip": "M3, M3 Pro or M3 Max"
+      },
+      "series": "M3, M3 Pro or M3 Max"
+     },
+     {
+      "name": "MacBook Pro",
+      "info": "14 and 16 inch · M2 Pro or M2 Max",
+      "tag": "Pro",
+      "id": "macbook-pro-14-2023",
+      "image": "macbook/macbook-pro-14",
+      "facts": {
+       "Announced": "17 January 2023",
+       "Size": "14 and 16 inch",
+       "Chip": "M2 Pro or M2 Max"
+      },
+      "series": "M2 Pro or M2 Max"
      }
     ]
    },
@@ -4545,10 +4571,23 @@
       "id": "macbook-air-13",
       "image": "macbook/macbook-air-13",
       "facts": {
-       "Released": "2022",
+       "Announced": "6 June 2022",
        "Size": "13 inch",
        "Chip": "M2",
        "New that year": "Wedge → Flat"
+      },
+      "series": "M2"
+     },
+     {
+      "name": "MacBook Pro 13 with Touch Bar",
+      "info": "13 inch · M2",
+      "tag": "Pro",
+      "id": "macbook-pro-13-with-touch-bar-2022",
+      "image": "macbook/macbook-pro-13-with-touch-bar",
+      "facts": {
+       "Announced": "6 June 2022",
+       "Size": "13 inch",
+       "Chip": "M2"
       },
       "series": "M2"
      }
@@ -4564,7 +4603,7 @@
       "id": "macbook-pro-14",
       "image": "macbook/macbook-pro-14",
       "facts": {
-       "Released": "2021",
+       "Announced": "18 October 2021",
        "Size": "14 inch",
        "Chip": "M1 Pro or M1 Max",
        "New that year": "USB-C → MagSafe again"
@@ -4578,12 +4617,69 @@
       "id": "macbook-pro-16",
       "image": "macbook/macbook-pro-16",
       "facts": {
-       "Released": "2021",
+       "Announced": "18 October 2021",
        "Size": "16 inch",
        "Chip": "M1 Pro or M1 Max",
        "New that year": "USB-C → MagSafe again"
       },
       "series": "M1 Pro or M1 Max"
+     }
+    ]
+   },
+   {
+    "year": "2020",
+    "models": [
+     {
+      "name": "MacBook Air Retina",
+      "info": "13 inch · M1",
+      "tag": "Air",
+      "id": "macbook-air-retina-2020-m1",
+      "image": "macbook/macbook-air-retina",
+      "facts": {
+       "Announced": "10 November 2020",
+       "Size": "13 inch",
+       "Chip": "M1"
+      },
+      "series": "M1"
+     },
+     {
+      "name": "MacBook Pro 13 with Touch Bar",
+      "info": "13 inch · M1",
+      "tag": "Pro",
+      "id": "macbook-pro-13-with-touch-bar-2020-m1",
+      "image": "macbook/macbook-pro-13-with-touch-bar",
+      "facts": {
+       "Announced": "10 November 2020",
+       "Size": "13 inch",
+       "Chip": "M1"
+      },
+      "series": "M1"
+     },
+     {
+      "name": "MacBook Pro 13 with Touch Bar",
+      "info": "13 inch · Intel Core i5 or i7",
+      "tag": "Pro",
+      "id": "macbook-pro-13-with-touch-bar-2020-intel-core-i5-or-i7",
+      "image": "macbook/macbook-pro-13-with-touch-bar",
+      "facts": {
+       "Announced": "4 May 2020",
+       "Size": "13 inch",
+       "Chip": "Intel Core i5 or i7"
+      },
+      "series": "Core i5 or i7"
+     },
+     {
+      "name": "MacBook Air Retina",
+      "info": "13 inch · Intel Core i3, i5 or i7",
+      "tag": "Air",
+      "id": "macbook-air-retina-2020-intel-core-i3-i5-or-i7",
+      "image": "macbook/macbook-air-retina",
+      "facts": {
+       "Announced": "18 March 2020",
+       "Size": "13 inch",
+       "Chip": "Intel Core i3, i5 or i7"
+      },
+      "series": "Core i3, i5 or i7"
      }
     ]
    },
@@ -4597,11 +4693,50 @@
       "id": "macbook-pro-16-with-touch-bar",
       "image": "macbook/macbook-pro-16-with-touch-bar",
       "facts": {
-       "Released": "2019",
+       "Announced": "13 November 2019",
        "Size": "16 inch",
        "Chip": "Intel Core i7 or i9"
       },
       "series": "Core i7 or i9"
+     },
+     {
+      "name": "MacBook Air Retina",
+      "info": "13 inch · Intel Core i5",
+      "tag": "Air",
+      "id": "macbook-air-retina-2019",
+      "image": "macbook/macbook-air-retina",
+      "facts": {
+       "Announced": "9 July 2019",
+       "Size": "13 inch",
+       "Chip": "Intel Core i5"
+      },
+      "series": "Core i5"
+     },
+     {
+      "name": "MacBook Pro 15 with Touch Bar",
+      "info": "15 inch · Intel Core i7 or i9",
+      "tag": "Pro",
+      "id": "macbook-pro-15-with-touch-bar-2019",
+      "image": "macbook/macbook-pro-15-with-touch-bar",
+      "facts": {
+       "Announced": "21 May 2019",
+       "Size": "15 inch",
+       "Chip": "Intel Core i7 or i9"
+      },
+      "series": "Core i7 or i9"
+     },
+     {
+      "name": "MacBook Pro 13 with Touch Bar",
+      "info": "13 inch · Intel Core i5 or i7",
+      "tag": "Pro",
+      "id": "macbook-pro-13-with-touch-bar-2019",
+      "image": "macbook/macbook-pro-13-with-touch-bar",
+      "facts": {
+       "Announced": "21 May 2019",
+       "Size": "13 inch",
+       "Chip": "Intel Core i5 or i7"
+      },
+      "series": "Core i5 or i7"
      }
     ]
    },
@@ -4615,12 +4750,108 @@
       "id": "macbook-air-retina",
       "image": "macbook/macbook-air-retina",
       "facts": {
-       "Released": "2018",
+       "Announced": "30 October 2018",
        "Size": "13 inch",
        "Chip": "Intel Core i5",
        "New that year": "Password → Touch ID"
       },
       "series": "Core i5"
+     },
+     {
+      "name": "MacBook Pro 15 with Touch Bar",
+      "info": "15 inch · Intel Core i7 or i9",
+      "tag": "Pro",
+      "id": "macbook-pro-15-with-touch-bar-2018",
+      "image": "macbook/macbook-pro-15-with-touch-bar",
+      "facts": {
+       "Announced": "12 July 2018",
+       "Size": "15 inch",
+       "Chip": "Intel Core i7 or i9"
+      },
+      "series": "Core i7 or i9"
+     },
+     {
+      "name": "MacBook Pro 13 with Touch Bar",
+      "info": "13 inch · Intel Core i5 or i7",
+      "tag": "Pro",
+      "id": "macbook-pro-13-with-touch-bar-2018",
+      "image": "macbook/macbook-pro-13-with-touch-bar",
+      "facts": {
+       "Announced": "12 July 2018",
+       "Size": "13 inch",
+       "Chip": "Intel Core i5 or i7"
+      },
+      "series": "Core i5 or i7"
+     }
+    ]
+   },
+   {
+    "year": "2017",
+    "models": [
+     {
+      "name": "MacBook Pro 15 with Touch Bar",
+      "info": "15 inch · Intel Core i7",
+      "tag": "Pro",
+      "id": "macbook-pro-15-with-touch-bar-2017",
+      "image": "macbook/macbook-pro-15-with-touch-bar",
+      "facts": {
+       "Announced": "5 June 2017",
+       "Size": "15 inch",
+       "Chip": "Intel Core i7"
+      },
+      "series": "Core i7"
+     },
+     {
+      "name": "MacBook Pro 13 with Touch Bar",
+      "info": "13 inch · Intel Core i5 or i7",
+      "tag": "Pro",
+      "id": "macbook-pro-13-with-touch-bar-2017",
+      "image": "macbook/macbook-pro-13-with-touch-bar",
+      "facts": {
+       "Announced": "5 June 2017",
+       "Size": "13 inch",
+       "Chip": "Intel Core i5 or i7"
+      },
+      "series": "Core i5 or i7"
+     },
+     {
+      "name": "MacBook Pro 13",
+      "info": "13 inch · Intel Core i5 or i7",
+      "tag": "Pro",
+      "id": "macbook-pro-13-2016-2017",
+      "image": "macbook/macbook-pro-13-2016",
+      "facts": {
+       "Announced": "5 June 2017",
+       "Size": "13 inch",
+       "Chip": "Intel Core i5 or i7"
+      },
+      "series": "Core i5 or i7"
+     },
+     {
+      "name": "MacBook 12",
+      "info": "12 inch · Intel Core m3, i5 or i7",
+      "tag": "MacBook",
+      "id": "macbook-12-2017",
+      "image": "macbook/macbook-12",
+      "facts": {
+       "Announced": "5 June 2017",
+       "Size": "12 inch",
+       "Chip": "Intel Core m3, i5 or i7"
+      },
+      "series": "Core m3, i5 or i7"
+     },
+     {
+      "name": "MacBook Air 13",
+      "info": "13 inch · Intel Core i5 or i7",
+      "tag": "Air",
+      "id": "macbook-air-13-2010-2017",
+      "image": "macbook/macbook-air-13-2010",
+      "facts": {
+       "Announced": "5 June 2017",
+       "Size": "13 inch",
+       "Chip": "Intel Core i5 or i7"
+      },
+      "series": "Core i5 or i7"
      }
     ]
    },
@@ -4634,7 +4865,7 @@
       "id": "macbook-pro-15-with-touch-bar",
       "image": "macbook/macbook-pro-15-with-touch-bar",
       "facts": {
-       "Released": "2016",
+       "Announced": "27 October 2016",
        "Size": "15 inch",
        "Chip": "Intel Core i7",
        "New that year": "MagSafe → USB-C"
@@ -4648,7 +4879,7 @@
       "id": "macbook-pro-13-with-touch-bar",
       "image": "macbook/macbook-pro-13-with-touch-bar",
       "facts": {
-       "Released": "2016",
+       "Announced": "27 October 2016",
        "Size": "13 inch",
        "Chip": "Intel Core i5 or i7",
        "New that year": "MagSafe → USB-C"
@@ -4662,12 +4893,25 @@
       "id": "macbook-pro-13-2016",
       "image": "macbook/macbook-pro-13-2016",
       "facts": {
-       "Released": "2016",
+       "Announced": "27 October 2016",
        "Size": "13 inch",
        "Chip": "Intel Core i5 or i7",
        "New that year": "MagSafe → USB-C"
       },
       "series": "Core i5 or i7"
+     },
+     {
+      "name": "MacBook 12",
+      "info": "12 inch · Intel Core m3, m5 or m7",
+      "tag": "MacBook",
+      "id": "macbook-12-2016",
+      "image": "macbook/macbook-12",
+      "facts": {
+       "Announced": "19 April 2016",
+       "Size": "12 inch",
+       "Chip": "Intel Core m3, m5 or m7"
+      },
+      "series": "Core m3, m5 or m7"
      }
     ]
    },
@@ -4681,12 +4925,178 @@
       "id": "macbook-12",
       "image": "macbook/macbook-12",
       "facts": {
-       "Released": "2015",
+       "Announced": "9 March 2015",
        "Size": "12 inch",
        "Chip": "Intel Core M",
        "New that year": "Many ports → One USB-C port"
       },
       "series": "Core M"
+     },
+     {
+      "name": "MacBook Pro 15 Retina",
+      "info": "15 inch · Intel Core i7",
+      "tag": "Pro",
+      "id": "macbook-pro-15-retina-2015",
+      "image": "macbook/macbook-pro-15-retina",
+      "facts": {
+       "Announced": "19 May 2015",
+       "Size": "15 inch",
+       "Chip": "Intel Core i7"
+      },
+      "series": "Core i7"
+     },
+     {
+      "name": "MacBook Pro 13 Retina",
+      "info": "13 inch · Intel Core i5 or i7",
+      "tag": "Pro",
+      "id": "macbook-pro-13-retina-2015",
+      "image": "macbook/macbook-pro-13-retina",
+      "facts": {
+       "Announced": "9 March 2015",
+       "Size": "13 inch",
+       "Chip": "Intel Core i5 or i7"
+      },
+      "series": "Core i5 or i7"
+     },
+     {
+      "name": "MacBook Air 13",
+      "info": "13 inch · Intel Core i5 or i7",
+      "tag": "Air",
+      "id": "macbook-air-13-2010-2015",
+      "image": "macbook/macbook-air-13-2010",
+      "facts": {
+       "Announced": "9 March 2015",
+       "Size": "13 inch",
+       "Chip": "Intel Core i5 or i7"
+      },
+      "series": "Core i5 or i7"
+     },
+     {
+      "name": "MacBook Air 11",
+      "info": "11 inch · Intel Core i5 or i7",
+      "tag": "Air",
+      "id": "macbook-air-11-2010-2015",
+      "image": "macbook/macbook-air-11-2010",
+      "facts": {
+       "Announced": "9 March 2015",
+       "Size": "11 inch",
+       "Chip": "Intel Core i5 or i7"
+      },
+      "series": "Core i5 or i7"
+     }
+    ]
+   },
+   {
+    "year": "2014",
+    "models": [
+     {
+      "name": "MacBook Pro 15 Retina",
+      "info": "15 inch · Intel Core i7",
+      "tag": "Pro",
+      "id": "macbook-pro-15-retina-2014",
+      "image": "macbook/macbook-pro-15-retina",
+      "facts": {
+       "Announced": "29 July 2014",
+       "Size": "15 inch",
+       "Chip": "Intel Core i7"
+      },
+      "series": "Core i7"
+     },
+     {
+      "name": "MacBook Pro 13 Retina",
+      "info": "13 inch · Intel Core i5 or i7",
+      "tag": "Pro",
+      "id": "macbook-pro-13-retina-2014",
+      "image": "macbook/macbook-pro-13-retina",
+      "facts": {
+       "Announced": "29 July 2014",
+       "Size": "13 inch",
+       "Chip": "Intel Core i5 or i7"
+      },
+      "series": "Core i5 or i7"
+     },
+     {
+      "name": "MacBook Air 13",
+      "info": "13 inch · Intel Core i5 or i7",
+      "tag": "Air",
+      "id": "macbook-air-13-2010-2014",
+      "image": "macbook/macbook-air-13-2010",
+      "facts": {
+       "Announced": "29 April 2014",
+       "Size": "13 inch",
+       "Chip": "Intel Core i5 or i7"
+      },
+      "series": "Core i5 or i7"
+     },
+     {
+      "name": "MacBook Air 11",
+      "info": "11 inch · Intel Core i5 or i7",
+      "tag": "Air",
+      "id": "macbook-air-11-2010-2014",
+      "image": "macbook/macbook-air-11-2010",
+      "facts": {
+       "Announced": "29 April 2014",
+       "Size": "11 inch",
+       "Chip": "Intel Core i5 or i7"
+      },
+      "series": "Core i5 or i7"
+     }
+    ]
+   },
+   {
+    "year": "2013",
+    "models": [
+     {
+      "name": "MacBook Pro 15 Retina",
+      "info": "15 inch · Intel Core i7",
+      "tag": "Pro",
+      "id": "macbook-pro-15-retina-2013",
+      "image": "macbook/macbook-pro-15-retina",
+      "facts": {
+       "Announced": "13 February, and again on 22 October 2013",
+       "Size": "15 inch",
+       "Chip": "Intel Core i7"
+      },
+      "series": "Core i7"
+     },
+     {
+      "name": "MacBook Pro 13 Retina",
+      "info": "13 inch · Intel Core i5 or i7",
+      "tag": "Pro",
+      "id": "macbook-pro-13-retina-2013",
+      "image": "macbook/macbook-pro-13-retina",
+      "facts": {
+       "Announced": "13 February, and again on 22 October 2013",
+       "Size": "13 inch",
+       "Chip": "Intel Core i5 or i7"
+      },
+      "series": "Core i5 or i7"
+     },
+     {
+      "name": "MacBook Air 13",
+      "info": "13 inch · Intel Core i5 or i7",
+      "tag": "Air",
+      "id": "macbook-air-13-2010-2013",
+      "image": "macbook/macbook-air-13-2010",
+      "facts": {
+       "Announced": "10 June 2013",
+       "Size": "13 inch",
+       "Chip": "Intel Core i5 or i7"
+      },
+      "series": "Core i5 or i7"
+     },
+     {
+      "name": "MacBook Air 11",
+      "info": "11 inch · Intel Core i5 or i7",
+      "tag": "Air",
+      "id": "macbook-air-11-2010-2013",
+      "image": "macbook/macbook-air-11-2010",
+      "facts": {
+       "Announced": "10 June 2013",
+       "Size": "11 inch",
+       "Chip": "Intel Core i5 or i7"
+      },
+      "series": "Core i5 or i7"
      }
     ]
    },
@@ -4700,7 +5110,7 @@
       "id": "macbook-pro-15-retina",
       "image": "macbook/macbook-pro-15-retina",
       "facts": {
-       "Released": "2012",
+       "Announced": "11 June 2012",
        "Size": "15 inch",
        "Chip": "Intel Core i7",
        "New that year": "Normal screen → Retina"
@@ -4714,10 +5124,132 @@
       "id": "macbook-pro-13-retina",
       "image": "macbook/macbook-pro-13-retina",
       "facts": {
-       "Released": "2012",
+       "Announced": "23 October 2012",
        "Size": "13 inch",
        "Chip": "Intel Core i5 or i7",
        "New that year": "Normal screen → Retina"
+      },
+      "series": "Core i5 or i7"
+     },
+     {
+      "name": "MacBook Pro 15 unibody",
+      "info": "15 inch · Intel Core i7",
+      "tag": "Pro",
+      "id": "macbook-pro-15-unibody-2012",
+      "image": "macbook/macbook-pro-15-unibody",
+      "facts": {
+       "Announced": "11 June 2012",
+       "Size": "15 inch",
+       "Chip": "Intel Core i7"
+      },
+      "series": "Core i7"
+     },
+     {
+      "name": "MacBook Pro 13 unibody",
+      "info": "13 inch · Intel Core i5 or i7",
+      "tag": "Pro",
+      "id": "macbook-pro-13-unibody-2012",
+      "image": "macbook/macbook-pro-13-unibody",
+      "facts": {
+       "Announced": "11 June 2012",
+       "Size": "13 inch",
+       "Chip": "Intel Core i5 or i7"
+      },
+      "series": "Core i5 or i7"
+     },
+     {
+      "name": "MacBook Air 13",
+      "info": "13 inch · Intel Core i5 or i7",
+      "tag": "Air",
+      "id": "macbook-air-13-2010-2012",
+      "image": "macbook/macbook-air-13-2010",
+      "facts": {
+       "Announced": "11 June 2012",
+       "Size": "13 inch",
+       "Chip": "Intel Core i5 or i7"
+      },
+      "series": "Core i5 or i7"
+     },
+     {
+      "name": "MacBook Air 11",
+      "info": "11 inch · Intel Core i5 or i7",
+      "tag": "Air",
+      "id": "macbook-air-11-2010-2012",
+      "image": "macbook/macbook-air-11-2010",
+      "facts": {
+       "Announced": "11 June 2012",
+       "Size": "11 inch",
+       "Chip": "Intel Core i5 or i7"
+      },
+      "series": "Core i5 or i7"
+     }
+    ]
+   },
+   {
+    "year": "2011",
+    "models": [
+     {
+      "name": "MacBook Pro 17 unibody",
+      "info": "17 inch · Intel Core i7",
+      "tag": "Pro",
+      "id": "macbook-pro-17-unibody-2011",
+      "image": "macbook/macbook-pro-17-unibody",
+      "facts": {
+       "Announced": "24 February, and again on 24 October 2011",
+       "Size": "17 inch",
+       "Chip": "Intel Core i7"
+      },
+      "series": "Core i7"
+     },
+     {
+      "name": "MacBook Pro 15 unibody",
+      "info": "15 inch · Intel Core i7",
+      "tag": "Pro",
+      "id": "macbook-pro-15-unibody-2011",
+      "image": "macbook/macbook-pro-15-unibody",
+      "facts": {
+       "Announced": "24 February, and again on 24 October 2011",
+       "Size": "15 inch",
+       "Chip": "Intel Core i7"
+      },
+      "series": "Core i7"
+     },
+     {
+      "name": "MacBook Pro 13 unibody",
+      "info": "13 inch · Intel Core i5 or i7",
+      "tag": "Pro",
+      "id": "macbook-pro-13-unibody-2011",
+      "image": "macbook/macbook-pro-13-unibody",
+      "facts": {
+       "Announced": "24 February, and again on 24 October 2011",
+       "Size": "13 inch",
+       "Chip": "Intel Core i5 or i7"
+      },
+      "series": "Core i5 or i7"
+     },
+     {
+      "name": "MacBook Air 13",
+      "info": "13 inch · Intel Core i5 or i7",
+      "tag": "Air",
+      "id": "macbook-air-13-2010-2011",
+      "image": "macbook/macbook-air-13-2010",
+      "facts": {
+       "Announced": "20 July 2011",
+       "Size": "13 inch",
+       "Chip": "Intel Core i5 or i7"
+      },
+      "series": "Core i5 or i7"
+     },
+     {
+      "name": "MacBook Air 11",
+      "info": "11 inch · Intel Core i5 or i7",
+      "tag": "Air",
+      "id": "macbook-air-11-2010-2011",
+      "image": "macbook/macbook-air-11-2010",
+      "facts": {
+       "Announced": "20 July 2011",
+       "Size": "11 inch",
+       "Chip": "Intel Core i5 or i7"
       },
       "series": "Core i5 or i7"
      }
@@ -4733,7 +5265,7 @@
       "id": "macbook-air-13-2010",
       "image": "macbook/macbook-air-13-2010",
       "facts": {
-       "Released": "2010",
+       "Announced": "20 October 2010",
        "Size": "13 inch",
        "Chip": "Intel Core 2 Duo",
        "New that year": "Hard disk → Flash storage"
@@ -4747,10 +5279,62 @@
       "id": "macbook-air-11-2010",
       "image": "macbook/macbook-air-11-2010",
       "facts": {
-       "Released": "2010",
+       "Announced": "20 October 2010",
        "Size": "11 inch",
        "Chip": "Intel Core 2 Duo",
        "New that year": "Hard disk → Flash storage"
+      },
+      "series": "Core 2 Duo"
+     },
+     {
+      "name": "MacBook white unibody",
+      "info": "13 inch · Intel Core 2 Duo",
+      "tag": "MacBook",
+      "id": "macbook-white-unibody-2010",
+      "image": "macbook/macbook-white-unibody",
+      "facts": {
+       "Announced": "18 May 2010",
+       "Size": "13 inch",
+       "Chip": "Intel Core 2 Duo"
+      },
+      "series": "Core 2 Duo"
+     },
+     {
+      "name": "MacBook Pro 17 unibody",
+      "info": "17 inch · Intel Core i5 or i7",
+      "tag": "Pro",
+      "id": "macbook-pro-17-unibody-2010",
+      "image": "macbook/macbook-pro-17-unibody",
+      "facts": {
+       "Announced": "13 April 2010",
+       "Size": "17 inch",
+       "Chip": "Intel Core i5 or i7"
+      },
+      "series": "Core i5 or i7"
+     },
+     {
+      "name": "MacBook Pro 15 unibody",
+      "info": "15 inch · Intel Core i5 or i7",
+      "tag": "Pro",
+      "id": "macbook-pro-15-unibody-2010",
+      "image": "macbook/macbook-pro-15-unibody",
+      "facts": {
+       "Announced": "13 April 2010",
+       "Size": "15 inch",
+       "Chip": "Intel Core i5 or i7"
+      },
+      "series": "Core i5 or i7"
+     },
+     {
+      "name": "MacBook Pro 13 unibody",
+      "info": "13 inch · Intel Core 2 Duo",
+      "tag": "Pro",
+      "id": "macbook-pro-13-unibody-2010",
+      "image": "macbook/macbook-pro-13-unibody",
+      "facts": {
+       "Announced": "13 April 2010",
+       "Size": "13 inch",
+       "Chip": "Intel Core 2 Duo"
       },
       "series": "Core 2 Duo"
      }
@@ -4766,7 +5350,7 @@
       "id": "macbook-pro-17-unibody",
       "image": "macbook/macbook-pro-17-unibody",
       "facts": {
-       "Released": "2009",
+       "Announced": "6 January, and again on 8 June 2009",
        "Size": "17 inch",
        "Chip": "Intel Core 2 Duo"
       },
@@ -4779,7 +5363,7 @@
       "id": "macbook-pro-13-unibody",
       "image": "macbook/macbook-pro-13-unibody",
       "facts": {
-       "Released": "2009",
+       "Announced": "8 June 2009",
        "Size": "13 inch",
        "Chip": "Intel Core 2 Duo"
       },
@@ -4792,7 +5376,46 @@
       "id": "macbook-white-unibody",
       "image": "macbook/macbook-white-unibody",
       "facts": {
-       "Released": "2009",
+       "Announced": "20 October 2009",
+       "Size": "13 inch",
+       "Chip": "Intel Core 2 Duo"
+      },
+      "series": "Core 2 Duo"
+     },
+     {
+      "name": "MacBook Pro 15 unibody",
+      "info": "15 inch · Intel Core 2 Duo",
+      "tag": "Pro",
+      "id": "macbook-pro-15-unibody-2009",
+      "image": "macbook/macbook-pro-15-unibody",
+      "facts": {
+       "Announced": "8 June 2009",
+       "Size": "15 inch",
+       "Chip": "Intel Core 2 Duo"
+      },
+      "series": "Core 2 Duo"
+     },
+     {
+      "name": "MacBook Air",
+      "info": "13 inch · Intel Core 2 Duo",
+      "tag": "Air",
+      "id": "macbook-air-2008-2009",
+      "image": "macbook/macbook-air-2008",
+      "facts": {
+       "Announced": "8 June 2009",
+       "Size": "13 inch",
+       "Chip": "Intel Core 2 Duo"
+      },
+      "series": "Core 2 Duo"
+     },
+     {
+      "name": "MacBook white",
+      "info": "13 inch · Intel Core 2 Duo",
+      "tag": "MacBook",
+      "id": "macbook-white-2006-2009",
+      "image": "macbook/macbook-white-2006",
+      "facts": {
+       "Announced": "21 January, and again on 27 May 2009",
        "Size": "13 inch",
        "Chip": "Intel Core 2 Duo"
       },
@@ -4810,7 +5433,7 @@
       "id": "macbook-pro-15-unibody",
       "image": "macbook/macbook-pro-15-unibody",
       "facts": {
-       "Released": "2008",
+       "Announced": "14 October 2008",
        "Size": "15 inch",
        "Chip": "Intel Core 2 Duo",
        "New that year": "Many parts → One piece of aluminium"
@@ -4824,7 +5447,7 @@
       "id": "macbook-aluminium",
       "image": "macbook/macbook-aluminium",
       "facts": {
-       "Released": "2008",
+       "Announced": "14 October 2008",
        "Size": "13 inch",
        "Chip": "Intel Core 2 Duo",
        "New that year": "Many parts → One piece of aluminium"
@@ -4838,10 +5461,119 @@
       "id": "macbook-air-2008",
       "image": "macbook/macbook-air-2008",
       "facts": {
-       "Released": "2008",
+       "Announced": "15 January, and again on 14 October 2008",
        "Size": "13 inch",
        "Chip": "Intel Core 2 Duo",
        "New that year": "Many parts → One piece of aluminium"
+      },
+      "series": "Core 2 Duo"
+     },
+     {
+      "name": "MacBook Pro 17",
+      "info": "17 inch · Intel Core 2 Duo",
+      "tag": "Pro",
+      "id": "macbook-pro-17-2006-2008",
+      "image": "macbook/macbook-pro-17-2006",
+      "facts": {
+       "Announced": "26 February 2008",
+       "Size": "17 inch",
+       "Chip": "Intel Core 2 Duo"
+      },
+      "series": "Core 2 Duo"
+     },
+     {
+      "name": "MacBook Pro 15",
+      "info": "15 inch · Intel Core 2 Duo",
+      "tag": "Pro",
+      "id": "macbook-pro-15-2006-2008",
+      "image": "macbook/macbook-pro-15-2006",
+      "facts": {
+       "Announced": "26 February 2008",
+       "Size": "15 inch",
+       "Chip": "Intel Core 2 Duo"
+      },
+      "series": "Core 2 Duo"
+     },
+     {
+      "name": "MacBook white",
+      "info": "13 inch · Intel Core 2 Duo",
+      "tag": "MacBook",
+      "id": "macbook-white-2006-2008",
+      "image": "macbook/macbook-white-2006",
+      "facts": {
+       "Announced": "26 February 2008",
+       "Size": "13 inch",
+       "Chip": "Intel Core 2 Duo"
+      },
+      "series": "Core 2 Duo"
+     },
+     {
+      "name": "MacBook black",
+      "info": "13 inch · Intel Core 2 Duo",
+      "tag": "MacBook",
+      "id": "macbook-black-2008",
+      "image": "macbook/macbook-black",
+      "facts": {
+       "Announced": "26 February 2008",
+       "Size": "13 inch",
+       "Chip": "Intel Core 2 Duo"
+      },
+      "series": "Core 2 Duo"
+     }
+    ]
+   },
+   {
+    "year": "2007",
+    "models": [
+     {
+      "name": "MacBook Pro 17",
+      "info": "17 inch · Intel Core 2 Duo",
+      "tag": "Pro",
+      "id": "macbook-pro-17-2006-2007",
+      "image": "macbook/macbook-pro-17-2006",
+      "facts": {
+       "Announced": "5 June 2007",
+       "Size": "17 inch",
+       "Chip": "Intel Core 2 Duo"
+      },
+      "series": "Core 2 Duo"
+     },
+     {
+      "name": "MacBook Pro 15",
+      "info": "15 inch · Intel Core 2 Duo",
+      "tag": "Pro",
+      "id": "macbook-pro-15-2006-2007",
+      "image": "macbook/macbook-pro-15-2006",
+      "facts": {
+       "Announced": "5 June 2007",
+       "Size": "15 inch",
+       "Chip": "Intel Core 2 Duo"
+      },
+      "series": "Core 2 Duo"
+     },
+     {
+      "name": "MacBook white",
+      "info": "13 inch · Intel Core 2 Duo",
+      "tag": "MacBook",
+      "id": "macbook-white-2006-2007",
+      "image": "macbook/macbook-white-2006",
+      "facts": {
+       "Announced": "15 May 2007",
+       "Size": "13 inch",
+       "Chip": "Intel Core 2 Duo"
+      },
+      "series": "Core 2 Duo"
+     },
+     {
+      "name": "MacBook black",
+      "info": "13 inch · Intel Core 2 Duo",
+      "tag": "MacBook",
+      "id": "macbook-black-2007",
+      "image": "macbook/macbook-black",
+      "facts": {
+       "Announced": "15 May 2007",
+       "Size": "13 inch",
+       "Chip": "Intel Core 2 Duo"
       },
       "series": "Core 2 Duo"
      }
@@ -4857,7 +5589,7 @@
       "id": "macbook-pro-17-2006",
       "image": "macbook/macbook-pro-17-2006",
       "facts": {
-       "Released": "2006",
+       "Announced": "24 April 2006",
        "Size": "17 inch",
        "Chip": "Intel Core Duo",
        "New that year": "PowerPC → Intel"
@@ -4871,7 +5603,7 @@
       "id": "macbook-pro-15-2006",
       "image": "macbook/macbook-pro-15-2006",
       "facts": {
-       "Released": "2006",
+       "Announced": "10 January 2006",
        "Size": "15 inch",
        "Chip": "Intel Core Duo",
        "New that year": "PowerPC → Intel"
@@ -4885,7 +5617,7 @@
       "id": "macbook-white-2006",
       "image": "macbook/macbook-white-2006",
       "facts": {
-       "Released": "2006",
+       "Announced": "16 May 2006",
        "Size": "13 inch",
        "Chip": "Intel Core Duo",
        "New that year": "PowerPC → Intel"
@@ -4899,12 +5631,64 @@
       "id": "macbook-black",
       "image": "macbook/macbook-black",
       "facts": {
-       "Released": "2006",
+       "Announced": "16 May 2006",
        "Size": "13 inch",
        "Chip": "Intel Core Duo",
        "New that year": "PowerPC → Intel"
       },
       "series": "Core Duo"
+     },
+     {
+      "name": "MacBook Pro 17",
+      "info": "17 inch · Intel Core 2 Duo",
+      "tag": "Pro",
+      "id": "macbook-pro-17-2006-2006",
+      "image": "macbook/macbook-pro-17-2006",
+      "facts": {
+       "Announced": "24 October 2006",
+       "Size": "17 inch",
+       "Chip": "Intel Core 2 Duo"
+      },
+      "series": "Core 2 Duo"
+     },
+     {
+      "name": "MacBook Pro 15",
+      "info": "15 inch · Intel Core 2 Duo",
+      "tag": "Pro",
+      "id": "macbook-pro-15-2006-2006",
+      "image": "macbook/macbook-pro-15-2006",
+      "facts": {
+       "Announced": "24 October 2006",
+       "Size": "15 inch",
+       "Chip": "Intel Core 2 Duo"
+      },
+      "series": "Core 2 Duo"
+     },
+     {
+      "name": "MacBook white",
+      "info": "13 inch · Intel Core 2 Duo",
+      "tag": "MacBook",
+      "id": "macbook-white-2006-2006",
+      "image": "macbook/macbook-white-2006",
+      "facts": {
+       "Announced": "8 November 2006",
+       "Size": "13 inch",
+       "Chip": "Intel Core 2 Duo"
+      },
+      "series": "Core 2 Duo"
+     },
+     {
+      "name": "MacBook black",
+      "info": "13 inch · Intel Core 2 Duo",
+      "tag": "MacBook",
+      "id": "macbook-black-2006",
+      "image": "macbook/macbook-black",
+      "facts": {
+       "Announced": "8 November 2006",
+       "Size": "13 inch",
+       "Chip": "Intel Core 2 Duo"
+      },
+      "series": "Core 2 Duo"
      }
     ]
    }
