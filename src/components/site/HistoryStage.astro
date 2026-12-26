@@ -3,7 +3,8 @@
 // Without JavaScript all years stand below each other
 import { existsSync } from 'node:fs';
 import type { ImageMetadata } from 'astro';
-import { families, modelPage, pictureOf, type FamilyId } from '../../data/site';
+import { families, modelPage, pictureOf, type Change, type FamilyId } from '../../data/site';
+import stages from '../../data/stages.json';
 import Picture from './Picture.astro';
 
 interface Props {
@@ -27,10 +28,18 @@ const yearPage = (year: string) => {
   const known = families[family].years.find((y) => y.year === year);
   return known ? `/${family}/models/#y${year}` : `/${family}/models/`;
 };
-const modelOf = (year: string, image: string) => {
-  const known = families[family].years.find((y) => y.year === year);
-  const model = known?.models.find((m) => m.image === image);
-  return model && modelPage(family, model, year);
+const modelOf = ({ year, image }: Change) =>
+  families[family].years.find((y) => y.year === year)?.models.find((m) => m.image === image);
+
+// the event, the surprise and the size of an iPhone are the ones of the 3D history
+const eventOf = (item: Change) => (isPhone ? stages.find((s) => s.id === item.year)?.event : undefined);
+const phoneOf = (item: Change) => (isPhone ? stages.find((s) => s.id === item.year) : undefined);
+// what is not a fact about the model, or is on the stage already
+const SAID = ['Announced', 'In stores', 'Released', 'Introduced', 'What it is', 'New that year', 'Came with', 'Unlocking'];
+const factsOf = (item: Change) => {
+  const facts = Object.entries(modelOf(item)?.facts ?? {}).filter(([fact]) => !SAID.includes(fact));
+  const size = phoneOf(item)?.size?.split(',')[0];
+  return [...facts.slice(0, 4), ...(size ? [['Size', size]] : [])];
 };
 ---
 <section class="stage" data-years={stage.start} aria-label={stage.title}>
@@ -57,14 +66,21 @@ const modelOf = (year: string, image: string) => {
           </picture>
         )}
         <div class="words">
+          {eventOf(item) && <p class="caption muted">{eventOf(item)}</p>}
           <h2 class="display">{item.year}</h2>
           <p class="title">{item.name}</p>
           <p class="label change"><span class="muted">{item.old} <span aria-hidden="true">→</span><span class="hidden">becomes</span></span> {item.new}</p>
           <p>{item.note}</p>
+          {phoneOf(item)?.note && <p class="label">{phoneOf(item)!.note}</p>}
+          {!!factsOf(item).length && (
+            <dl class="inside caption">
+              {factsOf(item).map(([fact, value]) => <div><dt class="muted">{fact}</dt><dd>{value}</dd></div>)}
+            </dl>
+          )}
           <div class="actions">
             <a class="button primary" href={yearPage(item.year)}>All of {item.year}</a>
             <a class="button" href={isPhone ? `/#history/${item.year}` : `/${family}/3d/#${item.year}`}>See it in 3D</a>
-            {!isPhone && modelOf(item.year, item.image) && <a class="button" href={modelOf(item.year, item.image)}>Details</a>}
+            {!isPhone && modelOf(item) && <a class="button" href={modelPage(family, modelOf(item)!, item.year)}>Details</a>}
           </div>
         </div>
         {!item.film && <div class="product" class:list={{ phone: isPhone }}><Picture src={item.image} alt={item.name} first={item.year === stage.start} /></div>}
@@ -179,6 +195,16 @@ const modelOf = (year: string, image: string) => {
   }
   .words > p {
     max-width: 26em;
+  }
+  .inside {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    justify-content: start;
+    gap: 12px 40px;
+    margin-top: 20px;
+  }
+  .inside dd {
+    margin: 0;
   }
   .words .actions {
     margin-top: 10px;

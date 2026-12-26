@@ -10,6 +10,9 @@ interface Props {
 }
 const { family } = Astro.props;
 const { name, history, stage, years } = families[family];
+// the size and the chip of the MacBook on the stage
+const insideOf = ({ year, image }: { year: string; image: string }) =>
+  years.find((y) => y.year === year)?.models.find((m) => m.image === image)?.info;
 const pageFor = (year: string, image: string) => {
   const model = years.find((y) => y.year === year)?.models.find((m) => m.image === image);
   return model ? modelPage(family, model, year) : `/${family}/models/`;
@@ -26,6 +29,7 @@ const pageFor = (year: string, image: string) => {
           <h3 class="title">{item.name}</h3>
           <p class="line muted">{item.note}</p>
           <p class="surprise">{item.old} <span aria-hidden="true">→</span><span class="hidden">becomes</span> {item.new}</p>
+          {family === 'macbook' && insideOf(item) && <p class="caption muted inside">{insideOf(item)}</p>}
           <p class="details"><a class="caption muted" href={pageFor(item.year, item.image)}>Details<span class="hidden"> of {item.name}</span></a></p>
         </div>
         <Turntable class="product" live="product"><Picture src={item.image} alt={item.name} first={i === 0} /></Turntable>
@@ -98,6 +102,9 @@ const pageFor = (year: string, image: string) => {
     font-size: var(--label-size);
     line-height: 24px;
     font-weight: 600;
+  }
+  .inside {
+    margin-top: 12px;
   }
   .details a {
     display: inline-flex;
