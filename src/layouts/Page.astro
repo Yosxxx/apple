@@ -4,6 +4,7 @@ import Icon from '../components/Icon.astro';
 import '@fontsource-variable/inter';
 import '../styles/global.css';
 import '../styles/site.css';
+import Nav from '../components/Nav.astro';
 import ProductNav from '../components/site/ProductNav.astro';
 import SiteNav from '../components/site/SiteNav.astro';
 import type { FamilyId } from '../data/site';
@@ -17,14 +18,16 @@ interface Props {
   /** the page of the product you are on */
   page?: string;
   dark?: boolean;
+  /** a 3D history: a stage that fills the window, with one menu that always stays on top of it, as on the main page */
+  stage?: boolean;
 }
-const { title, product, family, page, dark = false } = Astro.props;
+const { title, product, family, page, dark = false, stage = false } = Astro.props;
 const description =
   Astro.props.description ??
   'An unofficial design study of Apple’s products, with our own models, pictures and words. Not affiliated with Apple.';
 ---
 <!doctype html>
-<html lang="en" class:list={{ dark }}>
+<html lang="en" class:list={{ dark }} data-view={stage ? 'history' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
@@ -50,8 +53,8 @@ const description =
   </head>
   <body id="top">
     <a class="skip label" href="#content">Skip to the content</a>
-    <SiteNav product={product} />
-    {family && <ProductNav family={family} page={page} />}
+    {stage ? <Nav compare={`/${family}/compare/`} product={product} /> : <SiteNav product={product} />}
+    {family && !stage && <ProductNav family={family} page={page} />}
     <main id="content"><slot /></main>
     <footer class="footer caption">
       <p class="muted">An unofficial design study. Not affiliated with Apple.</p>

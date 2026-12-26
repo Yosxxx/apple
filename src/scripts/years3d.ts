@@ -1,7 +1,8 @@
 // The 3D history of a product: one pinned stage, and the scroll goes from year to year.
+import { startAutoplay } from './autoplay';
 import { live } from './live';
 import { clamp, smooth } from './math';
-import { motionIsOn, watchPage } from './page';
+import { dialogIsOpen, hasModifierKey, motionIsOn, watchPage } from './page';
 import type { LiveProduct } from './three/product';
 
 const track = document.querySelector<HTMLElement>('[data-years3d]')!;
@@ -17,6 +18,8 @@ const TURN = 2.4;
 /* ---- from the scroll to a place: 2.5 is halfway between the third and the fourth stage ---- */
 const top = () => track.getBoundingClientRect().top + scrollY;
 const stageLength = () => (track.offsetHeight - frame.offsetHeight) / Math.max(1, last);
+const scrollOf = (stage: number) => top() + stage * stageLength();
+const isPastTrack = () => scrollY >= top() + track.offsetHeight;
 const placeOfScroll = () => clamp((scrollY - top()) / stageLength(), 0, last);
 
 /* ---- the models: each one loads when its year is near ---- */
@@ -38,9 +41,12 @@ async function load(i: number) {
 
 /* ---- showing a place ---- */
 let marked = -1;
+/** the last place on the stage, for after a change of the window size */
+let lastPlace = 0;
 function showPlace() {
   request = 0;
   const place = placeOfScroll();
+  lastPlace = place;
   const from = Math.min(Math.floor(place), last);
   const way = place - from;
   const nearest = Math.round(place);
@@ -62,19 +68,34 @@ function showPlace() {
     products.get(i)?.spin(moves ? (isNext ? way - 1 : way) * TURN : 0);
   });
 
+  slideTimeline(moves ? place : nearest);
   if (nearest !== marked) {
     marked = nearest;
     links.forEach((link, i) => {
-      link.classList.toggle('past', i < nearest);
-      if (i === nearest) link.setAttribute('aria-current', 'true');
+      link.classList.toggle('passed', i <= nearest);
+      if (i === nearest) link.setAttribute('aria-current', 'step');
       else link.removeAttribute('aria-current');
     });
-    const link = links[nearest];
-    timeline.scrollTo({ left: link.offsetLeft - timeline.clientWidth / 2 + link.offsetWidth / 2, behavior: 'instant' });
+    writeAddressSoon();
     [nearest, nearest + 1, nearest - 1].forEach(load);
   }
 }
 let request = 0;
+/** on a phone the years slide along */
+function slideTimeline(place: number) {
+  if (links.length < 2 || timeline.scrollWidth <= timeline.clientWidth) return;
+  const [first, second] = links.map((link) => link.getBoundingClientRect().left);
+  timeline.scrollLeft = place * (second - first);
+}
+
+/* the address follows once you stay at a year */
+let addressTimer = 0;
+function writeAddressSoon() {
+  clearTimeout(addressTimer);
+  addressTimer = window.setTimeout(() => {
+    if (scrollY > 0 && !isPastTrack()) history.replaceState(null, '', `#${stages[marked].id}`);
+  }, 400);
+}
 const showSoon = () => {
   request ||= requestAnimationFrame(showPlace);
 };
@@ -82,7 +103,7 @@ const showSoon = () => {
 /* ---- going to a year ---- */
 function goTo(year: string, behavior: ScrollBehavior) {
   const i = stages.findIndex((stage) => stage.id === year);
-  if (i >= 0) scrollTo({ top: top() + i * stageLength(), behavior });
+  if (i >= 0) scrollTo({ top: scrollOf(i), behavior });
 }
 for (const link of links)
   link.addEventListener('click', (event) => {
@@ -93,9 +114,29 @@ for (const link of links)
   });
 
 addEventListener('scroll', showSoon, { passive: true });
-addEventListener('resize', showSoon);
+addEventListener('resize', () => {
+  if (!isPastTrack()) scrollTo({ top: scrollOf(lastPlace), behavior: 'instant' });
+  showSoon();
+});
+addEventListener('keydown', (event) => {
+  const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+  // on a model the arrow keys turn it
+  const isOnModel = (event.target as Element).closest?.('[data-live]');
+  if (!step || isOnModel || hasModifierKey(event) || dialogIsOpen() || isPastTrack()) return;
+  event.preventDefault();
+  scrollTo({ top: scrollOf(clamp(marked + step, 0, last)), behavior: motionIsOn() ? 'smooth' : 'instant' });
+});
 addEventListener('hashchange', () => goTo(location.hash.slice(1), 'instant'));
 watchPage(['data-motion'], showSoon);
+startAutoplay({
+  button: track.querySelector<HTMLButtonElement>('[data-play]')!,
+  lastStage: last,
+  placeOfScroll,
+  scrollOf,
+  isQuiet: () => false,
+  isVisible: () => true,
+  jumpToStart: () => scrollTo({ top: top(), behavior: 'instant' }),
+});
 
 if (location.hash) {
   history.scrollRestoration = 'manual';

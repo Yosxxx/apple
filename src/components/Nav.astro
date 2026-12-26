@@ -1,21 +1,29 @@
 ---
 import MotionSettings from './MotionSettings.astro';
 
+// The same menu for the main page and every 3D history. Each history is reached from its own product, so it is not in here
+interface Props {
+  /** where Compare leads */
+  compare?: string;
+  /** the product whose history this is. It stands out while you are in it */
+  product?: string;
+}
+const { compare = '#compare', product = 'iPhone' } = Astro.props;
+
 const links = [
   { name: 'MacBook', to: '/macbook/' },
   { name: 'iPhone', to: '/iphone/' },
   { name: 'AirPods', to: '/airpods/' },
   { name: 'AirTag', to: '/airtag/' },
   { name: 'iPod', to: '/ipod/' },
-  { name: 'Compare', to: '#compare' },
-  { name: 'History', to: '#history' },
+  { name: 'Compare', to: compare },
 ];
 ---
 <header class="nav">
   <a class="home label" href="/">Apple</a>
   <nav aria-label="Main">
     <ul class="links caption">
-      {links.map((link) => <li><a href={link.to}>{link.name}</a></li>)}
+      {links.map((link) => <li class:list={{ current: link.name === product }}><a href={link.to}>{link.name}</a></li>)}
     </ul>
   </nav>
   <button class="open-motion caption" type="button" popovertarget="motion-panel">Motion</button>
@@ -78,11 +86,11 @@ const links = [
     text-decoration: underline;
     text-underline-offset: 4px;
   }
-  /* in the history, "History" stands out */
+  /* in a history, its product stands out */
   :global([data-view='history']) .links a {
     color: var(--muted);
   }
-  :global([data-view='history']) .links li:last-child a,
+  :global([data-view='history']) .links .current a,
   :global([data-view='history']) .links a:hover {
     color: var(--text);
   }
