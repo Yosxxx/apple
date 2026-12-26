@@ -3,6 +3,7 @@
 import lensFile from '../../assets/shared/lenses.webp?url';
 import { clamp, lerp, smooth } from '../math';
 import { FINISHES, modelFile, screenFile } from './files';
+import { closeFold } from './fold';
 import { slideByHand, softNumber, turnFreely } from './hand';
 import {
   collectMaterials,
@@ -63,6 +64,7 @@ export async function createDuo(finish = 0) {
   const cover = phone.getObjectByName('cover')!;
   const body = phone.getObjectByName('body')!;
   const spine = phone.getObjectByName('spine')!;
+  const bendStrips = closeFold(phone);
   return {
     phone,
     materials,
@@ -71,6 +73,7 @@ export async function createDuo(finish = 0) {
     changeFinish: finishChanger({ materials, coloursOf, screens, picturesOf }),
     foldTo(fold: number) {
       cover.rotation.y = fold;
+      bendStrips();
       spine.visible = fold > 2.7; // the round edge of the hinge only shows when it is closed
     },
   };
