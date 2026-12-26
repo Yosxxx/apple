@@ -23,7 +23,7 @@
 }
 /* an iPhone has more to tell */
 .year-words.full {
-  top: 18%;
+  top: 20%;
 }
 .year-words > :is(.event, .note, .surprise) {
   text-wrap: balance;
@@ -41,25 +41,6 @@
   margin-top: 12px;
 }
 
-.year-words .others {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px 20px;
-}
-.year-words .others a {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  color: var(--muted);
-}
-.year-words .others a:hover {
-  color: var(--text);
-}
-.year-words .others img {
-  width: auto;
-  height: 44px;
-}
 
 /* ---- the product of a plain stage, in the free part on the right ---- */
 /* (three times, to win from the turntable's own place) */
@@ -143,15 +124,7 @@ html:not(.js) .stage-years {
 }
 
 /* ---- a low window: fewer words, so they stay clear of the years ---- */
-@media (max-height: 879px) {
-  .year-words .others img {
-    display: none;
-  }
-  .year-words .others a {
-    min-height: 24px;
-  }
-}
-@media (max-height: 839px) {
+@media (max-height: 799px) {
   .year-words .surprise {
     display: none;
   }
@@ -186,14 +159,8 @@ html:not(.js) .stage-years {
     font-size: 16px;
     line-height: 23px;
   }
-  .year-words :is(.event, .surprise, .inside, .others img) {
+  .year-words :is(.event, .surprise, .inside) {
     display: none;
-  }
-  .year-words .others {
-    gap: 0 14px;
-  }
-  .year-words .others a {
-    min-height: 24px;
   }
   .year-words .actions {
     gap: 8px;
@@ -242,7 +209,7 @@ html:not(.js) .stage-years {
 /* a phone held sideways: only the words that fit */
 @media (max-height: 559px) and (min-aspect-ratio: 145/100) {
   .stage-title,
-  .year-words :is(.event, .surprise, .inside, .others, .actions) {
+  .year-words :is(.event, .surprise, .inside, .actions) {
     display: none;
   }
   .year-words,

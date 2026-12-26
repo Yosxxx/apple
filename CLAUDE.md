@@ -21,7 +21,7 @@ An unofficial study of Apple's products, made to learn frontend, UI and whitespa
 
 ## Where things are
 
-- `src/pages/`: `index` (the main page, in 3D), `iphone/[year]` (one release with all its phones), `iphone/ios`, and `[family]/` for the pages that every product shares: first page, `models`, `compare`, `history` and one page for each model.
+- `src/pages/`: `index` (the main page, in 3D), `iphone/ios`, and `[family]/` for the pages that every product shares: first page, `models`, `compare`, `history` and one page for each model.
 - `src/components/site/Header.astro` is the one row on top of every product page (the owner's choice, not two rows): a breadcrumb on the left, whose product opens a list of all products, and the pages of the product on the right. The 3D histories have it too, always in view. Only the main page has `Nav.astro`.
 - Buttons, dropdowns, the Motion window, its switches and the lists of the comparison are shadcn components (`src/components/ui`), icons are from `lucide-react` (the owner's choice). They follow our tokens, never shadcn's own look: `src/styles/tailwind.css` ties its colours and corners to the ones in `global.css`. A link that looks like a button gets `buttonVariants()`. What needs React in the page is in `src/components/menus`; everything else stays Astro. Tailwind only reads those two folders, because `.hidden` means "only for screen readers" here.
 - In `cn()` give text a size like `text-[14px]`, not a name of our own: it takes an unknown name for a colour and drops the real one.
@@ -29,6 +29,7 @@ An unofficial study of Apple's products, made to learn frontend, UI and whitespa
 - Every product has two histories. `history` has the year buttons and the list of what changed. The 3D one is `/#history` for the iPhone, and `[family]/3d` for the others: `Years3d.astro`, `scripts/years3d.ts` (the scroll) and `scripts/three/product.ts` (one model). It has the menu, the places and the Play button of the iPhone history. History is not in the menu of the main page: you reach it from each product (the owner's choice). The models in `src/live/products` (every product, also all iPhones) come from `apple-drafts/build_rest.py` (web) and `pack_web.py`.
 - `src/data/ecosystem.json` and `src/assets/products/` come from `apple-drafts/site_data.py`, next to this folder. Never edit them by hand. The specifications of the Compare pages are in `apple-drafts/specs.py`, with their sources: a simplified view and a detailed one. A finished picture replaces a placeholder there by its name. `src/data/site.ts` is the way to them.
 - The main page, in `src/components/`: `Landing.astro`, with `Story` and `Compare` as parts of their own. It has no history blocks and no Buy or Learn more buttons, and Compare and History are not in its menu (the owner's choices). `Turntable.astro` is the box around every live product. `History.astro` is the 3D history of the iPhone, and `Stage.astro` one year of it.
+- Every model has a details page of its own (`[family]/[model].astro`), also every iPhone: `/iphone/iphone-18-pro/`. There are no pages for a whole year; "All of 2015" leads to that year in All models.
 - On the overview and details pages every product turns by hand and changes colour: `Model3d.astro`, `menus/ColourPicker.tsx` and `scripts/products.ts`. The colours and the parts they paint are in `apple-drafts/colours.py`, with their sources. An iPhone shows its front and back beside each other, and its wallpaper follows the colour: `src/live/screens`, made by `apple-drafts/screens_colours.py`. The AirTag and the iPods of the main page use the same models.
 - The product list in the header stays on the same page: from iPhone history to MacBook history.
 - `src/data/`: texts, lists of pictures, and `layout.ts` for the screen sizes that scripts and styles share.
@@ -70,7 +71,7 @@ A new live product is one file in `scripts/three/`, a `<Turntable live="name">` 
 
 ### The history
 
-- `#history`, or `#history/2012` for one year, has a stage for each iPhone from 2007 to 2026, and a quiet moment in 2011. It ends on its last stage, without a footer, as every 3D history (the owner's choice). There are no spin-offs: SE, mini, Plus, e, Air and Duo stand under the words of their year, in both histories.
+- `#history`, or `#history/2012` for one year, has a stage for each iPhone from 2007 to 2026, and a quiet moment in 2011. It ends on its last stage, without a footer, as every 3D history (the owner's choice). There are no spin-offs: SE, mini, Plus, e, Air and Duo are ordinary iPhones: they are in All models, and each has its details page. A year of the history tells only about its own iPhone.
 - The history and the 3D history of a product look the same, so nothing moves when you go from one to the other: `YearWords.astro` has the words and buttons of both, `src/styles/history.css` all places.
 - Scrolling through a year turns its phones a little. The address follows the year, so back and forward work.
 - Clicking a year, or the left and right arrow keys, jumps to it. The Play button goes from year to year with time to read.

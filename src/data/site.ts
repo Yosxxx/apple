@@ -95,22 +95,15 @@ export function pageOf(id: FamilyId, page: string) {
   return `/${id}/${page.toLowerCase()}/`;
 }
 
-/** an iPhone is on the page of its year, every other product has a page of its own */
-export const modelPage = (id: FamilyId, model: Model, year: string) =>
-  id === 'iphone' ? `/iphone/${year}/` : `/${id}/${model.id}/`;
+/** every model has a page with its details. The address of an iPhone has its name: /iphone/iphone-18-pro/ */
+export const modelSlug = (id: FamilyId, model: Model) =>
+  id === 'iphone' ? model.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') : model.id;
+export const modelPage = (id: FamilyId, model: Model) => `/${id}/${modelSlug(id, model)}/`;
 
 /** "MacBook Pro" is the name of many models: with its chip you know which one */
 export const fullName = (model: Model) => (model.series ? `${model.name} ${model.series}` : model.name);
 /** size, chip and year in one line */
 export const describe = (model: Model, year: string) => (model.info.includes(year) ? model.info : `${model.info} · ${year}`);
-
-export function findModel(id: FamilyId, name: string) {
-  for (const year of families[id].years) {
-    const model = year.models.find((m) => m.name === name);
-    if (model) return { model, to: modelPage(id, model, year.year) };
-  }
-  throw new Error(`There is no ${id} with the name ${name}`);
-}
 
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/products/**/*.webp', { eager: true });
 export function pictureOf(key: string) {

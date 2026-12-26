@@ -30,16 +30,16 @@ const tall = family === 'iphone';
       <ul class="models">
         {year.models.map((model) => (
           <li data-tag={model.tag || 'none'}>
-            <a class="frame" href={modelPage(family, model, year.year)} tabindex="-1" aria-hidden="true">
+            <a class="frame" href={modelPage(family, model)} tabindex="-1" aria-hidden="true">
               <Picture src={model.image} first={y === 0} />
             </a>
             <div>
-              <h3 class="label"><a href={modelPage(family, model, year.year)}>{model.name}</a></h3>
+              <h3 class="label"><a href={modelPage(family, model)}>{model.name}</a></h3>
               <p class="caption muted">{model.info}</p>
             </div>
             <div class="actions">
-              <a class={buttonVariants({ variant: 'outline' })} href={modelPage(family, model, year.year)}>
-                {tall ? 'See release' : 'Details'}<span class="hidden"> of {model.name}</span>
+              <a class={buttonVariants({ variant: 'outline' })} href={modelPage(family, model)}>
+                Details<span class="hidden"> of {model.name}</span>
               </a>
               {compare?.models.some((m) => m.name === model.name) && !tall && (
                 <a class={buttonVariants({ variant: 'outline' })} href={`/${family}/compare/`}>Compare</a>

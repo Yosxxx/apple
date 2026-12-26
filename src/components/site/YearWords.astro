@@ -5,7 +5,6 @@ import { ArrowRight } from 'lucide-react';
 import { buttonVariants } from '@/components/ui/button';
 import { families, modelPage, type Change, type FamilyId } from '../../data/site';
 import stages from '../../data/stages.json';
-import Picture from './Picture.astro';
 
 interface Props {
   family: FamilyId;
@@ -18,18 +17,15 @@ const { year, image } = item;
 const isPhone = family === 'iphone';
 const { years } = families[family];
 const known = years.find((y) => y.year === year);
-const model = known?.models.find((m) => m.image === image);
 const stage = isPhone ? stages.find((s) => s.id === year) : undefined;
+const model = known?.models.find((m) => (stage ? m.name === stage.model : m.image === image));
 
 // what is not a fact about the model, or is on the stage already
 const SAID = ['Announced', 'In stores', 'Released', 'Introduced', 'What it is', 'New that year', 'Came with', 'Unlocking'];
 const facts = Object.entries(model?.facts ?? {}).filter(([fact]) => !SAID.includes(fact)).slice(0, 4);
 if (stage?.size) facts.push(['Size', stage.size.split(',')[0]]);
 
-// every other iPhone of that year
-const others = isPhone ? known!.models.filter((m) => m !== model && !item.name.endsWith(m.name) && m.name !== item.name) : [];
-
-const yearPage = isPhone ? `/iphone/${year}/` : `/${family}/models/${known ? `#y${year}` : ''}`;
+const yearPage = `/${family}/models/${known ? `#y${year}` : ''}`;
 const inHistory = `/${family}/history/#${year}`;
 const in3d = isPhone ? `/#history/${year}` : `/${family}/3d/#${year}`;
 ---
@@ -45,16 +41,11 @@ const in3d = isPhone ? `/#history/${year}` : `/${family}/3d/#${year}`;
       {facts.map(([fact, value]) => <div><dt class="muted">{fact}</dt><dd>{value}</dd></div>)}
     </dl>
   )}
-  {!!others.length && (
-    <ul class="others caption" aria-label={`Also in ${year}`}>
-      {others.map((phone) => <li><a href={`/iphone/${year}/#${phone.id}`}><Picture src={phone.image} />{phone.name}</a></li>)}
-    </ul>
-  )}
   <div class="actions">
     <a class={buttonVariants()} href={yearPage}>All of {year}</a>
     {view === 'history'
       ? <a class={buttonVariants({ variant: 'outline' })} href={in3d}>See it in 3D</a>
       : <a class={buttonVariants({ variant: 'outline' })} href={inHistory}>See history</a>}
-    {!isPhone && model && <a class={buttonVariants({ variant: 'outline' })} href={modelPage(family, model, year)}>Details</a>}
+    {model && <a class={buttonVariants({ variant: 'outline' })} href={modelPage(family, model)}>Details</a>}
   </div>
 </div>
