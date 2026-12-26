@@ -12,9 +12,9 @@ import {
   type Object3D,
 } from 'three';
 import gsap from 'gsap';
-import layout from '../../live/keyboard.json';
-import modelFile from '../../live/macbook.glb?url';
+import layout from '../../live/shared/keyboard.json';
 import { dialogIsOpen, motionIsOn } from '../page';
+import { modelFile } from './files';
 import { loadPicture, sharedModel } from './models';
 import { lookInside, show } from './show';
 import { Stand } from './stand';
@@ -124,7 +124,7 @@ function pictureLoaded(image: HTMLImageElement) {
 export async function start(host: HTMLElement) {
   const still = host.querySelector('img')!;
   await pictureLoaded(still);
-  const [laptop, picture] = await Promise.all([sharedModel(modelFile), loadPicture(still.currentSrc || still.src)]);
+  const [laptop, picture] = await Promise.all([sharedModel(modelFile('macbook-pro-14-m6')), loadPicture(still.currentSrc || still.src)]);
   // the letters and the speakers are in the picture
   for (const name of ['lid', 'legends', 'speaker_grilles']) laptop.getObjectByName(name)!.visible = false;
 

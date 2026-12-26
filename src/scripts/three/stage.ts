@@ -15,7 +15,7 @@ export interface Pose {
   foot: number;
 }
 
-/** phones.json keeps a pose as a row of numbers */
+/** live/history.json keeps a pose as a row of numbers */
 export function readPose([x, y, size, turn, tip, roll, foot]: number[]): Pose {
   return { x, y, size, turn, tip, roll, foot };
 }

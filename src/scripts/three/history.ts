@@ -1,6 +1,6 @@
 // The live phones of the history. Scrolling through a year turns them a little. Between two years the old phone becomes the new one:
 // both are drawn in the same place, both stretched to the same in-between size, and one fades into the other.
-// The numbers are in live/history/phones.json.
+// The numbers are in live/history.json.
 import { clamp, extraSmooth, lerp, smooth } from '../math';
 import { live } from '../live';
 import { engine, type Layer, type Part, type View } from './engine';

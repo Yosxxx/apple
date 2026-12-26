@@ -50,6 +50,9 @@ const description =
         root.dataset.motion = motion;
       })();
     </script>
+    <script is:inline type="speculationrules">
+      { "prerender": [{ "where": { "and": [{ "href_matches": "/*" }, { "not": { "href_matches": "/" } }] }, "eagerness": "moderate" }] }
+    </script>
   </head>
   <body id="top">
     <a class="skip label" href="#content">Skip to the content</a>

@@ -10,7 +10,8 @@ from PIL import Image
 
 from paths import COLOURS, ORIGINALS, SITE, TOOLS, WALLPAPERS
 OUT = SITE / "src/live"
-OUT.mkdir(parents=True, exist_ok=True)
+for folder in ("models/macbook", "models/airpods", "screens/bare", "colours", "shared"):
+    (OUT / folder).mkdir(parents=True, exist_ok=True)
 
 def packed(g, data, fine=False):
     """KHR_mesh_quantization: every shape in whole numbers inside its own box; its node carries the size and place of that box"""
@@ -97,10 +98,9 @@ def without_pictures(source, target, pack=False, fine=False, leave=()):
     text = json.dumps(g, separators=(",", ":")).encode(); text += b" " * (-len(text) % 4)
     target.write_bytes(struct.pack("<III", 0x46546C67, 2, 28 + len(text) + len(new)) + struct.pack("<II", len(text), 0x4E4F534A) + text + struct.pack("<II", len(new), 0x004E4942) + new)
 
-without_pictures(ORIGINALS / "iphone.glb", OUT / "iphone.glb")
-without_pictures(ORIGINALS / "macbook.glb", OUT / "macbook.glb", pack=True)
-without_pictures(ORIGINALS / "duo.glb", OUT / "duo.glb", pack=True)
-without_pictures(ORIGINALS / "airpods.glb", OUT / "airpods.glb", pack=True, fine=True, leave=("case", "lid"))
+# every product has one model for all pages. These two come from here, all others from apple-drafts/pack_web.py
+without_pictures(ORIGINALS / "macbook.glb", OUT / "models/macbook/macbook-pro-14.glb", pack=True)
+without_pictures(ORIGINALS / "airpods.glb", OUT / "models/airpods/airpods-pro-3.glb", pack=True, fine=True, leave=("case", "lid"))
 
 # the keys, from the same rows that build them in macbook.py; metres, and the name that a browser gives to each key
 code = (TOOLS / "models/macbook.py").read_text(encoding="utf-8")
@@ -111,15 +111,17 @@ NAMES = ("Escape F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 Power Backquote Digit1 D
          "ShiftLeft KeyZ KeyX KeyC KeyV KeyB KeyN KeyM Comma Period Slash ShiftRight Fn ControlLeft AltLeft MetaLeft Space MetaRight AltRight ArrowLeft ArrowUp ArrowDown ArrowRight").split()
 keys = room["layout"]()
 assert len(keys) == len(NAMES)
-(OUT / "keyboard.json").write_text(json.dumps([[n, *(round(v / 1000, 5) for v in (x, -y, w, d))] for n, (_, x, y, w, d) in zip(NAMES, keys)], separators=(",", ":")), encoding="utf-8")
+(OUT / "shared/keyboard.json").write_text(json.dumps([[n, *(round(v / 1000, 5) for v in (x, -y, w, d))] for n, (_, x, y, w, d) in zip(NAMES, keys)], separators=(",", ":")), encoding="utf-8")
 
-shutil.copy(COLOURS / "duo.colours.json", OUT / "duo.colours.json")
-shutil.copy(COLOURS / "iphone.colours.json", OUT / "iphone.colours.json")
+for name in ("iphone", "duo"):
+    finishes = json.loads((COLOURS / f"{name}.colours.json").read_text(encoding="utf-8"))
+    small = [dict(name=f["name"], hex=f["hex"], screens=[f[k].replace(".jpg", ".webp") for k in ("screen", "cover") if k in f], parts=f["parts"]) for f in finishes]
+    (OUT / f"colours/{name}.json").write_text("[\n" + ",\n".join("  " + json.dumps(f) for f in small) + "\n]\n", encoding="utf-8")
 screens = [(f["screen"], 900) for f in json.loads((COLOURS / "iphone.colours.json").read_text(encoding="utf-8"))]
 for name, most in [*screens, ("macbook-blue.jpg", 1700), *[(f"duo-{k}.jpg", 1300) for k in ("day", "night")], *[(f"duo-cover-{k}.jpg", 800) for k in ("day", "night")]]:
     im = Image.open(WALLPAPERS / name).convert("RGB")
     w = min(im.width, most)
-    im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(OUT / (pathlib.Path(name).stem + ".webp"), quality=88, method=6)
+    im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(OUT / "screens/bare" / (pathlib.Path(name).stem + ".webp"), quality=88, method=6)
 
 # the lenses: 6.4 mm around the middle of each, side by side. The still shows 150 mm from top to bottom
 LENSES, R = [(-.0226, .0614), (-.0226, .0446), (-.0056, .053)], .0064
@@ -133,6 +135,6 @@ for i, (x, y) in enumerate(LENSES):
 FLASH, F = (.024, .062), .0022 * 1.14                       # and the flash, as the fourth
 cx, cy = (box[0] + box[2]) / 2 + FLASH[0] * px, (box[1] + box[3]) / 2 - FLASH[1] * px
 strip.paste(flat.convert("RGB").resize((288, 288), Image.LANCZOS, (cx - F * px, cy - F * px, cx + F * px, cy + F * px)), (288 * 3, 0))
-strip.save(OUT / "iphone-lenses.webp", quality=92, method=6)
+strip.save(OUT / "shared/lenses.webp", quality=92, method=6)
 for p in sorted(OUT.iterdir()):
     print(p.stat().st_size // 1024, "KB", p.name)

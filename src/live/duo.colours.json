@@ -1,4 +1,0 @@
-[
-  {"name": "Star White", "screen": "duo-day.jpg", "cover": "duo-cover-day.jpg", "materials": {"frame": "#dcd6ca", "back": "#eeece7", "bar": "#e4e0d8", "lens_ring": "#d8d3c8", "line": "#b9b4aa"}},
-  {"name": "Night Sky", "screen": "duo-night.jpg", "cover": "duo-cover-night.jpg", "materials": {"frame": "#5a6470", "back": "#28323f", "bar": "#2d3845", "lens_ring": "#4d5865", "line": "#343c47"}}
-]

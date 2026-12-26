@@ -1,6 +1,6 @@
 [
-  {"name": "Burgundy", "screen": "iphone-burgundy.jpg", "materials": {"frame": "#66303b", "panel": "#5b2a35", "lens_ring": "#723f49"}},
-  {"name": "Black", "screen": "iphone-graphite.jpg", "materials": {"frame": "#2c2c2e", "panel": "#232325", "lens_ring": "#3d3d3f"}},
-  {"name": "Silver", "screen": "iphone-silver.jpg", "materials": {"frame": "#d9dadc", "panel": "#ececeb", "lens_ring": "#dcdddf"}},
-  {"name": "Glacier", "screen": "iphone-blue.jpg", "materials": {"frame": "#a9c1d1", "panel": "#bcd1de", "lens_ring": "#b0c6d5"}}
+  {"name": "Burgundy", "screen": "iphone-burgundy.jpg", "materials": {"frame": "#66303b", "panel": "#5b2a35", "lens_ring": "#723f49"}, "hex": "#66303b", "parts": {"frame": "#66303b", "panel": "#5b2a35", "lens_ring": "#723f49", "lines": "#6f454c", "camera_button": "#50242d", "gap": "#301319"}},
+  {"name": "Black", "screen": "iphone-graphite.jpg", "materials": {"frame": "#2c2c2e", "panel": "#232325", "lens_ring": "#3d3d3f"}, "hex": "#2c2c2e", "parts": {"frame": "#2c2c2e", "panel": "#232325", "lens_ring": "#3d3d3f", "lines": "#424243", "camera_button": "#212122", "gap": "#111112"}},
+  {"name": "Silver", "screen": "iphone-silver.jpg", "materials": {"frame": "#d9dadc", "panel": "#ececeb", "lens_ring": "#dcdddf"}, "hex": "#e3e4e5", "parts": {"frame": "#d9dadc", "panel": "#ececeb", "lens_ring": "#dcdddf", "lines": "#dadbdd", "camera_button": "#adaeaf", "gap": "#6d6d6f"}},
+  {"name": "Glacier", "screen": "iphone-blue.jpg", "materials": {"frame": "#a9c1d1", "panel": "#bcd1de", "lens_ring": "#b0c6d5"}, "hex": "#a9c1d1", "parts": {"frame": "#a9c1d1", "panel": "#bcd1de", "lens_ring": "#b0c6d5", "lines": "#acc3d3", "camera_button": "#8699a6", "gap": "#536069"}}
 ]

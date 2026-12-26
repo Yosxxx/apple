@@ -77,18 +77,19 @@
       "colours": [
        {
         "name": "Burgundy",
-        "hex": "#4d1722",
+        "hex": "#66303b",
         "parts": null
        },
        {
         "name": "Black",
-        "hex": "#3c3c3c",
+        "hex": "#2c2c2e",
         "parts": {
-         "frame": "#383838",
-         "panel": "#3c3c3c",
-         "lines": "#484848",
-         "camera_button": "#2a2a2a",
-         "lens_ring": "#505050"
+         "frame": "#2c2c2e",
+         "panel": "#232325",
+         "lens_ring": "#3d3d3f",
+         "lines": "#424243",
+         "camera_button": "#212122",
+         "gap": "#111112"
         },
         "screens": {
          "display": "2026-1.webp"
@@ -96,13 +97,14 @@
        },
        {
         "name": "Silver",
-        "hex": "#f0f0f0",
+        "hex": "#e3e4e5",
         "parts": {
-         "frame": "#dfdfdf",
-         "panel": "#f0f0f0",
-         "lines": "#dfdfdf",
-         "camera_button": "#a8a8a8",
-         "lens_ring": "#f2f2f2"
+         "frame": "#d9dadc",
+         "panel": "#ececeb",
+         "lens_ring": "#dcdddf",
+         "lines": "#dadbdd",
+         "camera_button": "#adaeaf",
+         "gap": "#6d6d6f"
         },
         "screens": {
          "display": "2026-2.webp"
@@ -110,13 +112,14 @@
        },
        {
         "name": "Glacier",
-        "hex": "#c9dcee",
+        "hex": "#a9c1d1",
         "parts": {
-         "frame": "#bbcddd",
-         "panel": "#c9dcee",
-         "lines": "#bfcfde",
-         "camera_button": "#8d9aa7",
-         "lens_ring": "#cee0f0"
+         "frame": "#a9c1d1",
+         "panel": "#bcd1de",
+         "lens_ring": "#b0c6d5",
+         "lines": "#acc3d3",
+         "camera_button": "#8699a6",
+         "gap": "#536069"
         },
         "screens": {
          "display": "2026-3.webp"
@@ -143,13 +146,14 @@
       "colours": [
        {
         "name": "Burgundy",
-        "hex": "#4d1722",
+        "hex": "#66303b",
         "parts": {
-         "frame": "#481520",
-         "panel": "#4d1722",
-         "lines": "#562932",
-         "camera_button": "#361018",
-         "lens_ring": "#5f2e38"
+         "frame": "#66303b",
+         "panel": "#5b2a35",
+         "lens_ring": "#723f49",
+         "lines": "#6f454c",
+         "camera_button": "#50242d",
+         "gap": "#301319"
         },
         "screens": {
          "display": "promax-2026-0.webp"
@@ -157,13 +161,14 @@
        },
        {
         "name": "Black",
-        "hex": "#3c3c3c",
+        "hex": "#2c2c2e",
         "parts": {
-         "frame": "#383838",
-         "panel": "#3c3c3c",
-         "lines": "#484848",
-         "camera_button": "#2a2a2a",
-         "lens_ring": "#505050"
+         "frame": "#2c2c2e",
+         "panel": "#232325",
+         "lens_ring": "#3d3d3f",
+         "lines": "#424243",
+         "camera_button": "#212122",
+         "gap": "#111112"
         },
         "screens": {
          "display": "promax-2026-1.webp"
@@ -171,13 +176,14 @@
        },
        {
         "name": "Silver",
-        "hex": "#f0f0f0",
+        "hex": "#e3e4e5",
         "parts": {
-         "frame": "#dfdfdf",
-         "panel": "#f0f0f0",
-         "lines": "#dfdfdf",
-         "camera_button": "#a8a8a8",
-         "lens_ring": "#f2f2f2"
+         "frame": "#d9dadc",
+         "panel": "#ececeb",
+         "lens_ring": "#dcdddf",
+         "lines": "#dadbdd",
+         "camera_button": "#adaeaf",
+         "gap": "#6d6d6f"
         },
         "screens": {
          "display": "promax-2026-2.webp"
@@ -185,7 +191,7 @@
        },
        {
         "name": "Glacier",
-        "hex": "#c9dcee",
+        "hex": "#a9c1d1",
         "parts": null
        }
       ],
@@ -209,12 +215,12 @@
       "colours": [
        {
         "name": "Night Sky",
-        "hex": "#394452",
+        "hex": "#28323f",
         "parts": {
-         "frame": "#353f4c",
-         "back": "#394452",
-         "bar": "#394452",
-         "lens_ring": "#4d5763"
+         "frame": "#5a6470",
+         "back": "#28323f",
+         "bar": "#2d3845",
+         "lens_ring": "#4d5865"
         },
         "screens": {
          "display": "duo-inside-0.webp",
@@ -223,7 +229,7 @@
        },
        {
         "name": "Star White",
-        "hex": "#f7f6f5",
+        "hex": "#eeece7",
         "parts": null
        }
       ],

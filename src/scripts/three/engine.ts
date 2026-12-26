@@ -1,8 +1,8 @@
 // One WebGL renderer for the whole page. Every live part has its own plain canvas in the page, and gets its finished picture copied into it:
 // so the products scroll with the page like any picture, and nothing is drawn while nothing changes.
 import { NeutralToneMapping, PMREMGenerator, WebGLRenderer, type Camera, type Scene, type Texture } from 'three';
-import dayFile from '../../live/light-day.webp?url';
-import nightFile from '../../live/light-night.webp?url';
+import dayFile from '../../live/shared/light-day.webp?url';
+import nightFile from '../../live/shared/light-night.webp?url';
 import { live } from '../live';
 import { clamp } from '../math';
 import { DAY, lightOf, loadBakedLight, nightWith } from './light';

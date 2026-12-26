@@ -1,25 +1,13 @@
-// One MacBook, iPod, AirTag or pair of AirPods in the 3D history of a product. You turn it by hand, and it turns with the scroll.
+// One product on an overview or details page, or in the 3D history of a product. You turn it by hand, and it turns with the scroll.
 import { Box3, DoubleSide, Vector3, type MeshStandardMaterial } from 'three';
+import lensFile from '../../live/shared/lenses.webp?url';
+import { paintBuds, turnBuds } from './airpods';
+import { aboutModel, modelFile, screenFile } from './files';
 import { turnFreely } from './hand';
-import { collectMaterials, lightScreen, metal, type Screen } from './materials';
+import { collectMaterials, fitLenses, lightScreen, metal, phoneMaterial, type Screen } from './materials';
 import { loadPicture, sharedModel, sharedPicture } from './models';
 import { lookInside, show, spaceBeside } from './show';
 import { Stand } from './stand';
-import models from '../../live/products/models.json';
-
-const files = import.meta.glob<string>('../../live/products/*.{glb,webp}', {
-  eager: true,
-  query: '?url',
-  import: 'default',
-});
-const fileOf = (name: string) => files[`../../live/products/${name}`];
-
-interface About {
-  file: string;
-  /** the picture on each lit screen, by the name of its material */
-  screens: Record<string, string>;
-}
-const MODELS = models as unknown as Record<string, About>;
 
 /** how each kind stands: as in its picture. distance: of the camera, in metres. rim: the colour of the light from behind */
 const KINDS = {
@@ -45,21 +33,33 @@ export interface Finish {
   /** the name of a screen, and its picture in live/screens */
   screens?: Record<string, string>;
 }
-const otherScreens = import.meta.glob<string>('../../live/screens/*.webp', { eager: true, query: '?url', import: 'default' });
 
 export async function startProduct(host: HTMLElement, id: string, family: string, name: string, { space = 1, back = false } = {}): Promise<LiveProduct> {
-  const about = MODELS[id];
+  const about = aboutModel(id);
+  const isPhone = family === 'iphone';
   const kind = KINDS[id.startsWith('airpods-max') ? 'max' : (family as keyof typeof KINDS)];
   const screenNames = Object.keys(about.screens);
-  const [product, ...pictures] = await Promise.all([
-    sharedModel(fileOf(about.file)),
-    ...screenNames.map((screen) => loadPicture(fileOf(about.screens[screen]))),
+  const [product, lensPicture, ...pictures] = await Promise.all([
+    sharedModel(modelFile(id)),
+    isPhone ? sharedPicture(lensFile) : null,
+    ...screenNames.map((screen) => loadPicture(screenFile(about.screens[screen]))),
   ]);
 
+  if (lensPicture) fitLenses(product, lensPicture);
+  // the round edge of its hinge only shows when it is shut, and here it is open
+  const spine = product.getObjectByName('spine');
+  if (spine) spine.visible = false;
+  const isPro3 = id === 'airpods-pro-3';
+  if (isPro3) turnBuds(product);
+
   const lit: Screen[] = [];
-  const materials = collectMaterials(product, (material: MeshStandardMaterial) => {
+  const materials = isPro3 ? paintBuds(product) : collectMaterials(product, (material: MeshStandardMaterial) => {
     const screen = screenNames.indexOf(material.name);
     if (screen >= 0) return (lit[screen] = lightScreen(material, pictures[screen])).material;
+    if (isPhone) return phoneMaterial(material);
+    // blasted aluminium, as on the main page
+    if (/^(base_shell|lid_shell|trackpad)$/.test(material.name))
+      return Object.assign(metal(material, 0.4), { metalness: 0.5, roughness: 0.4 });
     if (material.metalness > 0.5) return metal(material, 0.4);
     // the signs are flat, and some of them look the other way
     if (material.name.startsWith('ink')) material.side = DoubleSide;
@@ -85,7 +85,7 @@ export async function startProduct(host: HTMLElement, id: string, family: string
     label: `${name}${back ? ', back' : ''}, 3D model. The arrow keys turn it any way, Home turns it back`,
     room: { x: spaceBeside(host, 120), y: 40 },
     materials,
-    reflections: { display: 0.1 },
+    reflections: { display: 0.1, sensor: 0.4 },
     rim: kind.rim,
     // the picture comes from another program, so it only stands in until the model is there
     isAsInPicture: () => false,
@@ -110,7 +110,7 @@ export async function startProduct(host: HTMLElement, id: string, family: string
     async paint({ parts, screens }) {
       const mine = ++painted;
       const next = await Promise.all(
-        screenNames.map((screen, i) => (screens?.[screen] ? sharedPicture(otherScreens[`../../live/screens/${screens[screen]}`]) : pictures[i])),
+        screenNames.map((screen, i) => (screens?.[screen] ? sharedPicture(screenFile(screens[screen])) : pictures[i])),
       );
       if (mine !== painted) return; // another colour was chosen while this one was loading
       next.forEach((picture, i) => lit[i].show(picture));

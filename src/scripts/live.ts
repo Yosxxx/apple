@@ -67,9 +67,18 @@ export function startLiveProducts(failed: () => void, which = 'main [data-live]'
         startProduct(target as HTMLElement);
       }
     },
-    { rootMargin: '100% 0px' },
+    { rootMargin: '150% 0px' },
   );
-  const watchProducts = () => document.querySelectorAll<HTMLElement>(which).forEach((host) => nearby.observe(host));
+  // a product without a picture may not leave a hole: the first one starts at once, the others when they come near
+  const bare = [...document.querySelectorAll<HTMLElement>(which)].filter((host) => host.matches('[data-bare]'));
+  for (const host of bare) {
+    if (host.matches('[data-first]')) startProduct(host);
+    else nearby.observe(host);
+  }
+
+  const watchProducts = () => document.querySelectorAll<HTMLElement>(which).forEach((host) => {
+      if (!bare.includes(host)) nearby.observe(host);
+    });
 
   // first the words and pictures, then the models
   if (document.readyState === 'complete') watchProducts();

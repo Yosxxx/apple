@@ -1,19 +1,17 @@
 // The iPhone Duo. The closed phone on the left is turned freely, and does not fold.
 // The open one on the right only folds: drag it, or click to shut it and to open it again.
-import { Color, Mesh } from 'three';
-import finishes from '../../live/duo.colours.json';
-import modelFile from '../../live/duo.glb?url';
-import lensFile from '../../live/iphone-lenses.webp?url';
+import lensFile from '../../live/shared/lenses.webp?url';
 import { clamp, lerp, smooth } from '../math';
+import { bareScreen, FINISHES, modelFile } from './files';
 import { slideByHand, softNumber, turnFreely } from './hand';
 import {
   collectMaterials,
   finishChanger,
-  fitFlash,
   fitLenses,
   lightScreen,
   metal,
   paintFinish,
+  partColours,
   type Screen,
 } from './materials';
 import { sharedModel, sharedPicture } from './models';
@@ -26,36 +24,25 @@ export const SHUT = Math.PI;
 const ALMOST_SHUT = 2.4;
 /** as in the picture of the design */
 const OPEN = 0.72;
-const LENS_RADIUS = 0.0068;
 export const REFLECTIONS = { display: 0.03, outer_display: 0.03 };
 
 /** how far the phone is turned away while it folds, so you look into it */
 export const yawOf = (fold: number) => 0.16 + fold / 2 - 1.31 * smooth((fold - 1.3) / (SHUT - 1.3));
 
-const screenFiles = import.meta.glob<string>('../../live/duo-*.webp', {
-  eager: true,
-  query: '?url',
-  import: 'default',
-});
+const finishes = FINISHES.duo;
 /** the two screens of a finish, inside and outside: the desert by day or by night */
-const picturesOf = (finish: number) => {
-  const { screen, cover } = finishes[finish];
-  const files = [screen, cover].map((file) => screenFiles[`../../live/${file.replace('.jpg', '.webp')}`]);
-  return Promise.all(files.map(sharedPicture));
-};
-const coloursOf = (finish: number) =>
-  Object.fromEntries(Object.entries(finishes[finish].materials).map(([name, colour]) => [name, new Color(colour)]));
+const picturesOf = (finish: number) =>
+  Promise.all(finishes[finish].screens.map((file) => sharedPicture(bareScreen(file))));
+const coloursOf = (finish: number) => partColours(finishes[finish].parts);
 
 /** the phone itself, in one of its finishes, and how to fold it */
 export async function createDuo(finish = 0) {
   const [phone, pictures, lensPicture] = await Promise.all([
-    sharedModel(modelFile),
+    sharedModel(modelFile('duo-2026')),
     picturesOf(finish),
     sharedPicture(lensFile),
   ]);
-  // the shapes in this file are packed: every lens has its middle at 0, and a scale of its own
-  fitLenses(phone, lensPicture, (_, part) => ({ middle: [0, 0], radius: LENS_RADIUS / part.scale.x }));
-  fitFlash(phone.getObjectByName('flash_lamp') as Mesh, lensPicture);
+  fitLenses(phone, lensPicture);
 
   const screens: Screen[] = [];
   const materials = collectMaterials(phone, (material) => {

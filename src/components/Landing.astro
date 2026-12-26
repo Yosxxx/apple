@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import { picture } from '../data/pictures';
 import { spaceOf } from '../data/space';
 import Compare from './Compare.astro';
+import colours from '../live/colours/iphone.json';
 import DuoPair from './DuoPair.astro';
 import Finishes from './Finishes.astro';
 import Story from './Story.astro';
@@ -10,10 +11,10 @@ import Turntable from './Turntable.astro';
 
 // file: the end of the name of its pictures
 const iphone = [
-  { id: 'burgundy', name: 'Burgundy', hex: '#66303b', file: '' },
-  { id: 'black', name: 'Black', hex: '#2c2c2e', file: '-black' },
-  { id: 'silver', name: 'Silver', hex: '#e3e4e5', file: '-silver' },
-  { id: 'glacier', name: 'Glacier', hex: '#a9c1d1', file: '-glacier' },
+  { id: 'burgundy', ...colours[0], file: '' },
+  { id: 'black', ...colours[1], file: '-black' },
+  { id: 'silver', ...colours[2], file: '-silver' },
+  { id: 'glacier', ...colours[3], file: '-glacier' },
 ];
 const airpodsDetails = [
   { name: 'Quiet when you want it', text: 'Press the stem to turn the room down, then press again to let it back in.' },

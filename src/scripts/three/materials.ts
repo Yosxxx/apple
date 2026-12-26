@@ -5,7 +5,7 @@ import {
   MeshBasicMaterial,
   MeshPhysicalMaterial,
   Vector2,
-  type Color,
+  Color,
   type MeshStandardMaterial,
   type Object3D,
   type Texture,
@@ -165,24 +165,64 @@ export function lens(picture: Texture, { index, middle, radius }: LensShape, lig
   return material;
 }
 
-/** give every lens of a phone its glass. The models have parts called lens_0_barrel, lens_0_glass and lens_0_core */
-export function fitLenses(
-  phone: Object3D,
-  picture: Texture,
-  shapeOf: (index: number, part: Mesh) => Omit<LensShape, 'index'>,
-  light?: LensLight,
-) {
+/** give every lens of a phone its glass, and the flash its picture. The models have parts called lens_0_barrel, lens_0_glass and lens_0_core.
+    Where a lens is, and how large, comes from its barrel */
+export function fitLenses(phone: Object3D, picture: Texture, light?: LensLight) {
+  const made: MeshBasicMaterial[] = [];
+  const barrels = new Map<string, { x: number; y: number; radius: number }>();
+  const lenses: [part: Mesh, index: string, kind: string][] = [];
   phone.traverse((part) => {
     const name = /^lens_(\d)_(barrel|glass|core)$/.exec(part.name);
     if (!name || !(part instanceof Mesh)) return;
-    const index = Number(name[1]);
-    if (name[2] === 'core') part.visible = false;
-    else part.material = lens(picture, { index, ...shapeOf(index, part) }, light);
+    lenses.push([part, name[1], name[2]]);
+    if (name[2] !== 'barrel') return;
+    part.geometry.computeBoundingBox();
+    const { min, max } = part.geometry.boundingBox!;
+    barrels.set(name[1], {
+      x: part.position.x + ((min.x + max.x) / 2) * part.scale.x,
+      y: part.position.y + ((min.y + max.y) / 2) * part.scale.y,
+      radius: ((max.x - min.x) / 2) * part.scale.x * 1.016,
+    });
   });
+  for (const [part, index, kind] of lenses) {
+    if (kind === 'core') {
+      part.visible = false; // it is in the picture
+      continue;
+    }
+    const { x, y, radius } = barrels.get(index)!;
+    // a shape in the file may have a place and a scale of its own
+    const middle: [number, number] = [(x - part.position.x) / part.scale.x, (y - part.position.y) / part.scale.y];
+    const glass = lens(picture, { index: Number(index), middle, radius: radius / part.scale.x }, light);
+    part.material = glass;
+    made.push(glass);
+  }
+  const flash = phone.getObjectByName('flash_lamp');
+  if (flash instanceof Mesh) made.push(fitFlash(flash, picture));
+  return made;
+}
+
+const glass = ({ color }: MeshStandardMaterial, roughness: number, clearcoat: number, clearcoatRoughness: number) =>
+  new MeshPhysicalMaterial({ color, roughness, clearcoat, clearcoatRoughness });
+
+/** a better material for a part of a phone than its file has. coat: how hard the layer on its metal reflects */
+export function phoneMaterial(material: MeshStandardMaterial, coat = 1) {
+  const { name, metalness, roughness } = material;
+  if (live.simple) {
+    // no graphics chip: plain materials, close enough
+    if (metalness > 0.25) material.metalness *= 0.7;
+    else if (roughness < 0.2 && name !== 'face') material.roughness = 0.35;
+    return material;
+  }
+  const isBack = /^(back|bump|bump_glass|strip|panel)$/.test(name);
+  const isLens = /camera(?!_button)|lens_glass/.test(name);
+  if (isBack && metalness <= 0.5)
+    return roughness > 0.2 ? glass(material, 0.42, 0.35, 0.28) : glass(material, 0.35, 0.3, 0.12);
+  if (isBack || (metalness > 0.25 && !isLens)) return metal(material, coat);
+  return material;
 }
 
 /** the flash: its picture from the still, on whatever shape the model has for it */
-export function fitFlash(part: Mesh, picture: Texture) {
+function fitFlash(part: Mesh, picture: Texture) {
   part.geometry.computeBoundingBox();
   const { min, max } = part.geometry.boundingBox!;
   const middle: [number, number] = [(min.x + max.x) / 2, (min.y + max.y) / 2];
@@ -200,6 +240,9 @@ interface Finishes {
   /** the pictures of the screens in this finish, in the same order */
   picturesOf(finish: number): Promise<Texture[]>;
 }
+
+export const partColours = (parts: object): Record<string, Color> =>
+  Object.fromEntries(Object.entries(parts).map(([name, colour]) => [name, new Color(colour)]));
 
 export function paintFinish(materials: Materials, colours: Record<string, Color>) {
   for (const [name, colour] of Object.entries(colours)) materials[name]?.color.copy(colour);

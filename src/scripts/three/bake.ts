@@ -1,7 +1,7 @@
 // Only while developing: works out the light of both rooms and gives it back as two pictures, for computers without a graphics chip.
 // In the console of the working page, with a graphics card:
 //   await lab.macbook.bake()
-// It gives { day, night } as base64. Save them as site/src/live/light-day.webp and light-night.webp (lossless).
+// It gives { day, night } as base64. Save them as src/live/shared/light-day.webp and light-night.webp (lossless).
 import { DataUtils, PMREMGenerator, type WebGLRenderer } from 'three';
 import { BRIGHTEST, DAY, lightOf, nightWith } from './light';
 
