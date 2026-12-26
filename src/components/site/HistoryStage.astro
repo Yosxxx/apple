@@ -2,7 +2,7 @@
 // The history: a stage for one year at a time, and below it the list of all years.
 // Without JavaScript all years stand below each other
 import type { ImageMetadata } from 'astro';
-import { families, modelPage, type FamilyId } from '../../data/site';
+import { families, modelPage, pictureOf, type FamilyId } from '../../data/site';
 import Picture from './Picture.astro';
 
 interface Props {
@@ -34,8 +34,14 @@ const modelOf = (year: string, image: string) => {
     const wide = sceneOf(item.year, 'wide');
     const tall = sceneOf(item.year, 'tall');
     return (
-      <article class="year" id={item.year} data-year={item.year} hidden={item.year !== stage.start}>
-        {wide && tall && (
+      <article class="year" class:list={{ filmed: item.film }} id={item.year} data-year={item.year} hidden={item.year !== stage.start}>
+        {item.film && (
+          <div class="film">
+            <Picture src={item.film} alt={`${item.name} in front of its scene`} first={item.year === stage.start} />
+            {item.loop && <video src={item.loop} poster={pictureOf(item.film).src} muted loop playsinline preload="none" aria-hidden="true"></video>}
+          </div>
+        )}
+        {!item.film && wide && tall && (
           <picture class="scene">
             <source media="(max-width: 899px)" srcset={tall.src} />
             <img src={wide.src} alt="" loading="lazy" decoding="async" />
@@ -52,7 +58,7 @@ const modelOf = (year: string, image: string) => {
             {!isPhone && modelOf(item.year, item.image) && <a class="button" href={modelOf(item.year, item.image)}>Details</a>}
           </div>
         </div>
-        <div class="product" class:list={{ phone: isPhone }}><Picture src={item.image} alt={item.name} first={item.year === stage.start} /></div>
+        {!item.film && <div class="product" class:list={{ phone: isPhone }}><Picture src={item.image} alt={item.name} first={item.year === stage.start} /></div>}
       </article>
     );
   })}
@@ -105,6 +111,8 @@ const modelOf = (year: string, image: string) => {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
     align-items: center;
     gap: 40px;
+    /* an address like #2012 changes the year, but the page stays at its top */
+    scroll-margin-top: 480px;
   }
   .scene {
     position: absolute;
@@ -124,6 +132,36 @@ const modelOf = (year: string, image: string) => {
     background:
       linear-gradient(90deg, rgb(12 12 13 / 0.86), rgb(12 12 13 / 0.6) 40%, transparent 72%),
       linear-gradient(0deg, rgb(12 12 13 / 0.9), transparent 30%), linear-gradient(rgb(12 12 13 / 0.7), transparent 24%);
+  }
+  /* the phones stand in the scene itself, on its right side */
+  .film {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+  }
+  .film :global(img),
+  .film video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 70% 100%;
+  }
+  .film video {
+    opacity: 0;
+    transition: opacity 0.6s;
+  }
+  .film video:global(.plays) {
+    opacity: 1;
+  }
+  .film::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgb(12 12 13 / 0.82), rgb(12 12 13 / 0.55) 34%, transparent 58%),
+      linear-gradient(0deg, rgb(12 12 13 / 0.88), transparent 26%), linear-gradient(rgb(12 12 13 / 0.6), transparent 20%);
   }
   .words {
     display: grid;
@@ -219,6 +257,23 @@ const modelOf = (year: string, image: string) => {
     }
     .product.phone :global(img) {
       height: 420px;
+    }
+    /* on a phone the scene stands below the words */
+    .film {
+      position: relative;
+      z-index: 0;
+      order: 2;
+      aspect-ratio: 1 / 1.05;
+      margin-inline: calc(-1 * var(--margin));
+      overflow: hidden;
+    }
+    .film :global(img),
+    .film video {
+      object-position: 72% 50%;
+    }
+    .film::after {
+      background:
+        linear-gradient(0deg, var(--page), transparent 16%), linear-gradient(var(--page), transparent 14%);
     }
     .scene::after {
       background: linear-gradient(rgb(12 12 13 / 0.88), rgb(12 12 13 / 0.62) 46%, transparent 62%, rgb(12 12 13 / 0.9));

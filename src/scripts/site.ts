@@ -1,6 +1,6 @@
 // What the pages of the products do: the phone menu, the switches, coming in while you scroll, the choices above a list,
 // the stage of the history, comparing, and the iPhone that changes its design.
-import { motionIsOn, replayIsOn } from './page';
+import { motionIsOn, replayIsOn, watchPage } from './page';
 import { startSmoothScroll } from './scroll';
 import { startSettings } from './settings';
 
@@ -43,7 +43,8 @@ for (const group of all('[data-filter]')) {
     for (const part of all('[data-filter-group]')) part.hidden = !part.querySelector('[data-tag]:not([hidden])');
   });
 }
-const hasTag = (item: HTMLElement, tag: string) => item.dataset.tag === tag || item.dataset.tag!.split(' ').includes(tag);
+const hasTag = (item: HTMLElement, tag: string) =>
+  item.dataset.tag === tag || item.dataset.tag!.split(' ').includes(tag);
 
 /* ---- the history: one year on the stage ---- */
 const stage = document.querySelector<HTMLElement>('[data-years]');
@@ -55,11 +56,35 @@ if (stage) {
     const index = years.findIndex((item) => item.dataset.year === year);
     if (index < 0) return;
     years.forEach((item, i) => (item.hidden = i !== index));
+    // the years beside it load now, so their scenes are there when you go on
+    for (const item of years.slice(Math.max(0, index - 1), index + 2))
+      all<HTMLImageElement>('img', item).forEach((image) => (image.loading = 'eager'));
+    playFilm();
     press(buttons, buttons[index]);
     buttons.forEach((button, i) => button.classList.toggle('past', i < index));
     const line = buttons[index].parentElement!;
-    line.scrollTo({ left: buttons[index].offsetLeft - line.clientWidth / 2, behavior: motionIsOn() ? 'smooth' : 'instant' });
+    line.scrollTo({
+      left: buttons[index].offsetLeft - line.clientWidth / 2,
+      behavior: motionIsOn() ? 'smooth' : 'instant',
+    });
   }
+  /** only the scene you see moves, and none of them with Motion off: then its picture stays */
+  function playFilm() {
+    for (const film of all<HTMLVideoElement>('video', stage!)) {
+      const isSeen = !film.closest<HTMLElement>('[data-year]')!.hidden && motionIsOn();
+      if (isSeen)
+        film.play().then(
+          () => film.classList.add('plays'),
+          () => {},
+        );
+      else {
+        film.pause();
+        film.classList.remove('plays');
+      }
+    }
+  }
+  watchPage(['data-motion'], playFilm);
+
   const go = (year: string) => {
     show(year);
     history.replaceState(null, '', `#${year}`);

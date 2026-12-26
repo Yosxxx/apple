@@ -1476,7 +1476,8 @@
     "tags": [
      "Screen"
     ],
-    "image": "iphone/2007"
+    "image": "iphone/2007",
+    "film": "scenes/earth"
    },
    {
     "year": "2008",
@@ -1505,7 +1506,8 @@
     "new": "Glass and steel",
     "note": "Glass on both sides.",
     "tags": [],
-    "image": "iphone/2010"
+    "image": "iphone/2010",
+    "film": "scenes/drops"
    },
    {
     "year": "2011",
@@ -1525,7 +1527,8 @@
     "tags": [
      "Charging"
     ],
-    "image": "iphone/2012"
+    "image": "iphone/2012",
+    "film": "scenes/ripples"
    },
    {
     "year": "2013",
@@ -1547,7 +1550,8 @@
     "tags": [
      "Screen"
     ],
-    "image": "iphone/2014"
+    "image": "iphone/2014",
+    "film": "scenes/mountains"
    },
    {
     "year": "2015",
@@ -1579,7 +1583,8 @@
      "Unlocking",
      "Screen"
     ],
-    "image": "iphone/2017"
+    "image": "iphone/2017",
+    "film": "scenes/pavilion"
    },
    {
     "year": "2018",
@@ -1608,7 +1613,8 @@
     "new": "5G",
     "note": "And no charger in the box.",
     "tags": [],
-    "image": "iphone/2020"
+    "image": "iphone/2020",
+    "film": "scenes/ring"
    },
    {
     "year": "2021",
@@ -1630,7 +1636,8 @@
     "tags": [
      "Screen"
     ],
-    "image": "iphone/2022"
+    "image": "iphone/2022",
+    "film": "scenes/galaxy"
    },
    {
     "year": "2023",
@@ -1641,7 +1648,8 @@
     "tags": [
      "Charging"
     ],
-    "image": "iphone/2023"
+    "image": "iphone/2023",
+    "film": "scenes/village"
    },
    {
     "year": "2024",
@@ -1667,7 +1675,7 @@
    },
    {
     "year": "2026",
-    "name": "iPhone Duo",
+    "name": "iPhone 18 Pro and Duo",
     "old": "One screen",
     "new": "It folds",
     "note": "And the 18 Pro gets a variable aperture.",
@@ -1675,7 +1683,8 @@
      "Screen",
      "Camera"
     ],
-    "image": "iphone/duo-2026"
+    "image": "iphone/duo-2026",
+    "film": "scenes/neon"
    }
   ],
   "stage": {
