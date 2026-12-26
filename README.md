@@ -6,6 +6,18 @@ An unofficial remake of Apple's website, made to learn frontend, UI and whitespa
 - **History:** every iPhone from 2007 to 2026. While you scroll, one phone turns into the next.
 - Light and dark mode, from small phones to very wide screens. It also works with less motion and without 3D.
 
+![Landing page: MacBook Pro in live 3D below its title](docs/macbook.webp)
+
+## Preview
+
+| iPhone 18 Pro | iPhone Duo | History |
+|---|---|---|
+| ![iPhone 18 Pro in burgundy, seen from the back](docs/iphone.webp) | ![iPhone Duo, closed and open](docs/duo.webp) | ![The year 2017 in the history, with the iPhone X](docs/history.webp) |
+
+**On a phone**
+
+![MacBook Pro, iPhone 18 Pro and the year 2012 on a phone](docs/phone.webp)
+
 ## Run it
 
 You need [Node.js](https://nodejs.org) 22.23 or newer.
