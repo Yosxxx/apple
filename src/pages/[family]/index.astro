@@ -1,6 +1,5 @@
 ---
-// /iphone/, /macbook/ and /airpods/ show the newest. /ipod/ is its history
-import HistoryStage from '../../components/site/HistoryStage.astro';
+// The first page of a product: only the newest
 import Overview from '../../components/site/Overview.astro';
 import { families, type FamilyId } from '../../data/site';
 import Page from '../../layouts/Page.astro';
@@ -8,8 +7,5 @@ import Page from '../../layouts/Page.astro';
 export const getStaticPaths = () => Object.keys(families).map((family) => ({ params: { family } }));
 const family = Astro.params.family as FamilyId;
 const { name } = families[family];
-const isHistory = family === 'ipod';
 ---
-<Page title={name} product={name} family={family} page={isHistory ? 'History' : 'Overview'} dark={isHistory}>
-  {isHistory ? <HistoryStage family={family} /> : <Overview family={family} />}
-</Page>
+<Page title={name} product={name} family={family} page="Overview"><Overview family={family} /></Page>

@@ -24,6 +24,13 @@ const airpodsDetails = [
   { name: 'Charged by the case', text: 'Drop them in between calls and they are ready for the next one.' },
   { name: 'Tips in five sizes', text: 'Swap the soft tips until both sides sit snugly and stay put.' },
 ];
+// width: of the picture, in pixels. They are as big beside each other as in real life
+const ipods = [
+  { name: 'iPod', year: '2001', image: 'ipod-2001', width: 182 },
+  { name: 'iPod classic', year: '2007', image: 'ipod-classic', width: 176 },
+  { name: 'iPod nano 5', year: '2009', image: 'ipod-nano-5', width: 105 },
+  { name: 'iPod touch 7', year: '2019', image: 'ipod-touch-7', width: 162 },
+];
 ---
 <main id="view-home">
   <section class="hero" id="macbook">
@@ -170,6 +177,45 @@ const airpodsDetails = [
         <p class="muted">{detail.text}</p>
       </div>
     ))}
+  </section>
+
+  <section class="airtag alt" id="airtag">
+    <div class="text">
+      <h2 class="display">AirTag</h2>
+      <p class="muted">Find your keys, your bag or your suitcase. The new one is easier to find.</p>
+      <BuyButtons more="/airtag/" />
+    </div>
+    <div class="tag" data-still>
+      <Image
+        src={picture('product/airtag')}
+        alt="A round white tag with a polished steel front"
+        widths={[400, 800, 1180]}
+        sizes="(min-width: 900px) 400px, 300px"
+      />
+    </div>
+  </section>
+
+  <section class="hero ipod" id="ipod">
+    <div class="text">
+      <h2 class="display">iPod</h2>
+      <p class="muted">A thousand songs in a pocket, from 2001 to 2022. It started with a wheel and ended with a touch.</p>
+      <div class="actions"><a class="button" href="/ipod/">Learn more</a></div>
+    </div>
+    <ul class="columns">
+      {ipods.map((ipod) => (
+        <li>
+          <Image
+            src={picture(`product/${ipod.image}`)}
+            alt=""
+            widths={[ipod.width, ipod.width * 2]}
+            sizes={`${ipod.width}px`}
+            style={`--width:${ipod.width}`}
+          />
+          <h3 class="label">{ipod.name}</h3>
+          <p class="caption muted">{ipod.year}</p>
+        </li>
+      ))}
+    </ul>
   </section>
 
   <Compare />
@@ -399,6 +445,50 @@ const airpodsDetails = [
     max-width: 340px;
   }
 
+  /* ---- AirTag ---- */
+  .airtag {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    padding-block: var(--s120);
+  }
+  .airtag .text {
+    flex: 0 1 440px;
+  }
+  .airtag p {
+    max-width: 440px;
+  }
+  .tag {
+    flex: 0 1 400px;
+    min-width: 0;
+    margin-right: calc(60 * var(--t) * 1px);
+  }
+  .tag :global(img) {
+    width: 100%;
+  }
+
+  /* ---- iPod ---- */
+  .ipod {
+    padding-bottom: var(--s120);
+  }
+  .ipod .columns {
+    display: flex;
+    justify-content: center;
+    align-items: end;
+    gap: 40px calc(24px + 56 * var(--t));
+  }
+  .ipod li {
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+  }
+  .ipod li :global(img) {
+    width: calc(var(--width) * 1px);
+    max-width: 100%;
+    margin-bottom: 20px;
+  }
+
   /* ---- tablets: the columns of the desktop, closer together. Only the menu bar and the AirPods are as on a phone ---- */
   @media (max-width: 899px) {
     .airpods {
@@ -421,6 +511,23 @@ const airpodsDetails = [
     }
     .details {
       gap: 28px;
+    }
+    .airtag {
+      flex-direction: column;
+      text-align: center;
+    }
+    .airtag .text {
+      flex: none;
+      justify-items: center;
+    }
+    .airtag :global(.actions) {
+      justify-content: center;
+      margin-top: 8px;
+    }
+    .tag {
+      flex: none;
+      width: 300px;
+      margin-right: 0;
     }
   }
 
@@ -447,6 +554,10 @@ const airpodsDetails = [
     .details {
       grid-template-columns: 1fr;
       gap: 40px;
+    }
+    .ipod .columns {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
     }
   }
 </style>

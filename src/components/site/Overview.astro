@@ -1,21 +1,23 @@
 ---
-// The first page of iPhone, MacBook and AirPods: only the newest
+// The first page of every product: only the newest
 import { families, findModel, modelPage, type FamilyId } from '../../data/site';
 import Designs from './Designs.astro';
 import Picture from './Picture.astro';
+import RangeMap from './RangeMap.astro';
 
 interface Props {
   family: FamilyId;
 }
 const { family } = Astro.props;
-const { hero, cards, news, story, years } = families[family];
+const { hero, cards, news, newsTitle, story, years } = families[family];
 const isPhone = family === 'iphone';
 const more = isPhone ? 'See release' : 'Details';
 // "MacBook Pro" is the name of several models: the picture says which one it is
 const pageFor = (name: string, image: string) => {
-  const year = years.find((y) => y.models.some((m) => m.name === name && m.image === image));
+  const year = years.find((y) => y.models.some((m) => m.image === image));
   if (!year) return findModel(family, name).to;
-  return modelPage(family, year.models.find((m) => m.name === name && m.image === image)!, year.year);
+  const models = year.models.filter((m) => m.image === image);
+  return modelPage(family, models.find((m) => m.name === name) ?? models[0], year.year);
 };
 const compareWith = (name: string) => `/${family}/compare/${isPhone ? `?with=${encodeURIComponent(name)}` : ''}`;
 ---
@@ -29,7 +31,7 @@ const compareWith = (name: string) => `/${family}/compare/${isPhone ? `?with=${e
   <div class="hero" class:list={{ phone: isPhone }}><Picture src={hero!.image} alt={hero!.name} first /></div>
 </section>
 
-<section class="part cards" aria-label="Also new">
+{!!cards.length && <section class="part cards" aria-label="More models">
   {cards.map((card) => (
     <article class="card">
       <h2 class="title">{card.name}</h2>
@@ -41,12 +43,22 @@ const compareWith = (name: string) => `/${family}/compare/${isPhone ? `?with=${e
       <Picture src={card.image} alt={card.name} class={isPhone ? 'tall' : undefined} />
     </article>
   ))}
-</section>
+</section>}
+
+{family === 'airtag' && (
+  <section class="part">
+    <div class="intro">
+      <h2 class="headline">How close do you need to be?</h2>
+      <p class="muted">An example on a street map. Walls and people make the real distance shorter.</p>
+    </div>
+    <RangeMap />
+  </section>
+)}
 
 <section class="part">
   <div class="intro">
-    <h2 class="headline">New in 2026</h2>
-    <p class="muted">Three things that changed this year.</p>
+    <h2 class="headline">{newsTitle[0]}</h2>
+    <p class="muted">{newsTitle[1]}</p>
   </div>
   <div class="news">
     {news.map((item) => <div><h3 class="label">{item.name}</h3><p class="muted">{item.text}</p></div>)}

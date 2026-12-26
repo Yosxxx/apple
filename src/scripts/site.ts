@@ -1,6 +1,7 @@
-// What the pages of the products do: the phone menu, the switches, coming in while you scroll, the choices above a list,
+// Nothing here moves when a page opens (the owner's choice): only the main page has movements.
+// What the pages of the products do: the phone menu, the switches, the choices above a list,
 // the stage of the history, comparing, and the iPhone that changes its design.
-import { motionIsOn, replayIsOn, watchPage } from './page';
+import { motionIsOn, watchPage } from './page';
 import { startSmoothScroll } from './scroll';
 import { startSettings } from './settings';
 
@@ -15,21 +16,6 @@ const menu = document.querySelector<HTMLDialogElement>('[data-menu]')!;
 document.querySelector('[data-menu-open]')!.addEventListener('click', () => menu.showModal());
 document.querySelector('[data-menu-close]')!.addEventListener('click', () => menu.close());
 matchMedia('(min-width: 900px)').addEventListener('change', () => menu.close());
-
-/* ---- parts come in while you scroll ---- */
-const rising = all('main .part > *, main .rise');
-rising.forEach((part) => part.classList.add('rise'));
-const arrivals = new IntersectionObserver(
-  (entries) => {
-    for (const { target, isIntersecting, boundingClientRect } of entries) {
-      if (isIntersecting) target.classList.add('in');
-      // with "Always play" it comes in again, but only after it left at the bottom
-      else if (replayIsOn() && boundingClientRect.top > innerHeight) target.classList.remove('in');
-    }
-  },
-  { rootMargin: '0px 0px -6% 0px' },
-);
-rising.forEach((part) => arrivals.observe(part));
 
 /* ---- the choices above a list ---- */
 for (const group of all('[data-filter]')) {

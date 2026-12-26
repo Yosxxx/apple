@@ -17,7 +17,7 @@ const data = models.map((m) => ({ ...m, image: pictureOf(m.image).src }));
 <section class="part top">
   <div class="intro">
     <h1 class="headline">Compare {plural}</h1>
-    <p class="muted">Choose two or three. The one you came from is already filled in.</p>
+    <p class="muted">{models.length > 2 ? 'Choose two or three. The one you came from is already filled in.' : 'Both versions beside each other.'}</p>
   </div>
   <div class="chips needs-script" role="group" aria-label="Rows" data-differences>
     <button class="chip" type="button" value="all" aria-pressed="true">Everything</button>

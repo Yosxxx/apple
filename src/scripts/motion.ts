@@ -53,7 +53,7 @@ function replayFirstScreen() {
 /** no title without its picture, and no picture without its title. Side by side they come in together */
 function bringIn(section: HTMLElement) {
   const words = section.querySelector(':scope > .text, :scope > .split');
-  const product = section.querySelector('[data-live]');
+  const product = section.querySelector('[data-live], [data-still]');
   const { display, flexDirection } = getComputedStyle(section);
   const sideBySide = display === 'flex' && flexDirection.startsWith('row');
 

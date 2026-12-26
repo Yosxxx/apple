@@ -1,12 +1,12 @@
 ---
-// The page of one MacBook, AirPods or iPod
+// The page of one MacBook, AirPods, AirTag or iPod
 import Changes from '../../components/site/Changes.astro';
 import Picture from '../../components/site/Picture.astro';
 import { families, type FamilyId, type Model } from '../../data/site';
 import Page from '../../layouts/Page.astro';
 
 export function getStaticPaths() {
-  return (['macbook', 'airpods', 'ipod'] as const).flatMap((family) => {
+  return (['macbook', 'airpods', 'airtag', 'ipod'] as const).flatMap((family) => {
     const models = families[family].years.flatMap(({ year, models }) => models.map((model) => ({ model, year })));
     return models.map(({ model, year }, i) => ({
       params: { family, model: model.id },

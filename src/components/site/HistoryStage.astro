@@ -63,7 +63,7 @@ const modelOf = (year: string, image: string) => {
           <p>{item.note}</p>
           <div class="actions">
             <a class="button primary" href={yearPage(item.year)}>All of {item.year}</a>
-            {isPhone && <a class="button" href={`/study/#history/${item.year}`}>See it in 3D</a>}
+            {isPhone && <a class="button" href={`/#history/${item.year}`}>See it in 3D</a>}
             {!isPhone && modelOf(item.year, item.image) && <a class="button" href={modelOf(item.year, item.image)}>Details</a>}
           </div>
         </div>
@@ -83,7 +83,7 @@ const modelOf = (year: string, image: string) => {
     <h2 class="headline">What changed, year by year</h2>
     <p class="muted">One big change at a time.</p>
   </div>
-  <div class="chips needs-script" role="group" aria-label="Show" data-filter="[data-tag]">
+  <div class="chips needs-script" role="group" aria-label="Show" data-filter="[data-tag]" hidden={filters.length < 2}>
     {filters.map((filter, i) => (
       <button class="chip" type="button" value={i === 0 ? '' : filter} aria-pressed={i === 0 ? 'true' : 'false'}>{filter}</button>
     ))}
@@ -197,18 +197,6 @@ const modelOf = (year: string, image: string) => {
     height: min(66svh, 580px);
     max-height: none;
   }
-  .js .year {
-    animation: arrive 0.5s ease-out;
-  }
-  :global([data-motion='off']) .year {
-    animation: none;
-  }
-  @keyframes arrive {
-    from {
-      opacity: 0;
-    }
-  }
-
   .timeline {
     display: flex;
     gap: 8px;

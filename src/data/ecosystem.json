@@ -55,6 +55,10 @@
     "text": "The new Siri comes with iOS 27."
    }
   ],
+  "newsTitle": [
+   "New in 2026",
+   "Three things that changed this year."
+  ],
   "story": [
    "Every iPhone since 2007",
    "One big change for every year."
@@ -2486,6 +2490,10 @@
     "text": "MacBook Neo comes in four colours, with the chip of an iPhone."
    }
   ],
+  "newsTitle": [
+   "New in 2026",
+   "Three things that changed this year."
+  ],
   "story": [
    "Twenty years of MacBook",
    "From 2006 to today, and what changed each time."
@@ -3243,6 +3251,10 @@
     "text": "The second version has the H2 chip."
    }
   ],
+  "newsTitle": [
+   "New in 2026",
+   "Three things that changed this year."
+  ],
   "story": [
    "Ten years of AirPods",
    "From the first pair in 2016 to today."
@@ -3613,8 +3625,10 @@
   "plural": "iPods",
   "first": "2001",
   "menu": [
-   "History",
-   "All models"
+   "Overview",
+   "All models",
+   "Compare",
+   "History"
   ],
   "chips": [
    "All",
@@ -3631,10 +3645,45 @@
    "Charging",
    "Shape"
   ],
-  "hero": null,
-  "cards": [],
-  "news": [],
-  "story": null,
+  "hero": {
+   "name": "iPod touch 7",
+   "text": "The last iPod, from 2019 to 2022. Almost an iPhone, but without the phone.",
+   "image": "ipod/ipod-touch-7"
+  },
+  "cards": [
+   {
+    "name": "iPod nano 7",
+    "text": "The last nano, with a touch screen and up to 30 hours of music.",
+    "image": "ipod/ipod-nano-7"
+   },
+   {
+    "name": "iPod shuffle 4",
+    "text": "The last shuffle: buttons, a clip and no screen.",
+    "image": "ipod/ipod-shuffle-4"
+   }
+  ],
+  "news": [
+   {
+    "name": "2014",
+    "text": "The iPod classic goes, and with it the click wheel."
+   },
+   {
+    "name": "July 2017",
+    "text": "The iPod nano and the iPod shuffle end on the same day."
+   },
+   {
+    "name": "May 2022",
+    "text": "Apple stops with the iPod touch. It was the last one."
+   }
+  ],
+  "newsTitle": [
+   "How it ended",
+   "The iPod said goodbye in three steps."
+  ],
+  "story": [
+   "Twenty years of iPod",
+   "From the first turning wheel in 2001 to the last iPod touch."
+  ],
   "years": [
    {
     "year": "2019",
@@ -4148,42 +4197,235 @@
    "title": "From the first iPod to the last",
    "start": "2007"
   },
-  "compare": null
+  "compare": {
+   "models": [
+    {
+     "name": "iPod touch 7",
+     "image": "ipod/ipod-touch-7",
+     "values": [
+      "Touch screen",
+      "4 inch",
+      "32, 128 or 256 GB",
+      "Up to 40 hours",
+      "Lightning",
+      "2019",
+      "10 May 2022"
+     ]
+    },
+    {
+     "name": "iPod nano 7",
+     "image": "ipod/ipod-nano-7",
+     "values": [
+      "Touch screen",
+      "2.5 inch",
+      "16 GB",
+      "Up to 30 hours",
+      "Lightning",
+      "2012",
+      "27 July 2017"
+     ]
+    },
+    {
+     "name": "iPod shuffle 4",
+     "image": "ipod/ipod-shuffle-4",
+     "values": [
+      "Buttons",
+      "None",
+      "2 GB",
+      "Up to 15 hours",
+      "Headphone jack",
+      "2010",
+      "27 July 2017"
+     ]
+    }
+   ],
+   "rows": [
+    "Controls",
+    "Screen",
+    "Storage",
+    "Music on one charge",
+    "Plug",
+    "Came out",
+    "Ended"
+   ]
+  }
  },
  "airtag": {
   "name": "AirTag",
-  "text": "Find your keys, your bag or your suitcase. The new one is easier to find.",
-  "image": "airtag/airtag-2",
-  "versus": "Next to the first AirTag from 2021.",
-  "changed": [
-   [
-    "Precision Finding",
-    "First version",
-    "Works up to 50 percent farther away"
-   ],
-   [
-    "Bluetooth",
-    "First version",
-    "Longer range"
-   ],
-   [
-    "Speaker",
-    "First version",
-    "Louder"
-   ],
-   [
-    "Ultra Wideband chip",
-    "First generation",
-    "Second generation"
-   ]
+  "plural": "AirTags",
+  "first": "2021",
+  "menu": [
+   "Overview",
+   "All models",
+   "Compare",
+   "History"
   ],
-  "facts": {
-   "Announced": "26 January 2026",
-   "First AirTag": "2021",
-   "Battery": "A coin cell you can change, about a year",
-   "Price in the US": "$29, the same as before"
+  "chips": [
+   "All"
+  ],
+  "filters": [
+   "Every change"
+  ],
+  "hero": {
+   "name": "AirTag",
+   "text": "Find your keys, your bag or your suitcase. The new one is easier to find.",
+   "image": "airtag/airtag-2"
   },
-  "source": "Apple Newsroom, Wikipedia"
+  "cards": [],
+  "news": [
+   {
+    "name": "Points the way from farther",
+    "text": "Precision Finding works up to 50 percent farther away."
+   },
+   {
+    "name": "Easier to hear",
+    "text": "The speaker is 50 percent louder."
+   },
+   {
+    "name": "On your wrist too",
+    "text": "Precision Finding now also works on Apple Watch Series 9 and later."
+   }
+  ],
+  "newsTitle": [
+   "New in 2026",
+   "Three things that changed this year."
+  ],
+  "story": [
+   "Five years of AirTag",
+   "Two versions, in 2021 and 2026."
+  ],
+  "years": [
+   {
+    "year": "2026",
+    "models": [
+     {
+      "name": "AirTag, second generation",
+      "info": "Louder, and found from farther away",
+      "tag": "AirTag",
+      "id": "airtag-2",
+      "image": "airtag/airtag-2",
+      "facts": {
+       "Announced": "26 January 2026",
+       "Ultra Wideband chip": "Second generation",
+       "Precision Finding": "Up to 50 percent farther",
+       "Speaker": "50 percent louder",
+       "Battery": "CR2032, you can change it",
+       "Water and dust": "IP67",
+       "Price in the US": "$29"
+      },
+      "source": "Apple Newsroom, Apple Support",
+      "versus": "Next to the first AirTag from 2021.",
+      "changed": [
+       [
+        "Precision Finding",
+        "First version",
+        "Works up to 50 percent farther away"
+       ],
+       [
+        "Bluetooth",
+        "First version",
+        "Longer range"
+       ],
+       [
+        "Speaker",
+        "First version",
+        "Louder"
+       ],
+       [
+        "Ultra Wideband chip",
+        "First generation",
+        "Second generation"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "year": "2021",
+    "models": [
+     {
+      "name": "AirTag, first generation",
+      "info": "The first one",
+      "tag": "AirTag",
+      "id": "airtag-1",
+      "image": "airtag/airtag-1",
+      "facts": {
+       "Announced": "20 April 2021",
+       "Ultra Wideband chip": "U1",
+       "Precision Finding": "The first version",
+       "Speaker": "The first version",
+       "Battery": "CR2032, you can change it",
+       "Water and dust": "IP67",
+       "Price in the US": "$29"
+      },
+      "source": "Apple Newsroom, Apple Support"
+     }
+    ]
+   }
+  ],
+  "history": [
+   {
+    "year": "2021",
+    "name": "AirTag",
+    "old": "Searching",
+    "new": "Your iPhone points the way",
+    "note": "Shown on 20 April.",
+    "tags": [],
+    "image": "airtag/airtag-1"
+   },
+   {
+    "year": "2026",
+    "name": "AirTag, second generation",
+    "old": "The first version",
+    "new": "Up to 50 percent farther",
+    "note": "And a louder speaker.",
+    "tags": [],
+    "image": "airtag/airtag-2"
+   }
+  ],
+  "stage": {
+   "title": "From the first AirTag to today",
+   "start": "2026"
+  },
+  "compare": {
+   "models": [
+    {
+     "name": "AirTag, second generation",
+     "image": "airtag/airtag-2",
+     "values": [
+      "26 January 2026",
+      "Second generation",
+      "Up to 50 percent farther",
+      "50 percent louder",
+      "CR2032, you can change it",
+      "IP67",
+      "$29"
+     ]
+    },
+    {
+     "name": "AirTag, first generation",
+     "image": "airtag/airtag-1",
+     "values": [
+      "20 April 2021",
+      "U1",
+      "The first version",
+      "The first version",
+      "CR2032, you can change it",
+      "IP67",
+      "$29"
+     ]
+    }
+   ],
+   "rows": [
+    "Announced",
+    "Ultra Wideband chip",
+    "Precision Finding",
+    "Speaker",
+    "Battery",
+    "Water and dust",
+    "Price in the US"
+   ]
+  }
  },
  "ios": [
   {

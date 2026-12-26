@@ -27,7 +27,7 @@ const newest = [...ios].reverse();
     </nav>
     <div class="versions">
       {newest.map((version, i) => (
-        <article class="rise" id={`ios-${version.number}`}>
+        <article id={`ios-${version.number}`}>
           <Picture src={version.screen} alt={`The Home Screen of ${version.name}`} first={i === 0} class="screen" />
           <div class="words">
             <Picture src={version.icon} class="icon" />

@@ -57,31 +57,33 @@ export interface Family {
   hero: Shown | null;
   cards: Shown[];
   news: Words[];
+  /** the title above the news, and the words below it */
+  newsTitle: string[];
   story: string[] | null;
   years: Year[];
   history: Change[];
   stage: { title: string; start: string };
   compare: { models: { name: string; image: string; values: string[] }[]; rows: string[] } | null;
 }
-export type FamilyId = 'iphone' | 'macbook' | 'airpods' | 'ipod';
+export type FamilyId = 'iphone' | 'macbook' | 'airpods' | 'airtag' | 'ipod';
 
 export const families = Object.fromEntries(
-  (['iphone', 'macbook', 'airpods', 'ipod'] as const).map((id) => [id, data[id] as unknown as Family]),
+  (['iphone', 'macbook', 'airpods', 'airtag', 'ipod'] as const).map((id) => [id, data[id] as unknown as Family]),
 ) as Record<FamilyId, Family>;
-export const { airtag, ios, eras, designs } = data;
+export const { ios, eras, designs } = data;
 
 /** the menu at the top of every page */
 export const PRODUCTS = [
-  { name: 'iPhone', to: '/iphone/' },
   { name: 'MacBook', to: '/macbook/' },
+  { name: 'iPhone', to: '/iphone/' },
   { name: 'AirPods', to: '/airpods/' },
   { name: 'AirTag', to: '/airtag/' },
   { name: 'iPod', to: '/ipod/' },
 ];
 
-/** the address of a page of one product. The history is the first page of the iPod */
+/** the address of a page of one product */
 export function pageOf(id: FamilyId, page: string) {
-  if (page === 'Overview' || (id === 'ipod' && page === 'History')) return `/${id}/`;
+  if (page === 'Overview') return `/${id}/`;
   if (page === 'All models') return `/${id}/models/`;
   return `/${id}/${page.toLowerCase()}/`;
 }

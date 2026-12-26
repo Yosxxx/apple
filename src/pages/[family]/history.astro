@@ -3,11 +3,7 @@ import HistoryStage from '../../components/site/HistoryStage.astro';
 import { families, type FamilyId } from '../../data/site';
 import Page from '../../layouts/Page.astro';
 
-// the history of the iPod is its first page
-export const getStaticPaths = () =>
-  Object.keys(families)
-    .filter((family) => family !== 'ipod')
-    .map((family) => ({ params: { family } }));
+export const getStaticPaths = () => Object.keys(families).map((family) => ({ params: { family } }));
 const family = Astro.params.family as FamilyId;
 const { name } = families[family];
 ---

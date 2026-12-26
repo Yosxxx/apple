@@ -11,7 +11,7 @@ An unofficial study of Apple's products, made to learn frontend, UI and whitespa
 
 ## Rules
 
-- Every page is an HTML file of its own (the owner's design in FigCraft, December 2026). Only `/study/` still has two views in one page: the 3D landing page and the 3D history. "The page" in the parts below about 3D means that one.
+- Every page is an HTML file of its own (the owner's design in FigCraft, December 2026). Only the main page `/` has two views in one page: the 3D landing page and the 3D history (the owner's own page: never replace or rearrange it, only add what they ask for). "The page" in the parts below about 3D means that one.
 - Text, buttons and menus are always real HTML, never drawn in 3D.
 - Our own models, pictures and words. No Apple font, video or photo.
 - The only font is Inter, from `@fontsource-variable/inter`: semibold (600) with slightly tight letter spacing for titles, regular (400) for text. No SF Pro or other Apple font, not even as a fallback name.
@@ -21,7 +21,7 @@ An unofficial study of Apple's products, made to learn frontend, UI and whitespa
 
 ## Where things are
 
-- `src/pages/`: `index` (home), `airtag`, `iphone/[year]` (one release with all its phones), `iphone/ios`, and `[family]/` for the pages that iPhone, MacBook, AirPods and iPod share: first page, `models`, `compare`, `history` and one page for each model. `study.astro` is the 3D page.
+- `src/pages/`: `index` (the main page, in 3D), `iphone/[year]` (one release with all its phones), `iphone/ios`, and `[family]/` for the pages that every product shares: first page, `models`, `compare`, `history` and one page for each model.
 - `src/layouts/Page.astro` is the frame of every page, and `src/components/site/` has its parts. `src/scripts/site.ts` does what moves or can be chosen, `src/styles/site.css` is what these pages share.
 - `src/data/ecosystem.json` and `src/assets/products/` come from `apple-drafts/site_data.py`, next to this folder. Never edit them by hand. A finished picture replaces a placeholder there by its name. `src/data/site.ts` is the way to them.
 - The 3D page, in `src/components/`: `Landing.astro` is the landing page, with `Story`, `Compare` and `HistoryDoor` as parts of their own. `Turntable.astro` is the box around every live product. `History.astro` is the history, and `Stage.astro` one year of it.
@@ -44,6 +44,7 @@ A new live product is one file in `scripts/three/`, a `<Turntable live="name">` 
 - Only the iPhone 18 Pro is burgundy. Its colour dots change only the phone you can turn. The MacBook is blue, and the Duo has a desert: by day for Star White, by night for Night Sky.
 - Everything comes in the same way: fade in and rise 40 px (`rise` in `motion.ts`). Never a title without its picture, or the other way round.
 - The switches Motion, Always play and Smooth scroll are all on at first. Motion starts off when the system asks for less motion.
+- Changing pages has no animation, and nothing fades or rises on the product pages. Only the main page moves (GSAP and Three.js).
 - Autoplay in the history never starts by itself, and stops as soon as you do anything.
 - The scrollbar is only the bar, without arrow buttons.
 

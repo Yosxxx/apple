@@ -15,7 +15,7 @@ const tall = family === 'iphone';
     <h1 class="headline">All {plural}</h1>
     <p class="muted">Every model since {first}, the newest first.</p>
   </div>
-  <div class="chips needs-script" role="group" aria-label="Show" data-filter="[data-tag]">
+  <div class="chips needs-script" role="group" aria-label="Show" data-filter="[data-tag]" hidden={chips.length < 2}>
     {chips.map((chip, i) => (
       <button class="chip" type="button" value={i === 0 ? '' : chip} aria-pressed={i === 0 ? 'true' : 'false'}>{chip}</button>
     ))}
