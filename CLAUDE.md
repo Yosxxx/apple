@@ -1,6 +1,6 @@
-# Apple study
+# Apple
 
-An unofficial study of Apple's products, made to learn frontend, UI and whitespace: every iPhone, MacBook, AirPods, AirTag and iPod until the end of 2026. Static pages, built with Astro, Three.js and GSAP. No React.
+An unofficial site about Apple's products, made to learn frontend, UI and whitespace: every iPhone, MacBook, AirPods, AirTag and iPod until the end of 2026. Static pages, built with Astro, Three.js and GSAP. No React.
 
 **Do not push, publish or deploy until the owner says so.** Commit one feature at a time, with a short message that says what it adds.
 
@@ -15,7 +15,7 @@ An unofficial study of Apple's products, made to learn frontend, UI and whitespa
 - Text, buttons and menus are always real HTML, never drawn in 3D.
 - Our own models, pictures and words. No Apple font, video or photo.
 - The only font is Inter, from `@fontsource-variable/inter`: semibold (600) with slightly tight letter spacing for titles, regular (400) for text. No SF Pro or other Apple font, not even as a fallback name.
-- The menu bar and the tab titles say "Apple" (the owner's choice). That is Apple's trademark, so the footer line that says the site is unofficial always stays. The icon (`public/icon.svg`) is our own: never use Apple's logo in this public repo. The owner sees Apple's own icon with `npm run dev` only (`src/components/Icon.astro`, from `apple-drafts/private`).
+- The menu bar and the tab titles say "Apple" (the owner's choice). That is Apple's trademark, so the footer line that says the site is unofficial always stays. The 3D models have Apple's logo where the real products have it (the owner's choice, December 2026): a part called `logo` in each GLB, made by `tools/logo.py`, which has its place, size and finish for every product. Its colour follows the colour you choose. The icon of the tab (`public/icon.svg`) is our own; the owner sees Apple's own icon with `npm run dev` only (`src/components/Icon.astro`, from `apple-drafts/private`).
 - Code is easy to read before short: one step per line, names that say what a thing is, small functions, and a comment only for why. Lines are about 120 characters at most (Prettier style: `--print-width 120 --single-quote`).
 - Colours and sizes are tokens in `src/styles/global.css`. Do not write a colour straight into a component when a token fits.
 

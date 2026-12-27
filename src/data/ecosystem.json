@@ -88,7 +88,8 @@
          "lens_ring": "#3d3d3f",
          "lines": "#424243",
          "camera_button": "#212122",
-         "gap": "#111112"
+         "gap": "#111112",
+         "logo": "#585859"
         },
         "screens": {
          "display": "iphone-18-pro/black.webp"
@@ -103,7 +104,8 @@
          "lens_ring": "#dcdddf",
          "lines": "#dadbdd",
          "camera_button": "#adaeaf",
-         "gap": "#6d6d6f"
+         "gap": "#6d6d6f",
+         "logo": "#c2c2c1"
         },
         "screens": {
          "display": "iphone-18-pro/silver.webp"
@@ -118,7 +120,8 @@
          "lens_ring": "#b0c6d5",
          "lines": "#acc3d3",
          "camera_button": "#8699a6",
-         "gap": "#536069"
+         "gap": "#536069",
+         "logo": "#9aabb6"
         },
         "screens": {
          "display": "iphone-18-pro/glacier.webp"
@@ -151,7 +154,8 @@
          "lens_ring": "#723f49",
          "lines": "#6f454c",
          "camera_button": "#50242d",
-         "gap": "#301319"
+         "gap": "#301319",
+         "logo": "#3c1c23"
         },
         "screens": {
          "display": "iphone-18-pro-max/burgundy.webp"
@@ -166,7 +170,8 @@
          "lens_ring": "#3d3d3f",
          "lines": "#424243",
          "camera_button": "#212122",
-         "gap": "#111112"
+         "gap": "#111112",
+         "logo": "#585859"
         },
         "screens": {
          "display": "iphone-18-pro-max/black.webp"
@@ -181,7 +186,8 @@
          "lens_ring": "#dcdddf",
          "lines": "#dadbdd",
          "camera_button": "#adaeaf",
-         "gap": "#6d6d6f"
+         "gap": "#6d6d6f",
+         "logo": "#c2c2c1"
         },
         "screens": {
          "display": "iphone-18-pro-max/silver.webp"
@@ -217,7 +223,8 @@
          "frame": "#5a6470",
          "back": "#28323f",
          "bar": "#2d3845",
-         "lens_ring": "#4d5865"
+         "lens_ring": "#4d5865",
+         "logo": "#5c636d"
         },
         "screens": {
          "display": "iphone-duo/night-sky.webp",
@@ -254,7 +261,8 @@
          "frame": "#383c3d",
          "back": "#3c4042",
          "lines": "#484c4d",
-         "lens_ring": "#505355"
+         "lens_ring": "#505355",
+         "logo": "#282a2c"
         },
         "screens": {
          "display": "iphone-17e/black.webp"
@@ -267,7 +275,8 @@
          "frame": "#e8e8e8",
          "back": "#fafafa",
          "lines": "#e8e8e8",
-         "lens_ring": "#fafafa"
+         "lens_ring": "#fafafa",
+         "logo": "#cdcdcd"
         },
         "screens": {
          "display": "iphone-17e/white.webp"
@@ -327,7 +336,8 @@
          "bump": "#353839",
          "lines": "#424546",
          "camera_button": "#252728",
-         "lens_ring": "#494c4d"
+         "lens_ring": "#494c4d",
+         "logo": "#232526"
         },
         "screens": {
          "display": "iphone-17/black.webp"
@@ -342,7 +352,8 @@
          "bump": "#f5f5f5",
          "lines": "#e4e4e4",
          "camera_button": "#acacac",
-         "lens_ring": "#f6f6f6"
+         "lens_ring": "#f6f6f6",
+         "logo": "#c9c9c9"
         },
         "screens": {
          "display": "iphone-17/white.webp"
@@ -357,7 +368,8 @@
          "bump": "#96aed1",
          "lines": "#94a8c5",
          "camera_button": "#697a92",
-         "lens_ring": "#a0b6d6"
+         "lens_ring": "#a0b6d6",
+         "logo": "#63738a"
         },
         "screens": {
          "display": "iphone-17/mist-blue.webp"
@@ -377,7 +389,8 @@
          "bump": "#dfceea",
          "lines": "#d1c3da",
          "camera_button": "#9c90a4",
-         "lens_ring": "#e2d3ec"
+         "lens_ring": "#e2d3ec",
+         "logo": "#b7a9c0"
         },
         "screens": {
          "display": "iphone-17/lavender.webp"
@@ -410,7 +423,8 @@
          "bump": "#1c1c1e",
          "lines": "#2d2d2f",
          "camera_button": "#141415",
-         "lens_ring": "#333334"
+         "lens_ring": "#333334",
+         "logo": "#525254"
         },
         "screens": {
          "display": "iphone-air/space-black.webp"
@@ -425,7 +439,8 @@
          "bump": "#fcfcfc",
          "lines": "#e9e9e9",
          "camera_button": "#b0b0b0",
-         "lens_ring": "#fcfcfc"
+         "lens_ring": "#fcfcfc",
+         "logo": "#cfcfcf"
         },
         "screens": {
          "display": "iphone-air/cloud-white.webp"
@@ -440,7 +455,8 @@
          "bump": "#fff3dc",
          "lines": "#ece2cf",
          "camera_button": "#b2aa9a",
-         "lens_ring": "#fff4e0"
+         "lens_ring": "#fff4e0",
+         "logo": "#d1c7b4"
         },
         "screens": {
          "display": "iphone-air/light-gold.webp"
@@ -477,7 +493,8 @@
          "panel": "#f5f5f5",
          "lines": "#e4e4e4",
          "camera_button": "#acacac",
-         "lens_ring": "#f6f6f6"
+         "lens_ring": "#f6f6f6",
+         "logo": "#c9c9c9"
         },
         "screens": {
          "display": "iphone-17-pro/silver.webp"
@@ -491,7 +508,8 @@
          "panel": "#f77e2d",
          "lines": "#e5803c",
          "camera_button": "#ad5820",
-         "lens_ring": "#f88b42"
+         "lens_ring": "#f88b42",
+         "logo": "#a3531e"
         },
         "screens": {
          "display": "iphone-17-pro/cosmic-orange.webp"
@@ -528,7 +546,8 @@
          "panel": "#f5f5f5",
          "lines": "#e4e4e4",
          "camera_button": "#acacac",
-         "lens_ring": "#f6f6f6"
+         "lens_ring": "#f6f6f6",
+         "logo": "#c9c9c9"
         },
         "screens": {
          "display": "iphone-17-pro-max/silver.webp"
@@ -547,7 +566,8 @@
          "panel": "#32374a",
          "lines": "#404454",
          "camera_button": "#232634",
-         "lens_ring": "#464b5c"
+         "lens_ring": "#464b5c",
+         "logo": "#212431"
         },
         "screens": {
          "display": "iphone-17-pro-max/deep-blue.webp"
@@ -578,7 +598,8 @@
          "frame": "#383c3d",
          "back": "#3c4042",
          "lines": "#484c4d",
-         "lens_ring": "#505355"
+         "lens_ring": "#505355",
+         "logo": "#282a2c"
         },
         "screens": {
          "display": "iphone-16e/black.webp"
@@ -630,7 +651,8 @@
          "bump": "#3c4042",
          "lines": "#484c4d",
          "camera_button": "#2a2d2e",
-         "lens_ring": "#505355"
+         "lens_ring": "#505355",
+         "logo": "#282a2c"
         },
         "screens": {
          "display": "iphone-16/black.webp"
@@ -645,7 +667,8 @@
          "bump": "#fafafa",
          "lines": "#e8e8e8",
          "camera_button": "#afafaf",
-         "lens_ring": "#fafafa"
+         "lens_ring": "#fafafa",
+         "logo": "#cdcdcd"
         },
         "screens": {
          "display": "iphone-16/white.webp"
@@ -660,7 +683,8 @@
          "bump": "#f2adda",
          "lines": "#e1a7cd",
          "camera_button": "#a97999",
-         "lens_ring": "#f3b5de"
+         "lens_ring": "#f3b5de",
+         "logo": "#c68eb3"
         },
         "screens": {
          "display": "iphone-16/pink.webp"
@@ -675,7 +699,8 @@
          "bump": "#b0d4d2",
          "lines": "#aac8c6",
          "camera_button": "#7b9493",
-         "lens_ring": "#b8d8d6"
+         "lens_ring": "#b8d8d6",
+         "logo": "#90aeac"
         },
         "screens": {
          "display": "iphone-16/teal.webp"
@@ -713,7 +738,8 @@
          "bump": "#3c4042",
          "lines": "#484c4d",
          "camera_button": "#2a2d2e",
-         "lens_ring": "#505355"
+         "lens_ring": "#505355",
+         "logo": "#282a2c"
         },
         "screens": {
          "display": "iphone-16-plus/black.webp"
@@ -728,7 +754,8 @@
          "bump": "#fafafa",
          "lines": "#e8e8e8",
          "camera_button": "#afafaf",
-         "lens_ring": "#fafafa"
+         "lens_ring": "#fafafa",
+         "logo": "#cdcdcd"
         },
         "screens": {
          "display": "iphone-16-plus/white.webp"
@@ -748,7 +775,8 @@
          "bump": "#b0d4d2",
          "lines": "#aac8c6",
          "camera_button": "#7b9493",
-         "lens_ring": "#b8d8d6"
+         "lens_ring": "#b8d8d6",
+         "logo": "#90aeac"
         },
         "screens": {
          "display": "iphone-16-plus/teal.webp"
@@ -763,7 +791,8 @@
          "bump": "#9aadf6",
          "lines": "#97a7e4",
          "camera_button": "#6c79ac",
-         "lens_ring": "#a4b5f7"
+         "lens_ring": "#a4b5f7",
+         "logo": "#6672a2"
         },
         "screens": {
          "display": "iphone-16-plus/ultramarine.webp"
@@ -796,7 +825,8 @@
          "bump": "#3c3c3d",
          "lines": "#484849",
          "camera_button": "#2a2a2b",
-         "lens_ring": "#505050"
+         "lens_ring": "#505050",
+         "logo": "#282828"
         },
         "screens": {
          "display": "iphone-16-pro/black-titanium.webp"
@@ -811,7 +841,8 @@
          "bump": "#f2f1ed",
          "lines": "#e1e0dd",
          "camera_button": "#a9a9a6",
-         "lens_ring": "#f3f2ef"
+         "lens_ring": "#f3f2ef",
+         "logo": "#c6c6c2"
         },
         "screens": {
          "display": "iphone-16-pro/white-titanium.webp"
@@ -831,7 +862,8 @@
          "bump": "#bfa48f",
          "lines": "#b6a08e",
          "camera_button": "#867364",
-         "lens_ring": "#c5ad9a"
+         "lens_ring": "#c5ad9a",
+         "logo": "#7e6c5e"
         },
         "screens": {
          "display": "iphone-16-pro/desert-titanium.webp"
@@ -864,7 +896,8 @@
          "bump": "#3c3c3d",
          "lines": "#484849",
          "camera_button": "#2a2a2b",
-         "lens_ring": "#505050"
+         "lens_ring": "#505050",
+         "logo": "#282828"
         },
         "screens": {
          "display": "iphone-16-pro-max/black-titanium.webp"
@@ -879,7 +912,8 @@
          "bump": "#f2f1ed",
          "lines": "#e1e0dd",
          "camera_button": "#a9a9a6",
-         "lens_ring": "#f3f2ef"
+         "lens_ring": "#f3f2ef",
+         "logo": "#c6c6c2"
         },
         "screens": {
          "display": "iphone-16-pro-max/white-titanium.webp"
@@ -899,7 +933,8 @@
          "bump": "#bfa48f",
          "lines": "#b6a08e",
          "camera_button": "#867364",
-         "lens_ring": "#c5ad9a"
+         "lens_ring": "#c5ad9a",
+         "logo": "#7e6c5e"
         },
         "screens": {
          "display": "iphone-16-pro-max/desert-titanium.webp"
@@ -958,7 +993,8 @@
          "back": "#e6e0c1",
          "bump": "#e6e0c1",
          "lines": "#d7d2b8",
-         "lens_ring": "#e8e3c7"
+         "lens_ring": "#e8e3c7",
+         "logo": "#bdb89e"
         },
         "screens": {
          "display": "iphone-15/yellow.webp"
@@ -972,7 +1008,8 @@
          "back": "#cad4c5",
          "bump": "#cad4c5",
          "lines": "#bfc8bb",
-         "lens_ring": "#cfd8cb"
+         "lens_ring": "#cfd8cb",
+         "logo": "#a6aea2"
         },
         "screens": {
          "display": "iphone-15/green.webp"
@@ -986,7 +1023,8 @@
          "back": "#ced5d9",
          "bump": "#ced5d9",
          "lines": "#c3c9cc",
-         "lens_ring": "#d3d9dd"
+         "lens_ring": "#d3d9dd",
+         "logo": "#a9afb2"
         },
         "screens": {
          "display": "iphone-15/blue.webp"
@@ -1000,7 +1038,8 @@
          "back": "#35393b",
          "bump": "#35393b",
          "lines": "#424647",
-         "lens_ring": "#494d4f"
+         "lens_ring": "#494d4f",
+         "logo": "#232627"
         },
         "screens": {
          "display": "iphone-15/black.webp"
@@ -1032,7 +1071,8 @@
          "back": "#e3c8ca",
          "bump": "#e3c8ca",
          "lines": "#d4bebf",
-         "lens_ring": "#e6cecf"
+         "lens_ring": "#e6cecf",
+         "logo": "#baa4a6"
         },
         "screens": {
          "display": "iphone-15-plus/pink.webp"
@@ -1046,7 +1086,8 @@
          "back": "#e6e0c1",
          "bump": "#e6e0c1",
          "lines": "#d7d2b8",
-         "lens_ring": "#e8e3c7"
+         "lens_ring": "#e8e3c7",
+         "logo": "#bdb89e"
         },
         "screens": {
          "display": "iphone-15-plus/yellow.webp"
@@ -1060,7 +1101,8 @@
          "back": "#cad4c5",
          "bump": "#cad4c5",
          "lines": "#bfc8bb",
-         "lens_ring": "#cfd8cb"
+         "lens_ring": "#cfd8cb",
+         "logo": "#a6aea2"
         },
         "screens": {
          "display": "iphone-15-plus/green.webp"
@@ -1079,7 +1121,8 @@
          "back": "#35393b",
          "bump": "#35393b",
          "lines": "#424647",
-         "lens_ring": "#494d4f"
+         "lens_ring": "#494d4f",
+         "logo": "#232627"
         },
         "screens": {
          "display": "iphone-15-plus/black.webp"
@@ -1111,7 +1154,8 @@
          "back": "#1b1b1b",
          "bump": "#1b1b1b",
          "lines": "#2c2c2c",
-         "lens_ring": "#323232"
+         "lens_ring": "#323232",
+         "logo": "#525252"
         },
         "screens": {
          "display": "iphone-15-pro/black-titanium.webp"
@@ -1125,7 +1169,8 @@
          "back": "#dddddd",
          "bump": "#dddddd",
          "lines": "#cfcfcf",
-         "lens_ring": "#e0e0e0"
+         "lens_ring": "#e0e0e0",
+         "logo": "#b5b5b5"
         },
         "screens": {
          "display": "iphone-15-pro/white-titanium.webp"
@@ -1139,7 +1184,8 @@
          "back": "#2f4452",
          "bump": "#2f4452",
          "lines": "#3d4f5b",
-         "lens_ring": "#445763"
+         "lens_ring": "#445763",
+         "logo": "#1f2d36"
         },
         "screens": {
          "display": "iphone-15-pro/blue-titanium.webp"
@@ -1176,7 +1222,8 @@
          "back": "#1b1b1b",
          "bump": "#1b1b1b",
          "lines": "#2c2c2c",
-         "lens_ring": "#323232"
+         "lens_ring": "#323232",
+         "logo": "#525252"
         },
         "screens": {
          "display": "iphone-15-pro-max/black-titanium.webp"
@@ -1190,7 +1237,8 @@
          "back": "#dddddd",
          "bump": "#dddddd",
          "lines": "#cfcfcf",
-         "lens_ring": "#e0e0e0"
+         "lens_ring": "#e0e0e0",
+         "logo": "#b5b5b5"
         },
         "screens": {
          "display": "iphone-15-pro-max/white-titanium.webp"
@@ -1209,7 +1257,8 @@
          "back": "#837f7d",
          "bump": "#837f7d",
          "lines": "#84807f",
-         "lens_ring": "#8f8c8a"
+         "lens_ring": "#8f8c8a",
+         "logo": "#565452"
         },
         "screens": {
          "display": "iphone-15-pro-max/natural-titanium.webp"
@@ -1255,7 +1304,8 @@
          "back": "#a0b4c7",
          "bump": "#a0b4c7",
          "lines": "#9cadbd",
-         "lens_ring": "#aabccd"
+         "lens_ring": "#aabccd",
+         "logo": "#6a7783"
         },
         "screens": {
          "display": "iphone-14/blue.webp"
@@ -1274,7 +1324,8 @@
          "back": "#222930",
          "bump": "#222930",
          "lines": "#32383e",
-         "lens_ring": "#383e45"
+         "lens_ring": "#383e45",
+         "logo": "#575c62"
         },
         "screens": {
          "display": "iphone-14/midnight.webp"
@@ -1288,7 +1339,8 @@
          "back": "#faf6f2",
          "bump": "#faf6f2",
          "lines": "#e8e4e1",
-         "lens_ring": "#faf7f3"
+         "lens_ring": "#faf7f3",
+         "logo": "#cdcac6"
         },
         "screens": {
          "display": "iphone-14/starlight.webp"
@@ -1302,7 +1354,8 @@
          "back": "#fc0324",
          "bump": "#fc0324",
          "lines": "#e91834",
-         "lens_ring": "#fc1c3a"
+         "lens_ring": "#fc1c3a",
+         "logo": "#a60218"
         },
         "screens": {
          "display": "iphone-14/product-red.webp"
@@ -1316,7 +1369,8 @@
          "back": "#f9e479",
          "bump": "#f9e479",
          "lines": "#e7d57b",
-         "lens_ring": "#fae786"
+         "lens_ring": "#fae786",
+         "logo": "#ccbb63"
         },
         "screens": {
          "display": "iphone-14/yellow.webp"
@@ -1348,7 +1402,8 @@
          "back": "#a0b4c7",
          "bump": "#a0b4c7",
          "lines": "#9cadbd",
-         "lens_ring": "#aabccd"
+         "lens_ring": "#aabccd",
+         "logo": "#6a7783"
         },
         "screens": {
          "display": "iphone-14-plus/blue.webp"
@@ -1362,7 +1417,8 @@
          "back": "#e6ddeb",
          "bump": "#e6ddeb",
          "lines": "#d7cfdb",
-         "lens_ring": "#e8e0ed"
+         "lens_ring": "#e8e0ed",
+         "logo": "#bdb5c1"
         },
         "screens": {
          "display": "iphone-14-plus/purple.webp"
@@ -1376,7 +1432,8 @@
          "back": "#222930",
          "bump": "#222930",
          "lines": "#32383e",
-         "lens_ring": "#383e45"
+         "lens_ring": "#383e45",
+         "logo": "#575c62"
         },
         "screens": {
          "display": "iphone-14-plus/midnight.webp"
@@ -1390,7 +1447,8 @@
          "back": "#faf6f2",
          "bump": "#faf6f2",
          "lines": "#e8e4e1",
-         "lens_ring": "#faf7f3"
+         "lens_ring": "#faf7f3",
+         "logo": "#cdcac6"
         },
         "screens": {
          "display": "iphone-14-plus/starlight.webp"
@@ -1404,7 +1462,8 @@
          "back": "#fc0324",
          "bump": "#fc0324",
          "lines": "#e91834",
-         "lens_ring": "#fc1c3a"
+         "lens_ring": "#fc1c3a",
+         "logo": "#a60218"
         },
         "screens": {
          "display": "iphone-14-plus/product-red.webp"
@@ -1446,7 +1505,8 @@
          "back": "#f4e8ce",
          "bump": "#f4e8ce",
          "lines": "#e3d9c3",
-         "lens_ring": "#f5ead3"
+         "lens_ring": "#f5ead3",
+         "logo": "#c8bea9"
         },
         "screens": {
          "display": "iphone-14-pro/gold.webp"
@@ -1460,7 +1520,8 @@
          "back": "#f0f2f2",
          "bump": "#f0f2f2",
          "lines": "#dfe1e1",
-         "lens_ring": "#f2f3f3"
+         "lens_ring": "#f2f3f3",
+         "logo": "#c5c6c6"
         },
         "screens": {
          "display": "iphone-14-pro/silver.webp"
@@ -1474,7 +1535,8 @@
          "back": "#403e3d",
          "bump": "#403e3d",
          "lines": "#4c4a49",
-         "lens_ring": "#535150"
+         "lens_ring": "#535150",
+         "logo": "#2a2928"
         },
         "screens": {
          "display": "iphone-14-pro/space-black.webp"
@@ -1506,7 +1568,8 @@
          "back": "#594f63",
          "bump": "#594f63",
          "lines": "#615869",
-         "lens_ring": "#6a6173"
+         "lens_ring": "#6a6173",
+         "logo": "#3b3441"
         },
         "screens": {
          "display": "iphone-14-pro-max/deep-purple.webp"
@@ -1525,7 +1588,8 @@
          "back": "#f0f2f2",
          "bump": "#f0f2f2",
          "lines": "#dfe1e1",
-         "lens_ring": "#f2f3f3"
+         "lens_ring": "#f2f3f3",
+         "logo": "#c5c6c6"
         },
         "screens": {
          "display": "iphone-14-pro-max/silver.webp"
@@ -1539,7 +1603,8 @@
          "back": "#403e3d",
          "bump": "#403e3d",
          "lines": "#4c4a49",
-         "lens_ring": "#535150"
+         "lens_ring": "#535150",
+         "logo": "#2a2928"
         },
         "screens": {
          "display": "iphone-14-pro-max/space-black.webp"
@@ -1571,7 +1636,8 @@
          "home_ring": "#21272e",
          "back": "#232a31",
          "lines": "#33393f",
-         "lens_ring": "#393f46"
+         "lens_ring": "#393f46",
+         "logo": "#585d62"
         },
         "screens": {
          "display": "iphone-se-2022/midnight.webp"
@@ -1590,7 +1656,8 @@
          "home_ring": "#b20012",
          "back": "#bf0013",
          "lines": "#b61626",
-         "lens_ring": "#c51a2b"
+         "lens_ring": "#c51a2b",
+         "logo": "#7e000d"
         },
         "screens": {
          "display": "iphone-se-2022/product-red.webp"
@@ -1641,7 +1708,8 @@
          "back": "#276787",
          "bump": "#276787",
          "lines": "#376c87",
-         "lens_ring": "#3d7693"
+         "lens_ring": "#3d7693",
+         "logo": "#1a4459"
         },
         "screens": {
          "display": "iphone-13/blue.webp"
@@ -1655,7 +1723,8 @@
          "back": "#232a31",
          "bump": "#232a31",
          "lines": "#33393f",
-         "lens_ring": "#393f46"
+         "lens_ring": "#393f46",
+         "logo": "#585d62"
         },
         "screens": {
          "display": "iphone-13/midnight.webp"
@@ -1669,7 +1738,8 @@
          "back": "#faf6f2",
          "bump": "#faf6f2",
          "lines": "#e8e4e1",
-         "lens_ring": "#faf7f3"
+         "lens_ring": "#faf7f3",
+         "logo": "#cdcac6"
         },
         "screens": {
          "display": "iphone-13/starlight.webp"
@@ -1683,7 +1753,8 @@
          "back": "#bf0013",
          "bump": "#bf0013",
          "lines": "#b61626",
-         "lens_ring": "#c51a2b"
+         "lens_ring": "#c51a2b",
+         "logo": "#7e000d"
         },
         "screens": {
          "display": "iphone-13/product-red.webp"
@@ -1697,7 +1768,8 @@
          "back": "#394c38",
          "bump": "#394c38",
          "lines": "#465645",
-         "lens_ring": "#4d5e4c"
+         "lens_ring": "#4d5e4c",
+         "logo": "#263225"
         },
         "screens": {
          "display": "iphone-13/green.webp"
@@ -1729,7 +1801,8 @@
          "back": "#faddd7",
          "bump": "#faddd7",
          "lines": "#e8cfca",
-         "lens_ring": "#fae0db"
+         "lens_ring": "#fae0db",
+         "logo": "#cdb5b0"
         },
         "screens": {
          "display": "iphone-13-mini/pink.webp"
@@ -1748,7 +1821,8 @@
          "back": "#232a31",
          "bump": "#232a31",
          "lines": "#33393f",
-         "lens_ring": "#393f46"
+         "lens_ring": "#393f46",
+         "logo": "#585d62"
         },
         "screens": {
          "display": "iphone-13-mini/midnight.webp"
@@ -1762,7 +1836,8 @@
          "back": "#faf6f2",
          "bump": "#faf6f2",
          "lines": "#e8e4e1",
-         "lens_ring": "#faf7f3"
+         "lens_ring": "#faf7f3",
+         "logo": "#cdcac6"
         },
         "screens": {
          "display": "iphone-13-mini/starlight.webp"
@@ -1776,7 +1851,8 @@
          "back": "#bf0013",
          "bump": "#bf0013",
          "lines": "#b61626",
-         "lens_ring": "#c51a2b"
+         "lens_ring": "#c51a2b",
+         "logo": "#7e000d"
         },
         "screens": {
          "display": "iphone-13-mini/product-red.webp"
@@ -1790,7 +1866,8 @@
          "back": "#394c38",
          "bump": "#394c38",
          "lines": "#465645",
-         "lens_ring": "#4d5e4c"
+         "lens_ring": "#4d5e4c",
+         "logo": "#263225"
         },
         "screens": {
          "display": "iphone-13-mini/green.webp"
@@ -1827,7 +1904,8 @@
          "back": "#f1f2ed",
          "bump": "#f1f2ed",
          "lines": "#e0e1dd",
-         "lens_ring": "#f2f3ef"
+         "lens_ring": "#f2f3ef",
+         "logo": "#c6c6c2"
         },
         "screens": {
          "display": "iphone-13-pro/silver.webp"
@@ -1841,7 +1919,8 @@
          "back": "#fae7cf",
          "bump": "#fae7cf",
          "lines": "#e8d8c4",
-         "lens_ring": "#fae9d4"
+         "lens_ring": "#fae9d4",
+         "logo": "#cdbdaa"
         },
         "screens": {
          "display": "iphone-13-pro/gold.webp"
@@ -1855,7 +1934,8 @@
          "back": "#54524f",
          "bump": "#54524f",
          "lines": "#5c5b58",
-         "lens_ring": "#656361"
+         "lens_ring": "#656361",
+         "logo": "#373634"
         },
         "screens": {
          "display": "iphone-13-pro/graphite.webp"
@@ -1869,7 +1949,8 @@
          "back": "#576856",
          "bump": "#576856",
          "lines": "#5f6d5e",
-         "lens_ring": "#687767"
+         "lens_ring": "#687767",
+         "logo": "#394539"
         },
         "screens": {
          "display": "iphone-13-pro/alpine-green.webp"
@@ -1901,7 +1982,8 @@
          "back": "#a7c1d9",
          "bump": "#a7c1d9",
          "lines": "#a2b8cc",
-         "lens_ring": "#b0c7dd"
+         "lens_ring": "#b0c7dd",
+         "logo": "#6e7f8f"
         },
         "screens": {
          "display": "iphone-13-pro-max/sierra-blue.webp"
@@ -1915,7 +1997,8 @@
          "back": "#f1f2ed",
          "bump": "#f1f2ed",
          "lines": "#e0e1dd",
-         "lens_ring": "#f2f3ef"
+         "lens_ring": "#f2f3ef",
+         "logo": "#c6c6c2"
         },
         "screens": {
          "display": "iphone-13-pro-max/silver.webp"
@@ -1929,7 +2012,8 @@
          "back": "#fae7cf",
          "bump": "#fae7cf",
          "lines": "#e8d8c4",
-         "lens_ring": "#fae9d4"
+         "lens_ring": "#fae9d4",
+         "logo": "#cdbdaa"
         },
         "screens": {
          "display": "iphone-13-pro-max/gold.webp"
@@ -1943,7 +2027,8 @@
          "back": "#54524f",
          "bump": "#54524f",
          "lines": "#5c5b58",
-         "lens_ring": "#656361"
+         "lens_ring": "#656361",
+         "logo": "#373634"
         },
         "screens": {
          "display": "iphone-13-pro-max/graphite.webp"
@@ -1999,7 +2084,8 @@
          "back": "#d8efd5",
          "bump": "#d8efd5",
          "lines": "#cbdfc9",
-         "lens_ring": "#dcf1d9"
+         "lens_ring": "#dcf1d9",
+         "logo": "#b1c4af"
         },
         "screens": {
          "display": "iphone-12/green.webp"
@@ -2013,7 +2099,8 @@
          "back": "#d82e2e",
          "bump": "#d82e2e",
          "lines": "#cb3c3c",
-         "lens_ring": "#dc4343"
+         "lens_ring": "#dc4343",
+         "logo": "#8f1e1e"
         },
         "screens": {
          "display": "iphone-12/product-red.webp"
@@ -2027,7 +2114,8 @@
          "back": "#f5f5f7",
          "bump": "#f5f5f7",
          "lines": "#e4e4e5",
-         "lens_ring": "#f6f6f8"
+         "lens_ring": "#f6f6f8",
+         "logo": "#c9c9cb"
         },
         "screens": {
          "display": "iphone-12/white.webp"
@@ -2041,7 +2129,8 @@
          "back": "#25212b",
          "bump": "#25212b",
          "lines": "#35313a",
-         "lens_ring": "#3b3740"
+         "lens_ring": "#3b3740",
+         "logo": "#59565e"
         },
         "screens": {
          "display": "iphone-12/black.webp"
@@ -2055,7 +2144,8 @@
          "back": "#b7afe6",
          "bump": "#b7afe6",
          "lines": "#afa9d7",
-         "lens_ring": "#beb7e8"
+         "lens_ring": "#beb7e8",
+         "logo": "#797398"
         },
         "screens": {
          "display": "iphone-12/purple.webp"
@@ -2087,7 +2177,8 @@
          "back": "#023b63",
          "bump": "#023b63",
          "lines": "#174769",
-         "lens_ring": "#1b4f73"
+         "lens_ring": "#1b4f73",
+         "logo": "#3f6a88"
         },
         "screens": {
          "display": "iphone-12-mini/blue.webp"
@@ -2101,7 +2192,8 @@
          "back": "#d8efd5",
          "bump": "#d8efd5",
          "lines": "#cbdfc9",
-         "lens_ring": "#dcf1d9"
+         "lens_ring": "#dcf1d9",
+         "logo": "#b1c4af"
         },
         "screens": {
          "display": "iphone-12-mini/green.webp"
@@ -2115,7 +2207,8 @@
          "back": "#d82e2e",
          "bump": "#d82e2e",
          "lines": "#cb3c3c",
-         "lens_ring": "#dc4343"
+         "lens_ring": "#dc4343",
+         "logo": "#8f1e1e"
         },
         "screens": {
          "display": "iphone-12-mini/product-red.webp"
@@ -2129,7 +2222,8 @@
          "back": "#f5f5f7",
          "bump": "#f5f5f7",
          "lines": "#e4e4e5",
-         "lens_ring": "#f6f6f8"
+         "lens_ring": "#f6f6f8",
+         "logo": "#c9c9cb"
         },
         "screens": {
          "display": "iphone-12-mini/white.webp"
@@ -2143,7 +2237,8 @@
          "back": "#25212b",
          "bump": "#25212b",
          "lines": "#35313a",
-         "lens_ring": "#3b3740"
+         "lens_ring": "#3b3740",
+         "logo": "#59565e"
         },
         "screens": {
          "display": "iphone-12-mini/black.webp"
@@ -2185,7 +2280,8 @@
          "back": "#fcebd3",
          "bump": "#fcebd3",
          "lines": "#e9dbc7",
-         "lens_ring": "#fcedd7"
+         "lens_ring": "#fcedd7",
+         "logo": "#cfc1ad"
         },
         "screens": {
          "display": "iphone-12-pro/gold.webp"
@@ -2199,7 +2295,8 @@
          "back": "#52514d",
          "bump": "#52514d",
          "lines": "#5b5a56",
-         "lens_ring": "#63625f"
+         "lens_ring": "#63625f",
+         "logo": "#363533"
         },
         "screens": {
          "display": "iphone-12-pro/graphite.webp"
@@ -2213,7 +2310,8 @@
          "back": "#e3e4df",
          "bump": "#e3e4df",
          "lines": "#d4d5d1",
-         "lens_ring": "#e6e7e2"
+         "lens_ring": "#e6e7e2",
+         "logo": "#babbb7"
         },
         "screens": {
          "display": "iphone-12-pro/silver.webp"
@@ -2245,7 +2343,8 @@
          "back": "#2d4e5c",
          "bump": "#2d4e5c",
          "lines": "#3c5763",
-         "lens_ring": "#42606c"
+         "lens_ring": "#42606c",
+         "logo": "#1e333d"
         },
         "screens": {
          "display": "iphone-12-pro-max/pacific-blue.webp"
@@ -2264,7 +2363,8 @@
          "back": "#52514d",
          "bump": "#52514d",
          "lines": "#5b5a56",
-         "lens_ring": "#63625f"
+         "lens_ring": "#63625f",
+         "logo": "#363533"
         },
         "screens": {
          "display": "iphone-12-pro-max/graphite.webp"
@@ -2278,7 +2378,8 @@
          "back": "#e3e4df",
          "bump": "#e3e4df",
          "lines": "#d4d5d1",
-         "lens_ring": "#e6e7e2"
+         "lens_ring": "#e6e7e2",
+         "logo": "#babbb7"
         },
         "screens": {
          "display": "iphone-12-pro-max/silver.webp"
@@ -2310,7 +2411,8 @@
          "home_ring": "#232226",
          "back": "#262529",
          "lines": "#363538",
-         "lens_ring": "#3c3b3e"
+         "lens_ring": "#3c3b3e",
+         "logo": "#5a595c"
         },
         "screens": {
          "display": "iphone-se-2020/black.webp"
@@ -2324,7 +2426,8 @@
          "home_ring": "#e2e2e2",
          "back": "#f3f3f3",
          "lines": "#e2e2e2",
-         "lens_ring": "#f4f4f4"
+         "lens_ring": "#f4f4f4",
+         "logo": "#c7c7c7"
         },
         "screens": {
          "display": "iphone-se-2020/white.webp"
@@ -2375,7 +2478,8 @@
          "back": "#d1cdda",
          "bump": "#d1cdda",
          "lines": "#c5c2cd",
-         "lens_ring": "#d6d2de"
+         "lens_ring": "#d6d2de",
+         "logo": "#aba8b3"
         },
         "screens": {
          "display": "iphone-11/purple.webp"
@@ -2389,7 +2493,8 @@
          "back": "#ffe681",
          "bump": "#ffe681",
          "lines": "#ecd782",
-         "lens_ring": "#ffe88e"
+         "lens_ring": "#ffe88e",
+         "logo": "#d1bd6a"
         },
         "screens": {
          "display": "iphone-11/yellow.webp"
@@ -2408,7 +2513,8 @@
          "back": "#1f2020",
          "bump": "#1f2020",
          "lines": "#303131",
-         "lens_ring": "#353636"
+         "lens_ring": "#353636",
+         "logo": "#555656"
         },
         "screens": {
          "display": "iphone-11/black.webp"
@@ -2422,7 +2528,8 @@
          "back": "#f9f6ef",
          "bump": "#f9f6ef",
          "lines": "#e7e4df",
-         "lens_ring": "#faf7f1"
+         "lens_ring": "#faf7f1",
+         "logo": "#cccac4"
         },
         "screens": {
          "display": "iphone-11/white.webp"
@@ -2436,7 +2543,8 @@
          "back": "#ba0c2e",
          "bump": "#ba0c2e",
          "lines": "#b2203c",
-         "lens_ring": "#c12443"
+         "lens_ring": "#c12443",
+         "logo": "#7b081e"
         },
         "screens": {
          "display": "iphone-11/product-red.webp"
@@ -2473,7 +2581,8 @@
          "back": "#535150",
          "bump": "#535150",
          "lines": "#5b5a59",
-         "lens_ring": "#646262"
+         "lens_ring": "#646262",
+         "logo": "#373535"
         },
         "screens": {
          "display": "iphone-11-pro/space-gray.webp"
@@ -2487,7 +2596,8 @@
          "back": "#ebebe3",
          "bump": "#ebebe3",
          "lines": "#dbdbd4",
-         "lens_ring": "#edede6"
+         "lens_ring": "#edede6",
+         "logo": "#c1c1ba"
         },
         "screens": {
          "display": "iphone-11-pro/silver.webp"
@@ -2501,7 +2611,8 @@
          "back": "#fad7bd",
          "bump": "#fad7bd",
          "lines": "#e8cab5",
-         "lens_ring": "#fadbc4"
+         "lens_ring": "#fadbc4",
+         "logo": "#cdb09b"
         },
         "screens": {
          "display": "iphone-11-pro/gold.webp"
@@ -2533,7 +2644,8 @@
          "back": "#4e5851",
          "bump": "#4e5851",
          "lines": "#57605a",
-         "lens_ring": "#606962"
+         "lens_ring": "#606962",
+         "logo": "#333a35"
         },
         "screens": {
          "display": "iphone-11-pro-max/midnight-green.webp"
@@ -2547,7 +2659,8 @@
          "back": "#535150",
          "bump": "#535150",
          "lines": "#5b5a59",
-         "lens_ring": "#646262"
+         "lens_ring": "#646262",
+         "logo": "#373535"
         },
         "screens": {
          "display": "iphone-11-pro-max/space-gray.webp"
@@ -2561,7 +2674,8 @@
          "back": "#ebebe3",
          "bump": "#ebebe3",
          "lines": "#dbdbd4",
-         "lens_ring": "#edede6"
+         "lens_ring": "#edede6",
+         "logo": "#c1c1ba"
         },
         "screens": {
          "display": "iphone-11-pro-max/silver.webp"
@@ -2611,7 +2725,8 @@
          "frame": "#d4d4d2",
          "back": "#e4e4e2",
          "lines": "#d5d5d4",
-         "lens_ring": "#e7e7e5"
+         "lens_ring": "#e7e7e5",
+         "logo": "#5b5b5a"
         },
         "screens": {
          "display": "iphone-xs/silver.webp"
@@ -2624,7 +2739,8 @@
          "frame": "#232226",
          "back": "#262529",
          "lines": "#363538",
-         "lens_ring": "#3c3b3e"
+         "lens_ring": "#3c3b3e",
+         "logo": "#5a595c"
         },
         "screens": {
          "display": "iphone-xs/space-gray.webp"
@@ -2660,7 +2776,8 @@
          "frame": "#d4d4d2",
          "back": "#e4e4e2",
          "lines": "#d5d5d4",
-         "lens_ring": "#e7e7e5"
+         "lens_ring": "#e7e7e5",
+         "logo": "#5b5b5a"
         },
         "screens": {
          "display": "iphone-xs-max/silver.webp"
@@ -2678,7 +2795,8 @@
          "frame": "#e8cdb4",
          "back": "#fadcc2",
          "lines": "#e8cfb9",
-         "lens_ring": "#fae0c8"
+         "lens_ring": "#fae0c8",
+         "logo": "#64584e"
         },
         "screens": {
          "display": "iphone-xs-max/gold.webp"
@@ -2709,7 +2827,8 @@
          "frame": "#43a2d6",
          "back": "#48aee6",
          "lines": "#52a8d7",
-         "lens_ring": "#5ab6e8"
+         "lens_ring": "#5ab6e8",
+         "logo": "#1d465c"
         },
         "screens": {
          "display": "iphone-xr/blue.webp"
@@ -2722,7 +2841,8 @@
          "frame": "#e2e2e2",
          "back": "#f3f3f3",
          "lines": "#e2e2e2",
-         "lens_ring": "#f4f4f4"
+         "lens_ring": "#f4f4f4",
+         "logo": "#616161"
         },
         "screens": {
          "display": "iphone-xr/white.webp"
@@ -2735,7 +2855,8 @@
          "frame": "#2b2d30",
          "back": "#2e3034",
          "lines": "#3c3e41",
-         "lens_ring": "#434548"
+         "lens_ring": "#434548",
+         "logo": "#606265"
         },
         "screens": {
          "display": "iphone-xr/black.webp"
@@ -2748,7 +2869,8 @@
          "frame": "#e8c140",
          "back": "#f9d045",
          "lines": "#e7c450",
-         "lens_ring": "#fad558"
+         "lens_ring": "#fad558",
+         "logo": "#64531c"
         },
         "screens": {
          "display": "iphone-xr/yellow.webp"
@@ -2766,7 +2888,8 @@
          "frame": "#a71222",
          "back": "#b41325",
          "lines": "#ad2635",
-         "lens_ring": "#bc2b3b"
+         "lens_ring": "#bc2b3b",
+         "logo": "#48080f"
         },
         "screens": {
          "display": "iphone-xr/product-red.webp"
@@ -2816,7 +2939,8 @@
          "frame": "#232226",
          "back": "#262529",
          "lines": "#363538",
-         "lens_ring": "#3c3b3e"
+         "lens_ring": "#3c3b3e",
+         "logo": "#5a595c"
         },
         "screens": {
          "display": "iphone-x/space-gray.webp"
@@ -2850,7 +2974,8 @@
          "lines": "#d4d4d5",
          "lens_ring": "#e5e6e7",
          "face": "#f1f0ec",
-         "mesh_front": "#4b4b4e"
+         "mesh_front": "#4b4b4e",
+         "logo": "#5a5b5b"
         },
         "screens": {
          "display": "iphone-8/silver.webp"
@@ -2866,7 +2991,8 @@
          "lines": "#373738",
          "lens_ring": "#3d3d3e",
          "face": "#050506",
-         "mesh_front": "#2a2a2d"
+         "mesh_front": "#2a2a2d",
+         "logo": "#5b5b5c"
         },
         "screens": {
          "display": "iphone-8/space-gray.webp"
@@ -2887,7 +3013,8 @@
          "lines": "#ad2635",
          "lens_ring": "#bc2b3b",
          "face": "#050506",
-         "mesh_front": "#2a2a2d"
+         "mesh_front": "#2a2a2d",
+         "logo": "#48080f"
         },
         "screens": {
          "display": "iphone-8/product-red.webp"
@@ -2921,7 +3048,8 @@
          "lines": "#d4d4d5",
          "lens_ring": "#e5e6e7",
          "face": "#f1f0ec",
-         "mesh_front": "#4b4b4e"
+         "mesh_front": "#4b4b4e",
+         "logo": "#5a5b5b"
         },
         "screens": {
          "display": "iphone-8-plus/silver.webp"
@@ -2937,7 +3065,8 @@
          "lines": "#373738",
          "lens_ring": "#3d3d3e",
          "face": "#050506",
-         "mesh_front": "#2a2a2d"
+         "mesh_front": "#2a2a2d",
+         "logo": "#5b5b5c"
         },
         "screens": {
          "display": "iphone-8-plus/space-gray.webp"
@@ -2958,7 +3087,8 @@
          "lines": "#ad2635",
          "lens_ring": "#bc2b3b",
          "face": "#050506",
-         "mesh_front": "#2a2a2d"
+         "mesh_front": "#2a2a2d",
+         "logo": "#48080f"
         },
         "screens": {
          "display": "iphone-8-plus/product-red.webp"
@@ -3005,7 +3135,8 @@
          "lines": "#d4d4d5",
          "lens_ring": "#e5e6e7",
          "face": "#f1f0ec",
-         "mesh_front": "#4b4b4e"
+         "mesh_front": "#4b4b4e",
+         "logo": "#545455"
         },
         "screens": {
          "display": "iphone-7/silver.webp"
@@ -3020,7 +3151,8 @@
          "lines": "#3c3e41",
          "lens_ring": "#434548",
          "face": "#050506",
-         "mesh_front": "#2a2a2d"
+         "mesh_front": "#2a2a2d",
+         "logo": "#5e5f62"
         },
         "screens": {
          "display": "iphone-7/black.webp"
@@ -3035,7 +3167,8 @@
          "lines": "#d4c1ad",
          "lens_ring": "#e6d1bc",
          "face": "#f1f0ec",
-         "mesh_front": "#4b4b4e"
+         "mesh_front": "#4b4b4e",
+         "logo": "#544c43"
         },
         "screens": {
          "display": "iphone-7/gold.webp"
@@ -3050,7 +3183,8 @@
          "lines": "#dcbcb8",
          "lens_ring": "#eeccc7",
          "face": "#f1f0ec",
-         "mesh_front": "#4b4b4e"
+         "mesh_front": "#4b4b4e",
+         "logo": "#584a48"
         },
         "screens": {
          "display": "iphone-7/rose-gold.webp"
@@ -3070,7 +3204,8 @@
          "lines": "#a92f3c",
          "lens_ring": "#b73442",
          "face": "#f1f0ec",
-         "mesh_front": "#4b4b4e"
+         "mesh_front": "#4b4b4e",
+         "logo": "#410b11"
         },
         "screens": {
          "display": "iphone-7/product-red.webp"
@@ -3103,7 +3238,8 @@
          "lines": "#d4d4d5",
          "lens_ring": "#e5e6e7",
          "face": "#f1f0ec",
-         "mesh_front": "#4b4b4e"
+         "mesh_front": "#4b4b4e",
+         "logo": "#545455"
         },
         "screens": {
          "display": "iphone-7-plus/silver.webp"
@@ -3118,7 +3254,8 @@
          "lines": "#3c3e41",
          "lens_ring": "#434548",
          "face": "#050506",
-         "mesh_front": "#2a2a2d"
+         "mesh_front": "#2a2a2d",
+         "logo": "#5e5f62"
         },
         "screens": {
          "display": "iphone-7-plus/black.webp"
@@ -3138,7 +3275,8 @@
          "lines": "#dcbcb8",
          "lens_ring": "#eeccc7",
          "face": "#f1f0ec",
-         "mesh_front": "#4b4b4e"
+         "mesh_front": "#4b4b4e",
+         "logo": "#584a48"
         },
         "screens": {
          "display": "iphone-7-plus/rose-gold.webp"
@@ -3153,7 +3291,8 @@
          "lines": "#1e1e1e",
          "lens_ring": "#222222",
          "face": "#050506",
-         "mesh_front": "#2a2a2d"
+         "mesh_front": "#2a2a2d",
+         "logo": "#444444"
         },
         "screens": {
          "display": "iphone-7-plus/jet-black.webp"
@@ -3168,7 +3307,8 @@
          "lines": "#a92f3c",
          "lens_ring": "#b73442",
          "face": "#f1f0ec",
-         "mesh_front": "#4b4b4e"
+         "mesh_front": "#4b4b4e",
+         "logo": "#410b11"
         },
         "screens": {
          "display": "iphone-7-plus/product-red.webp"
@@ -3201,7 +3341,8 @@
          "lines": "#d4d4d5",
          "lens_ring": "#e5e6e7",
          "face": "#f1f0ec",
-         "mesh_front": "#4b4b4e"
+         "mesh_front": "#4b4b4e",
+         "logo": "#545455"
         },
         "screens": {
          "display": "iphone-se-2016/silver.webp"
@@ -3216,7 +3357,8 @@
          "lines": "#aaabaf",
          "lens_ring": "#b9babe",
          "face": "#050506",
-         "mesh_front": "#2a2a2d"
+         "mesh_front": "#2a2a2d",
+         "logo": "#424244"
         },
         "screens": {
          "display": "iphone-se-2016/space-gray.webp"
@@ -3236,7 +3378,8 @@
          "lines": "#dcbcb8",
          "lens_ring": "#eeccc7",
          "face": "#f1f0ec",
-         "mesh_front": "#4b4b4e"
+         "mesh_front": "#4b4b4e",
+         "logo": "#584a48"
         },
         "screens": {
          "display": "iphone-se-2016/rose-gold.webp"
@@ -3283,7 +3426,8 @@
          "lines": "#d4d4d5",
          "lens_ring": "#e5e6e7",
          "face": "#f1f0ec",
-         "mesh_front": "#4b4b4e"
+         "mesh_front": "#4b4b4e",
+         "logo": "#545455"
         },
         "screens": {
          "display": "iphone-6s/silver.webp"
@@ -3298,7 +3442,8 @@
          "lines": "#aaabaf",
          "lens_ring": "#b9babe",
          "face": "#050506",
-         "mesh_front": "#2a2a2d"
+         "mesh_front": "#2a2a2d",
+         "logo": "#424244"
         },
         "screens": {
          "display": "iphone-6s/space-gray.webp"
@@ -3318,7 +3463,8 @@
          "lines": "#dcbcb8",
          "lens_ring": "#eeccc7",
          "face": "#f1f0ec",
-         "mesh_front": "#4b4b4e"
+         "mesh_front": "#4b4b4e",
+         "logo": "#584a48"
         },
         "screens": {
          "display": "iphone-6s/rose-gold.webp"
@@ -3356,7 +3502,8 @@
          "lines": "#aaabaf",
          "lens_ring": "#b9babe",
          "face": "#050506",
-         "mesh_front": "#2a2a2d"
+         "mesh_front": "#2a2a2d",
+         "logo": "#424244"
         },
         "screens": {
          "display": "iphone-6s-plus/space-gray.webp"
@@ -3371,7 +3518,8 @@
          "lines": "#d4c1ad",
          "lens_ring": "#e6d1bc",
          "face": "#f1f0ec",
-         "mesh_front": "#4b4b4e"
+         "mesh_front": "#4b4b4e",
+         "logo": "#544c43"
         },
         "screens": {
          "display": "iphone-6s-plus/gold.webp"
@@ -3386,7 +3534,8 @@
          "lines": "#dcbcb8",
          "lens_ring": "#eeccc7",
          "face": "#f1f0ec",
-         "mesh_front": "#4b4b4e"
+         "mesh_front": "#4b4b4e",
+         "logo": "#584a48"
         },
         "screens": {
          "display": "iphone-6s-plus/rose-gold.webp"
@@ -3433,7 +3582,8 @@
          "lines": "#d4d4d5",
          "lens_ring": "#e5e6e7",
          "face": "#f1f0ec",
-         "mesh_front": "#4b4b4e"
+         "mesh_front": "#4b4b4e",
+         "logo": "#545455"
         },
         "screens": {
          "display": "iphone-6/silver.webp"
@@ -3448,7 +3598,8 @@
          "lines": "#aaabaf",
          "lens_ring": "#b9babe",
          "face": "#050506",
-         "mesh_front": "#2a2a2d"
+         "mesh_front": "#2a2a2d",
+         "logo": "#424244"
         },
         "screens": {
          "display": "iphone-6/space-gray.webp"
@@ -3486,7 +3637,8 @@
          "lines": "#d4d4d5",
          "lens_ring": "#e5e6e7",
          "face": "#f1f0ec",
-         "mesh_front": "#4b4b4e"
+         "mesh_front": "#4b4b4e",
+         "logo": "#545455"
         },
         "screens": {
          "display": "iphone-6-plus/silver.webp"
@@ -3506,7 +3658,8 @@
          "lines": "#d4c1ad",
          "lens_ring": "#e6d1bc",
          "face": "#f1f0ec",
-         "mesh_front": "#4b4b4e"
+         "mesh_front": "#4b4b4e",
+         "logo": "#544c43"
         },
         "screens": {
          "display": "iphone-6-plus/gold.webp"
@@ -3553,7 +3706,8 @@
          "lines": "#d4d4d5",
          "lens_ring": "#e5e6e7",
          "face": "#f1f0ec",
-         "mesh_front": "#4b4b4e"
+         "mesh_front": "#4b4b4e",
+         "logo": "#545455"
         },
         "screens": {
          "display": "iphone-5s/silver.webp"
@@ -3568,7 +3722,8 @@
          "lines": "#aaabaf",
          "lens_ring": "#b9babe",
          "face": "#050506",
-         "mesh_front": "#2a2a2d"
+         "mesh_front": "#2a2a2d",
+         "logo": "#424244"
         },
         "screens": {
          "display": "iphone-5s/space-gray.webp"
@@ -3602,7 +3757,8 @@
         "hex": "#f4f4f2",
         "parts": {
          "frame": "#e3e3e1",
-         "lens_ring": "#f5f5f3"
+         "lens_ring": "#f5f5f3",
+         "logo": "#5b5b5a"
         },
         "screens": {
          "display": "iphone-5c/white.webp"
@@ -3613,7 +3769,8 @@
         "hex": "#fe6c6c",
         "parts": {
          "frame": "#ec6464",
-         "lens_ring": "#fe7b7b"
+         "lens_ring": "#fe7b7b",
+         "logo": "#5e2828"
         },
         "screens": {
          "display": "iphone-5c/pink.webp"
@@ -3624,7 +3781,8 @@
         "hex": "#f1ef29",
         "parts": {
          "frame": "#e0de26",
-         "lens_ring": "#f2f13e"
+         "lens_ring": "#f2f13e",
+         "logo": "#5a590f"
         },
         "screens": {
          "display": "iphone-5c/yellow.webp"
@@ -3640,7 +3798,8 @@
         "hex": "#9ad439",
         "parts": {
          "frame": "#8fc535",
-         "lens_ring": "#a4d84d"
+         "lens_ring": "#a4d84d",
+         "logo": "#394f15"
         },
         "screens": {
          "display": "iphone-5c/green.webp"
@@ -3692,7 +3851,8 @@
          "lens_ring": "#e5e6e7",
          "face": "#f1f0ec",
          "mesh_front": "#4b4b4e",
-         "strip": "#f1f0ec"
+         "strip": "#f1f0ec",
+         "logo": "#545455"
         },
         "screens": {
          "display": "iphone-5/white-silver.webp"
@@ -3735,7 +3895,8 @@
         "hex": "#141416",
         "parts": {
          "back": "#141416",
-         "face": "#141416"
+         "face": "#141416",
+         "logo": "#a4a6aa"
         },
         "screens": {
          "display": "iphone-4s/black.webp"
@@ -3788,7 +3949,8 @@
         "hex": "#f4f4f2",
         "parts": {
          "back": "#f4f4f2",
-         "face": "#f4f4f2"
+         "face": "#f4f4f2",
+         "logo": "#a4a6aa"
         },
         "screens": {
          "display": "iphone-4/white.webp"
@@ -3835,7 +3997,8 @@
         "name": "White",
         "hex": "#f4f4f2",
         "parts": {
-         "back": "#f4f4f2"
+         "back": "#f4f4f2",
+         "logo": "#a4a6aa"
         }
        }
       ],
@@ -3874,7 +4037,8 @@
         "name": "Black",
         "hex": "#141416",
         "parts": {
-         "back": "#141416"
+         "back": "#141416",
+         "logo": "#a4a6aa"
         }
        },
        {
@@ -6804,7 +6968,8 @@
         "parts": {
          "base_shell": "#e3e4e5",
          "lid_shell": "#e3e4e5",
-         "trackpad": "#e3e4e5"
+         "trackpad": "#e3e4e5",
+         "logo": "#f4f6fa"
         }
        },
        {
@@ -6869,7 +7034,8 @@
         "parts": {
          "base_shell": "#2e2c2e",
          "lid_shell": "#2e2c2e",
-         "trackpad": "#2e2c2e"
+         "trackpad": "#2e2c2e",
+         "logo": "#605f60"
         }
        },
        {
@@ -6899,7 +7065,8 @@
         "parts": {
          "base_shell": "#2e2c2e",
          "lid_shell": "#2e2c2e",
-         "trackpad": "#2e2c2e"
+         "trackpad": "#2e2c2e",
+         "logo": "#605f60"
         }
        },
        {
@@ -6934,7 +7101,8 @@
         "parts": {
          "base_shell": "#e3e4e5",
          "lid_shell": "#e3e4e5",
-         "trackpad": "#e3e4e5"
+         "trackpad": "#e3e4e5",
+         "logo": "#5b5b5c"
         }
        },
        {
@@ -6943,7 +7111,8 @@
         "parts": {
          "base_shell": "#f0e4d3",
          "lid_shell": "#f0e4d3",
-         "trackpad": "#f0e4d3"
+         "trackpad": "#f0e4d3",
+         "logo": "#605b54"
         }
        },
        {
@@ -6952,7 +7121,8 @@
         "parts": {
          "base_shell": "#2e3642",
          "lid_shell": "#2e3642",
-         "trackpad": "#2e3642"
+         "trackpad": "#2e3642",
+         "logo": "#12161a"
         }
        }
       ]
@@ -6977,7 +7147,8 @@
         "parts": {
          "base_shell": "#e3e4e5",
          "lid_shell": "#e3e4e5",
-         "trackpad": "#e3e4e5"
+         "trackpad": "#e3e4e5",
+         "logo": "#5b5b5c"
         }
        },
        {
@@ -6986,7 +7157,8 @@
         "parts": {
          "base_shell": "#e8d0d0",
          "lid_shell": "#e8d0d0",
-         "trackpad": "#e8d0d0"
+         "trackpad": "#e8d0d0",
+         "logo": "#5d5353"
         }
        },
        {
@@ -7000,7 +7172,8 @@
         "parts": {
          "base_shell": "#596680",
          "lid_shell": "#596680",
-         "trackpad": "#596680"
+         "trackpad": "#596680",
+         "logo": "#242933"
         }
        }
       ]
@@ -7029,7 +7202,8 @@
         "parts": {
          "base_shell": "#2e2c2e",
          "lid_shell": "#2e2c2e",
-         "trackpad": "#2e2c2e"
+         "trackpad": "#2e2c2e",
+         "logo": "#605f60"
         }
        },
        {
@@ -7063,7 +7237,8 @@
         "parts": {
          "base_shell": "#e3e4e5",
          "lid_shell": "#e3e4e5",
-         "trackpad": "#e3e4e5"
+         "trackpad": "#e3e4e5",
+         "logo": "#5b5b5c"
         }
        },
        {
@@ -7072,7 +7247,8 @@
         "parts": {
          "base_shell": "#f0e4d3",
          "lid_shell": "#f0e4d3",
-         "trackpad": "#f0e4d3"
+         "trackpad": "#f0e4d3",
+         "logo": "#605b54"
         }
        },
        {
@@ -7081,7 +7257,8 @@
         "parts": {
          "base_shell": "#2e3642",
          "lid_shell": "#2e3642",
-         "trackpad": "#2e3642"
+         "trackpad": "#2e3642",
+         "logo": "#12161a"
         }
        }
       ]
@@ -7110,7 +7287,8 @@
         "parts": {
          "base_shell": "#2e2c2e",
          "lid_shell": "#2e2c2e",
-         "trackpad": "#2e2c2e"
+         "trackpad": "#2e2c2e",
+         "logo": "#605f60"
         }
        },
        {
@@ -7144,7 +7322,8 @@
         "parts": {
          "base_shell": "#f0e4d3",
          "lid_shell": "#f0e4d3",
-         "trackpad": "#f0e4d3"
+         "trackpad": "#f0e4d3",
+         "logo": "#605b54"
         }
        },
        {
@@ -7153,7 +7332,8 @@
         "parts": {
          "base_shell": "#7d7e80",
          "lid_shell": "#7d7e80",
-         "trackpad": "#7d7e80"
+         "trackpad": "#7d7e80",
+         "logo": "#323233"
         }
        },
        {
@@ -7162,7 +7342,8 @@
         "parts": {
          "base_shell": "#e3e4e5",
          "lid_shell": "#e3e4e5",
-         "trackpad": "#e3e4e5"
+         "trackpad": "#e3e4e5",
+         "logo": "#5b5b5c"
         }
        }
       ]
@@ -7191,7 +7372,8 @@
         "parts": {
          "base_shell": "#2e3642",
          "lid_shell": "#2e3642",
-         "trackpad": "#2e3642"
+         "trackpad": "#2e3642",
+         "logo": "#12161a"
         }
        },
        {
@@ -7200,7 +7382,8 @@
         "parts": {
          "base_shell": "#f0e4d3",
          "lid_shell": "#f0e4d3",
-         "trackpad": "#f0e4d3"
+         "trackpad": "#f0e4d3",
+         "logo": "#605b54"
         }
        },
        {
@@ -7209,7 +7392,8 @@
         "parts": {
          "base_shell": "#7d7e80",
          "lid_shell": "#7d7e80",
-         "trackpad": "#7d7e80"
+         "trackpad": "#7d7e80",
+         "logo": "#323233"
         }
        },
        {
@@ -7238,7 +7422,8 @@
         "parts": {
          "base_shell": "#2e2c2e",
          "lid_shell": "#2e2c2e",
-         "trackpad": "#2e2c2e"
+         "trackpad": "#2e2c2e",
+         "logo": "#605f60"
         }
        },
        {
@@ -7252,7 +7437,8 @@
         "parts": {
          "base_shell": "#7d7e80",
          "lid_shell": "#7d7e80",
-         "trackpad": "#7d7e80"
+         "trackpad": "#7d7e80",
+         "logo": "#323233"
         }
        }
       ]
@@ -7281,7 +7467,8 @@
         "parts": {
          "base_shell": "#7d7e80",
          "lid_shell": "#7d7e80",
-         "trackpad": "#7d7e80"
+         "trackpad": "#7d7e80",
+         "logo": "#323233"
         }
        }
       ]
@@ -7311,7 +7498,8 @@
         "parts": {
          "base_shell": "#2e3642",
          "lid_shell": "#2e3642",
-         "trackpad": "#2e3642"
+         "trackpad": "#2e3642",
+         "logo": "#12161a"
         }
        },
        {
@@ -7320,7 +7508,8 @@
         "parts": {
          "base_shell": "#f0e4d3",
          "lid_shell": "#f0e4d3",
-         "trackpad": "#f0e4d3"
+         "trackpad": "#f0e4d3",
+         "logo": "#605b54"
         }
        },
        {
@@ -7329,7 +7518,8 @@
         "parts": {
          "base_shell": "#7d7e80",
          "lid_shell": "#7d7e80",
-         "trackpad": "#7d7e80"
+         "trackpad": "#7d7e80",
+         "logo": "#323233"
         }
        },
        {
@@ -7358,7 +7548,8 @@
         "parts": {
          "base_shell": "#e3e4e5",
          "lid_shell": "#e3e4e5",
-         "trackpad": "#e3e4e5"
+         "trackpad": "#e3e4e5",
+         "logo": "#5b5b5c"
         }
        },
        {
@@ -7398,7 +7589,8 @@
         "parts": {
          "base_shell": "#7d7e80",
          "lid_shell": "#7d7e80",
-         "trackpad": "#7d7e80"
+         "trackpad": "#7d7e80",
+         "logo": "#323233"
         }
        }
       ]
@@ -7428,7 +7620,8 @@
         "parts": {
          "base_shell": "#7d7e80",
          "lid_shell": "#7d7e80",
-         "trackpad": "#7d7e80"
+         "trackpad": "#7d7e80",
+         "logo": "#323233"
         }
        }
       ]
@@ -7457,7 +7650,8 @@
         "parts": {
          "base_shell": "#7d7e80",
          "lid_shell": "#7d7e80",
-         "trackpad": "#7d7e80"
+         "trackpad": "#7d7e80",
+         "logo": "#323233"
         }
        },
        {
@@ -7466,7 +7660,8 @@
         "parts": {
          "base_shell": "#e3e4e5",
          "lid_shell": "#e3e4e5",
-         "trackpad": "#e3e4e5"
+         "trackpad": "#e3e4e5",
+         "logo": "#5b5b5c"
         }
        },
        {
@@ -7495,7 +7690,8 @@
         "parts": {
          "base_shell": "#e3e4e5",
          "lid_shell": "#e3e4e5",
-         "trackpad": "#e3e4e5"
+         "trackpad": "#e3e4e5",
+         "logo": "#5b5b5c"
         }
        },
        {
@@ -7524,7 +7720,8 @@
         "parts": {
          "base_shell": "#e3e4e5",
          "lid_shell": "#e3e4e5",
-         "trackpad": "#e3e4e5"
+         "trackpad": "#e3e4e5",
+         "logo": "#5b5b5c"
         }
        },
        {
@@ -7553,7 +7750,8 @@
         "parts": {
          "base_shell": "#7d7e80",
          "lid_shell": "#7d7e80",
-         "trackpad": "#7d7e80"
+         "trackpad": "#7d7e80",
+         "logo": "#323233"
         }
        },
        {
@@ -7562,7 +7760,8 @@
         "parts": {
          "base_shell": "#e3e4e5",
          "lid_shell": "#e3e4e5",
-         "trackpad": "#e3e4e5"
+         "trackpad": "#e3e4e5",
+         "logo": "#5b5b5c"
         }
        },
        {
@@ -7596,7 +7795,8 @@
         "parts": {
          "base_shell": "#e3e4e5",
          "lid_shell": "#e3e4e5",
-         "trackpad": "#e3e4e5"
+         "trackpad": "#e3e4e5",
+         "logo": "#5b5b5c"
         }
        },
        {
@@ -7625,7 +7825,8 @@
         "parts": {
          "base_shell": "#7d7e80",
          "lid_shell": "#7d7e80",
-         "trackpad": "#7d7e80"
+         "trackpad": "#7d7e80",
+         "logo": "#323233"
         }
        },
        {
@@ -7634,7 +7835,8 @@
         "parts": {
          "base_shell": "#e3e4e5",
          "lid_shell": "#e3e4e5",
-         "trackpad": "#e3e4e5"
+         "trackpad": "#e3e4e5",
+         "logo": "#5b5b5c"
         }
        },
        {
@@ -7663,7 +7865,8 @@
         "parts": {
          "base_shell": "#e3e4e5",
          "lid_shell": "#e3e4e5",
-         "trackpad": "#e3e4e5"
+         "trackpad": "#e3e4e5",
+         "logo": "#5b5b5c"
         }
        },
        {
@@ -7692,7 +7895,8 @@
         "parts": {
          "base_shell": "#e3e4e5",
          "lid_shell": "#e3e4e5",
-         "trackpad": "#e3e4e5"
+         "trackpad": "#e3e4e5",
+         "logo": "#5b5b5c"
         }
        },
        {
@@ -7727,7 +7931,8 @@
         "parts": {
          "base_shell": "#7d7e80",
          "lid_shell": "#7d7e80",
-         "trackpad": "#7d7e80"
+         "trackpad": "#7d7e80",
+         "logo": "#323233"
         }
        },
        {
@@ -7736,7 +7941,8 @@
         "parts": {
          "base_shell": "#e3e4e5",
          "lid_shell": "#e3e4e5",
-         "trackpad": "#e3e4e5"
+         "trackpad": "#e3e4e5",
+         "logo": "#5b5b5c"
         }
        },
        {
@@ -7765,7 +7971,8 @@
         "parts": {
          "base_shell": "#e3e4e5",
          "lid_shell": "#e3e4e5",
-         "trackpad": "#e3e4e5"
+         "trackpad": "#e3e4e5",
+         "logo": "#5b5b5c"
         }
        },
        {
@@ -7794,7 +8001,8 @@
         "parts": {
          "base_shell": "#e3e4e5",
          "lid_shell": "#e3e4e5",
-         "trackpad": "#e3e4e5"
+         "trackpad": "#e3e4e5",
+         "logo": "#5b5b5c"
         }
        },
        {
@@ -7828,7 +8036,8 @@
         "parts": {
          "base_shell": "#e3e4e5",
          "lid_shell": "#e3e4e5",
-         "trackpad": "#e3e4e5"
+         "trackpad": "#e3e4e5",
+         "logo": "#5b5b5c"
         }
        },
        {
@@ -7857,7 +8066,8 @@
         "parts": {
          "base_shell": "#e3e4e5",
          "lid_shell": "#e3e4e5",
-         "trackpad": "#e3e4e5"
+         "trackpad": "#e3e4e5",
+         "logo": "#5b5b5c"
         }
        },
        {
@@ -7891,7 +8101,8 @@
         "parts": {
          "base_shell": "#7d7e80",
          "lid_shell": "#7d7e80",
-         "trackpad": "#7d7e80"
+         "trackpad": "#7d7e80",
+         "logo": "#323233"
         }
        }
       ]
@@ -7915,7 +8126,8 @@
         "parts": {
          "base_shell": "#e3e4e5",
          "lid_shell": "#e3e4e5",
-         "trackpad": "#e3e4e5"
+         "trackpad": "#e3e4e5",
+         "logo": "#5b5b5c"
         }
        },
        {
@@ -7924,7 +8136,8 @@
         "parts": {
          "base_shell": "#7d7e82",
          "lid_shell": "#7d7e82",
-         "trackpad": "#7d7e82"
+         "trackpad": "#7d7e82",
+         "logo": "#323234"
         }
        },
        {
@@ -7938,7 +8151,8 @@
         "parts": {
          "base_shell": "#c9a29b",
          "lid_shell": "#c9a29b",
-         "trackpad": "#c9a29b"
+         "trackpad": "#c9a29b",
+         "logo": "#50413e"
         }
        }
       ]
@@ -7982,7 +8196,8 @@
         "parts": {
          "base_shell": "#e3e4e5",
          "lid_shell": "#e3e4e5",
-         "trackpad": "#e3e4e5"
+         "trackpad": "#e3e4e5",
+         "logo": "#5b5b5c"
         }
        },
        {
@@ -8012,7 +8227,8 @@
         "parts": {
          "base_shell": "#e3e4e5",
          "lid_shell": "#e3e4e5",
-         "trackpad": "#e3e4e5"
+         "trackpad": "#e3e4e5",
+         "logo": "#5b5b5c"
         }
        },
        {
@@ -8047,7 +8263,8 @@
         "parts": {
          "base_shell": "#7d7e80",
          "lid_shell": "#7d7e80",
-         "trackpad": "#7d7e80"
+         "trackpad": "#7d7e80",
+         "logo": "#323233"
         }
        }
       ]
@@ -8071,7 +8288,8 @@
         "parts": {
          "base_shell": "#e3e4e5",
          "lid_shell": "#e3e4e5",
-         "trackpad": "#e3e4e5"
+         "trackpad": "#e3e4e5",
+         "logo": "#5b5b5c"
         }
        },
        {
@@ -8080,7 +8298,8 @@
         "parts": {
          "base_shell": "#7d7e82",
          "lid_shell": "#7d7e82",
-         "trackpad": "#7d7e82"
+         "trackpad": "#7d7e82",
+         "logo": "#323234"
         }
        },
        {
@@ -8094,7 +8313,8 @@
         "parts": {
          "base_shell": "#c9a29b",
          "lid_shell": "#c9a29b",
-         "trackpad": "#c9a29b"
+         "trackpad": "#c9a29b",
+         "logo": "#50413e"
         }
        }
       ]
@@ -8124,7 +8344,8 @@
         "parts": {
          "base_shell": "#e3e4e5",
          "lid_shell": "#e3e4e5",
-         "trackpad": "#e3e4e5"
+         "trackpad": "#e3e4e5",
+         "logo": "#5b5b5c"
         }
        },
        {
@@ -8133,7 +8354,8 @@
         "parts": {
          "base_shell": "#7d7e82",
          "lid_shell": "#7d7e82",
-         "trackpad": "#7d7e82"
+         "trackpad": "#7d7e82",
+         "logo": "#323234"
         }
        },
        {
@@ -10217,7 +10439,8 @@
          "shell": "#7a7c80",
          "face": "#050506",
          "home": "#0d0d0f",
-         "home_sign": "#55555a"
+         "home_sign": "#55555a",
+         "logo": "#434446"
         }
        },
        {
@@ -10227,7 +10450,8 @@
          "shell": "#e2e3e4",
          "face": "#f4f4f2",
          "home": "#e9e9e7",
-         "home_sign": "#b9b9ba"
+         "home_sign": "#b9b9ba",
+         "logo": "#7c7d7d"
         }
        },
        {
@@ -10237,7 +10461,8 @@
          "shell": "#e9d4b9",
          "face": "#f4f4f2",
          "home": "#e9e9e7",
-         "home_sign": "#b9b9ba"
+         "home_sign": "#b9b9ba",
+         "logo": "#807566"
         }
        },
        {
@@ -10252,7 +10477,8 @@
          "shell": "#197ccc",
          "face": "#f4f4f2",
          "home": "#e9e9e7",
-         "home_sign": "#b9b9ba"
+         "home_sign": "#b9b9ba",
+         "logo": "#0e4470"
         }
        },
        {
@@ -10262,7 +10488,8 @@
          "shell": "#dd0000",
          "face": "#f4f4f2",
          "home": "#e9e9e7",
-         "home_sign": "#b9b9ba"
+         "home_sign": "#b9b9ba",
+         "logo": "#eb6666"
         }
        }
       ]
@@ -10290,7 +10517,8 @@
          "shell": "#7a7c80",
          "face": "#050506",
          "home": "#0d0d0f",
-         "home_sign": "#55555a"
+         "home_sign": "#55555a",
+         "logo": "#434446"
         }
        },
        {
@@ -10300,7 +10528,8 @@
          "shell": "#e2e3e4",
          "face": "#f4f4f2",
          "home": "#e9e9e7",
-         "home_sign": "#b9b9ba"
+         "home_sign": "#b9b9ba",
+         "logo": "#7c7d7d"
         }
        },
        {
@@ -10310,7 +10539,8 @@
          "shell": "#e9d4b9",
          "face": "#f4f4f2",
          "home": "#e9e9e7",
-         "home_sign": "#b9b9ba"
+         "home_sign": "#b9b9ba",
+         "logo": "#807566"
         }
        },
        {
@@ -10320,7 +10550,8 @@
          "shell": "#f13284",
          "face": "#f4f4f2",
          "home": "#e9e9e7",
-         "home_sign": "#b9b9ba"
+         "home_sign": "#b9b9ba",
+         "logo": "#851c49"
         }
        },
        {
@@ -10335,7 +10566,8 @@
          "shell": "#dd0000",
          "face": "#f4f4f2",
          "home": "#e9e9e7",
-         "home_sign": "#b9b9ba"
+         "home_sign": "#b9b9ba",
+         "logo": "#eb6666"
         }
        }
       ]
@@ -10364,7 +10596,8 @@
          "shell": "#4d5966",
          "face": "#050506",
          "home": "#0d0d0f",
-         "home_sign": "#55555a"
+         "home_sign": "#55555a",
+         "logo": "#949ba3"
         }
        },
        {
@@ -10374,7 +10607,8 @@
          "shell": "#e2e3e4",
          "face": "#f4f4f2",
          "home": "#e9e9e7",
-         "home_sign": "#b9b9ba"
+         "home_sign": "#b9b9ba",
+         "logo": "#7c7d7d"
         }
        },
        {
@@ -10384,7 +10618,8 @@
          "shell": "#fe6c6c",
          "face": "#f4f4f2",
          "home": "#e9e9e7",
-         "home_sign": "#b9b9ba"
+         "home_sign": "#b9b9ba",
+         "logo": "#8c3b3b"
         }
        },
        {
@@ -10394,7 +10629,8 @@
          "shell": "#f1ef29",
          "face": "#f4f4f2",
          "home": "#e9e9e7",
-         "home_sign": "#b9b9ba"
+         "home_sign": "#b9b9ba",
+         "logo": "#858317"
         }
        },
        {
@@ -10409,7 +10645,8 @@
          "shell": "#dd0000",
          "face": "#f4f4f2",
          "home": "#e9e9e7",
-         "home_sign": "#b9b9ba"
+         "home_sign": "#b9b9ba",
+         "logo": "#eb6666"
         }
        }
       ]
@@ -10432,7 +10669,8 @@
         "parts": {
          "shell": "#333333",
          "face": "#050506",
-         "home": "#0d0d0f"
+         "home": "#0d0d0f",
+         "logo": "#858585"
         }
        },
        {
@@ -10441,7 +10679,8 @@
         "parts": {
          "shell": "#dddddd",
          "face": "#f4f4f2",
-         "home": "#e9e9e7"
+         "home": "#e9e9e7",
+         "logo": "#7a7a7a"
         }
        },
        {
@@ -10455,7 +10694,8 @@
         "parts": {
          "shell": "#e4e400",
          "face": "#f4f4f2",
-         "home": "#e9e9e7"
+         "home": "#e9e9e7",
+         "logo": "#f8f8bf"
         }
        },
        {
@@ -10464,7 +10704,8 @@
         "parts": {
          "shell": "#6fc9a2",
          "face": "#f4f4f2",
-         "home": "#e9e9e7"
+         "home": "#e9e9e7",
+         "logo": "#dbf2e8"
         }
        },
        {
@@ -10473,7 +10714,8 @@
         "parts": {
          "shell": "#00bded",
          "face": "#f4f4f2",
-         "home": "#e9e9e7"
+         "home": "#e9e9e7",
+         "logo": "#bfeefa"
         }
        },
        {
@@ -10482,7 +10724,8 @@
         "parts": {
          "shell": "#c995c5",
          "face": "#f4f4f2",
-         "home": "#e9e9e7"
+         "home": "#e9e9e7",
+         "logo": "#f2e4f0"
         }
        },
        {
@@ -10491,7 +10734,8 @@
         "parts": {
          "shell": "#dd0000",
          "face": "#f4f4f2",
-         "home": "#e9e9e7"
+         "home": "#e9e9e7",
+         "logo": "#f6bfbf"
         }
        }
       ]
@@ -10545,7 +10789,8 @@
         "name": "Silver",
         "hex": "#c5c6c8",
         "parts": {
-         "shell": "#c5c6c8"
+         "shell": "#c5c6c8",
+         "logo": "#6c6d6e"
         }
        },
        {
@@ -10557,35 +10802,40 @@
         "name": "Blue",
         "hex": "#78addf",
         "parts": {
-         "shell": "#78addf"
+         "shell": "#78addf",
+         "logo": "#ddeaf7"
         }
        },
        {
         "name": "Green",
         "hex": "#afc96e",
         "parts": {
-         "shell": "#afc96e"
+         "shell": "#afc96e",
+         "logo": "#ebf2db"
         }
        },
        {
         "name": "Orange",
         "hex": "#e8af46",
         "parts": {
-         "shell": "#e8af46"
+         "shell": "#e8af46",
+         "logo": "#f9ebd1"
         }
        },
        {
         "name": "Pink",
         "hex": "#e97eb4",
         "parts": {
-         "shell": "#e97eb4"
+         "shell": "#e97eb4",
+         "logo": "#fadfec"
         }
        },
        {
         "name": "(PRODUCT)RED",
         "hex": "#dd0000",
         "parts": {
-         "shell": "#dd0000"
+         "shell": "#dd0000",
+         "logo": "#f6bfbf"
         }
        }
       ]
@@ -10607,7 +10857,8 @@
         "hex": "#d5d7d9",
         "parts": {
          "shell": "#d5d7d9",
-         "wheel": "#1b1b1d"
+         "wheel": "#1b1b1d",
+         "logo": "#757677"
         }
        },
        {
@@ -10615,7 +10866,8 @@
         "hex": "#9ccf6a",
         "parts": {
          "shell": "#9ccf6a",
-         "wheel": "#f4f4f3"
+         "wheel": "#f4f4f3",
+         "logo": "#e6f3da"
         }
        },
        {
@@ -10628,7 +10880,8 @@
         "hex": "#f09a4a",
         "parts": {
          "shell": "#f09a4a",
-         "wheel": "#f4f4f3"
+         "wheel": "#f4f4f3",
+         "logo": "#fbe6d2"
         }
        },
        {
@@ -10636,7 +10889,8 @@
         "hex": "#e87fae",
         "parts": {
          "shell": "#e87fae",
-         "wheel": "#f4f4f3"
+         "wheel": "#f4f4f3",
+         "logo": "#f9dfeb"
         }
        }
       ]
@@ -10710,7 +10964,8 @@
          "shell": "#030303",
          "wheel": "#2b2b2e",
          "ink": "#c9c9cc",
-         "window": "#0a0a0b"
+         "window": "#0a0a0b",
+         "logo": "#686868"
         }
        },
        {
@@ -10720,7 +10975,8 @@
          "shell": "#a5a5a7",
          "wheel": "#f2f2f1",
          "ink": "#8f9094",
-         "window": "#0a0a0b"
+         "window": "#0a0a0b",
+         "logo": "#5b5b5c"
         }
        },
        {
@@ -10730,7 +10986,8 @@
          "shell": "#513599",
          "wheel": "#f2f2f1",
          "ink": "#8f9094",
-         "window": "#0a0a0b"
+         "window": "#0a0a0b",
+         "logo": "#d4cce6"
         }
        },
        {
@@ -10740,7 +10997,8 @@
          "shell": "#df61b5",
          "wheel": "#f2f2f1",
          "ink": "#8f9094",
-         "window": "#0a0a0b"
+         "window": "#0a0a0b",
+         "logo": "#f7d8ec"
         }
        },
        {
@@ -10750,7 +11008,8 @@
          "shell": "#dfc81a",
          "wheel": "#f2f2f1",
          "ink": "#8f9094",
-         "window": "#0a0a0b"
+         "window": "#0a0a0b",
+         "logo": "#f7f1c6"
         }
        },
        {
@@ -10760,7 +11019,8 @@
          "shell": "#0576ba",
          "wheel": "#f2f2f1",
          "ink": "#8f9094",
-         "window": "#0a0a0b"
+         "window": "#0a0a0b",
+         "logo": "#c0ddee"
         }
        },
        {
@@ -10770,7 +11030,8 @@
          "shell": "#177833",
          "wheel": "#f2f2f1",
          "ink": "#8f9094",
-         "window": "#0a0a0b"
+         "window": "#0a0a0b",
+         "logo": "#c5ddcc"
         }
        },
        {
@@ -10785,7 +11046,8 @@
          "shell": "#dd0000",
          "wheel": "#f2f2f1",
          "ink": "#8f9094",
-         "window": "#0a0a0b"
+         "window": "#0a0a0b",
+         "logo": "#f6bfbf"
         }
        }
       ]
@@ -10837,7 +11099,8 @@
          "shell": "#dfdfe1",
          "wheel": "#f2f2f1",
          "ink": "#8f9094",
-         "window": "#0a0a0b"
+         "window": "#0a0a0b",
+         "logo": "#7b7b7c"
         }
        },
        {
@@ -10847,7 +11110,8 @@
          "shell": "#030303",
          "wheel": "#2b2b2e",
          "ink": "#c9c9cc",
-         "window": "#0a0a0b"
+         "window": "#0a0a0b",
+         "logo": "#686868"
         }
        },
        {
@@ -10862,7 +11126,8 @@
          "shell": "#097eb4",
          "wheel": "#f2f2f1",
          "ink": "#8f9094",
-         "window": "#0a0a0b"
+         "window": "#0a0a0b",
+         "logo": "#c2dfec"
         }
        },
        {
@@ -10872,7 +11137,8 @@
          "shell": "#6cad11",
          "wheel": "#f2f2f1",
          "ink": "#8f9094",
-         "window": "#0a0a0b"
+         "window": "#0a0a0b",
+         "logo": "#daeac4"
         }
        },
        {
@@ -10882,7 +11148,8 @@
          "shell": "#eac600",
          "wheel": "#f2f2f1",
          "ink": "#8f9094",
-         "window": "#0a0a0b"
+         "window": "#0a0a0b",
+         "logo": "#faf1bf"
         }
        },
        {
@@ -10892,7 +11159,8 @@
          "shell": "#d27204",
          "wheel": "#f2f2f1",
          "ink": "#8f9094",
-         "window": "#0a0a0b"
+         "window": "#0a0a0b",
+         "logo": "#f4dcc0"
         }
        },
        {
@@ -10902,7 +11170,8 @@
          "shell": "#d72e95",
          "wheel": "#f2f2f1",
          "ink": "#8f9094",
-         "window": "#0a0a0b"
+         "window": "#0a0a0b",
+         "logo": "#f5cbe4"
         }
        },
        {
@@ -10912,7 +11181,8 @@
          "shell": "#dd0000",
          "wheel": "#f2f2f1",
          "ink": "#8f9094",
-         "window": "#0a0a0b"
+         "window": "#0a0a0b",
+         "logo": "#f6bfbf"
         }
        }
       ]
@@ -10959,7 +11229,8 @@
          "shell": "#98d1e4",
          "wheel": "#f2f2f1",
          "ink": "#8f9094",
-         "window": "#0a0a0b"
+         "window": "#0a0a0b",
+         "logo": "#e5f4f8"
         }
        },
        {
@@ -10969,7 +11240,8 @@
          "shell": "#90cbab",
          "wheel": "#f2f2f1",
          "ink": "#8f9094",
-         "window": "#0a0a0b"
+         "window": "#0a0a0b",
+         "logo": "#e3f2ea"
         }
        },
        {
@@ -10979,7 +11251,8 @@
          "shell": "#030303",
          "wheel": "#2b2b2e",
          "ink": "#c9c9cc",
-         "window": "#0a0a0b"
+         "window": "#0a0a0b",
+         "logo": "#686868"
         }
        },
        {
@@ -10989,7 +11262,8 @@
          "shell": "#dd0000",
          "wheel": "#f2f2f1",
          "ink": "#8f9094",
-         "window": "#0a0a0b"
+         "window": "#0a0a0b",
+         "logo": "#f6bfbf"
         }
        },
        {
@@ -10999,7 +11273,8 @@
          "shell": "#cb508f",
          "wheel": "#f2f2f1",
          "ink": "#8f9094",
-         "window": "#0a0a0b"
+         "window": "#0a0a0b",
+         "logo": "#f2d3e3"
         }
        }
       ]
@@ -11028,7 +11303,8 @@
          "shell": "#3a3a3d",
          "wheel": "#2b2b2e",
          "ink": "#c9c9cc",
-         "window": "#0a0a0b"
+         "window": "#0a0a0b",
+         "logo": "#89898b"
         }
        }
       ]
@@ -11056,7 +11332,8 @@
          "shell": "#dfdfe1",
          "wheel": "#f2f2f1",
          "ink": "#8f9094",
-         "window": "#0a0a0b"
+         "window": "#0a0a0b",
+         "logo": "#7b7b7c"
         }
        },
        {
@@ -11071,7 +11348,8 @@
          "shell": "#6cad11",
          "wheel": "#f2f2f1",
          "ink": "#8f9094",
-         "window": "#0a0a0b"
+         "window": "#0a0a0b",
+         "logo": "#daeac4"
         }
        },
        {
@@ -11081,7 +11359,8 @@
          "shell": "#d72e95",
          "wheel": "#f2f2f1",
          "ink": "#8f9094",
-         "window": "#0a0a0b"
+         "window": "#0a0a0b",
+         "logo": "#f5cbe4"
         }
        },
        {
@@ -11091,7 +11370,8 @@
          "shell": "#030303",
          "wheel": "#2b2b2e",
          "ink": "#c9c9cc",
-         "window": "#0a0a0b"
+         "window": "#0a0a0b",
+         "logo": "#686868"
         }
        },
        {
@@ -11101,7 +11381,8 @@
          "shell": "#dd0000",
          "wheel": "#f2f2f1",
          "ink": "#8f9094",
-         "window": "#0a0a0b"
+         "window": "#0a0a0b",
+         "logo": "#f6bfbf"
         }
        }
       ]
@@ -11126,28 +11407,32 @@
         "name": "Pink",
         "hex": "#e58bb0",
         "parts": {
-         "shell": "#e58bb0"
+         "shell": "#e58bb0",
+         "logo": "#f8e2eb"
         }
        },
        {
         "name": "Orange",
         "hex": "#ee9a4a",
         "parts": {
-         "shell": "#ee9a4a"
+         "shell": "#ee9a4a",
+         "logo": "#fbe6d2"
         }
        },
        {
         "name": "Green",
         "hex": "#a8cf5a",
         "parts": {
-         "shell": "#a8cf5a"
+         "shell": "#a8cf5a",
+         "logo": "#e9f3d6"
         }
        },
        {
         "name": "Blue",
         "hex": "#5fb0dc",
         "parts": {
-         "shell": "#5fb0dc"
+         "shell": "#5fb0dc",
+         "logo": "#d7ebf6"
         }
        }
       ]
@@ -11174,7 +11459,8 @@
         "hex": "#d5d7d9",
         "parts": {
          "shell": "#d5d7d9",
-         "ink": "#bbbdbf"
+         "ink": "#bbbdbf",
+         "logo": "#757677"
         }
        },
        {
@@ -11182,7 +11468,8 @@
         "hex": "#7fb6de",
         "parts": {
          "shell": "#7fb6de",
-         "ink": "#77a3c3"
+         "ink": "#77a3c3",
+         "logo": "#dfedf7"
         }
        },
        {
@@ -11190,7 +11477,8 @@
         "hex": "#a8d05f",
         "parts": {
          "shell": "#a8d05f",
-         "ink": "#97b75d"
+         "ink": "#97b75d",
+         "logo": "#e9f3d7"
         }
        },
        {
@@ -11335,7 +11623,8 @@
         "name": "Silver",
         "hex": "#d5d7d9",
         "parts": {
-         "shell": "#d5d7d9"
+         "shell": "#d5d7d9",
+         "logo": "#757677"
         }
        },
        {
@@ -11347,21 +11636,24 @@
         "name": "Green",
         "hex": "#b9cf94",
         "parts": {
-         "shell": "#b9cf94"
+         "shell": "#b9cf94",
+         "logo": "#eef3e4"
         }
        },
        {
         "name": "Pink",
         "hex": "#dfaec2",
         "parts": {
-         "shell": "#dfaec2"
+         "shell": "#dfaec2",
+         "logo": "#f7ebf0"
         }
        },
        {
         "name": "Gold",
         "hex": "#d9c48a",
         "parts": {
-         "shell": "#d9c48a"
+         "shell": "#d9c48a",
+         "logo": "#f6f0e2"
         }
        }
       ]

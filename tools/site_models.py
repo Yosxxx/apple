@@ -8,6 +8,7 @@ keyboard.json says where each key lies and which key of your own keyboard it is.
 import array, json, pathlib, re, shutil, struct
 from PIL import Image
 
+import logo
 from paths import COLOURS, ORIGINALS, SITE, TOOLS, WALLPAPERS
 OUT = SITE / "src/assets"
 for folder in ("models/macbook", "models/airpods", "colours", "shared"):
@@ -101,6 +102,7 @@ def without_pictures(source, target, pack=False, fine=False, leave=()):
 # every product has one model for all pages. These two come from here, all others from apple-drafts/pack_web.py
 without_pictures(ORIGINALS / "macbook.glb", OUT / "models/macbook/macbook-pro-14.glb", pack=True)
 without_pictures(ORIGINALS / "airpods.glb", OUT / "models/airpods/airpods-pro-3.glb", pack=True, fine=True, leave=("case", "lid"))
+logo.add_logo(OUT / "models/macbook/macbook-pro-14.glb", "macbook-pro-14")
 
 # the keys, from the same rows that build them in macbook.py; metres, and the name that a browser gives to each key
 code = (TOOLS / "models/macbook.py").read_text(encoding="utf-8")

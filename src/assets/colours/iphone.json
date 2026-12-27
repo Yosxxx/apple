@@ -1,6 +1,6 @@
 [
-  {"name": "Burgundy", "hex": "#66303b", "screens": ["without-icons/iphone-18-pro/burgundy.webp"], "parts": {"frame": "#66303b", "panel": "#5b2a35", "lens_ring": "#723f49", "lines": "#6f454c", "camera_button": "#50242d", "gap": "#301319"}},
-  {"name": "Black", "hex": "#2c2c2e", "screens": ["without-icons/iphone-18-pro/black.webp"], "parts": {"frame": "#2c2c2e", "panel": "#232325", "lens_ring": "#3d3d3f", "lines": "#424243", "camera_button": "#212122", "gap": "#111112"}},
-  {"name": "Silver", "hex": "#e3e4e5", "screens": ["without-icons/iphone-18-pro/silver.webp"], "parts": {"frame": "#d9dadc", "panel": "#ececeb", "lens_ring": "#dcdddf", "lines": "#dadbdd", "camera_button": "#adaeaf", "gap": "#6d6d6f"}},
-  {"name": "Glacier", "hex": "#a9c1d1", "screens": ["without-icons/iphone-18-pro/glacier.webp"], "parts": {"frame": "#a9c1d1", "panel": "#bcd1de", "lens_ring": "#b0c6d5", "lines": "#acc3d3", "camera_button": "#8699a6", "gap": "#536069"}}
+  {"name": "Burgundy", "hex": "#66303b", "screens": ["without-icons/iphone-18-pro/burgundy.webp"], "parts": {"frame": "#66303b", "panel": "#5b2a35", "lens_ring": "#723f49", "lines": "#6f454c", "camera_button": "#50242d", "gap": "#301319", "logo": "#3c1c23"}},
+  {"name": "Black", "hex": "#2c2c2e", "screens": ["without-icons/iphone-18-pro/black.webp"], "parts": {"frame": "#2c2c2e", "panel": "#232325", "lens_ring": "#3d3d3f", "lines": "#424243", "camera_button": "#212122", "gap": "#111112", "logo": "#585859"}},
+  {"name": "Silver", "hex": "#e3e4e5", "screens": ["without-icons/iphone-18-pro/silver.webp"], "parts": {"frame": "#d9dadc", "panel": "#ececeb", "lens_ring": "#dcdddf", "lines": "#dadbdd", "camera_button": "#adaeaf", "gap": "#6d6d6f", "logo": "#c2c2c1"}},
+  {"name": "Glacier", "hex": "#a9c1d1", "screens": ["without-icons/iphone-18-pro/glacier.webp"], "parts": {"frame": "#a9c1d1", "panel": "#bcd1de", "lens_ring": "#b0c6d5", "lines": "#acc3d3", "camera_button": "#8699a6", "gap": "#536069", "logo": "#9aabb6"}}
 ]

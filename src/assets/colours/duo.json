@@ -1,4 +1,4 @@
 [
-  {"name": "Star White", "hex": "#eeece7", "screens": ["without-icons/iphone-duo/star-white.webp", "without-icons/iphone-duo/star-white-cover.webp"], "parts": {"frame": "#dcd6ca", "back": "#eeece7", "bar": "#e4e0d8", "lens_ring": "#d8d3c8", "line": "#b9b4aa"}},
-  {"name": "Night Sky", "hex": "#28323f", "screens": ["without-icons/iphone-duo/night-sky.webp", "without-icons/iphone-duo/night-sky-cover.webp"], "parts": {"frame": "#5a6470", "back": "#28323f", "bar": "#2d3845", "lens_ring": "#4d5865", "line": "#343c47"}}
+  {"name": "Star White", "hex": "#eeece7", "screens": ["without-icons/iphone-duo/star-white.webp", "without-icons/iphone-duo/star-white-cover.webp"], "parts": {"frame": "#dcd6ca", "back": "#eeece7", "bar": "#e4e0d8", "lens_ring": "#d8d3c8", "line": "#b9b4aa", "logo": "#c3c2bd"}},
+  {"name": "Night Sky", "hex": "#28323f", "screens": ["without-icons/iphone-duo/night-sky.webp", "without-icons/iphone-duo/night-sky-cover.webp"], "parts": {"frame": "#5a6470", "back": "#28323f", "bar": "#2d3845", "lens_ring": "#4d5865", "line": "#343c47", "logo": "#5c636d"}}
 ]
