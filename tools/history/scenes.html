@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width">
-<title>iPhone history, motion study</title>
+<title>iPhone history</title>
 <style>
 :root{color-scheme:dark}
 *{box-sizing:border-box}
@@ -43,11 +43,11 @@ figure img{display:block;width:calc(var(--w)*1px);height:auto}figcaption{margin-
 .tall #info{top:11%;left:24px;right:24px}.tall h1{font-size:48px;line-height:50px;margin-bottom:6px}.tall h2{font-size:21px;line-height:26px;margin-bottom:6px}.tall #line{font-size:17px;line-height:25px}.tall #extra{font-size:14px;line-height:20px;margin-top:8px}.tall #years{left:0;right:0;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px calc(50% - 24px);-webkit-mask:linear-gradient(90deg,#0000,#000 15%,#000 85%,#0000);mask:linear-gradient(90deg,#0000,#000 15%,#000 85%,#0000)}.tall #years button{flex:0 0 48px}.tall #motion{right:24px;top:10px}.tall #note{display:none}.tall #part{left:24px;top:10px}.tall #part button{padding:0 16px;font-size:14px}.tall #info{top:9.5%}
 </style>
 <div id="track"><div id="stage"><canvas id="c"></canvas><canvas id="m"></canvas>
-<div id="ui"><button id="duo" aria-label="Fold or unfold the iPhone Duo"></button><p id="note">Unofficial motion study. Scroll to play.</p>
+<div id="ui"><button id="duo" aria-label="Fold or unfold the iPhone Duo"></button><p id="note">Unofficial. Scroll to play.</p>
 <div id="part" role="group" aria-label="Which iPhones"><button data-part="years" aria-pressed="true">Every year</button><button data-part="spin" aria-pressed="false">Spin-offs</button></div>
 <label id="motion"><input type="checkbox" checked>Motion</label>
 <div id="info" aria-live="polite"><p id="event"></p><h1></h1><h2></h2><p id="line"></p><p id="extra"></p></div><nav id="years" aria-label="Years"></nav></div></div></div>
-<section id="end"><h2></h2><p></p><div class="shelf"></div><p style="margin:120px 0 0;font-size:14px;line-height:20px">An unofficial design study. Not affiliated with Apple.</p></section>
+<section id="end"><h2></h2><p></p><div class="shelf"></div><p style="margin:120px 0 0;font-size:14px;line-height:20px">An unofficial site. Not affiliated with Apple.</p></section>
 <script>
 "use strict";
 const PHONES=/*PHONES*/[];

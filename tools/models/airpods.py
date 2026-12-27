@@ -1,4 +1,4 @@
-"""Wireless earbuds and their charging case (a generic study model).
+"""Wireless earbuds and their charging case (a generic model).
 
 The bud, the case and the lid are distance functions: a formula says how far a point is from the surface. Shapes melt into
 each other with a soft minimum, openings are taken out the same way, and every edge gets its own small radius. skin() lays

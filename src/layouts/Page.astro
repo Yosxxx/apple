@@ -24,7 +24,7 @@ interface Props {
 const { title, family, page, crumb, dark = false, stage = false } = Astro.props;
 const description =
   Astro.props.description ??
-  'An unofficial design study of Apple’s products, with our own models, pictures and words. Not affiliated with Apple.';
+  'An unofficial site about Apple’s products, with our own models, pictures and words. Not affiliated with Apple.';
 ---
 <!doctype html>
 <html lang="en" class:list={{ dark }} data-view={stage ? 'history' : undefined}>
@@ -60,7 +60,7 @@ const description =
     <main id="content"><slot /></main>
     {!stage && (
       <footer class="footer caption">
-        <p class="muted">An unofficial design study. Not affiliated with Apple.</p>
+        <p class="muted">An unofficial site. Not affiliated with Apple.</p>
         <a href="#top">Back to top</a>
       </footer>
     )}
