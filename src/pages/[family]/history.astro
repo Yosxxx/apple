@@ -1,0 +1,10 @@
+---
+import HistoryStage from '../../components/site/HistoryStage.astro';
+import { families, type FamilyId } from '../../data/site';
+import Page from '../../layouts/Page.astro';
+
+export const getStaticPaths = () => Object.keys(families).map((family) => ({ params: { family } }));
+const family = Astro.params.family as FamilyId;
+const { name } = families[family];
+---
+<Page title={`${name} history`} family={family} page="History" dark><HistoryStage family={family} /></Page>

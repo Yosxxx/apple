@@ -7,7 +7,7 @@ Usage: python tools/make.py STEP [STEP ...]
     pictures      every picture of the products (hours)
     backgrounds   the stages of the history (hours)
     film          the frames of "Explore the full story" (hours)
-    site          small copies of all of this, into src/assets and src/live
+    site          small copies of all of this, into src/assets
     all           everything, in this order
 
 You need Python with Pillow, Microsoft Edge, and Blender 5.2 or newer (not for "site"). The big files go to the folder ORIGINALS in paths.py.

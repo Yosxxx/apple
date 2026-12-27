@@ -1,0 +1,204 @@
+/* The places on a stage of the history. The history (HistoryStage.astro) and the 3D histories (Stage.astro, Years3d.astro)
+   share them, so nothing moves when you go from one to the other */
+
+/* ---- the title ---- */
+.stage-title {
+  position: absolute;
+  z-index: 2;
+  left: var(--margin);
+  top: 12.45%;
+}
+
+/* ---- the words of a year ---- */
+.year-words {
+  position: absolute;
+  z-index: 2;
+  left: var(--margin);
+  top: 33.3%;
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  width: max-content;
+  max-width: 460px;
+}
+.year-words .note {
+  text-wrap: balance;
+}
+.year-words .actions {
+  flex-wrap: nowrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+
+/* ---- the product of a plain stage, in the free part on the right ---- */
+/* (three times, to win from the turntable's own place) */
+.stage-product.stage-product.stage-product {
+  position: absolute;
+  container-type: size;
+  right: var(--margin);
+  top: 20%;
+  width: min(600px, 54%);
+  height: 62%;
+  display: grid;
+  place-items: center;
+}
+.stage-product img {
+  width: min(100cqw, 100cqh * var(--shape, 1));
+  max-width: none;
+  height: auto;
+}
+/* the light behind it */
+.stage-light {
+  --glow: 120 150 210;
+  --light:
+    linear-gradient(rgb(8 8 10 / 0.9), rgb(8 8 10 / 0.6) 50px, transparent 170px),
+    linear-gradient(transparent 70%, rgb(8 8 10 / 0.8)), radial-gradient(48% 66% at 70% 52%, rgb(var(--glow) / 0.42), transparent);
+}
+.stage-light.airpods {
+  --glow: 170 170 190;
+}
+.stage-light.airtag {
+  --glow: 140 165 175;
+}
+.stage-light.ipod {
+  --glow: 160 135 215;
+}
+
+/* ---- the years ---- */
+.stage-years {
+  position: absolute;
+  z-index: 5;
+  left: var(--margin);
+  right: var(--margin);
+  bottom: 6.2%;
+}
+.stage-years ol {
+  display: flex;
+  gap: 8px;
+}
+.stage-years li {
+  flex: 1;
+  min-width: 0;
+}
+.stage-years :is(a, button) {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  color: var(--muted);
+  cursor: pointer;
+}
+.stage-years :is(a, button)::before {
+  content: '';
+  display: block;
+  height: 3px;
+  margin-bottom: 12px;
+  border-radius: 2px;
+  background: var(--shape-2);
+}
+.stage-years :is(:hover, [aria-current], [aria-pressed='true']):is(a, button) {
+  color: var(--text);
+}
+.stage-years .passed::before {
+  background: var(--text);
+}
+html:not(.js) .stage-years {
+  display: none;
+}
+
+
+/* ---- the tall stage: words above, the product below (TALL_STAGE in data/layout.ts) ---- */
+@media (max-aspect-ratio: 145/100), (max-width: 999px) and (min-height: 560px) {
+  .stage-title {
+    top: 10.4%;
+    font-size: 17px;
+    line-height: 24px;
+  }
+  .year-words {
+    top: calc(10.4% + 36px);
+    right: var(--margin);
+    width: auto;
+    gap: 8px;
+  }
+  .year-words h2 {
+    font-size: 48px;
+  }
+  .year-words h3 {
+    font-size: 21px;
+  }
+  .year-words .note {
+    font-size: 16px;
+    line-height: 23px;
+  }
+  .year-words .actions {
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .year-words .actions a {
+    padding-inline: 16px;
+    font-size: 15px;
+  }
+  .stage-product.stage-product.stage-product {
+    left: 50%;
+    right: auto;
+    translate: -50%;
+    top: 49%;
+    width: min(560px, 84vw);
+    height: 36%;
+  }
+  .stage-light {
+    --light:
+      linear-gradient(rgb(8 8 10 / 0.8), transparent 46%), linear-gradient(transparent 74%, rgb(8 8 10 / 0.8)),
+      radial-gradient(80% 34% at 50% 66%, rgb(var(--glow) / 0.42), transparent);
+  }
+}
+@media (max-height: 740px) and (max-width: 999px) and (min-height: 560px) {
+  .year-words h2 {
+    font-size: 40px;
+  }
+}
+/* the years are a strip that slides along */
+@media (max-aspect-ratio: 145/100), (max-width: 999px) {
+  .stage-years {
+    left: 0;
+    right: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    mask: linear-gradient(90deg, transparent, #000 15% 85%, transparent);
+  }
+  .stage-years ol {
+    width: max-content;
+    padding-inline: calc(50vw - 24px);
+  }
+  .stage-years li {
+    flex: 0 0 48px;
+  }
+}
+/* a phone held sideways: only the words that fit */
+@media (max-height: 559px) and (min-aspect-ratio: 145/100) {
+  .stage-title,
+  .year-words .actions {
+    display: none;
+  }
+  .year-words {
+    top: 19%;
+    max-width: 42vw;
+    gap: 6px;
+  }
+  .year-words h2 {
+    font-size: 40px;
+  }
+  .year-words .note {
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .stage-years {
+    bottom: 0;
+  }
+}

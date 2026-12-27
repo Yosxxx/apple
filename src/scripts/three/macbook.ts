@@ -1,11 +1,10 @@
 // The MacBook Pro at the top of the page. Drag to turn it any way, click to shut it and to open it again.
 import { BufferAttribute, Mesh, Vector3, type Object3D, type Texture } from 'three';
-import keysFile from '../../assets/product/macbook-keyboard.webp?url';
-import modelFile from '../../live/macbook.glb?url';
-import screenFile from '../../live/macbook-blue.webp?url';
+import keysFile from '../../assets/main-page/macbook-keyboard.webp?url';
 import { live } from '../live';
 import { lerp, smooth } from '../math';
 import { engine } from './engine';
+import { modelFile, screenFile } from './files';
 import { softNumber, turnFreely } from './hand';
 import { collectMaterials, lightScreen, metal } from './materials';
 import { loadPicture, sharedModel } from './models';
@@ -58,8 +57,8 @@ function paintLaptop(laptop: Object3D, screenPicture: Texture, keysPicture: Text
 
 export async function start(host: HTMLElement) {
   const [laptop, screenPicture, keysPicture] = await Promise.all([
-    sharedModel(modelFile),
-    loadPicture(screenFile),
+    sharedModel(modelFile('macbook-pro-14-m6')),
+    loadPicture(screenFile('without-icons/macbook-pro/blue.webp')),
     loadPicture(keysFile),
   ]);
   printKeys(laptop);

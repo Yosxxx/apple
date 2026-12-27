@@ -34,14 +34,16 @@ const PRODUCTS: Record<string, () => Promise<StartProduct>> = {
   macbook: async () => (await import('./three/macbook')).start,
   keyboard: async () => (await import('./three/keyboard')).start,
   iphone: async () => (await import('./three/iphone')).start,
+  'iphone-front': async () => (await import('./three/iphone')).startFront,
   lens: async () => (await import('./three/lenses')).start,
   'duo-closed': async () => (await import('./three/duo')).startClosed,
   duo: async () => (await import('./three/duo')).start,
   airpods: async () => (await import('./three/airpods')).start,
+  model: async () => (await import('./products')).startModel,
 };
 
 /** load each live model once its part is about a screen away. Any trouble: the pictures simply stay */
-export function startLiveProducts(failed: () => void) {
+export function startLiveProducts(failed: () => void, which = 'main [data-live]') {
   if (!live.possible) return;
 
   async function startProduct(host: HTMLElement) {
@@ -65,9 +67,18 @@ export function startLiveProducts(failed: () => void) {
         startProduct(target as HTMLElement);
       }
     },
-    { rootMargin: '100% 0px' },
+    { rootMargin: '150% 0px' },
   );
-  const watchProducts = () => document.querySelectorAll('main [data-live]').forEach((host) => nearby.observe(host));
+  // a product without a picture may not leave a hole: the first one starts at once, the others when they come near
+  const bare = [...document.querySelectorAll<HTMLElement>(which)].filter((host) => host.matches('[data-bare]'));
+  for (const host of bare) {
+    if (host.matches('[data-first]')) startProduct(host);
+    else nearby.observe(host);
+  }
+
+  const watchProducts = () => document.querySelectorAll<HTMLElement>(which).forEach((host) => {
+      if (!bare.includes(host)) nearby.observe(host);
+    });
 
   // first the words and pictures, then the models
   if (document.readyState === 'complete') watchProducts();

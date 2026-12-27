@@ -1,0 +1,137 @@
+---
+// The years of the iPhone, on one stage: the same phones, poses and scenes for both histories.
+// 3d: you scroll or click from year to year (on the main page, /#history). history: you click a year (/iphone/history/). The script is scripts/history.ts
+import { Icon } from 'astro-icon/components';
+import { families } from '../data/site';
+import stages from '../data/stages.json';
+import Stage from './Stage.astro';
+
+interface Props {
+  view: 'history' | '3d';
+}
+const { view } = Astro.props;
+const clicked = view === 'history';
+// the quiet moment is only for scrolling, and has no year of its own
+const years = stages.filter((stage) => stage.id !== 'duo' && !(clicked && stage.id === 'pause'));
+const timeline = years.map((stage, index) => ({ ...stage, index })).filter((stage) => stage.id !== 'pause');
+---
+<div class:list={['track', { clicked }]} style={`--stops:${years.length}`} data-track={view}>
+  <div class="frame">
+    {years.map((stage) => <Stage stage={stage} title={families.iphone.stage.title} view={view} />)}
+    {!clicked && (
+      <button class="button play" type="button" data-play aria-label="Play the years by themselves">
+        <Icon name="tabler:player-play-filled" class="to-play" aria-hidden="true" />
+        <Icon name="tabler:player-pause-filled" class="to-pause" aria-hidden="true" />
+        <b>Play</b>
+      </button>
+    )}
+    <nav class="timeline stage-years caption" aria-label="Years">
+      <ol>
+        {timeline.map((stage) => <li><a href={clicked ? `#${stage.id}` : `#history/${stage.id}`} data-stop={stage.index}>{stage.year}</a></li>)}
+      </ol>
+    </nav>
+  </div>
+</div>
+
+<style>
+  /* ---- the stages. With JavaScript they share one pinned frame and fade into each other while you scroll; without it they simply follow each other ---- */
+  .frame {
+    position: relative;
+  }
+  :global(.js) .track {
+    height: calc((var(--stops) - 1) * 70svh + var(--stage-height));
+  }
+  /* the history does not scroll through its years: you click them */
+  :global(.js) .track.clicked {
+    height: var(--stage-height);
+  }
+  :global(.js) .frame {
+    position: sticky;
+    top: 0;
+    height: var(--stage-height);
+    overflow: hidden;
+  }
+  :global(.js) .frame :global(.stage) {
+    position: absolute;
+    inset: 0;
+    display: none;
+  }
+  :global(.js) .frame :global(.stage.near) {
+    display: block;
+  }
+
+  /* only the live phones, without a picture first (the owner's choice) */
+  .frame :global(.phones) {
+    position: absolute;
+    z-index: 3;
+    pointer-events: none;
+  }
+  /* over each phone: here you take it in your hand (scripts/three/history.ts) */
+  .frame :global(.hand) {
+    position: absolute;
+    z-index: 4;
+    border-radius: 12%;
+    touch-action: pan-y;
+    cursor: grab;
+  }
+  .frame :global(.hand.held) {
+    cursor: grabbing;
+  }
+  .frame :global(.hand[hidden]) {
+    display: none;
+  }
+
+  /* ---- the Play button ---- */
+  .play {
+    position: absolute;
+    z-index: 5;
+    right: var(--margin);
+    top: calc(12.45% - 8px);
+    gap: 8px;
+    background: rgb(12 12 13 / 0.5);
+    border-color: rgb(255 255 255 / 0.3);
+  }
+  .play b {
+    min-width: 2.6em;
+    font-weight: inherit;
+    text-align: left;
+  }
+  .play :global(svg) {
+    fill: currentColor;
+  }
+  .play :global(.to-pause),
+  .play:global(.playing) :global(.to-play) {
+    display: none;
+  }
+  .play:global(.playing) :global(.to-pause) {
+    display: block;
+  }
+
+  :global(html:not(.js)) .play {
+    display: none;
+  }
+
+  @media (max-aspect-ratio: 145/100), (max-width: 999px) and (min-height: 560px) {
+    .play {
+      top: calc(10.4% - 10px);
+    }
+  }
+  /* sideways, Play stands under the words, clear of the phones */
+  @media (max-height: 559px) and (max-width: 999px) and (min-aspect-ratio: 145/100) {
+    .play {
+      top: auto;
+      right: auto;
+      left: var(--margin);
+      bottom: 56px;
+    }
+  }
+  @media (max-width: 699px) {
+    .play {
+      width: 44px;
+      padding: 0;
+    }
+    .play b {
+      display: none;
+    }
+  }
+</style>

@@ -6,17 +6,7 @@
   "event": "9 January 2007. Steve Jobs at Macworld, San Francisco.",
   "line": "The first one. A screen you touch, and a single button below it.",
   "note": "No App Store yet. It opened a year later, with 500 apps.",
-  "size": "115 × 61 × 11.6 mm, 3.5-inch screen",
-  "wide": {
-   "x": 57.269,
-   "y": 20.297,
-   "w": 36.898
-  },
-  "tall": {
-   "x": 20.256,
-   "y": 50.474,
-   "w": 68.077
-  }
+  "size": "115 × 61 × 11.6 mm, 3.5-inch screen"
  },
  {
   "id": "2008",
@@ -25,17 +15,7 @@
   "event": "9 June 2008. Steve Jobs at WWDC, San Francisco.",
   "line": "A curved plastic back, in black or white, and faster internet.",
   "note": "The surprise: $199 with a contract. The first iPhone had started at $499.",
-  "size": "115.5 × 62.1 × 12.3 mm, 3.5-inch screen",
-  "wide": {
-   "x": 56.111,
-   "y": 23.111,
-   "w": 36.806
-  },
-  "tall": {
-   "x": 18.077,
-   "y": 52.014,
-   "w": 67.821
-  }
+  "size": "115.5 × 62.1 × 12.3 mm, 3.5-inch screen"
  },
  {
   "id": "2009",
@@ -44,17 +24,7 @@
   "event": "8 June 2009. Phil Schiller at WWDC, San Francisco.",
   "line": "The same shape outside. The S stood for speed.",
   "note": "The first iPhone that could film video.",
-  "size": "115.5 × 62.1 × 12.3 mm, 3.5-inch screen",
-  "wide": {
-   "x": 53.472,
-   "y": 11.481,
-   "w": 43.797
-  },
-  "tall": {
-   "x": 13.205,
-   "y": 44.609,
-   "w": 80.897
-  }
+  "size": "115.5 × 62.1 × 12.3 mm, 3.5-inch screen"
  },
  {
   "id": "2010",
@@ -63,17 +33,7 @@
   "event": "7 June 2010. Steve Jobs at WWDC, San Francisco.",
   "line": "Glass on both sides, held by a flat steel band.",
   "note": "The surprise: a test phone was left in a bar and leaked before the show.",
-  "size": "115.2 × 58.6 × 9.3 mm, 3.5-inch screen",
-  "wide": {
-   "x": 56.852,
-   "y": 16.444,
-   "w": 34.398
-  },
-  "tall": {
-   "x": 19.487,
-   "y": 47.275,
-   "w": 63.462
-  }
+  "size": "115.2 × 58.6 × 9.3 mm, 3.5-inch screen"
  },
  {
   "id": "2011",
@@ -82,17 +42,7 @@
   "event": "4 October 2011. Tim Cook in Cupertino.",
   "line": "The same glass and steel, with a much better camera.",
   "note": "Siri arrived: you could ask your phone a question.",
-  "size": "115.2 × 58.6 × 9.3 mm, 3.5-inch screen",
-  "wide": {
-   "x": 54.953,
-   "y": 20.444,
-   "w": 35.788
-  },
-  "tall": {
-   "x": 15.897,
-   "y": 50.592,
-   "w": 66.026
-  }
+  "size": "115.2 × 58.6 × 9.3 mm, 3.5-inch screen"
  },
  {
   "id": "pause",
@@ -101,9 +51,7 @@
   "event": "5 October 2011, the day after the iPhone 4S.",
   "line": "The iPhone 4 was the last iPhone he introduced on stage.",
   "note": "Tim Cook had become chief executive six weeks before.",
-  "size": "",
-  "wide": null,
-  "tall": null
+  "size": ""
  },
  {
   "id": "2012",
@@ -112,17 +60,7 @@
   "event": "12 September 2012. Tim Cook and Phil Schiller, San Francisco.",
   "line": "Taller and thinner, with room for another row of apps.",
   "note": "The small Lightning plug replaced the wide 30-pin one.",
-  "size": "123.8 × 58.6 × 7.6 mm, 4-inch screen",
-  "wide": {
-   "x": 58.935,
-   "y": 13.556,
-   "w": 35.648
-  },
-  "tall": {
-   "x": 23.333,
-   "y": 45.675,
-   "w": 65.897
-  }
+  "size": "123.8 × 58.6 × 7.6 mm, 4-inch screen"
  },
  {
   "id": "2013",
@@ -131,17 +69,7 @@
   "event": "10 September 2013. Tim Cook in Cupertino.",
   "line": "The first one in gold, with a fingerprint reader in the button.",
   "note": "Touch ID arrived. Next to it came the iPhone 5c, in five bright colours.",
-  "size": "123.8 × 58.6 × 7.6 mm, 4-inch screen",
-  "wide": {
-   "x": 56.019,
-   "y": 14.37,
-   "w": 38.935
-  },
-  "tall": {
-   "x": 17.949,
-   "y": 46.149,
-   "w": 71.795
-  }
+  "size": "123.8 × 58.6 × 7.6 mm, 4-inch screen"
  },
  {
   "id": "2014",
@@ -150,17 +78,7 @@
   "event": "9 September 2014. Tim Cook in Cupertino.",
   "line": "Rounded edges and a much bigger screen.",
   "note": "Apple Pay arrived. So did a surprise: a free U2 album for every iTunes user.",
-  "size": "138.1 × 67 × 6.9 mm, 4.7-inch screen",
-  "wide": {
-   "x": 50.972,
-   "y": 20.37,
-   "w": 44.028
-  },
-  "tall": {
-   "x": 8.462,
-   "y": 50.533,
-   "w": 81.41
-  }
+  "size": "138.1 × 67 × 6.9 mm, 4.7-inch screen"
  },
  {
   "id": "2015",
@@ -169,17 +87,7 @@
   "event": "9 September 2015. Tim Cook in San Francisco.",
   "line": "Now in rose gold, with a screen that feels how hard you press.",
   "note": "Live Photos arrived: pictures that move when you press them.",
-  "size": "138.3 × 67.1 × 7.1 mm, 4.7-inch screen",
-  "wide": {
-   "x": 57.083,
-   "y": 14.592,
-   "w": 40.648
-  },
-  "tall": {
-   "x": 19.744,
-   "y": 46.268,
-   "w": 75.128
-  }
+  "size": "138.3 × 67.1 × 7.1 mm, 4.7-inch screen"
  },
  {
   "id": "2016",
@@ -188,17 +96,7 @@
   "event": "7 September 2016. Tim Cook in San Francisco.",
   "line": "The headphone jack is gone, and a splash of water does no harm.",
   "note": "The surprise: Nintendo’s Shigeru Miyamoto came on stage with a new Mario game.",
-  "size": "138.3 × 67.1 × 7.1 mm, 4.7-inch screen",
-  "wide": {
-   "x": 56.528,
-   "y": 15.333,
-   "w": 35.092
-  },
-  "tall": {
-   "x": 18.718,
-   "y": 47.808,
-   "w": 64.872
-  }
+  "size": "138.3 × 67.1 × 7.1 mm, 4.7-inch screen"
  },
  {
   "id": "2017",
@@ -207,17 +105,7 @@
   "event": "12 September 2017. Tim Cook at the new Steve Jobs Theater, ten years on.",
   "line": "The button is gone. The screen fills the front, up to a notch.",
   "note": "Face ID arrived: your face unlocks the phone.",
-  "size": "143.6 × 70.9 × 7.7 mm, 5.8-inch screen",
-  "wide": {
-   "x": 54.306,
-   "y": 12.0,
-   "w": 36.297
-  },
-  "tall": {
-   "x": 14.744,
-   "y": 46.09,
-   "w": 67.051
-  }
+  "size": "143.6 × 70.9 × 7.7 mm, 5.8-inch screen"
  },
  {
   "id": "2018",
@@ -226,17 +114,7 @@
   "event": "12 September 2018. Tim Cook at the Steve Jobs Theater.",
   "line": "The shape of the iPhone X, faster and now in gold.",
   "note": "Two phone numbers in one phone, the second without a plastic card.",
-  "size": "143.6 × 70.9 × 7.7 mm, 5.8-inch screen",
-  "wide": {
-   "x": 56.435,
-   "y": 11.111,
-   "w": 40.046
-  },
-  "tall": {
-   "x": 18.718,
-   "y": 44.431,
-   "w": 73.974
-  }
+  "size": "143.6 × 70.9 × 7.7 mm, 5.8-inch screen"
  },
  {
   "id": "2019",
@@ -245,17 +123,7 @@
   "event": "10 September 2019. Tim Cook at the Steve Jobs Theater.",
   "line": "Two cameras in a square, and six soft colours.",
   "note": "Night mode arrived. The surprise: it cost $50 less than the iPhone XR.",
-  "size": "150.9 × 75.7 × 8.3 mm, 6.1-inch screen",
-  "wide": {
-   "x": 58.056,
-   "y": 14.814,
-   "w": 36.297
-  },
-  "tall": {
-   "x": 21.667,
-   "y": 47.571,
-   "w": 66.923
-  }
+  "size": "150.9 × 75.7 × 8.3 mm, 6.1-inch screen"
  },
  {
   "id": "2020",
@@ -264,17 +132,7 @@
   "event": "13 October 2020. Tim Cook, on film, with no audience.",
   "line": "The flat sides come back, this time in aluminium.",
   "note": "The first iPhone with 5G. The surprise: no charger in the box.",
-  "size": "146.7 × 71.5 × 7.4 mm, 6.1-inch screen",
-  "wide": {
-   "x": 48.056,
-   "y": 12.814,
-   "w": 50.787
-  },
-  "tall": {
-   "x": 3.077,
-   "y": 45.32,
-   "w": 93.974
-  }
+  "size": "146.7 × 71.5 × 7.4 mm, 6.1-inch screen"
  },
  {
   "id": "2021",
@@ -283,17 +141,7 @@
   "event": "14 September 2021. Tim Cook, on film.",
   "line": "A narrower notch, and cameras set corner to corner.",
   "note": "Cinematic mode arrived: video that shifts its focus by itself.",
-  "size": "146.7 × 71.5 × 7.65 mm, 6.1-inch screen",
-  "wide": {
-   "x": 55.231,
-   "y": 8.667,
-   "w": 41.297
-  },
-  "tall": {
-   "x": 16.41,
-   "y": 43.128,
-   "w": 76.282
-  }
+  "size": "146.7 × 71.5 × 7.65 mm, 6.1-inch screen"
  },
  {
   "id": "2022",
@@ -302,17 +150,7 @@
   "event": "7 September 2022. Tim Cook at Apple Park.",
   "line": "The notch shrinks to a small island in the screen.",
   "note": "It can notice a car crash, and call for help by satellite.",
-  "size": "147.5 × 71.5 × 7.85 mm, 6.1-inch screen",
-  "wide": {
-   "x": 52.731,
-   "y": 8.37,
-   "w": 46.574
-  },
-  "tall": {
-   "x": 11.923,
-   "y": 42.891,
-   "w": 86.026
-  }
+  "size": "147.5 × 71.5 × 7.85 mm, 6.1-inch screen"
  },
  {
   "id": "2023",
@@ -321,17 +159,7 @@
   "event": "12 September 2023. Tim Cook at Apple Park.",
   "line": "Softer titanium edges, and USB-C at the bottom.",
   "note": "Big console games arrived. Resident Evil 4 followed in December.",
-  "size": "146.6 × 70.6 × 8.25 mm, 6.1-inch screen",
-  "wide": {
-   "x": 49.444,
-   "y": 11.333,
-   "w": 45.139
-  },
-  "tall": {
-   "x": 5.769,
-   "y": 44.55,
-   "w": 83.333
-  }
+  "size": "146.6 × 70.6 × 8.25 mm, 6.1-inch screen"
  },
  {
   "id": "2024",
@@ -340,17 +168,7 @@
   "event": "9 September 2024. Tim Cook at Apple Park.",
   "line": "A button just for the camera, and two lenses in a tall pill.",
   "note": "The surprise: Apple Intelligence was the headline, but it came weeks later.",
-  "size": "147.6 × 71.6 × 7.8 mm, 6.1-inch screen",
-  "wide": {
-   "x": 50.139,
-   "y": 13.481,
-   "w": 44.352
-  },
-  "tall": {
-   "x": 7.051,
-   "y": 45.675,
-   "w": 81.923
-  }
+  "size": "147.6 × 71.6 × 7.8 mm, 6.1-inch screen"
  },
  {
   "id": "2025",
@@ -359,17 +177,7 @@
   "event": "9 September 2025. Tim Cook at Apple Park.",
   "line": "A bigger, smoother screen with a thinner edge around it.",
   "note": "Liquid Glass arrived: buttons and menus that bend the light like real glass.",
-  "size": "149.6 × 71.5 × 7.95 mm, 6.3-inch screen",
-  "wide": {
-   "x": 57.778,
-   "y": 10.37,
-   "w": 36.342
-  },
-  "tall": {
-   "x": 21.154,
-   "y": 45.261,
-   "w": 67.179
-  }
+  "size": "149.6 × 71.5 × 7.95 mm, 6.3-inch screen"
  },
  {
   "id": "2026",
@@ -378,17 +186,7 @@
   "event": "9 September 2026. John Ternus, Apple's new chief executive.",
   "line": "Today's phone. The cameras sit in a bar across the back.",
   "note": "The surprise: iPhone Duo, Apple's first to fold.",
-  "size": "150 × 71.9 × 8.75 mm, 6.3-inch screen",
-  "wide": {
-   "x": 55.231,
-   "y": 8.519,
-   "w": 38.704
-  },
-  "tall": {
-   "x": 16.41,
-   "y": 43.069,
-   "w": 71.41
-  }
+  "size": "150 × 71.9 × 8.75 mm, 6.3-inch screen"
  },
  {
   "id": "duo",
@@ -397,16 +195,6 @@
   "event": "9 September 2026. John Ternus, Apple's new chief executive.",
   "line": "The first iPhone that folds. Open it for a screen like a small tablet.",
   "note": "The surprise: open, it is only 5.2 mm thin.",
-  "size": "117.8 × 164.6 × 5.2 mm open, 7.6-inch screen",
-  "wide": {
-   "x": 49.028,
-   "y": 6.963,
-   "w": 48.611
-  },
-  "tall": {
-   "x": 5.0,
-   "y": 42.18,
-   "w": 89.744
-  }
+  "size": "117.8 × 164.6 × 5.2 mm open, 7.6-inch screen"
  }
 ]

@@ -1,7 +1,7 @@
 // The frames of one moving picture. In a file of its own, so it only loads when you come near the story.
 import { clamp } from './math';
 
-const files = import.meta.glob<string>('../live/story/*/*.webp', { eager: true, query: '?url', import: 'default' });
+const files = import.meta.glob<string>('../assets/story/*/*.webp', { eager: true, query: '?url', import: 'default' });
 
 const framesOf = (series: string) =>
   Object.keys(files)
@@ -31,12 +31,13 @@ export async function loadFrames(tile: HTMLElement) {
 
   let shown = -1;
   function showFrame(progress: number) {
-    const wanted = Math.round(clamp(progress) * (frames.length - 1));
-    if (wanted === shown) return;
-    shown = wanted;
-    context.drawImage(frames[wanted], 0, 0);
+    // one whole picture at a time: mixing two of them looks blurred
+    const now = Math.round(clamp(progress) * (frames.length - 1));
+    if (now === shown) return;
+    shown = now;
+    context.drawImage(frames[now], 0, 0);
     // make the neighbours ready before you get there
-    for (const next of [wanted + 1, wanted + 2, wanted - 1]) frames[next]?.decode().catch(() => {});
+    for (const next of [now + 1, now + 2, now + 3, now - 1, now - 2]) frames[next]?.decode().catch(() => {});
   }
 
   showFrame(0);

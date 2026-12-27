@@ -1,6 +1,6 @@
 // The AirPods Pro 3: while they come in they float apart, turn once around and settle into the picture. Drag to turn them any way.
 import { MeshPhysicalMaterial, Vector3, type Object3D } from 'three';
-import modelFile from '../../live/airpods.glb?url';
+import { modelFile } from './files';
 import { turnFreely } from './hand';
 import { collectMaterials, metal } from './materials';
 import { sharedModel } from './models';
@@ -26,7 +26,7 @@ function findBud(pair: Object3D, name: string, side: 1 | -1) {
   return { bud, side, x: bud.position.x, y: bud.position.y };
 }
 
-function paintBuds(pair: Object3D) {
+export function paintBuds(pair: Object3D) {
   const materials = collectMaterials(pair, (material) => {
     if (material.name === 'shell') {
       // glossy white plastic
@@ -41,8 +41,16 @@ function paintBuds(pair: Object3D) {
   return materials;
 }
 
+/** both buds turned as in the picture, for the pages where they do not float */
+export function turnBuds(pair: Object3D) {
+  for (const { bud, side, x } of [findBud(pair, 'bud_left', 1), findBud(pair, 'bud_right', -1)]) {
+    bud.rotation.set(0, side * TURNED, 0);
+    bud.position.x = x + side * 0.003;
+  }
+}
+
 export async function start(host: HTMLElement) {
-  const pair = await sharedModel(modelFile);
+  const pair = await sharedModel(modelFile('airpods-pro-3'));
   const materials = paintBuds(pair);
   const stand = new Stand(pair, 0.6, new Vector3(-0.037, 0.0155, 0));
   const buds = [findBud(pair, 'bud_left', 1), findBud(pair, 'bud_right', -1)];

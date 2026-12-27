@@ -1,0 +1,137 @@
+---
+// The details of one model: every iPhone, MacBook, AirPods, AirTag and iPod has this page
+import { Icon } from 'astro-icon/components';
+import DuoPair from '../../components/DuoPair.astro';
+import Changes from '../../components/site/Changes.astro';
+import ColourPicker from '../../components/menus/ColourPicker.astro';
+import Model3d from '../../components/site/Model3d.astro';
+import { describe, families, fullName, modelPage, modelSlug, type FamilyId, type Model } from '../../data/site';
+import Page from '../../layouts/Page.astro';
+
+export function getStaticPaths() {
+  return (['macbook', 'iphone', 'airpods', 'airtag', 'ipod'] as const).flatMap((family) => {
+    const models = families[family].years.flatMap(({ year, models }) => models.map((model) => ({ model, year })));
+    return models.map(({ model, year }, i) => ({
+      params: { family, model: modelSlug(family, model) },
+      props: { model, year, newer: models[i - 1]?.model, older: models[i + 1]?.model },
+    }));
+  });
+}
+interface Props {
+  model: Model;
+  year: string;
+  newer?: Model;
+  older?: Model;
+}
+const family = Astro.params.family as FamilyId;
+const { model, year, newer, older } = Astro.props;
+const { compare, years } = families[family];
+const isPhone = family === 'iphone';
+// what was new in its year
+const { news, source } = years.find((y) => y.year === year)!;
+const canCompare = compare?.models.some((m) => m.name === model.name);
+---
+<Page title={fullName(model).includes(year) ? fullName(model) : `${fullName(model)}, ${year}`} family={family} page="All models" crumb={model.series ? `${model.series}, ${year}` : model.name}>
+  <section class="part top centre" data-coloured>
+    <h1 class="display">{model.name}</h1>
+    <p class="title">{model.series || isPhone ? describe(model, year) : (model.under ?? `${family === 'ipod' ? 'Introduced' : 'Released'} in ${year}`)}</p>
+    {(model.line || !(model.series || isPhone)) && <p class="muted">{model.line ?? model.info}</p>}
+    <div class="actions">
+      {canCompare && <a class="button primary" href={`/${family}/compare/${isPhone ? `?with=${encodeURIComponent(model.name)}` : ''}`}>Compare</a>}
+      {isPhone && <a class="button" href={`/iphone/history/#${year}`}>{year} in the history</a>}
+    </div>
+    {model.id === 'duo-2026' ? <DuoPair /> : (
+      <>
+        <div class:list={['product', { pair: isPhone }]}>
+          <Model3d family={family} image={model.image} name={fullName(model)} first />
+          {isPhone && <Model3d family={family} image={model.image} name={fullName(model)} back first />}
+        </div>
+        {(model.colours?.length ?? 0) > 1 && <ColourPicker name={fullName(model)} colours={model.colours!} />}
+      </>
+    )}
+  </section>
+
+  {model.changed && (
+    <section class="part">
+      <div class="intro"><h2 class="headline">What changed</h2><p class="muted">{model.versus}</p></div>
+      <Changes changed={model.changed} />
+    </section>
+  )}
+
+  {isPhone && !!news?.length && (
+    <section class="part">
+      <div class="intro"><h2 class="headline">New in {year}</h2><p class="muted">What changed on the iPhone that year.</p></div>
+      <div class="news">
+        {news.map((item) => <div><h3 class="label">{item.name}</h3><p class="muted">{item.text}</p></div>)}
+      </div>
+    </section>
+  )}
+
+  <section class="part">
+    <div class="intro"><h2 class="headline">The facts</h2><p class="muted">When it came out, and what is inside.</p></div>
+    <dl class="facts">
+      {Object.entries(model.facts).map(([fact, value]) => <div><dt class="caption">{fact}</dt><dd class="label">{value}</dd></div>)}
+    </dl>
+    <p class="caption muted">Source: {model.source ?? source ?? 'Apple Support, Wikipedia'}</p>
+  </section>
+
+  <nav class="part near" aria-label="Other models">
+    <div class="line label">
+      {older ? <a href={modelPage(family, older)}><Icon name="tabler:arrow-left" class="arrow-icon" aria-hidden="true" /> {fullName(older)}</a> : <span></span>}
+      {newer && <a href={modelPage(family, newer)}>{fullName(newer)} <Icon name="tabler:arrow-right" class="arrow-icon" aria-hidden="true" /></a>}
+    </div>
+  </nav>
+</Page>
+
+<style>
+  .product :global(img) {
+    width: min(100%, 560px);
+    max-height: 420px;
+    object-fit: contain;
+  }
+  /* the Duo (DuoPair.astro) */
+  .centre > :global(.folding) {
+    margin-block: var(--s64) var(--s24);
+  }
+  .pair {
+    display: flex;
+    justify-content: center;
+    gap: calc(16px + 40 * var(--t));
+    width: 100%;
+  }
+  .pair :global(.model) {
+    min-width: 0;
+  }
+  .pair :global(img) {
+    width: auto;
+    max-width: 100%;
+    height: calc(440px + 100 * var(--t));
+    max-height: none;
+  }
+  .actions:empty {
+    display: none;
+  }
+  @media (max-width: 639px) {
+    .pair :global(img) {
+      height: auto;
+    }
+  }
+  .line {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--hairline);
+  }
+  .line a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+  }
+  .line a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+</style>

@@ -1,31 +1,39 @@
 // One live phone of the history. It can stretch to the size of another phone, for the change from one year to the next.
 import {
   Box3,
+  BufferAttribute,
+  BufferGeometry,
+  Group,
   Mesh,
   MeshPhysicalMaterial,
   Vector3,
   Vector4,
   type Material,
-  type MeshStandardMaterial,
   type Object3D,
   type Texture,
 } from 'three';
-import data from '../../live/history/phones.json';
-import lensFile from '../../live/iphone-lenses.webp?url';
-import { live } from '../live';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import data from '../../assets/history.json';
+import lensFile from '../../assets/shared/lenses.webp?url';
 import { engine } from './engine';
-import { collectMaterials, fitFlash, lens, lightScreen, metal, type Materials } from './materials';
+import { aboutModel, modelFile, screenFile } from './files';
+import { collectMaterials, fitLenses, lightScreen, phoneMaterial, type Materials } from './materials';
 import { loadModel, loadPicture, sharedPicture } from './models';
 import { reflect } from './show';
 import { readPose } from './stage';
 import { Stand } from './stand';
 
-const files = import.meta.glob<string>('../../live/history/*.{glb,webp}', {
-  eager: true,
-  query: '?url',
-  import: 'default',
-});
-const fileOf = (name: string) => files[`../../live/history/${name}`];
+/** what is on the screen. 2023 has a picture of its own on the owner's computer, never in a build (astro.config.mjs) */
+async function loadScreen(year: string) {
+  if (import.meta.env.DEV && year === '2023') {
+    try {
+      return await loadPicture('/private/2023-screen.webp');
+    } catch {
+      // not the owner's computer
+    }
+  }
+  return loadPicture(screenFile(aboutModel(year).screens.display));
+}
 
 export const PHONES = data.phones.map((phone) => ({ ...phone, poses: phone.poses.map(readPose) }));
 type PhoneData = (typeof PHONES)[number];
@@ -41,14 +49,12 @@ export interface HistoryPhone {
 
 /* ---- stretching: every corner stays round while the phone changes size ---- */
 interface Stretch {
-  /** the middle of the model and its scale, to get back to metres */
-  box: { value: Vector4 };
   from: { value: Vector4 };
   to: { value: Vector4 };
 }
 
 const STRETCH_SIDE = `
-  uniform vec4 box, from, to;
+  uniform vec4 from, to;
   // one side of the phone: the straight part gets longer, the round corner grows with its radius
   float stretchSide(float v, float oldHalf, float oldRadius, float newHalf, float newRadius) {
     float distance = abs(v);
@@ -63,13 +69,11 @@ const STRETCH_SIDE = `
     return sign(v) * (distance <= oldHalf ? distance * newHalf / oldHalf : newHalf + distance - oldHalf);
   }`;
 const STRETCH_POSITION = `
-  vec3 was = position * box.w + box.xyz;
-  vec3 now = vec3(
-    stretchSide(was.x, from.x, from.z, to.x, to.z),
-    stretchSide(was.y, from.y, from.z, to.y, to.z),
-    stretchDepth(was.z, from.w, to.w)
-  );
-  transformed = (now - box.xyz) / box.w;`;
+  transformed = vec3(
+    stretchSide(position.x, from.x, from.z, to.x, to.z),
+    stretchSide(position.y, from.y, from.z, to.y, to.z),
+    stretchDepth(position.z, from.w, to.w)
+  );`;
 
 function makeStretchy(material: Material, kind: string, stretch: Stretch) {
   const before = material.onBeforeCompile;
@@ -83,31 +87,51 @@ function makeStretchy(material: Material, kind: string, stretch: Stretch) {
   material.customProgramCacheKey = () => `history ${kind}`;
 }
 
-/* ---- materials ---- */
-const glass = (
-  color: MeshStandardMaterial['color'],
-  roughness: number,
-  clearcoat: number,
-  clearcoatRoughness: number,
-) => new MeshPhysicalMaterial({ color, roughness, clearcoat, clearcoatRoughness });
+/* ---- the parts of a phone ---- */
 
-function improve(material: MeshStandardMaterial, screenPicture: Texture) {
-  const { name, color, metalness, roughness } = material;
-  if (name === 'display') return lightScreen(material, screenPicture).material;
-
-  if (live.simple) {
-    // no graphics chip: plain materials, close enough
-    if (metalness > 0.25) material.metalness *= 0.7;
-    else if (roughness < 0.2 && name !== 'face') material.roughness = 0.35;
-    return material;
+/** the shape of a part in metres, where it is on the phone. A file has whole numbers, with a place and a scale for every part */
+function inMetres(part: Mesh) {
+  const shape = new BufferGeometry();
+  for (const name of ['position', 'normal', 'uv']) {
+    const from = part.geometry.getAttribute(name);
+    if (!from) continue;
+    const numbers = new Float32Array(from.count * from.itemSize);
+    for (let i = 0; i < from.count; i++)
+      for (let k = 0; k < from.itemSize; k++) numbers[i * from.itemSize + k] = from.getComponent(i, k);
+    shape.setAttribute(name, new BufferAttribute(numbers, from.itemSize));
   }
+  shape.setIndex(part.geometry.index);
+  return shape.applyMatrix4(part.matrixWorld);
+}
 
-  const isBack = /^(back|bump|bump_glass|strip|panel)$/.test(name);
-  const isLens = /camera|lens_glass/.test(name);
-  if (isBack && metalness <= 0.5)
-    return roughness > 0.2 ? glass(color, 0.42, 0.35, 0.28) : glass(color, 0.35, 0.3, 0.12);
-  if (isBack || (metalness > 0.25 && !isLens)) return metal(material, 0.6);
-  return material;
+/** the same phone with one shape for each material, so a single rule can stretch it, and it is quick to draw */
+function prepare(model: Object3D, lensPicture: Texture) {
+  model.updateMatrixWorld(true);
+  const parts = new Group();
+  model.traverse((part) => {
+    if (!(part instanceof Mesh)) return;
+    const own = new Mesh(inMetres(part), part.material);
+    own.name = part.name;
+    parts.add(own);
+    part.geometry.dispose();
+  });
+  const lensMaterials = fitLenses(parts, lensPicture);
+
+  const groups = new Map<Material, BufferGeometry[]>();
+  for (const part of parts.children as Mesh<BufferGeometry, Material>[]) {
+    if (!part.visible) continue;
+    if (!groups.has(part.material)) groups.set(part.material, []);
+    groups.get(part.material)!.push(part.geometry);
+  }
+  const phone = new Group();
+  for (const [material, shapes] of groups) {
+    // shapes only fit together when all of them have the same numbers
+    if (!shapes.every((shape) => shape.hasAttribute('uv'))) for (const shape of shapes) shape.deleteAttribute('uv');
+    const mesh = new Mesh(mergeGeometries(shapes), material);
+    mesh.name = material.name;
+    phone.add(mesh);
+  }
+  return { phone, lensMaterials };
 }
 
 /** how much each front material mirrors the lamps, as in the pictures */
@@ -115,41 +139,25 @@ function setReflections(materials: Materials, room: Texture) {
   // black glass hardly mirrors them; a white front is lit like everything else
   const isWhite = materials.face?.color.g > 0.2;
   reflect(materials.display, room, 0.2);
-  reflect(materials.face, room, isWhite ? 1 : 0.28);
+  reflect(materials.face, room, isWhite ? 1 : 0.1);
   reflect(materials.pit, room, 0.3);
 }
 
-function fitHistoryLenses(phone: Object3D, about: PhoneData, picture: Texture) {
-  const [middleX, middleY] = about.mid;
-  const made: Material[] = [];
-  phone.traverse((part) => {
-    const name = /^lens_(\d)$/.exec(part.name);
-    if (!name || !(part instanceof Mesh)) return;
-    const index = Number(name[1]);
-    const [x, y, radius] = about.lenses[index];
-    const middle: [number, number] = [(x - middleX) / about.size, (y - middleY) / about.size];
-    part.material = lens(picture, { index, middle, radius: radius / about.size });
-    made.push(part.material);
-  });
-  const flash = phone.getObjectByName('flash');
-  if (flash instanceof Mesh) made.push(fitFlash(flash, picture));
-  return made;
-}
-
 export async function loadHistoryPhone(about: PhoneData): Promise<HistoryPhone> {
-  const [phone, lensPicture, screenPicture] = await Promise.all([
-    loadModel(fileOf(`${about.year}.glb`)),
+  const [model, lensPicture, screenPicture] = await Promise.all([
+    loadModel(modelFile(about.year)),
     sharedPicture(lensFile),
-    loadPicture(fileOf(`${about.year}.webp`)),
+    loadScreen(about.year),
   ]);
 
-  const lensMaterials = fitHistoryLenses(phone, about, lensPicture);
-  const materials = collectMaterials(phone, (material) => improve(material, screenPicture));
+  const { phone, lensMaterials } = prepare(model, lensPicture);
+  const materials = collectMaterials(phone, (material) =>
+    material.name === 'display' ? lightScreen(material, screenPicture).material : phoneMaterial(material, 0.6),
+  );
 
   const vector = (shape: Shape) => ({ value: new Vector4(...shape) });
-  const box = vector([...about.mid, about.size]);
-  const body: Stretch = { box, from: vector(about.body), to: vector(about.body) };
-  const screen: Stretch = { box, from: vector(about.screen), to: vector(about.screen) };
+  const body: Stretch = { from: vector(about.body), to: vector(about.body) };
+  const screen: Stretch = { from: vector(about.screen), to: vector(about.screen) };
   for (const material of lensMaterials) makeStretchy(material, 'lens', body);
   for (const [name, material] of Object.entries(materials)) {
     if (name === 'display') makeStretchy(material, 'screen', screen);

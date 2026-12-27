@@ -19,9 +19,10 @@ function comesFromTouchpad(event: WheelEvent) {
   return event.deltaMode === WheelEvent.DOM_DELTA_PIXEL && notch !== undefined && notch % 120 !== 0;
 }
 
-/** is the mouse over something that scrolls by itself, like an open menu? */
+/** is the mouse over something that scrolls by itself, like an open menu? An open list also keeps the wheel at its first and last choice */
 function isInsideScroller(event: WheelEvent) {
   let element = event.target as Element | null;
+  if (element?.closest('.options')) return true;
   while (element && element !== document.body && element !== root) {
     const overflows = element.scrollHeight > element.clientHeight + 1;
     if (overflows && /auto|scroll/.test(getComputedStyle(element).overflowY)) return true;

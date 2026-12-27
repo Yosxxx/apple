@@ -1,0 +1,149 @@
+---
+// Every version of iOS, the newest first
+import Picture from '../../components/site/Picture.astro';
+import { eras, ios } from '../../data/site';
+import Page from '../../layouts/Page.astro';
+
+const newest = [...ios].reverse();
+---
+<Page title="Every iOS" family="iphone" page="iOS" dark>
+  <section class="part top">
+    <div class="intro">
+      <h1 class="headline">Every iOS</h1>
+      <p class="muted">Twenty versions of the software, what was new in each, and the iPhone it came with.</p>
+    </div>
+  </section>
+
+  <div class="columns">
+    <nav aria-label="Versions">
+      {eras.map((era) => (
+        <div>
+          <p class="caption muted">{era.name}</p>
+          <ul class="caption">
+            {newest.filter((v) => era.versions.includes(v.number)).map((v) => <li><a href={`#ios-${v.number}`}>{v.name}</a></li>)}
+          </ul>
+        </div>
+      ))}
+    </nav>
+    <div class="versions">
+      {newest.map((version, i) => (
+        <article id={`ios-${version.number}`}>
+          <Picture src={version.screen} alt={`The Home Screen of ${version.name}`} first={i === 0} class="screen" />
+          <div class="words">
+            <Picture src={version.icon} class="icon" />
+            <h2 class="headline">{version.name}</h2>
+            <p>{version.line}</p>
+            <dl class="dates">
+              <div><dt class="caption muted">Released</dt><dd class="label">{version.released}</dd></div>
+              {version.announced && <div><dt class="caption muted">Announced</dt><dd class="label">{version.announced}</dd></div>}
+              <div><dt class="caption muted">Came with</dt><dd class="label">{version.phone}</dd></div>
+            </dl>
+            <div class="new">
+              {version.news.map((item) => <div><h3 class="label">{item.name}</h3><p class="muted">{item.text}</p></div>)}
+            </div>
+            <p class="caption muted source"><a href={version.source}>Source: {version.sourceName}</a></p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</Page>
+
+<style>
+  .columns {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 100px;
+    padding: var(--s64) var(--margin) var(--s120);
+  }
+  nav {
+    position: sticky;
+    top: 32px;
+    display: grid;
+    gap: 20px;
+    align-self: start;
+    max-height: calc(100svh - 64px);
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  nav a {
+    display: block;
+    padding: 3px 0;
+  }
+  nav a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .versions {
+    display: grid;
+    gap: var(--s120);
+  }
+  article {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: calc(24px + 66 * var(--t));
+    align-items: start;
+    scroll-margin-top: 32px;
+  }
+  article :global(.screen) {
+    width: 100%;
+    border-radius: 24px;
+    outline: 1px solid rgb(255 255 255 / 0.14);
+    outline-offset: -1px;
+  }
+  .words {
+    display: grid;
+    gap: 16px;
+    justify-items: start;
+  }
+  /* the picture has room for its shadow */
+  article :global(.icon) {
+    width: 100px;
+    margin: -20px;
+  }
+  .dates {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 40px;
+    padding-bottom: 20px;
+  }
+  .new {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--hairline);
+  }
+  .source a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  @media (max-width: 899px) {
+    .columns {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+    }
+    nav {
+      position: static;
+      max-height: none;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    }
+    nav a {
+      padding: 12px 0;
+    }
+  }
+  @media (max-width: 639px) {
+    article {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+    }
+    article :global(.screen) {
+      justify-self: center;
+      width: 220px;
+    }
+    .new {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

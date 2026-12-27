@@ -21,15 +21,23 @@ export function startHistory(): History {
   /** the quiet moment of 2011: a stage without a year of its own */
   const pause = stages.findIndex((stage) => stage.dataset.year === 'pause');
 
-  const isVisible = () => root.dataset.view === 'history' && root.dataset.part === 'years';
+  /** the history changes its year when you click it. The 3D history follows the scroll */
+  const isClicked = track.dataset.track === 'history';
+  /** the year you clicked, as a place */
+  let clickedPlace = 0;
+  const nameOf = (year: string) => (isClicked ? `#${year}` : `#history/${year}`);
+
+  const isVisible = () => isClicked || root.dataset.view === 'history';
 
   /* ---- from the scroll position to a place: 2.5 is halfway between the third and the fourth stage ---- */
   const trackTop = () => track.getBoundingClientRect().top + scrollY;
   const stageLength = () => (track.offsetHeight - frame.offsetHeight) / last;
   const scrollOf = (stage: number) => trackTop() + stage * stageLength();
-  const placeOfScroll = () => clamp((scrollY - trackTop()) / stageLength(), 0, last);
-  const isPastStages = () => scrollY >= scrollOf(last) + 2;
+  const placeOfScroll = () => isClicked ? clickedPlace : clamp((scrollY - trackTop()) / stageLength(), 0, last);
+  const isPastStages = () => !isClicked && scrollY >= scrollOf(last) + 2;
   const isPastTrack = () => scrollY >= trackTop() + track.offsetHeight;
+  /** clicking: from one year to the next as when you scroll, and a little longer over many years */
+  const glideTime = (way: number) => (isClicked ? Math.min(1.6, 0.8 + 0.08 * way) : 0.35);
 
   /** the place that is shown: it follows the scroll softly, so the steps of a mouse wheel become one movement */
   const shownPlace = { value: -1 };
@@ -57,7 +65,7 @@ export function startHistory(): History {
       jump = false;
       showPlace();
     } else if (Math.abs(goal - shownPlace.value) > 0.0004) {
-      gsap.to(shownPlace, { value: goal, duration: 0.35, ease: 'power2.out', overwrite: true, onUpdate: showPlace });
+      gsap.to(shownPlace, { value: goal, duration: glideTime(Math.abs(goal - shownPlace.value)), ease: isClicked ? 'power2.inOut' : 'power2.out', overwrite: true, onUpdate: showPlace });
     } else {
       showPlace();
     }
@@ -112,7 +120,8 @@ export function startHistory(): History {
   function slideTimeline(place: number) {
     if (timeline.scrollWidth <= timeline.clientWidth) return;
     let year = place;
-    if (place >= pause + 1) year = place - 1;
+    if (pause < 0) year = place;
+    else if (place >= pause + 1) year = place - 1;
     else if (place > pause - 1) year = pause - 1 + (place - (pause - 1)) / 2;
 
     const [first, second] = yearLinks.map((link) => link.getBoundingClientRect().left);
@@ -137,40 +146,64 @@ export function startHistory(): History {
   }
 
   function writeAddress() {
-    if (!isVisible() || scrollY <= 0 || isPastTrack()) return;
-    window.history.replaceState(null, '', `#history/${stages[markedStage].dataset.year}`);
+    if (isClicked || !isVisible() || scrollY <= 0 || isPastTrack()) return;
+    window.history.replaceState(null, '', nameOf(stages[markedStage].dataset.year!));
   }
 
   /* ---- moving through the years ---- */
   function goTo(year: string, behavior: ScrollBehavior) {
     const stage = stages.findIndex((s) => s.dataset.year === year);
     jump = behavior === 'instant';
+    if (isClicked) {
+      if (stage < 0) return;
+      clickedPlace = stage;
+      return draw();
+    }
     scrollTo({ top: stage < 0 ? 0 : scrollOf(stage), behavior });
+  }
+
+  /** a click on a year of the history */
+  function choose(year: string) {
+    window.history.replaceState(null, '', nameOf(year));
+    goTo(year, motionIsOn() ? 'smooth' : 'instant');
   }
 
   function onKey(event: KeyboardEvent) {
     const steps: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1 };
     const step = steps[event.key];
+    // on a phone the arrow keys turn it
+    if ((event.target as Element).closest?.('[data-hand]')) return;
     if (!step || !isVisible() || hasModifierKey(event) || dialogIsOpen() || isPastTrack()) return;
+    if (isClicked && scrollY > track.offsetHeight / 2) return; // you read the list below
     event.preventDefault();
-    const stage = clamp(markedStage + step, 0, last);
+    const stage = clamp((isClicked ? clickedPlace : markedStage) + step, 0, last);
+    if (isClicked) return choose(stages[stage].dataset.year!);
     scrollTo({ top: scrollOf(stage), behavior: motionIsOn() ? 'smooth' : 'instant' });
   }
 
   /** a new window size changes how long the track is: stay at the same year */
   function onResize() {
-    if (isVisible() && scrollPlace !== null) scrollTo({ top: scrollOf(scrollPlace), behavior: 'instant' });
+    if (!isClicked && isVisible() && scrollPlace !== null) scrollTo({ top: scrollOf(scrollPlace), behavior: 'instant' });
     jump = true;
     drawSoon();
   }
 
+  if (isClicked) {
+    for (const link of yearLinks)
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        choose(link.hash.slice(1));
+      });
+    addEventListener('hashchange', () => goTo(location.hash.slice(1), 'instant'));
+  }
   addEventListener('scroll', drawSoon, { passive: true });
   addEventListener('resize', onResize);
   addEventListener('keydown', onKey);
   watchPage(['data-motion'], drawSoon);
 
-  startAutoplay({
-    button: track.querySelector<HTMLButtonElement>('[data-play]')!,
+  const button = track.querySelector<HTMLButtonElement>('[data-play]');
+  if (button) startAutoplay({
+    button,
     lastStage: last,
     placeOfScroll,
     scrollOf,
@@ -187,7 +220,7 @@ export function startHistory(): History {
   /* ---- the live phones ---- */
   function startLivePhones() {
     const keepPictures = (error: unknown) => {
-      console.warn('The live history could not start, so its pictures stay.', error);
+      console.warn('The live history could not start, so there are no phones.', error);
     };
     import('./three/history')
       .then((phones) => {
@@ -195,15 +228,6 @@ export function startHistory(): History {
         draw();
       })
       .catch(keepPictures);
-
-    // the folding phone of the spin-offs, once you get there
-    const foldingPhone = document.querySelector<HTMLElement>('[data-fold] .floor')!;
-    const nearby = new IntersectionObserver((entries) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return;
-      nearby.disconnect();
-      import('./three/fold').then((fold) => fold.start(foldingPhone)).catch(keepPictures);
-    });
-    nearby.observe(foldingPhone);
   }
 
   return { goTo, draw };

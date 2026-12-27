@@ -1,0 +1,97 @@
+---
+// The history: the same stage as the 3D history, but you click from year to year, and below it the list of what changed
+import { Icon } from 'astro-icon/components';
+import { families, type FamilyId } from '../../data/site';
+import HistoryTrack from '../HistoryTrack.astro';
+import Years3d from './Years3d.astro';
+
+interface Props {
+  family: FamilyId;
+}
+const { family } = Astro.props;
+const { history, filters, name } = families[family];
+const isPhone = family === 'iphone';
+
+const yearPage = (year: string) => {
+  const known = families[family].years.find((y) => y.year === year);
+  return known ? `/${family}/models/#y${year}` : `/${family}/models/`;
+};
+---
+{isPhone ? (
+  <Fragment>
+    <h1 class="hidden">iPhone history</h1>
+    <HistoryTrack view="history" />
+    <script>
+      import { startHistory } from '../../scripts/history';
+      // on the pages of other products this script finds no iPhones
+      if (document.querySelector('[data-track]')) {
+        const years = startHistory();
+        const year = location.hash.slice(1);
+        if (year) years.goTo(year, 'instant');
+        years.draw();
+      }
+    </script>
+  </Fragment>
+) : <Years3d family={family} view="history" />}
+
+<section class="part">
+  <div class="intro">
+    <h2 class="headline">What changed, year by year</h2>
+    <p class="muted">One big change at a time.</p>
+  </div>
+  <div class="chips needs-script" role="group" aria-label="Show" data-filter="[data-tag]" hidden={filters.length < 2}>
+    {filters.map((filter, i) => (
+      <button class="chip" type="button" value={i === 0 ? '' : filter} aria-pressed={i === 0 ? 'true' : 'false'}>{filter}</button>
+    ))}
+  </div>
+  <ol class="list">
+    {history.map((item) => (
+      <li data-tag={item.tags.join(' ') || 'none'}>
+        <p class="title">{item.year}</p>
+        <p class="label model">{item.name}</p>
+        <div>
+          <p class="label">{item.old} <Icon name="tabler:arrow-right" class="arrow-icon" aria-hidden="true" /><span class="hidden">becomes</span> {item.new}</p>
+          <p class="muted">{item.note}</p>
+        </div>
+        <a class="muted" href={yearPage(item.year)}>See the year<span class="hidden"> {item.year}</span></a>
+      </li>
+    ))}
+  </ol>
+  <p class="caption muted source">Source: {family === 'ipod' ? 'Apple Support, Wikipedia' : 'Wikipedia, Apple Newsroom'}. {name} pictures are our own.</p>
+</section>
+
+<style>
+  .list li {
+    display: grid;
+    grid-template-columns: 1fr 2fr 2.4fr auto;
+    gap: 24px;
+    align-items: start;
+    padding: 24px 0;
+    border-top: 1px solid var(--hairline);
+  }
+  .list a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    margin-block: -10px;
+  }
+  .list a:hover {
+    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  @media (max-width: 639px) {
+    .list li {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+    .model {
+      font-weight: 400;
+      color: var(--muted);
+    }
+    .list a {
+      margin-block: 0 -10px;
+    }
+  }
+</style>

@@ -1,0 +1,168 @@
+---
+// Two or three models beside each other. Each can be changed. The page already shows the first choice without JavaScript
+import { frameOf } from '../../data/frames';
+import { families, type FamilyId } from '../../data/site';
+import { Icon } from 'astro-icon/components';
+import Model3d from './Model3d.astro';
+
+interface Props {
+  family: FamilyId;
+  /** the models that stand there at first */
+  first: string[];
+}
+const { family, first } = Astro.props;
+const { compare, plural } = families[family];
+const { models, groups, source } = compare!;
+// every row gets its place in the values of a model
+let place = 0;
+const parts = groups.map((group) => ({ ...group, rows: group.rows.map((row) => ({ ...row, place: place++ })) }));
+const chosen = first.map((name) => models.find((m) => m.name === name)!);
+const data = models.map((m) => ({ ...m, model: m.image.split('/')[1], frame: frameOf(m.image.includes('duo-2026') ? 'main-page/duo-open' : m.image) }));
+---
+<section class="part top">
+  <div class="intro">
+    <h1 class="headline">Compare {plural}</h1>
+    <p class="muted">{models.length > 2 ? 'Choose two or three. The one you came from is already filled in.' : 'Both versions beside each other.'}</p>
+  </div>
+  <div class="chips needs-script" role="group" aria-label="Specifications" data-detail>
+    <button class="chip" type="button" value="simple" aria-pressed="true">Simplified</button>
+    <button class="chip" type="button" value="detailed" aria-pressed="false">Detailed</button>
+  </div>
+</section>
+
+<section class="part table">
+  <table data-compare data-view-now="simple" class:list={{ phones: family === 'iphone' }}>
+    <thead>
+      <tr>
+        <td class="corner"></td>
+        {chosen.map((model, column) => (
+          <th scope="col" data-column={column}>
+            <Model3d family={family} image={model.image} name={model.name} first />
+            <span class="name label" data-model-name>{model.name}</span>
+            <div class="needs-script">
+              <span class="select label">
+                <select aria-label={`Model ${column + 1}`} autocomplete="off">
+                  <div class="options">
+                    {models.map((m) => <option selected={m === model}>{m.name}</option>)}
+                  </div>
+                </select>
+                <Icon name="tabler:chevron-down" aria-hidden="true" />
+              </span>
+            </div>
+          </th>
+        ))}
+      </tr>
+    </thead>
+    {parts.map((group) => (
+      <tbody>
+        <tr class="group"><th class="title" scope="rowgroup" colspan={chosen.length + 1}>{group.name}</th></tr>
+        {group.rows.map((row) => (
+          <tr data-row={row.place} class:list={{ more: !row.simple }}>
+            <th class="muted" scope="row">{row.name}</th>
+            {chosen.map((model) => <td class="label">{model.values[row.place]}</td>)}
+          </tr>
+        ))}
+      </tbody>
+    ))}
+  </table>
+  <p class="caption muted">Source: {source}.</p>
+  <script type="application/json" data-models set:html={JSON.stringify(data).replaceAll('<', '\\u003c')} />
+</section>
+
+<style>
+  /* the simplified view: only the most important rows, without the names of the groups */
+  :global(.js) [data-view-now='simple'] :is(.group, .more) {
+    display: none;
+  }
+  .table {
+    padding-top: var(--s64);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    text-align: left;
+  }
+  .corner {
+    width: 16.5%;
+  }
+  thead th {
+    padding: 0 24px 32px 0;
+    text-align: center;
+    vertical-align: bottom;
+  }
+  thead :global(.model) {
+    margin-bottom: 20px;
+  }
+  thead :global(img) {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 180px;
+  }
+  .phones thead :global(img) {
+    max-height: 320px;
+  }
+  :global(.js) .name {
+    display: none;
+  }
+  tbody tr {
+    border-top: 1px solid var(--hairline);
+  }
+  tbody th {
+    font-weight: 400;
+  }
+  tbody th,
+  tbody td {
+    padding: 20px 24px 20px 0;
+    vertical-align: top;
+    overflow-wrap: break-word;
+  }
+  tbody .group th {
+    padding: 56px 0 16px;
+    font-weight: 600;
+  }
+  tbody:first-of-type .group {
+    border: 0;
+  }
+  @media (max-width: 639px) {
+    .corner,
+    [data-column='2'],
+    tbody td:nth-of-type(3) {
+      display: none;
+    }
+    table,
+    thead,
+    tbody {
+      display: block;
+    }
+    tr {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 16px;
+      padding: 16px 0;
+    }
+    thead th,
+    tbody th,
+    tbody td {
+      min-width: 0;
+      padding: 0;
+    }
+    tbody th {
+      grid-column: 1 / -1;
+      font-size: 14px;
+      line-height: 20px;
+    }
+    tbody .group th {
+      padding: 32px 0 0;
+      font-size: 21px;
+      line-height: 1.16;
+    }
+    .phones thead :global(img) {
+      max-height: 230px;
+    }
+    thead :global(img) {
+      max-height: 110px;
+    }
+  }
+</style>

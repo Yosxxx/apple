@@ -1,145 +1,68 @@
-// The iPhone Duo on its own stage in the history: closed in the back, and in front one that opens while you scroll.
-// Drag to fold it, or click: shut, and open again.
-import { Box3, Vector3 } from 'three';
-import gsap from 'gsap';
-import data from '../../live/history/phones.json';
-import { redraw } from '../live';
-import { clamp, lerp, smooth } from '../math';
-import { motionIsOn } from '../page';
-import { createDuo, foldByHand, REFLECTIONS, SHUT, yawOf } from './duo';
-import { lookInside, show, type Place } from './show';
-import { drawShadows, HALF_VIEW, placeOnStage, readPose, stageFor, type Pose } from './stage';
-import { Stand } from './stand';
+// The fold of the iPhone Duo: narrow strips between its two halves, which are stiff in the model.
+// They bend with the fold, so the screen is one piece and no light of the page shines through.
+import { BufferAttribute, BufferGeometry, Mesh, Vector3, type Object3D } from 'three';
 
-/** as in the picture */
-const OPEN = 0.78;
-const [BACK, FRONT] = data.duo.map(readPose);
-const RIM = [1, 0.62, 0.5];
-
-/** 0 when it is shut, 1 when it is flat */
-const openness = (fold: number) => (1 + Math.cos(fold)) / 2;
-
-/** the middle of the phone moves while it folds. Measured once at a few steps */
-function measureMiddles(measure: (fold: number) => Vector3) {
-  const STEPS = 16;
-  const middles = Array.from({ length: STEPS + 1 }, (_, i) => measure((i / STEPS) * SHUT));
-  const openMiddle = measure(OPEN);
-
-  return (fold: number) => {
-    const place = clamp((fold / SHUT) * STEPS, 0, STEPS);
-    const step = Math.min(STEPS - 1, Math.floor(place));
-    const middle = middles[step].clone().lerp(middles[step + 1], place - step);
-    // exactly the picture when it is as far open as in the picture
-    return middle.lerp(openMiddle, 1 - smooth(Math.abs(fold - OPEN) / 0.15));
-  };
+/** the edge of a half next to the fold: its lower and its upper end, and where they are in the picture */
+interface Edge {
+  ends: [Vector3, Vector3];
+  uv: [number, number][];
 }
 
-export async function start(host: HTMLElement) {
-  const { phone, materials, foldTo } = await createDuo();
-  const stand = new Stand(phone, 0.62);
-  stand.pivot.rotation.order = 'ZXY';
+/** the points of a part that lie nearest to the fold, on the side you look at (-z when the phone lies open) */
+function edgeOf(part: Mesh, direction: 1 | -1): Edge {
+  part.updateMatrix();
+  const { position, normal, uv } = part.geometry.attributes;
+  const points = Array.from({ length: position.count }, (_, i) => ({
+    faces: normal.getZ(i),
+    at: new Vector3().fromBufferAttribute(position, i).applyMatrix4(part.matrix),
+    uv: (uv ? [uv.getX(i), uv.getY(i)] : [0, 0]) as [number, number],
+  }));
+  const x = direction * Math.max(...points.map(({ at }) => direction * at.x));
+  const edge = points.filter(({ at }) => Math.abs(at.x - x) < 0.00002);
+  const front = Math.min(...edge.map(({ at }) => at.z));
+  const line = edge.filter(({ at }) => at.z - front < 0.00002);
+  const low = Math.min(...line.map(({ at }) => at.y));
+  const high = Math.max(...line.map(({ at }) => at.y));
+  // a corner has a point for each side that meets there: take the one of the side you look at, or the picture is wrong
+  const ends = [low, high].map(
+    (y) => line.filter(({ at }) => Math.abs(at.y - y) < 0.00002).sort((a, b) => a.faces - b.faces)[0],
+  );
+  return { ends: [ends[0].at, ends[1].at], uv: ends.map((end) => end.uv) };
+}
 
-  const box = new Box3();
-  const middleOf = measureMiddles((fold) => {
-    foldTo(fold);
-    stand.scene.updateMatrixWorld(true);
-    box.makeEmpty();
-    phone.traverseVisible((part) => {
-      if ('isMesh' in part) box.expandByObject(part);
-    });
-    return box.getCenter(new Vector3());
+/** closes the fold of this phone. Call the result after every turn of the cover */
+export function closeFold(phone: Object3D) {
+  const cover = phone.getObjectByName('cover')!;
+  const strips = ['frame', 'inner_glass', 'display'].map((name) => {
+    const part = phone.getObjectByName(`${name}_body`) as Mesh;
+    const left = edgeOf(part, 1);
+    const right = edgeOf(phone.getObjectByName(`${name}_cover`) as Mesh, -1);
+
+    const geometry = new BufferGeometry();
+    const position = new BufferAttribute(new Float32Array(12), 3);
+    geometry.setAttribute('position', position);
+    geometry.setAttribute('normal', new BufferAttribute(new Float32Array([0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1]), 3));
+    geometry.setAttribute('uv', new BufferAttribute(new Float32Array([...left.uv, ...right.uv].flat()), 2));
+    geometry.setIndex([0, 1, 2, 2, 1, 3, 2, 1, 0, 3, 1, 2]); // both sides
+    const strip = new Mesh(geometry, part.material);
+    strip.name = `fold_${name}`;
+    strip.frustumCulled = false; // it is never the same size
+    phone.add(strip);
+    return { strip, position, left, right };
   });
 
-  /* ---- how far the scroll has opened it ---- */
-  const track = host.closest<HTMLElement>('[data-fold]')!;
-  const byScroll = { progress: scrollProgress() };
-  const foldOfScroll = () => lerp(SHUT, OPEN, byScroll.progress);
-
-  function scrollProgress() {
-    const { top, height } = track.getBoundingClientRect();
-    const way = height - host.clientHeight;
-    if (!motionIsOn() || way < 40) return 1;
-    return smooth((-top / way - 0.06) / 0.72);
-  }
-
-  function followScroll() {
-    if (!track.offsetHeight) return; // the other part of the history is open
-    const progress = scrollProgress();
-    if (Math.abs(progress - byScroll.progress) <= 0.0005) return;
-    gsap.to(byScroll, {
-      progress,
-      duration: motionIsOn() ? 0.4 : 0,
-      ease: 'power2.out',
-      overwrite: true,
-      onUpdate: shown.draw,
-      onComplete() {
-        hand.describe();
-        shown.draw();
-      },
-    });
-  }
-
-  /* ---- in the page ---- */
-  function onStage(pose: Pose) {
-    const stage = stageFor(host.clientWidth, host.clientHeight);
-    return { stage, ...placeOnStage(pose, stage) };
-  }
-  function placeOf(pose: Pose): Place {
-    const { stage, x, y, size } = onStage(pose);
-    const side = 2 * HALF_VIEW * size * stage.pixel;
-    return { x: x * stage.pixel - side / 2, y: y * stage.pixel - side / 2, w: side, h: side };
-  }
-
-  const shown = show({
-    host,
-    stand,
-    name: 'fold',
-    role: 'slider',
-    range: [0, 100],
-    label: 'iPhone Duo, 3D model. The left and right arrow keys fold it, Enter folds it shut or open',
-    room: { x: 0, y: 0 },
-    materials,
-    reflections: { ...REFLECTIONS, glass: 0.28 },
-    rim: RIM,
-    places: () => [BACK, FRONT].map(placeOf),
-    isAsInPicture: () => Math.abs(hand.fold() - OPEN) < 0.004,
-    pose({ w, h }, index) {
-      const isFront = index === 1;
-      const { size, turn, tip, roll } = isFront ? FRONT : BACK;
-      const fold = isFront ? hand.fold() : SHUT;
-      foldTo(fold);
-      phone.position.copy(middleOf(fold)).negate();
-      stand.pivot.rotation.set(tip, isFront ? -Math.PI - yawOf(fold) : turn, roll, 'ZXY');
-
-      // while it closes, the phone in front moves a little to the side
-      const closed = Math.max(0, openness(OPEN) - openness(fold));
-      const middleX = isFront ? (-40 * closed) / size : 0;
-      stand.aim({ half: HALF_VIEW, middleX, middleY: 0 }, w, h);
-    },
-    drawUnder(context) {
-      const { stage, x, size, foot } = onStage(FRONT);
-      const wide = lerp(1, 1.75, openness(hand.fold()));
-      drawShadows(context, stage, [{ x, size, foot, wide }]);
-    },
-    onLeave() {
-      if (!hand.isHeld()) hand.reset();
-    },
-  });
-  const hand = foldByHand(host, {
-    open: OPEN,
-    base: foldOfScroll,
-    width: () => (shown.place()?.w ?? 500) * 1.2,
-    changed: () => shown.draw(),
-  });
-
-  addEventListener('scroll', followScroll, { passive: true });
-  addEventListener('resize', followScroll);
-  lookInside('fold', { stand, materials, hand, shown });
-  hand.describe();
-  await shown.start();
-  // Motion was switched on or off, or this part was opened
-  redraw.fold = () => {
-    followScroll();
-    shown.draw();
+  const point = new Vector3();
+  return () => {
+    cover.updateMatrix();
+    for (const { strip, position, left, right } of strips) {
+      left.ends.forEach(({ x, y, z }, i) => position.setXYZ(i, x, y, z));
+      right.ends.forEach((end, i) => {
+        const { x, y, z } = point.copy(end).applyMatrix4(cover.matrix);
+        position.setXYZ(2 + i, x, y, z);
+      });
+      position.needsUpdate = true;
+      // flat, the halves already touch
+      strip.visible = cover.rotation.y > 0.02;
+    }
   };
 }

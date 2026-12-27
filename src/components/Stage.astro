@@ -1,31 +1,25 @@
 ---
-// One year of the history: a wide or a tall picture, the phones in front of it, and the words
+// One year of the history: a wide or a tall picture, and the words. The live phones stand in front of it (scripts/three/history.ts)
 import { TALL_STAGE } from '../data/layout';
-import { picture, pictureFile, pictureSet } from '../data/pictures';
+import { picture, pictureSet } from '../data/pictures';
+import { families } from '../data/site';
 import type stages from '../data/stages.json';
+import YearWords from './site/YearWords.astro';
 
 interface Props {
   stage: (typeof stages)[number];
   title: string;
+  /** the history it is part of */
+  view: 'history' | '3d';
 }
-const { stage, title } = Astro.props;
+const { stage, title, view } = Astro.props;
+// the quiet moment and the Duo are not years of the history
+const item = families.iphone.history.find((h) => h.year === stage.id);
 
 const back = picture(`stage/${stage.id}-wide`);
 const wideBack = await pictureSet(`stage/${stage.id}-wide`, [1440, 2160]);
 const tallBack = await pictureSet(`stage/${stage.id}-tall`, [1224, 2448]);
 
-// where the phones stand on both stages, in percent. The quiet moment has none
-const { wide, tall } = stage;
-const phones = wide &&
-  tall && {
-    size: picture(`pose/${stage.id}`),
-    wide: await pictureFile(`pose/${stage.id}`),
-    tall: await pictureFile(`pose/${stage.id}-phone`),
-    place: [
-      `--wide-x:${wide.x}%; --wide-y:${wide.y}%; --wide-width:${wide.w}%;`,
-      `--tall-x:${tall.x}%; --tall-y:${tall.y}%; --tall-width:${tall.w}%`,
-    ].join(' '),
-  };
 ---
 <article class="stage" data-year={stage.id} aria-label={`${stage.year}, ${stage.model}`}>
   <picture class="back">
@@ -41,31 +35,20 @@ const phones = wide &&
       decoding="async"
     />
   </picture>
-  {phones && (
-    <div class="floor" style={phones.place}>
-      <picture>
-        <source media={TALL_STAGE} srcset={phones.tall} />
-        <img
-          src={phones.wide}
-          width={phones.size.width}
-          height={phones.size.height}
-          alt={`${stage.model}, front and back`}
-          loading="lazy"
-          decoding="async"
-        />
-      </picture>
+  <div class="shade"></div>
+  <p class="name title stage-title">{title}</p>
+  {item ? (
+    <YearWords family="iphone" item={item} view={view} />
+  ) : (
+    <div class="info">
+      <p class="event caption muted">{stage.event}</p>
+      <h2 class="display">{stage.year}</h2>
+      <h3 class="title">{stage.model}</h3>
+      <p class="line muted">{stage.line}</p>
+      <p class="surprise">{stage.note}</p>
+      {stage.size && <p class="size caption muted">{stage.size}</p>}
     </div>
   )}
-  <div class="shade"></div>
-  <p class="name title">{title}</p>
-  <div class="info">
-    <p class="event caption muted">{stage.event}</p>
-    <h2 class="display">{stage.year}</h2>
-    <h3 class="title">{stage.model}</h3>
-    <p class="line muted">{stage.line}</p>
-    <p class="surprise">{stage.note}</p>
-    {stage.size && <p class="size caption muted">{stage.size}</p>}
-  </div>
   <slot />
 </article>
 
@@ -88,24 +71,6 @@ const phones = wide &&
     max-width: none;
     height: auto;
   }
-  /* the phones are a little smaller than drawn, standing on the same floor */
-  .floor {
-    position: absolute;
-    z-index: 1;
-    top: 0;
-    right: calc(0.266 * max(0px, 100vw - var(--height) * 1.6));
-    height: 100%;
-    aspect-ratio: 1.6;
-    scale: 0.9;
-    transform-origin: 73.4% 82.4%;
-  }
-  .floor img {
-    position: absolute;
-    left: var(--wide-x);
-    top: var(--wide-y);
-    width: var(--wide-width);
-    max-width: none;
-  }
   /* dark behind the words, the menu bar and the years */
   .shade {
     position: absolute;
@@ -122,14 +87,10 @@ const phones = wide &&
       linear-gradient(transparent 82.4%, rgb(8 8 10 / 0.72) 88.5%, rgb(8 8 10 / 0.88));
   }
 
-  .name,
   .info {
     position: absolute;
     z-index: 2;
     left: var(--margin);
-  }
-  .name {
-    top: 12.45%;
   }
   .info {
     top: 33.3%;
@@ -170,27 +131,10 @@ const phones = wide &&
       height: 100%;
       object-fit: cover;
     }
-    .floor {
-      left: 50%;
-      right: auto;
-      translate: -50%;
-      aspect-ratio: 390 / 844;
-      scale: none;
-    }
-    .floor img {
-      left: var(--tall-x);
-      top: var(--tall-y);
-      width: var(--tall-width);
-    }
     .shade {
       background:
         linear-gradient(rgb(8 8 10 / 0.84), rgb(8 8 10 / 0.74) 43%, transparent 50%),
         linear-gradient(transparent 83.6%, rgb(8 8 10 / 0.72) 89%, rgb(8 8 10 / 0.88));
-    }
-    .name {
-      top: 10.4%;
-      font-size: 17px;
-      line-height: 24px;
     }
     .info {
       top: 14.7%;
@@ -242,7 +186,6 @@ const phones = wide &&
   }
   /* a phone held sideways: the wide picture, and only the words that fit */
   @media (max-height: 559px) and (min-aspect-ratio: 145/100) {
-    .name,
     .event,
     .size {
       display: none;

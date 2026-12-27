@@ -1,0 +1,131 @@
+---
+// The first page of every product: only the newest
+import { describe, families, fullName, modelPage, type FamilyId } from '../../data/site';
+import Designs from './Designs.astro';
+import ColourPicker from '../menus/ColourPicker.astro';
+import Model3d from './Model3d.astro';
+import RangeMap from './RangeMap.astro';
+
+interface Props {
+  family: FamilyId;
+}
+const { family } = Astro.props;
+const { hero, cards, news, newsTitle, story, years } = families[family];
+const isPhone = family === 'iphone';
+// "MacBook Pro" is the name of several models: the picture says which one it is
+const which = ({ name, image }: { name: string; image: string }) => {
+  const year = years.find((y) => y.models.some((m) => m.image === image)) ?? years.find((y) => y.models.some((m) => m.name === name))!;
+  const models = year.models.filter((m) => m.image === image || m.name === name);
+  const model = models.find((m) => m.image === image && m.name === name) ?? models[0];
+  return { to: modelPage(family, model), line: describe(model, year.year), full: fullName(model), colours: model.colours ?? [] };
+};
+const top = which(hero!);
+const compareWith = (name: string) => `/${family}/compare/${isPhone ? `?with=${encodeURIComponent(name)}` : ''}`;
+---
+<section class="part top centre" data-coloured>
+  <h1 class="display">{hero!.name}</h1>
+  <p class="label">{top.line}</p>
+  <p class="muted">{hero!.text}</p>
+  <div class="actions">
+    <a class="button primary" href={top.to}>Details</a>
+    <a class="button" href={compareWith(hero!.name)}>Compare</a>
+  </div>
+  <div class="hero" class:list={{ phone: isPhone }}><Model3d family={family} image={hero!.image} name={top.full} first /></div>
+  {top.colours.length > 1 && <ColourPicker name={top.full} colours={top.colours} />}
+</section>
+
+{!!cards.length && <section class="part cards" aria-label="More models">
+  {cards.map((card) => ({ ...card, ...which(card) })).map((card) => (
+    <article class="card" data-coloured>
+      <h2 class="title">{card.name}</h2>
+      <p class="label">{card.line}</p>
+      <p class="muted">{card.text}</p>
+      <div class="actions">
+        <a class="button primary" href={card.to}>Details<span class="hidden"> of {card.name}</span></a>
+        <a class="button" href={compareWith(card.name)}>Compare<span class="hidden"> {card.name}</span></a>
+      </div>
+      <Model3d family={family} image={card.image} name={card.full} class={isPhone ? 'tall' : undefined} />
+      {card.colours.length > 1 && <ColourPicker name={card.full} colours={card.colours} />}
+    </article>
+  ))}
+</section>}
+
+{family === 'airtag' && (
+  <section class="part">
+    <div class="intro">
+      <h2 class="headline">How close do you need to be?</h2>
+      <p class="muted">An example on a street map. Walls and people make the real distance shorter.</p>
+    </div>
+    <RangeMap />
+  </section>
+)}
+
+<section class="part">
+  <div class="intro">
+    <h2 class="headline">{newsTitle[0]}</h2>
+    <p class="muted">{newsTitle[1]}</p>
+  </div>
+  <div class="news">
+    {news.map((item) => <div><h3 class="label">{item.name}</h3><p class="muted">{item.text}</p></div>)}
+  </div>
+</section>
+
+{isPhone && <Designs />}
+
+<section class="part">
+  <div class="intro">
+    <h2 class="headline">{story![0]}</h2>
+    <p class="muted">{story![1]}</p>
+    <div class="actions">
+      <a class="button primary" href={`/${family}/history/`}>Open the history</a>
+      <a class="button" href={`/${family}/models/`}>All models</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    display: grid;
+    place-items: center;
+    width: 100%;
+  }
+  .hero :global(img) {
+    width: min(100%, 620px);
+  }
+  .hero.phone :global(img) {
+    width: auto;
+    height: calc(440px + 260 * var(--t));
+  }
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .card {
+    display: grid;
+    align-content: start;
+    justify-items: center;
+    gap: 16px;
+    padding: 48px 24px 40px;
+    border-radius: var(--round);
+    background: var(--page-alt);
+    text-align: center;
+  }
+  .card .actions {
+    justify-content: center;
+  }
+  .card :global(img) {
+    align-self: center;
+    width: min(100%, 400px);
+    height: 260px;
+    margin-top: 12px;
+    object-fit: contain;
+  }
+  .card :global(.tall img) {
+    height: 400px;
+  }
+  @media (max-width: 767px) {
+    .cards {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

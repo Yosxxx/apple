@@ -1,0 +1,59 @@
+---
+import { Icon } from 'astro-icon/components';
+// From the old to the new, one line for each thing
+interface Props {
+  changed: string[][];
+}
+---
+<table class="changes">
+  <thead class="hidden"><tr><th>What</th><th>Before</th><th>Now</th></tr></thead>
+  <tbody>
+    {Astro.props.changed.map(([what, before, now]) => (
+      <tr>
+        <th class="muted" scope="row">{what}</th>
+        <td class="muted">{before}</td>
+        <td class="label"><span class="arrow"><Icon name="tabler:arrow-right" class="arrow-icon" aria-hidden="true" /></span>{now}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+<style>
+  .changes {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+  tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.5fr;
+    gap: 24px;
+    padding: 16px 0;
+    border-top: 1px solid var(--hairline);
+  }
+  th,
+  td {
+    padding: 0;
+  }
+  th {
+    font-weight: 400;
+  }
+  .arrow {
+    margin-right: 32px;
+    font-weight: 400;
+    color: var(--muted);
+  }
+  @media (max-width: 639px) {
+    tr {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+    th {
+      font-size: 14px;
+      line-height: 20px;
+    }
+    .arrow {
+      margin-right: 10px;
+    }
+  }
+</style>

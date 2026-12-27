@@ -86,6 +86,8 @@ const darkMode = matchMedia('(prefers-color-scheme: dark)');
 
 export function show(product: Product): Shown {
   const { host, stand, name, isAsInPicture } = product;
+  /** without a picture, the model is always the one you see */
+  const isBare = host.matches('[data-bare]');
   const room = product.room ?? { x: 24, y: 24 };
   const findPlaces = product.places ?? (() => [...host.querySelectorAll('img')].map(placeOf));
 
@@ -119,7 +121,7 @@ export function show(product: Product): Shown {
     drawUnder: product.drawUnder,
     layers: () => [{ opacity: 1, views: places.map(viewOf) }],
     // standing exactly as in the picture, the picture itself takes over again
-    settled: () => host.classList.toggle('rest', isAsInPicture()),
+    settled: () => host.classList.toggle('rest', !isBare && isAsInPicture()),
   };
 
   function draw() {
@@ -159,7 +161,7 @@ export function show(product: Product): Shown {
   function watch() {
     redraw[name] = draw;
     new ResizeObserver(measureAndDraw).observe(host);
-    watchPage(['data-motion', 'data-view', 'data-part'], measureAndDraw);
+    watchPage(['data-motion', 'data-view'], measureAndDraw);
 
     const nearby = new IntersectionObserver(
       ([entry]) => {
@@ -208,12 +210,21 @@ export function show(product: Product): Shown {
 }
 
 /** light a product. Returns how to set the light again: after a change to dark mode, or when the graphics come back */
-function lightProduct(product: Product) {
+/** the light of a dark stage: made once for each colour, and again when the graphics come back */
+const stageLights = new Map<string, Texture>();
+function stageLight(rim: number[]) {
+  const key = rim.join();
+  if (!stageLights.size) engine().onLost.add(() => stageLights.clear());
+  if (!stageLights.has(key)) stageLights.set(key, engine().stage(rim).texture);
+  return stageLights.get(key)!;
+}
+
+export function lightProduct(product: Pick<Product, 'stand' | 'rim' | 'plain' | 'brightness' | 'materials' | 'reflections'>) {
   const { stand, rim, plain, brightness = rim ? 1 : 1.07, materials = {}, reflections = {} } = product;
   const extraLamps = rim || plain || live.simple ? undefined : addExtraLamps(stand);
 
   return () => {
-    const room: Texture = rim ? engine().stage(rim).texture : engine().studio;
+    const room = rim ? stageLight(rim) : engine().studio;
     stand.scene.environment = room;
     stand.scene.environmentIntensity = extraLamps ? brightness * 0.84 : brightness;
     extraLamps?.setBehind(darkMode.matches ? 2.6 : 0.5);
@@ -260,8 +271,16 @@ export function colourDots(host: HTMLElement) {
     );
   return {
     chosen,
-    onChange(changed: (finish: number) => void) {
-      for (const dot of dots) dot.addEventListener('change', () => changed(chosen()));
+    /** load: gets the pictures of a finish. They come when you get near the dots, so a click changes the colour at once */
+    onChange(changed: (finish: number) => void, load: (finish: number) => Promise<unknown>) {
+      const prepare = () => {
+        dots.forEach((_, finish) => load(finish).catch(() => {}));
+      };
+      dots[0]?.closest('.dots')!.addEventListener('pointerover', prepare, { once: true });
+      for (const dot of dots) {
+        dot.addEventListener('focus', prepare, { once: true });
+        dot.addEventListener('change', () => changed(chosen()));
+      }
     },
   };
 }

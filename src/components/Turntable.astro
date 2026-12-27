@@ -56,6 +56,10 @@ const { live, class: className, ...attributes } = Astro.props;
     opacity: 1;
     transition: none;
   }
+  /* only the model, without a picture first (site/Model3d.astro): it is there at once */
+  .turntable[data-bare] :global(.live) {
+    transition: none;
+  }
   .turntable:global(.steady) :global(:is(img, .live)) {
     transition: none;
   }

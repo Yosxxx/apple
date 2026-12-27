@@ -1,0 +1,36 @@
+---
+// What a stage of the history tells about its year: the product, a short text and three buttons. The facts are on the details page. The history and the 3D history both use it, with the places in
+// styles/history.css, so nothing moves when you go from one to the other
+import { families, modelPage, type Change, type FamilyId } from '../../data/site';
+import stages from '../../data/stages.json';
+
+interface Props {
+  family: FamilyId;
+  item: Change;
+  /** the history you are in: its button leads to the other one */
+  view: 'history' | '3d';
+}
+const { family, item, view } = Astro.props;
+const { year, image } = item;
+const isPhone = family === 'iphone';
+const { years } = families[family];
+const known = years.find((y) => y.year === year);
+const stage = isPhone ? stages.find((s) => s.id === year) : undefined;
+const model = known?.models.find((m) => (stage ? m.name === stage.model : m.image === image));
+
+const yearPage = `/${family}/models/${known ? `#y${year}` : ''}`;
+const inHistory = `/${family}/history/#${year}`;
+const in3d = isPhone ? `/#history/${year}` : `/${family}/3d/#${year}`;
+---
+<div class="info year-words">
+  <h2 class="display">{year}</h2>
+  <h3 class="title">{item.name}</h3>
+  <p class="note">{item.note}</p>
+  <div class="actions">
+    <a class="button primary" href={yearPage}>All of {year}</a>
+    {view === 'history'
+      ? <a class="button" href={in3d}>See it in 3D</a>
+      : <a class="button" href={inHistory}>See history</a>}
+    {model && <a class="button" href={modelPage(family, model)}>Details</a>}
+  </div>
+</div>

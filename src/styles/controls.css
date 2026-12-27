@@ -1,0 +1,236 @@
+/* Our own controls: buttons, small windows, lists, switches and colour dots. Everything is plain HTML, these rules give it our look */
+
+/* ---- buttons, and links that look like one ---- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 9px 23px;
+  border: 1px solid var(--shape-3);
+  border-radius: 22px;
+  background: none;
+  font-size: var(--label-size);
+  line-height: 24px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+}
+.button:hover {
+  border-color: var(--text);
+}
+.button.primary {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--on-text);
+}
+.button.primary:hover {
+  background: var(--muted);
+  border-color: var(--muted);
+}
+.button svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+/* one of several choices above a list */
+.chip {
+  flex: none;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--hairline);
+  border-radius: 22px;
+  background: none;
+  font-size: 14px;
+  line-height: 20px;
+  cursor: pointer;
+}
+.chip:hover {
+  border-color: var(--text);
+}
+.chip[aria-pressed='true'] {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--on-text);
+}
+/* only words, as in the menu bar */
+.text-button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.text-button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.text-button svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+/* ---- a small window under the menu bar ---- */
+.panel {
+  margin: 0;
+  border: 1px solid var(--hairline);
+  border-radius: 24px;
+  background: var(--page);
+  color: var(--text);
+  box-shadow: 0 16px 48px rgb(0 0 0 / 0.16);
+}
+
+/* ---- a list to choose from. Where the browser can (Chrome, Edge, Brave) the open list has our look too ---- */
+.select {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+}
+.select svg {
+  position: absolute;
+  right: 8px;
+  top: 14px;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+}
+.select select {
+  appearance: none;
+  appearance: base-select;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0 30px 0 8px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.select select:hover {
+  border-color: var(--hairline);
+}
+.select option {
+  background: var(--page);
+  color: var(--text);
+}
+@supports (appearance: base-select) {
+  .select select {
+    align-items: center;
+  }
+  .select select::picker-icon {
+    display: none;
+  }
+  .select select::picker(select) {
+    appearance: base-select;
+    margin-block: 4px;
+    padding: 8px 4px 8px 8px;
+    overflow: hidden;
+    border: 1px solid var(--hairline);
+    border-radius: 24px;
+    background: var(--page);
+    box-shadow: 0 16px 48px rgb(0 0 0 / 0.16);
+  }
+  /* the part that scrolls, with a bar like the one of the page */
+  .select .options {
+    max-height: min(384px, 50vh);
+    padding-right: 4px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .select .options::-webkit-scrollbar {
+    width: 6px;
+  }
+  .select .options::-webkit-scrollbar-track {
+    background: none;
+  }
+  .select .options::-webkit-scrollbar-thumb {
+    border: 0;
+    border-radius: 3px;
+    background: var(--shape-3);
+  }
+  .select option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 16px;
+    background: none;
+    color: var(--muted);
+    font-size: var(--label-size);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .select option:is(:hover, :focus-visible) {
+    outline: 0;
+    background: var(--page-alt);
+    color: var(--text);
+  }
+  .select option:checked {
+    color: var(--text);
+  }
+  .select option::checkmark {
+    order: 1;
+  }
+}
+
+/* ---- the colours of a product ---- */
+.colours {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+}
+.colours > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.colours label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+.colours input {
+  position: absolute;
+  opacity: 0;
+}
+/* a dot in the colour, with a ring around the chosen one */
+.colours label span {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+}
+.colours label span::before {
+  content: '';
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--shape-3);
+  border-radius: 50%;
+  background: var(--dot);
+}
+.colours input:checked + span {
+  border-color: var(--text);
+}
+.colours input:focus-visible + span {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}

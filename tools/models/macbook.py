@@ -1,4 +1,4 @@
-"""The laptop: a 14-inch class study model, built open with the lid at 105 degrees.
+"""The laptop: a 14-inch class model, built open with the lid at 105 degrees.
 
 The base is drawn as it lies on the table. The lid is drawn upright round its hinge, then tilted back into place;
 turning the group "lid" by +105 degrees (1.8326) about X shuts it again.

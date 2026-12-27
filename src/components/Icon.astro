@@ -1,0 +1,6 @@
+---
+// The icon of the tab: our own. On the owner's computer `npm run dev` shows Apple's (astro.config.mjs)
+import { existsSync } from 'node:fs';
+const isPrivate = import.meta.env.DEV && existsSync('../apple-drafts/private/favicon.svg');
+---
+{isPrivate ? <link rel="icon" type="image/svg+xml" href="/private/favicon.svg" /> : <link rel="icon" type="image/svg+xml" href="/icon.svg" />}

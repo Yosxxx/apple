@@ -1,0 +1,45 @@
+---
+// The product in the breadcrumb: a list of all products
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+  name: string;
+  products: { name: string; to: string }[];
+}
+const { name, products } = Astro.props;
+---
+<button class="text-button" type="button" popovertarget="products" aria-label={`${name}, choose another product`}>
+  {name}<Icon name="tabler:chevron-down" aria-hidden="true" />
+</button>
+<div class="panel" id="products" popover>
+  <ul class="label" aria-label="Products">
+    {products.map((p) => <li><a href={p.to} aria-current={p.name === name ? 'true' : undefined}>{p.name}</a></li>)}
+  </ul>
+</div>
+
+<style>
+  button {
+    font-weight: inherit;
+  }
+  /* the names stand right below the name in the breadcrumb */
+  .panel {
+    inset: 60px auto auto calc(var(--margin) + 44px);
+    min-width: 180px;
+    padding: 8px;
+  }
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 16px;
+    color: var(--muted);
+  }
+  a:is(:hover, :focus-visible) {
+    outline: 0;
+    background: var(--page-alt);
+  }
+  a:is(:hover, :focus-visible, [aria-current]) {
+    color: var(--text);
+  }
+</style>

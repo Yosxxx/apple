@@ -1,0 +1,123 @@
+/* What the pages of the products share. The tokens, the text and the buttons are in global.css */
+.skip {
+  position: absolute;
+  z-index: 30;
+  left: 16px;
+  top: -80px;
+  padding: 10px 20px;
+  border-radius: 22px;
+  background: var(--text);
+  color: var(--on-text);
+}
+.skip:focus {
+  top: 10px;
+}
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 40px var(--margin);
+}
+.footer a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block: -12px;
+}
+.footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ---- parts of a page ---- */
+.part {
+  display: grid;
+  gap: var(--s40, 40px);
+  padding: var(--s96) var(--margin) 0;
+}
+.part:last-child {
+  padding-bottom: var(--s120);
+}
+.part > * {
+  min-width: 0;
+}
+.part.top {
+  padding-top: calc(48px + 36 * var(--t));
+}
+.centre {
+  justify-items: center;
+  text-align: center;
+  gap: 24px;
+}
+.centre .muted {
+  max-width: 26em;
+}
+.centre .actions {
+  justify-content: center;
+}
+.intro {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+.intro .muted {
+  max-width: 34em;
+}
+.source a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* three short texts beside each other */
+.news {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px var(--s64);
+}
+.news p {
+  margin-top: 4px;
+}
+@media (max-width: 639px) {
+  .news {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* small facts with their names */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 28px 24px;
+}
+.facts dt {
+  color: var(--muted);
+}
+.facts dd {
+  margin-top: 4px;
+}
+
+/* the choices above a list */
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-inline: calc(-1 * var(--margin));
+  padding: 4px var(--margin);
+}
+html:not(.js) .needs-script {
+  display: none;
+}
+
+.dot {
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--shape-2);
+  border-radius: 50%;
+  background: var(--dot);
+}
+
+[hidden] {
+  display: none !important;
+}

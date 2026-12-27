@@ -1,0 +1,71 @@
+---
+// The frame of every page: the head, the menu, the footer
+import Icon from '../components/Icon.astro';
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import '../styles/site.css';
+import '../styles/history.css';
+import '../styles/controls.css';
+import Header from '../components/site/Header.astro';
+import type { FamilyId } from '../data/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  family: FamilyId;
+  /** the page of the product you are on */
+  page?: string;
+  /** a model or a year inside that page, for the breadcrumb */
+  crumb?: string;
+  dark?: boolean;
+  /** a 3D history: a stage that fills the window, with the header always on top of it, as on the main page */
+  stage?: boolean;
+}
+const { title, family, page, crumb, dark = false, stage = false } = Astro.props;
+const description =
+  Astro.props.description ??
+  'An unofficial site about Apple’s products, with our own models, pictures and words. Not affiliated with Apple.';
+---
+<!doctype html>
+<html lang="en" class:list={{ dark }} data-view={stage ? 'history' : undefined}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title === 'Apple' ? title : `${title} | Apple`}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content={dark ? '#0c0c0d' : '#ffffff'} media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c0c0d" media="(prefers-color-scheme: dark)" />
+    <Icon />
+    <script is:inline>
+      // before the first paint, so nothing flashes
+      (function () {
+        const root = document.documentElement;
+        root.classList.add('js');
+        let motion = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on';
+        try {
+          motion = localStorage.getItem('motion') || motion;
+        } catch {
+          // a private window may refuse to remember anything
+        }
+        root.dataset.motion = motion;
+      })();
+    </script>
+    <script is:inline type="speculationrules">
+      { "prerender": [{ "where": { "and": [{ "href_matches": "/*" }, { "not": { "href_matches": "/" } }] }, "eagerness": "moderate" }] }
+    </script>
+  </head>
+  <body id="top">
+    <a class="skip label" href="#content">Skip to the content</a>
+    <Header family={family} page={page} crumb={crumb} over={stage ? '3d' : page === 'History' ? 'history' : undefined} />
+    <main id="content"><slot /></main>
+    {!stage && (
+      <footer class="footer caption">
+        <p class="muted">An unofficial site. Not affiliated with Apple.</p>
+        <a href="#top">Back to top</a>
+      </footer>
+    )}
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>

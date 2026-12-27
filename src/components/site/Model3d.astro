@@ -1,0 +1,49 @@
+---
+// A product that you turn by hand: only the live 3D model, without a picture before it (the owner's choice; scripts/products.ts).
+// An empty image holds its place, so nothing moves when the model appears. The first one of a page starts at once, and its files load with the page.
+// It takes the colours of the ColourPicker in the same [data-coloured] part of the page
+import { frameOf } from '../../data/frames';
+import type { FamilyId } from '../../data/site';
+import lensFile from '../../assets/shared/lenses.webp?url';
+import { aboutModel, modelFile, screenFile } from '../../scripts/three/files';
+import Place from '../Place.astro';
+import Turntable from '../Turntable.astro';
+
+interface Props {
+  family: FamilyId;
+  image: string;
+  name: string;
+  first?: boolean;
+  /** the back of a phone */
+  back?: boolean;
+  class?: string;
+}
+const { family, image, name, first, back = false, class: className } = Astro.props;
+const id = image.split('/')[1].replace(/-(back|open)$/, '');
+// the Duo is half open, and folds (scripts/products.ts)
+const place = id === 'duo-2026' ? 'main-page/duo-open' : image;
+const { space } = frameOf(place);
+const pictures = [...Object.values(aboutModel(id).screens).map(screenFile), ...(family === 'iphone' ? [lensFile] : [])];
+---
+{first && !back && (
+  <Fragment>
+    <link rel="preload" as="fetch" crossorigin="anonymous" href={modelFile(id)} />
+    {pictures.map((file) => <link rel="preload" as="image" crossorigin="anonymous" href={file} />)}
+  </Fragment>
+)}
+<Turntable class:list={['model', className]} live="model" data-bare data-first={first ? '' : undefined} data-model={id} data-back={back ? '' : undefined} data-family={family} data-name={name} data-space={space}>
+  <Place of={place} />
+</Turntable>
+
+<script>
+  // together with the page, instead of only when the first model asks for it
+  import '../../scripts/three/product';
+</script>
+
+<style>
+  .model {
+    display: grid;
+    place-items: center;
+    max-width: 100%;
+  }
+</style>

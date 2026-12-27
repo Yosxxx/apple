@@ -1,0 +1,62 @@
+---
+// The iPhone Duo, closed and open: you turn the closed one, and fold the open one (scripts/three/duo.ts). On the main page and on its details page.
+// It stands in a <section>: the colour dots belong to the products in the same section
+import colours from '../assets/colours/duo.json';
+import Finishes from './Finishes.astro';
+import Place from './Place.astro';
+import Turntable from './Turntable.astro';
+
+const duo = [
+  { id: 'white', ...colours[0] },
+  { id: 'night', ...colours[1] },
+];
+---
+<div class="folding">
+  <Turntable class="closed" live="duo-closed" data-bare>
+    <Place of="main-page/duo-back" />
+  </Turntable>
+  <Turntable class="open" live="duo" data-bare>
+    <Place of="main-page/duo-open" />
+  </Turntable>
+</div>
+<div class="picker">
+  <Finishes name="duo" colours={duo} />
+</div>
+
+<style>
+  .folding {
+    display: flex;
+    justify-content: center;
+    align-items: start;
+    gap: calc(16px + 48 * var(--t));
+    width: 100%;
+  }
+  .folding :global(img) {
+    width: 100%;
+  }
+  .closed {
+    flex: 0 1 275px;
+    min-width: 0;
+  }
+  .open {
+    flex: 0 1 530px;
+    min-width: 0;
+  }
+  .picker {
+    display: grid;
+    justify-items: center;
+    gap: 40px;
+  }
+  :global(section) > :is(.folding, .picker) :global([data-finish]) {
+    display: none;
+  }
+  :global(section:has([value='white']:checked)) > :is(.folding, .picker) :global([data-finish='white']),
+  :global(section:has([value='night']:checked)) > :is(.folding, .picker) :global([data-finish='night']) {
+    display: block;
+  }
+  @media (max-width: 639px) {
+    .closed {
+      display: none;
+    }
+  }
+</style>

@@ -1,4 +1,4 @@
-# Apple study
+# Apple
 
 An unofficial remake of Apple's website, made to learn frontend, UI and whitespace. Not affiliated with Apple.
 
@@ -33,10 +33,10 @@ Then open the address that it shows, usually http://localhost:4321.
 
 ## Made with
 
-[Astro](https://astro.build), [Three.js](https://threejs.org), [GSAP](https://gsap.com) and the font [Inter](https://rsms.me/inter/). The 3D models and pictures were made in Blender for this study, with the scripts in `tools`.
+[Astro](https://astro.build), [Three.js](https://threejs.org), [GSAP](https://gsap.com) and the font [Inter](https://rsms.me/inter/). The 3D models and pictures were made in Blender for this site, with the scripts in `tools`.
 
 How the code works, and the rules for changing it, are in [CLAUDE.md](CLAUDE.md).
 
 ## Good to know
 
-Apple, iPhone, MacBook and AirPods are trademarks of Apple Inc. This is a private person's study: nothing here is for sale, and it uses no logo, font, photo or video of Apple.
+Apple, iPhone, MacBook and AirPods are trademarks of Apple Inc. This is a private person's own site, not made by Apple: nothing here is for sale, and it uses no font, photo or video of Apple. The logo on the 3D models is Apple's trademark: it is only there because the real products have it.

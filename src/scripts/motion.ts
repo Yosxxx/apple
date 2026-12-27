@@ -36,7 +36,6 @@ function moveLandingPage() {
     bringIn(section);
     if (section.matches('.story')) moveStory(section);
     if (live.possible) followScroll(section);
-    else growPicture(section);
   }
 }
 
@@ -53,7 +52,7 @@ function replayFirstScreen() {
 /** no title without its picture, and no picture without its title. Side by side they come in together */
 function bringIn(section: HTMLElement) {
   const words = section.querySelector(':scope > .text, :scope > .split');
-  const product = section.querySelector('[data-live]');
+  const product = section.querySelector('[data-live], [data-still]');
   const { display, flexDirection } = getComputedStyle(section);
   const sideBySide = display === 'flex' && flexDirection.startsWith('row');
 
@@ -61,12 +60,12 @@ function bringIn(section: HTMLElement) {
     rise([...words.children, product], product);
   } else {
     if (words) rise(words.children, words);
-    const products = product?.closest('.folding') ?? product; // the two Duos come in as one
+    const products = product?.closest('.folding, .both') ?? product; // two phones beside each other come in as one
     if (products) rise([products], products);
   }
 
-  for (const item of section.querySelectorAll('.picker, .window')) rise([item], item);
-  for (const row of section.querySelectorAll(':scope > .columns, .door > ul'))
+  for (const item of section.querySelectorAll('.picker')) rise([item], item);
+  for (const row of section.querySelectorAll(':scope > .columns'))
     rise(row.children, row, { stagger: 0.06 });
   if (section.matches('.details')) rise(section.children, section, { stagger: 0.12 });
   for (const title of section.querySelectorAll(':scope > .headline, :scope > .big')) rise([title], title);
@@ -112,33 +111,6 @@ function followScroll(section: HTMLElement) {
   );
 }
 
-/** without live models the pictures of the lenses and the AirPods grow a little instead */
-function growPicture(section: HTMLElement) {
-  const picture = section.querySelector<HTMLElement>('[data-grow]');
-  if (!picture) return;
-  const box = picture.closest('.close') ?? picture;
-  gsap.from(picture, {
-    scale: Number(picture.dataset.grow),
-    transformOrigin: picture.dataset.origin || '50% 50%',
-    ease: 'none',
-    scrollTrigger: { trigger: box, start: 'top bottom', end: 'center center', scrub: 0.6 },
-  });
-}
-
-/* ---- the history: only the lineups at its end. The stages above them have their own way (history.ts) ---- */
-function moveHistory() {
-  const lineup = document.querySelector(`#view-history [data-part='${root.dataset.part}'] .lineup`)!;
-  const head = lineup.querySelector('.head')!;
-  const [words, buttons] = head.children;
-  rise([...words.children, buttons], head);
-
-  for (const text of lineup.querySelectorAll('.family > h3, .family > p')) rise([text], text);
-  for (const phone of lineup.querySelectorAll('li')) {
-    const fromLeft = phone.getBoundingClientRect().left / innerWidth; // so a row runs from left to right
-    rise([phone], phone, { delay: fromLeft * 0.4 });
-  }
-}
-
 /* ---- putting it on the page ---- */
 let movements: gsap.Context | undefined;
 
@@ -149,7 +121,8 @@ export function setMovement() {
   resetScrolled();
   root.dataset.live = live.possible ? 'yes' : 'no';
 
-  if (motionIsOn()) movements = gsap.context(root.dataset.view === 'home' ? moveLandingPage : moveHistory);
+  // the history has its own way (history.ts)
+  if (motionIsOn() && root.dataset.view === 'home') movements = gsap.context(moveLandingPage);
   ScrollTrigger.refresh();
   Object.values(redraw).forEach((draw) => draw());
 }

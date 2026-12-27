@@ -1,19 +1,18 @@
 // The iPhone Duo. The closed phone on the left is turned freely, and does not fold.
 // The open one on the right only folds: drag it, or click to shut it and to open it again.
-import { Color, Mesh } from 'three';
-import finishes from '../../live/duo.colours.json';
-import modelFile from '../../live/duo.glb?url';
-import lensFile from '../../live/iphone-lenses.webp?url';
+import lensFile from '../../assets/shared/lenses.webp?url';
 import { clamp, lerp, smooth } from '../math';
+import { FINISHES, modelFile, screenFile } from './files';
+import { closeFold } from './fold';
 import { slideByHand, softNumber, turnFreely } from './hand';
 import {
   collectMaterials,
   finishChanger,
-  fitFlash,
   fitLenses,
   lightScreen,
   metal,
   paintFinish,
+  partColours,
   type Screen,
 } from './materials';
 import { sharedModel, sharedPicture } from './models';
@@ -26,36 +25,27 @@ export const SHUT = Math.PI;
 const ALMOST_SHUT = 2.4;
 /** as in the picture of the design */
 const OPEN = 0.72;
-const LENS_RADIUS = 0.0068;
 export const REFLECTIONS = { display: 0.03, outer_display: 0.03 };
 
 /** how far the phone is turned away while it folds, so you look into it */
 export const yawOf = (fold: number) => 0.16 + fold / 2 - 1.31 * smooth((fold - 1.3) / (SHUT - 1.3));
 
-const screenFiles = import.meta.glob<string>('../../live/duo-*.webp', {
-  eager: true,
-  query: '?url',
-  import: 'default',
-});
+const finishes = FINISHES.duo;
 /** the two screens of a finish, inside and outside: the desert by day or by night */
-const picturesOf = (finish: number) => {
-  const { screen, cover } = finishes[finish];
-  const files = [screen, cover].map((file) => screenFiles[`../../live/${file.replace('.jpg', '.webp')}`]);
-  return Promise.all(files.map(sharedPicture));
-};
-const coloursOf = (finish: number) =>
-  Object.fromEntries(Object.entries(finishes[finish].materials).map(([name, colour]) => [name, new Color(colour)]));
+const picturesOf = (finish: number) => Promise.all(finishes[finish].screens.map((file) => sharedPicture(screenFile(file))));
+/** the same two with icons, as on the pages of the iPhone */
+const homeScreensOf = (finish: number) =>
+  Promise.all(finishes[finish].screens.map((file) => sharedPicture(screenFile(file.replace('without-icons/', '')))));
+const coloursOf = (finish: number) => partColours(finishes[finish].parts);
 
 /** the phone itself, in one of its finishes, and how to fold it */
-export async function createDuo(finish = 0) {
+export async function createDuo(finish = 0, screensOf = picturesOf) {
   const [phone, pictures, lensPicture] = await Promise.all([
-    sharedModel(modelFile),
-    picturesOf(finish),
+    sharedModel(modelFile('duo-2026')),
+    screensOf(finish),
     sharedPicture(lensFile),
   ]);
-  // the shapes in this file are packed: every lens has its middle at 0, and a scale of its own
-  fitLenses(phone, lensPicture, (_, part) => ({ middle: [0, 0], radius: LENS_RADIUS / part.scale.x }));
-  fitFlash(phone.getObjectByName('flash_lamp') as Mesh, lensPicture);
+  fitLenses(phone, lensPicture);
 
   const screens: Screen[] = [];
   const materials = collectMaterials(phone, (material) => {
@@ -76,14 +66,16 @@ export async function createDuo(finish = 0) {
   const cover = phone.getObjectByName('cover')!;
   const body = phone.getObjectByName('body')!;
   const spine = phone.getObjectByName('spine')!;
+  const bendStrips = closeFold(phone);
   return {
     phone,
     materials,
     /** the parts that move on their own */
     halves: [body, cover],
-    changeFinish: finishChanger({ materials, coloursOf, screens, picturesOf, shown: pictures }),
+    changeFinish: finishChanger({ materials, coloursOf, screens, picturesOf: screensOf }),
     foldTo(fold: number) {
       cover.rotation.y = fold;
+      bendStrips();
       spine.visible = fold > 2.7; // the round edge of the hinge only shows when it is closed
     },
   };
@@ -150,7 +142,7 @@ export async function startClosed(host: HTMLElement) {
   const { phone, materials, changeFinish, foldTo } = await createDuo(dots.chosen());
   foldTo(SHUT);
   const stand = new Stand(phone, 1.2);
-  stand.pose(0.42, 0.04); // as in its picture (assets/product/duo-back)
+  stand.pose(0.42, 0.04); // as in its picture (assets/main-page/duo-back)
   const design = stand.fit(1000, 1360);
   stand.loosen([phone]);
 
@@ -167,7 +159,7 @@ export async function startClosed(host: HTMLElement) {
     pose: (place, _, roomX, roomY) => stand.aim(design, place.w, place.h, roomX, roomY),
   });
   const hand = turnFreely(host, { stand, changed: shown.draw });
-  dots.onChange((finish) => changeFinish(finish, shown.draw));
+  dots.onChange((finish) => changeFinish(finish, shown.draw), picturesOf);
 
   lookInside('closed', { stand, materials, hand, shown });
   await shown.start();
@@ -206,7 +198,16 @@ function measureFolding(stand: Stand, pose: (fold: number) => void) {
 
 export async function start(host: HTMLElement) {
   const dots = colourDots(host);
-  const { phone, materials, halves, changeFinish, foldTo } = await createDuo(dots.chosen());
+  const changeTo = await startFolding(host, 'duo', dots.chosen(), picturesOf);
+  dots.onChange(changeTo, picturesOf);
+}
+
+/** the open phone on the pages of the iPhone, with icons on its screens. Returns how to give it another finish */
+export const startWithIcons = (host: HTMLElement, finish: number) =>
+  startFolding(host, `duo ${host.dataset.name}`, finish, homeScreensOf);
+
+async function startFolding(host: HTMLElement, name: string, finish: number, screensOf: typeof picturesOf) {
+  const { phone, materials, halves, changeFinish, foldTo } = await createDuo(finish, screensOf);
   const stand = new Stand(phone, 0.75);
 
   function pose(fold: number) {
@@ -219,7 +220,7 @@ export async function start(host: HTMLElement) {
   const shown = show({
     host,
     stand,
-    name: 'duo',
+    name,
     role: 'slider',
     range: [0, 100],
     label: 'iPhone Duo, 3D model. The left and right arrow keys fold it, Enter folds it shut or open',
@@ -239,9 +240,8 @@ export async function start(host: HTMLElement) {
     width: () => shown.place()?.w || 500,
     changed: () => shown.draw(),
   });
-  dots.onChange((finish) => changeFinish(finish, shown.draw));
-
   lookInside('duo', { stand, materials, shown, hand });
   hand.describe();
   await shown.start();
+  return (next: number) => changeFinish(next, shown.draw);
 }
